@@ -92,6 +92,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} është gati",
     body: "Tregoji Botit për çfarë do ndihmë së pari.",
+    model: "{{name}} mendon me {{model}}.",
     meet: "Njihu me {{name}}",
     needsModel: "Lidh një model te Cilësimet, që Boti të mund të përgjigjet.",
     start: "Fillo bisedën",

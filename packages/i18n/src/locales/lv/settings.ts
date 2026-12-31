@@ -982,6 +982,18 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      updateReady: {
+        title: "Atjauninājumi tiek sagatavoti fonā",
+        body: "Sākot ar nākamo atjauninājumu, Helpovi lejupielādēs un pārbaudīs jauno versiju, pirms to instalēsiet, tāpēc būs mazāk jāgaida.",
+      },
+      ownModel: {
+        title: "Galvenais Bots patur savu modeli",
+        body: "Kad galvenajam Botam izvēlaties modeli, tas paliek pie tā, pat ja maināt pārējo Botu noklusējuma modeli.",
+      },
+      saferConnections: {
+        title: "Novērsta drošības nepilnība",
+        body: "Kāds internetā būtu varējis apturēt Helpovi darbību. Šī versija nepilnību novērš, un jums nekas nav jādara.",
+      },
       oneYes: {
         title: "Viens „jā” visam darbam",
         body: "Ja darbvietai ir pilna piekļuve, Boti sūta ziņas, maina ierakstus un pērk jūsu limita robežās, vairs nejautājot. To dodat vienreiz sadaļā Darbības politika.",

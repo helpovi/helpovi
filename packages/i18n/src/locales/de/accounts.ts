@@ -5,12 +5,15 @@ export const accounts: Translated = {
   intro: "Die Dienste, mit denen deine Bots denken.",
   machine: {
     defaultBot: "Der Standard-Bot",
+    defaultFooter: "{{name}} nutzt dieses Modell, und neue Bots auf diesem Computer starten damit.",
   },
   loadError:
     "Die Modelle können gerade nicht geladen werden. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
   readOnly: "Nur die Person, die Helpovi eingerichtet hat, kann Modelle und Dienste ändern.",
   defaultTitle: "Standardmodell",
   defaultNone: "Noch keins",
+  defaultFooter:
+    "Neue Bots starten mit diesem Modell, und jeder Bot, für den weder ein eigenes noch ein Modell des Teams festgelegt ist, nutzt es. Ein Bot, dessen Modell auf seiner eigenen Seite gewählt wurde, behält es.",
   pickTitle: "Standardmodell",
   cancel: "Abbrechen",
   saved: "{{model}} ist jetzt das Standardmodell",
@@ -37,6 +40,7 @@ export const accounts: Translated = {
     rowAnonymous: "Anmeldung abgelaufen",
     until: "Angemeldet bis {{date}}",
     soon: "Diese Anmeldung endet: {{date}}. Melde dich vorher neu an, damit kein Bot aufhören muss.",
+    card: "Die Anmeldung bei {{service}} ist abgelaufen. Bots können den Dienst erst wieder nutzen, wenn sich jemand neu anmeldet.",
     sheet:
       "Die Anmeldung von {{account}} ist abgelaufen. Bots können {{name}} erst wieder nutzen, wenn sich jemand neu anmeldet.",
     sheetAnonymous:

@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "Teenused, mille abil sinu Botid mõtlevad.",
   machine: {
     defaultBot: "Vaikebot",
+    defaultFooter: "{{name}} kasutab seda mudelit ja ka selle arvuti uued Botid alustavad sellega.",
   },
   loadError: "Mudeleid ei saa praegu laadida. Kontrolli, kas Hermes töötab, ja proovi uuesti.",
   readOnly: "Mudeleid ja teenuseid saab muuta ainult Helpovi seadistaja.",
   defaultTitle: "Vaikemudel",
   defaultNone: "Veel pole",
+  defaultFooter:
+    "Uued Botid alustavad selle mudeliga. Seda kasutavad ka kõik Botid, kellel pole ei oma ega tiimi mudelit. Kui Boti mudel on valitud tema enda lehel, jääb see samaks.",
   pickTitle: "Vaikemudel",
   cancel: "Loobu",
   saved: "{{model}} on nüüd vaikemudel",
@@ -36,6 +39,7 @@ export const accounts: Translated = {
     rowAnonymous: "Sisselogimine on aegunud",
     until: "Sisse logitud kuni: {{date}}",
     soon: "Sisselogimine kehtib kuni: {{date}}. Logi enne seda uuesti sisse, et ükski Bot ei peaks seisma jääma.",
+    card: "Teenuse {{service}} sisselogimine on aegunud. Botid ei saa teenust kasutada, kuni keegi uuesti sisse logib.",
     sheet:
       "Konto {{account}} sisselogimine on aegunud. Botid ei saa teenust {{name}} kasutada, kuni keegi uuesti sisse logib.",
     sheetAnonymous:

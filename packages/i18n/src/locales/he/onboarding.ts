@@ -90,6 +90,7 @@ export const onboarding: Translated = {
   done: {
     title: "הבוט {{name}} מוכן",
     body: "ספרו לבוט במה תרצו שיעזור לכם קודם כול.",
+    model: "הבוט {{name}} חושב עם המודל {{model}}.",
     meet: "היכרות עם {{name}}",
     needsModel: "חברו מודל בהגדרות כדי שהבוט יוכל לענות.",
     start: "לצ׳אט",

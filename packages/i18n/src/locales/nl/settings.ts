@@ -993,6 +993,18 @@ export const settings: Translated = {
     done: "Begrepen",
     open: "Openen",
     notes: {
+      updateReady: {
+        title: "Updates worden op de achtergrond klaargezet",
+        body: "Vanaf de volgende update downloadt en controleert Helpovi een nieuwe versie voordat je die installeert, zodat je minder lang hoeft te wachten.",
+      },
+      ownModel: {
+        title: "Je hoofdbot houdt zijn eigen model",
+        body: "Als je een model kiest voor je hoofdbot, blijft die dat gebruiken, ook als je het standaardmodel voor de andere Bots wijzigt.",
+      },
+      saferConnections: {
+        title: "Een beveiligingslek is gedicht",
+        body: "Iemand op internet had ervoor kunnen zorgen dat Helpovi niet meer werkte. Deze versie dicht dat lek, en je hoeft niets te doen.",
+      },
       oneYes: {
         title: "Eén ja voor al het werk",
         body: "Met volledige toegang voor de werkruimte versturen Bots berichten, wijzigen ze items en kopen ze binnen je limiet zonder opnieuw te vragen. Je geeft die één keer onder Beleid.",

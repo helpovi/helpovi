@@ -1009,6 +1009,18 @@ export const settings: Translated = {
     done: "Compris",
     open: "Ouvrir",
     notes: {
+      updateReady: {
+        title: "Les mises à jour se préparent en arrière-plan",
+        body: "Dès la prochaine mise à jour, Helpovi télécharge et vérifie la nouvelle version avant que vous l’installiez. Vous attendez donc moins.",
+      },
+      ownModel: {
+        title: "Votre Bot principal garde son propre modèle",
+        body: "Quand vous choisissez un modèle pour votre Bot principal, il le garde, même si vous changez le modèle par défaut des autres Bots.",
+      },
+      saferConnections: {
+        title: "Une faille de sécurité est corrigée",
+        body: "Quelqu’un sur Internet aurait pu empêcher Helpovi de fonctionner. Cette version corrige cette faille, et vous n’avez rien à faire.",
+      },
       oneYes: {
         title: "Un seul oui pour tout le travail",
         body: "Avec l’accès total pour l’espace de travail, les Bots envoient des messages, modifient des enregistrements et achètent dans votre plafond sans redemander. Vous l’accordez une fois dans Règles d’autonomie.",

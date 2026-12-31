@@ -93,6 +93,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}}の準備ができました",
     body: "最初に手伝ってほしいことを、ボットに伝えてください。",
+    model: "{{name}}は{{model}}で考えます。",
     meet: "{{name}}を紹介します",
     needsModel: "ボットが返信できるように、設定でモデルを接続してください。",
     start: "チャットを始める",

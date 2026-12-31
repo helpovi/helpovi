@@ -5,11 +5,15 @@ export const accounts: Translated = {
   intro: "Àwọn olùpèsè tí àwọn Bot rẹ fi ń ronú.",
   machine: {
     defaultBot: "Bot àtilẹ̀wá",
+    defaultFooter:
+      "Módẹ́lì yìí ni {{name}} ń lò, òun náà sì ni àwọn Bot tuntun lórí kọ̀ǹpútà yìí máa fi bẹ̀rẹ̀.",
   },
   loadError: "Módẹ́lì kò ṣí báyìí. Rí i dájú pé Hermes ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
   readOnly: "Ẹni tó ṣètò Helpovi nìkan ló lè yí módẹ́lì àti olùpèsè padà.",
   defaultTitle: "Módẹ́lì àtilẹ̀wá",
   defaultNone: "Kò tíì sí",
+  defaultFooter:
+    "Módẹ́lì yìí ni àwọn Bot tuntun máa fi bẹ̀rẹ̀, Bot tí kò bá sì ní módẹ́lì tirẹ̀ tàbí ti ikọ̀ rẹ̀ ń lò ó. Bot tí a yan módẹ́lì fún ní ojú ìwé rẹ̀ kò ní kúrò lórí èyí tí a yàn.",
   pickTitle: "Módẹ́lì àtilẹ̀wá",
   cancel: "Fagilé",
   saved: "{{model}} ti di módẹ́lì àtilẹ̀wá",
@@ -35,6 +39,7 @@ export const accounts: Translated = {
     rowAnonymous: "Ìwọlé náà ti parí",
     until: "Ìwọlé yìí ń ṣiṣẹ́ títí di {{date}}",
     soon: "Ìwọlé yìí máa parí {{date}}. Tún wọlé ṣáájú ìgbà náà, kí Bot kankan má bàa dúró.",
+    card: "Ìwọlé {{service}} ti parí. Àwọn Bot kò lè lò ó títí ẹnì kan á fi tún wọlé.",
     sheet: "Ìwọlé {{account}} ti parí. Àwọn Bot kò lè lo {{name}} títí ẹnì kan á fi tún wọlé.",
     sheetAnonymous: "Ìwọlé náà ti parí. Àwọn Bot kò lè lo {{name}} títí ẹnì kan á fi tún wọlé.",
   },

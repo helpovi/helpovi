@@ -983,6 +983,18 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      updateReady: {
+        title: "A frissítések a háttérben készülnek elő",
+        body: "A következő frissítéstől kezdve a Helpovi már a telepítés előtt letölti és ellenőrzi az új verziót, így kevesebbet kell várnod.",
+      },
+      ownModel: {
+        title: "A fő Bot megtartja a saját modelljét",
+        body: "Ha modellt választasz a fő Botnak, akkor is annál marad, ha a többi Bot alapértelmezett modelljét módosítod.",
+      },
+      saferConnections: {
+        title: "Megszűnt egy biztonsági rés",
+        body: "Valaki az internetről leállíthatta volna a Helpovit. Ez a verzió bezárja a rést, neked nincs teendőd.",
+      },
       oneYes: {
         title: "Egyetlen igen minden munkára",
         body: "Ha a munkaterület teljes hozzáférést kap, a Botok újabb kérdés nélkül küldenek üzeneteket, módosítanak bejegyzéseket és vásárolnak a limiten belül. Egyszer adod meg, a Működési szabályzat alatt.",

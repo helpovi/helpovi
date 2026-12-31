@@ -56,9 +56,11 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} je připravený",
     localTitle: "Aktualizovat Helpovi na tomto počítači",
     versions: "Z verze {{from}} na {{to}}",
-    restart: "Aplikace se zavře, nainstaluje novou verzi a znovu se otevře.",
+    restart: "Nová verze je stažená. Aplikace se zavře a znovu se otevře už v nové verzi.",
     server:
-      "Potom aktualizuje Helpovi na tomto počítači. Nejdřív uloží data, a pokud se nová verze nespustí, sama se vrátí k té současné.",
+      "Aktualizuje se i Helpovi na tomto počítači. Aktualizace nejdřív uloží data, a pokud se nová verze nespustí, sama se vrátí k té současné.",
+    updating: "Helpovi se aktualizuje. Aplikace se sama zavře a znovu otevře.",
+    updatingLocal: "Helpovi na tomto počítači se aktualizuje. Tato stránka se sama vrátí.",
     local:
       "Helpovi na tomto počítači má starší verzi než tato aplikace. Aktualizace nejdřív uloží data, a pokud se nová verze nespustí, sama se vrátí k té současné.",
     away: "Helpovi se restartuje a asi minutu nebude dostupný. Boti o rozdělanou práci nepřijdou.",

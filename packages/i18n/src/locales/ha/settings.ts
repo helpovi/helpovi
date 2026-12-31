@@ -977,6 +977,18 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      updateReady: {
+        title: "Ana shirya sabuntawa a bayan fage",
+        body: "Daga sabuntawa ta gaba, Helpovi zai riƙa sauke sabuwar siga ya duba ta kafin ku girka ta, don haka jiranku zai ragu.",
+      },
+      ownModel: {
+        title: "Babban Bot ɗinku na riƙe da model ɗinsa",
+        body: "Idan kun zaɓi model don babban Bot ɗinku, zai ci gaba da shi ko da kun canza model na asali na sauran Bots.",
+      },
+      saferConnections: {
+        title: "An rufe wata matsalar tsaro",
+        body: "A da, akwai yiwuwar wani a intanet ya sa Helpovi ya daina aiki. Wannan sigar ta rufe wannan matsalar, kuma ba sai kun yi komai ba.",
+      },
       oneYes: {
         title: "Eh guda ɗaya ga duk aikin",
         body: "Idan an ba wurin aiki cikakken izini, Bots na aika saƙonni, suna canza bayanai kuma suna saye cikin iyakarku ba tare da sake tambaya ba. Kuna ba da shi sau ɗaya a Manufar aiki.",

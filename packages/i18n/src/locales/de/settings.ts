@@ -996,6 +996,18 @@ export const settings: Translated = {
     done: "Verstanden",
     open: "Öffnen",
     notes: {
+      updateReady: {
+        title: "Updates werden im Hintergrund vorbereitet",
+        body: "Ab dem nächsten Update lädt Helpovi eine neue Version herunter und prüft sie, bevor du sie installierst. So wartest du kürzer.",
+      },
+      ownModel: {
+        title: "Dein Haupt-Bot behält sein eigenes Modell",
+        body: "Wenn du für deinen Haupt-Bot ein Modell wählst, bleibt er dabei, auch wenn du das Standardmodell der anderen Bots änderst.",
+      },
+      saferConnections: {
+        title: "Eine Sicherheitslücke ist geschlossen",
+        body: "Jemand aus dem Internet hätte Helpovi zum Stillstand bringen können. Diese Version schließt die Lücke, und du musst nichts tun.",
+      },
       oneYes: {
         title: "Ein Ja für die ganze Arbeit",
         body: "Mit vollem Zugriff für den Workspace senden Bots Nachrichten, ändern Einträge und kaufen im Rahmen deines Limits, ohne erneut zu fragen. Du erteilst ihn einmal unter „Richtlinien“.",

@@ -93,6 +93,7 @@ export const onboarding: Translated = {
   done: {
     title: "Il-Bot {{name}} lest",
     body: "Għid lill-Bot b’xiex tixtieq li jgħinek l-ewwel.",
+    model: "Il-Bot {{name}} jaħseb bil-mudell {{model}}.",
     meet: "Iltaqa’ ma’ {{name}}",
     needsModel: "Ikkonnettja mudell fis-Settings biex il-Bot ikun jista’ jirrispondi.",
     start: "Ibda ċ-chat",

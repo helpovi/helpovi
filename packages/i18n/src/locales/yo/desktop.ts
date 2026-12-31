@@ -55,9 +55,11 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} ti ṣe tán",
     localTitle: "Mú Helpovi orí kọ̀ǹpútà yìí dójú ìwọ̀n",
     versions: "Láti {{from}} sí {{to}}",
-    restart: "Áàpù máa pa dé, á fi ẹ̀yà tuntun sórí ẹ̀rọ, á sì tún ṣí.",
+    restart: "A ti gba ẹ̀yà tuntun sílẹ̀. Áàpù máa pa dé, á sì fi ẹ̀yà náà ṣí padà.",
     server:
-      "Lẹ́yìn náà, á mú Helpovi orí kọ̀ǹpútà yìí dójú ìwọ̀n. Á kọ́kọ́ fi dátà pamọ́; tí ẹ̀yà tuntun kò bá bẹ̀rẹ̀, á padà fúnra rẹ̀ sí èyí tó wà báyìí.",
+      "Helpovi orí kọ̀ǹpútà yìí náà máa dójú ìwọ̀n. Ìmúdójúìwọ̀n máa kọ́kọ́ fi dátà pamọ́; tí ẹ̀yà tuntun kò bá bẹ̀rẹ̀, á padà fúnra rẹ̀ sí èyí tó wà báyìí.",
+    updating: "Ń mú Helpovi dójú ìwọ̀n. Áàpù máa pa dé, á sì tún ṣí fúnra rẹ̀.",
+    updatingLocal: "Ń mú Helpovi orí kọ̀ǹpútà yìí dójú ìwọ̀n. Ojú ìwé yìí máa padà wá fúnra rẹ̀.",
     local:
       "Ẹ̀yà Helpovi orí kọ̀ǹpútà yìí ti pẹ́ ju ti áàpù yìí lọ. Ìmúdójúìwọ̀n máa kọ́kọ́ fi dátà pamọ́; tí ẹ̀yà tuntun kò bá bẹ̀rẹ̀, á padà fúnra rẹ̀ sí èyí tó wà báyìí.",
     away: "Helpovi kò ní sí fún bí ìṣẹ́jú kan nígbà tó bá ń tún bẹ̀rẹ̀. Iṣẹ́ tó wà lọ́wọ́ àwọn Bot kò ní bàjẹ́.",

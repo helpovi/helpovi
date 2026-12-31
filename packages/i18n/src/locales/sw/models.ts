@@ -68,7 +68,8 @@ export const models: Translated = {
     title: "Modeli ya wasaidizi",
     description: "Wasaidizi ni nakala za Bot zinazofanya sehemu za kazi kubwa kwa wakati mmoja.",
     note: "Wasaidizi wakiwa na modeli yao wenyewe, hawahamii modeli mbadala inaposhindwa kujibu.",
-    automatic: "Wasaidizi wa {{name}} wanatumia {{model}}, kwa sababu ni nafuu.",
+    automatic:
+      "Kwa sehemu za kazi kubwa, wasaidizi wa {{name}} hutumia {{model}}, kwa sababu ni nafuu zaidi.",
     change: "Badilisha",
     saved: "Wasaidizi wapya watatumia {{model}}",
     savedOwn: "Wasaidizi wapya watatumia modeli ya Bot mwenyewe",

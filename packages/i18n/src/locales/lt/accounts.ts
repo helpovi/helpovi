@@ -5,12 +5,15 @@ export const accounts: Translated = {
   intro: "Paslaugos, kurių modelius naudoja jūsų Botai.",
   machine: {
     defaultBot: "Numatytasis Botas",
+    defaultFooter: "{{name}} naudoja šį modelį, o nauji šio kompiuterio Botai pradeda nuo jo.",
   },
   loadError:
     "Šiuo metu nepavyksta įkelti modelių. Patikrinkite, ar „Hermes“ veikia, ir bandykite dar kartą.",
   readOnly: "Modelius ir paslaugas keisti gali tik „Helpovi“ įdiegęs žmogus.",
   defaultTitle: "Numatytasis modelis",
   defaultNone: "Dar nėra",
+  defaultFooter:
+    "Nauji Botai pradeda nuo šio modelio, jį naudoja ir kiekvienas Botas, kuriam nepasirinktas nei savas, nei komandos modelis. Botas, kurio modelis pasirinktas jo paties puslapyje, lieka prie savojo.",
   pickTitle: "Numatytasis modelis",
   cancel: "Atšaukti",
   saved: "Dabar numatytasis modelis yra {{model}}",
@@ -39,6 +42,7 @@ export const accounts: Translated = {
     rowAnonymous: "Prisijungimas nebegalioja",
     until: "Prisijungimas galioja iki {{date}}",
     soon: "Šis prisijungimas galioja iki {{date}}. Prisijunkite iš naujo anksčiau, kad nė vienam Botui nereikėtų sustoti.",
+    card: "Prisijungimas prie „{{service}}“ nebegalioja. Botai negalės naudotis šia paslauga, kol kas nors neprisijungs iš naujo.",
     sheet:
       "Prisijungimas prie {{account}} nebegalioja. Botai negalės naudotis „{{name}}“, kol kas nors neprisijungs iš naujo.",
     sheetAnonymous:

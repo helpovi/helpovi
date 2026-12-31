@@ -93,6 +93,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} na shirye",
     body: "Ku faɗa wa Bot ɗinku abin da kuke so ya fara taimaka muku da shi.",
+    model: "{{name}} na tunani da {{model}}.",
     meet: "Haɗu da {{name}}",
     needsModel: "Ku haɗa model a Saituna domin Bot ɗinku ya iya ba ku amsa.",
     start: "Fara hira",

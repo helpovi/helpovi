@@ -5,12 +5,15 @@ export const accounts: Translated = {
   intro: "Huduma ambazo Bot wako hutumia kufikiria.",
   machine: {
     defaultBot: "Bot chaguomsingi",
+    defaultFooter: "{{name}} hutumia modeli hii, na Bot wapya kwenye kompyuta hii huanza nayo.",
   },
   loadError:
     "Imeshindwa kupakia modeli kwa sasa. Hakikisha Hermes inafanya kazi, kisha ujaribu tena.",
   readOnly: "Ni mtu aliyesakinisha Helpovi pekee anayeweza kubadilisha modeli na huduma.",
   defaultTitle: "Modeli chaguomsingi",
   defaultNone: "Bado hakuna",
+  defaultFooter:
+    "Bot wapya huanza na modeli hii, na kila Bot asiye na modeli yake wala ya timu yake huitumia. Bot aliyechaguliwa modeli kwenye ukurasa wake hubaki na hiyo iliyochaguliwa.",
   pickTitle: "Modeli chaguomsingi",
   cancel: "Ghairi",
   saved: "{{model}} sasa ndiyo modeli chaguomsingi",
@@ -37,6 +40,7 @@ export const accounts: Translated = {
     rowAnonymous: "Muda wa kuingia umekwisha",
     until: "Umeingia hadi {{date}}",
     soon: "Muda wa kuingia huku unakwisha {{date}}. Ingia tena kabla ya hapo, ili Bot yeyote asilazimike kusimama.",
+    card: "Muda wa kuingia kwenye {{service}} umekwisha. Bot hawawezi kuitumia hadi mtu aingie tena.",
     sheet:
       "Muda wa kuingia wa {{account}} umekwisha. Bot hawawezi kutumia {{name}} hadi mtu aingie tena.",
     sheetAnonymous:

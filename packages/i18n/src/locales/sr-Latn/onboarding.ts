@@ -93,6 +93,7 @@ export const onboarding: Translated = {
   done: {
     title: "Bot {{name}} je spreman",
     body: "Recite svom Botu u čemu vam prvo treba pomoć.",
+    model: "{{name}} koristi model {{model}}.",
     meet: "Upoznaj Bota {{name}}",
     needsModel: "Povežite model u podešavanjima da bi vaš Bot mogao da odgovara.",
     start: "Započni ćaskanje",

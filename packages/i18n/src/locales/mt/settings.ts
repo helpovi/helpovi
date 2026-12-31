@@ -1003,6 +1003,18 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      updateReady: {
+        title: "L-aġġornamenti jitħejjew fl-isfond",
+        body: "Mill-aġġornament li jmiss ’il quddiem, Helpovi jniżżel u jiċċekkja l-verżjoni l-ġdida qabel ma tinstallaha, u hekk tistenna inqas.",
+      },
+      ownModel: {
+        title: "Il-Bot prinċipali tiegħek iżomm il-mudell tiegħu",
+        body: "Meta tagħżel mudell għall-Bot prinċipali tiegħek, jibqa’ b’dak, anke jekk tibdel il-mudell default tal-Bots l-oħra.",
+      },
+      saferConnections: {
+        title: "Ingħalqet vulnerabbiltà fis-sigurtà",
+        body: "Xi ħadd fuq l-internet kien ikun jista’ jwaqqaf lil Helpovi milli jaħdem. Din il-verżjoni tagħlaq dik il-vulnerabbiltà, u m’għandek bżonn tagħmel xejn.",
+      },
       oneYes: {
         title: "Iva waħda għax-xogħol kollu",
         body: "B’aċċess sħiħ għall-ispazju tax-xogħol, il-Bots jibagħtu messaġġi, jibdlu rekords u jixtru sal-limitu tiegħek bla ma jerġgħu jistaqsu. Tagħtih darba fil-Politika operattiva.",

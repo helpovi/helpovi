@@ -74,7 +74,8 @@ export const models: Translated = {
     description:
       "Pagalbininkai yra Boto kopijos, kurios vienu metu dirba su skirtingomis didelės užduoties dalimis.",
     note: "Jei pagalbininkams parinktas atskiras modelis ir jis negali atsakyti, atsarginis modelis nenaudojamas.",
-    automatic: "Boto {{name}} pagalbininkai naudoja „{{model}}“, nes tai pigiau.",
+    automatic:
+      "Didelės užduoties dalims Boto {{name}} pagalbininkai naudoja {{model}}, nes tai pigiau.",
     change: "Keisti",
     saved: "Nauji pagalbininkai naudos {{model}}",
     savedOwn: "Nauji pagalbininkai naudos paties Boto modelį",

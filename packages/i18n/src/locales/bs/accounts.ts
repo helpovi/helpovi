@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "Usluge čije modele koriste vaši Botovi.",
   machine: {
     defaultBot: "Zadani Bot",
+    defaultFooter: "{{name}} koristi ovaj model, a novi Botovi na ovom računaru počinju s njim.",
   },
   loadError: "Modeli se trenutno ne mogu učitati. Provjerite radi li Hermes pa pokušajte ponovo.",
   readOnly: "Modele i usluge može mijenjati samo osoba koja je postavila Helpovi.",
   defaultTitle: "Zadani model",
   defaultNone: "Još nema",
+  defaultFooter:
+    "Novi Botovi počinju s ovim modelom, a koristi ga i svaki Bot koji nema vlastiti model ni model svog tima. Bot kojem ste model odabrali na njegovoj stranici zadržava taj model.",
   pickTitle: "Zadani model",
   cancel: "Otkaži",
   saved: "Zadani model je sada {{model}}",
@@ -37,6 +40,7 @@ export const accounts: Translated = {
     rowAnonymous: "Prijava je istekla",
     until: "Prijava vrijedi do: {{date}}",
     soon: "Ova prijava ističe: {{date}} Prijavite se ponovo prije toga, da nijedan Bot ne bi morao stati.",
+    card: "Prijava na uslugu {{service}} je istekla. Botovi je ne mogu koristiti dok se neko ponovo ne prijavi.",
     sheet:
       "Prijava za račun {{account}} je istekla. Botovi ne mogu koristiti uslugu {{name}} dok se neko ponovo ne prijavi.",
     sheetAnonymous:

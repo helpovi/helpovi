@@ -55,9 +55,11 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} er tilbúið",
     localTitle: "Uppfæra Helpovi á þessari tölvu",
     versions: "Úr {{from}} í {{to}}",
-    restart: "Forritið lokast, setur nýju útgáfuna upp og opnast aftur.",
+    restart: "Nýja útgáfan hefur verið sótt. Forritið lokast og opnast aftur með henni.",
     server:
-      "Síðan uppfærir það Helpovi á þessari tölvu. Fyrst er tekið öryggisafrit af gögnunum og ef nýja útgáfan fer ekki í gang tekur núverandi útgáfa sjálfkrafa við aftur.",
+      "Helpovi á þessari tölvu er líka uppfært. Uppfærslan tekur fyrst öryggisafrit af gögnunum og ef nýja útgáfan fer ekki í gang tekur núverandi útgáfa sjálfkrafa við aftur.",
+    updating: "Uppfærir Helpovi. Forritið lokast og opnast aftur af sjálfu sér.",
+    updatingLocal: "Uppfærir Helpovi á þessari tölvu. Þessi síða kemur aftur af sjálfu sér.",
     local:
       "Helpovi á þessari tölvu er eldri útgáfa en forritið. Uppfærslan tekur fyrst öryggisafrit af gögnunum og ef nýja útgáfan fer ekki í gang tekur núverandi útgáfa sjálfkrafa við aftur.",
     away: "Helpovi liggur niðri í um það bil mínútu meðan það endurræsist. Bottar halda áfram með verkefnin sín.",

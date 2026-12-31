@@ -5,12 +5,15 @@ export const accounts: Translated = {
   intro: "Os serviços com que os teus Bots pensam.",
   machine: {
     defaultBot: "O Bot predefinido",
+    defaultFooter: "{{name}} usa este modelo, e os novos Bots deste computador começam com ele.",
   },
   loadError:
     "De momento, não é possível carregar os modelos. Confirma que o Hermes está a funcionar e tenta novamente.",
   readOnly: "Só quem instalou o Helpovi pode alterar modelos e serviços.",
   defaultTitle: "Modelo predefinido",
   defaultNone: "Ainda sem modelo",
+  defaultFooter:
+    "Os novos Bots começam com este modelo, que serve também todos os Bots sem modelo próprio nem da equipa. Um Bot com um modelo escolhido na sua própria página mantém esse.",
   pickTitle: "Modelo predefinido",
   cancel: "Cancelar",
   saved: "O modelo predefinido é agora {{model}}",
@@ -38,6 +41,7 @@ export const accounts: Translated = {
     rowAnonymous: "A sessão expirou",
     until: "Sessão iniciada até {{date}}",
     soon: "Este início de sessão termina em {{date}}. Volta a iniciar sessão antes disso, para que nenhum Bot tenha de parar.",
+    card: "A sessão de {{service}} expirou. Os Bots não podem usar este serviço até alguém voltar a iniciar sessão.",
     sheet:
       "A sessão de {{account}} expirou. Os Bots não podem usar {{name}} até alguém voltar a iniciar sessão.",
     sheetAnonymous:

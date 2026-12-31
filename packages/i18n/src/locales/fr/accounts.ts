@@ -5,12 +5,16 @@ export const accounts: Translated = {
   intro: "Les services qu’utilisent vos Bots pour réfléchir.",
   machine: {
     defaultBot: "Le Bot par défaut",
+    defaultFooter:
+      "{{name}} utilise ce modèle, et les nouveaux Bots de cet ordinateur démarrent avec lui.",
   },
   loadError:
     "Impossible de charger les modèles pour le moment. Vérifiez qu’Hermes fonctionne, puis réessayez.",
   readOnly: "Seule la personne qui a installé Helpovi peut modifier les modèles et les services.",
   defaultTitle: "Modèle par défaut",
   defaultNone: "Aucun pour le moment",
+  defaultFooter:
+    "Les nouveaux Bots démarrent avec ce modèle, et tout Bot qui n’a pas de modèle à lui ni de modèle d’équipe l’utilise. Un Bot dont le modèle a été choisi sur sa propre page garde le sien.",
   pickTitle: "Modèle par défaut",
   cancel: "Annuler",
   saved: "Nouveau modèle par défaut : {{model}}",
@@ -38,6 +42,7 @@ export const accounts: Translated = {
     rowAnonymous: "Connexion expirée",
     until: "Connecté jusqu’au {{date}}",
     soon: "Cette connexion prend fin le {{date}}. Reconnectez-vous avant, pour qu’aucun Bot n’ait à s’arrêter.",
+    card: "La connexion au service {{service}} a expiré. Les Bots ne peuvent plus l’utiliser tant que personne ne s’est reconnecté.",
     sheet:
       "La connexion du compte {{account}} a expiré. Les Bots ne peuvent plus utiliser {{name}} tant que personne ne s’est reconnecté.",
     sheetAnonymous:

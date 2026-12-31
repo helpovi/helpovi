@@ -971,6 +971,18 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      updateReady: {
+        title: "Përditësimet përgatiten në sfond",
+        body: "Nga përditësimi i ardhshëm, Helpovi e shkarkon dhe e kontrollon versionin e ri para se ta instalosh, kështu që pret më pak.",
+      },
+      ownModel: {
+        title: "Boti kryesor e mban modelin e vet",
+        body: "Kur zgjedh një model për Botin kryesor, ai mbetet me të, edhe nëse ndryshon modelin e parazgjedhur për Botët e tjerë.",
+      },
+      saferConnections: {
+        title: "U mbyll një dobësi sigurie",
+        body: "Dikush në internet do të kishte mundur ta ndalte punën e Helpovi. Ky version e mbyll këtë dobësi, dhe ti nuk ke pse të bësh asgjë.",
+      },
       oneYes: {
         title: "Një po për gjithë punën",
         body: "Me qasje të plotë për hapësirën e punës, Botët dërgojnë mesazhe, ndryshojnë regjistrime dhe blejnë brenda kufirit tënd pa pyetur më. E jep një herë te Politika operative.",

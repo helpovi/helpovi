@@ -70,7 +70,8 @@ export const models: Translated = {
     description:
       "Ndihmësit janë kopje të Botit që merren njëkohësisht me pjesë të ndryshme të një pune të madhe.",
     note: "Kur kanë një model të vetin, ndihmësit nuk kalojnë te një model rezervë nëse ai nuk përgjigjet dot.",
-    automatic: "Ndihmësit e Botit {{name}} përdorin {{model}}, sepse kushton më pak.",
+    automatic:
+      "Për pjesët e një pune të madhe, ndihmësit e Botit {{name}} përdorin {{model}}, sepse kushton më pak.",
     change: "Ndrysho",
     saved: "Ndihmësit e rinj do të përdorin {{model}}",
     savedOwn: "Ndihmësit e rinj do të përdorin modelin e vetë Botit",

@@ -92,6 +92,7 @@ export const onboarding: Translated = {
   done: {
     title: "البوت {{name}} جاهز",
     body: "أخبر البوت بأول ما تحتاج إلى مساعدة فيه.",
+    model: "يفكّر البوت {{name}} باستخدام نموذج {{model}}.",
     meet: "التعرّف على {{name}}",
     needsModel: "اربط نموذجًا من الإعدادات ليتمكّن البوت من الرد.",
     start: "بدء المحادثة",

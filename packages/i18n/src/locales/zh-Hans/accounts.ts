@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "Bot 思考时使用的服务。",
   machine: {
     defaultBot: "默认 Bot",
+    defaultFooter: "{{name}} 使用这个模型，这台电脑上新建的 Bot 也会先用它。",
   },
   loadError: "暂时无法加载模型，请确认 Hermes 正在运行，然后重试。",
   readOnly: "只有安装 Helpovi 的人可以更改模型和服务。",
   defaultTitle: "默认模型",
   defaultNone: "暂无",
+  defaultFooter:
+    "新建的 Bot 会先用这个模型。自己和所在团队都没有设置模型的 Bot，也使用这个模型。如果在某个 Bot 的页面上选择过模型，它会继续使用所选的模型。",
   pickTitle: "默认模型",
   cancel: "取消",
   saved: "{{model}} 现在是默认模型",
@@ -35,6 +38,7 @@ export const accounts: Translated = {
     rowAnonymous: "登录已过期",
     until: "登录有效期至 {{date}}",
     soon: "本次登录将于 {{date}} 到期。请在那之前重新登录，以免 Bot 停工。",
+    card: "{{service}} 的登录已过期。重新登录之前，Bot 无法使用它。",
     sheet: "{{account}} 的登录已过期。重新登录之前，Bot 无法使用 {{name}}。",
     sheetAnonymous: "登录已过期。重新登录之前，Bot 无法使用 {{name}}。",
   },

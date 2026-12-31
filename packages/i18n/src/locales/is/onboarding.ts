@@ -92,6 +92,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} getur byrjað",
     body: "Segðu Bottanum þínum hvað þú vilt fá hjálp með fyrst.",
+    model: "{{name}} hugsar með líkaninu {{model}}.",
     meet: "Þetta er {{name}}",
     needsModel: "Tengdu líkan í stillingum svo að Bottinn þinn geti svarað.",
     start: "Byrja að spjalla",

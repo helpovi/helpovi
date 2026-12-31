@@ -55,9 +55,11 @@ export const desktop: Translated = {
     readyTitle: "Telepíthető a Helpovi {{version}}",
     localTitle: "A számítógépen futó Helpovi frissítése",
     versions: "{{from}} helyett {{to}}",
-    restart: "Az alkalmazás bezárul, telepíti az új verziót, majd újra megnyílik.",
+    restart: "Az új verzió letöltve. Az alkalmazás bezárul, majd már azzal nyílik meg újra.",
     server:
-      "Ezután frissíti az ezen a számítógépen futó Helpovit. Előbb menti az adatokat, és ha az új verzió nem indul el, magától visszatér a mostanira.",
+      "Az ezen a számítógépen futó Helpovi is frissül. A frissítés előbb menti az adatokat, és ha az új verzió nem indul el, magától visszatér a mostanira.",
+    updating: "A Helpovi frissül. Az alkalmazás magától bezárul, majd újra megnyílik.",
+    updatingLocal: "Az ezen a számítógépen futó Helpovi frissül. Ez az oldal magától visszatér.",
     local:
       "Az ezen a számítógépen futó Helpovi régebbi verziójú, mint ez az alkalmazás. A frissítés előbb menti az adatokat, és ha az új verzió nem indul el, magától visszatér a mostanira.",
     away: "Az újraindítás alatt a Helpovi nagyjából egy percig nem érhető el. A Botok közben folytatják a munkájukat.",

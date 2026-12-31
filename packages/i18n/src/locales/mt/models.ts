@@ -76,7 +76,8 @@ export const models: Translated = {
     description:
       "L-ajjutanti huma kopji tal-Bot li jaħdmu fl-istess ħin fuq partijiet differenti ta’ xogħol kbir.",
     note: "Meta jkollhom mudell tagħhom, l-ajjutanti ma jaqilbux għal mudell ta’ riżerva jekk dan ma jkunx jista’ jwieġeb.",
-    automatic: "L-ajjutanti ta’ {{name}} jużaw il-mudell {{model}}, għax jiswa inqas.",
+    automatic:
+      "Għal partijiet ta’ xogħol kbir, l-ajjutanti ta’ {{name}} jużaw il-mudell {{model}}, għax jiswa inqas.",
     change: "Ibdel",
     saved: "Ajjutanti ġodda se jużaw {{model}}",
     savedOwn: "Ajjutanti ġodda se jużaw il-mudell tal-Bot stess",

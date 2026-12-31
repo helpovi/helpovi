@@ -92,6 +92,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} तैयार है",
     body: "अपने बॉट को बताएँ कि सबसे पहले किस काम में मदद चाहिए।",
+    model: "{{name}} का मॉडल {{model}} है।",
     meet: "{{name}} से मिलें",
     needsModel: "सेटिंग में मॉडल कनेक्ट करें, ताकि आपका बॉट जवाब दे सके।",
     start: "चैट शुरू करें",

@@ -5,12 +5,16 @@ export const accounts: Translated = {
   intro: "ボットが考えるときに使うサービスです。",
   machine: {
     defaultBot: "デフォルトのボット",
+    defaultFooter:
+      "{{name}}はこのモデルを使います。このコンピューターの新しいボットも、このモデルで始まります。",
   },
   loadError:
     "現在、モデルを読み込めません。Hermesが起動しているか確認して、もう一度お試しください。",
   readOnly: "モデルとサービスを変更できるのは、Helpoviをセットアップした人だけです。",
   defaultTitle: "デフォルトのモデル",
   defaultNone: "まだありません",
+  defaultFooter:
+    "新しいボットはこのモデルで始まります。自分のモデルもチームのモデルも設定されていないボットは、すべてこのモデルを使います。ボットのページでモデルを選んだ場合は、そのモデルのままです。",
   pickTitle: "デフォルトのモデル",
   cancel: "キャンセル",
   saved: "デフォルトのモデルを{{model}}に変更しました",
@@ -36,6 +40,7 @@ export const accounts: Translated = {
     rowAnonymous: "ログインの有効期限が切れました",
     until: "ログインの有効期限: {{date}}",
     soon: "このログインの有効期限は{{date}}です。ボットが止まらないように、その前にもう一度ログインしてください。",
+    card: "{{service}}のログインの有効期限が切れました。もう一度ログインするまで、ボットは{{service}}を使えません。",
     sheet:
       "{{account}}のログインの有効期限が切れました。もう一度ログインするまで、ボットは{{name}}を使えません。",
     sheetAnonymous:

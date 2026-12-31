@@ -982,6 +982,18 @@ export const settings: Translated = {
     done: "Razumijem",
     open: "Otvori",
     notes: {
+      updateReady: {
+        title: "Ažuriranja se pripremaju u pozadini",
+        body: "Od sljedećeg ažuriranja Helpovi preuzima i provjerava novu verziju prije nego što je instalirate, pa ćete kraće čekati.",
+      },
+      ownModel: {
+        title: "Glavni Bot zadržava svoj model",
+        body: "Kad glavnom Botu odaberete model, ostaje na njemu čak i ako promijenite zadani model ostalih Botova.",
+      },
+      saferConnections: {
+        title: "Sigurnosni propust je uklonjen",
+        body: "Zbog tog bi propusta netko s interneta mogao zaustaviti Helpovi. Ova ga verzija uklanja, a vi ne morate ništa učiniti.",
+      },
       oneYes: {
         title: "Jedno odobrenje za sav posao",
         body: "Uz puni pristup za radni prostor Botovi šalju poruke, mijenjaju zapise i kupuju unutar vašeg limita bez ponovnog pitanja. Dajete ga jednom na stranici Ovlasti Botova.",

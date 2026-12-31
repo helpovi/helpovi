@@ -69,7 +69,8 @@ export const models: Translated = {
     title: "Apurien malli",
     description: "Apurit ovat Botin kopioita, jotka tekevät ison tehtävän osia samaan aikaan.",
     note: "Jos apureilla on oma malli, ne eivät vaihda varamalliin silloin, kun oma malli ei pysty vastaamaan.",
-    automatic: "{{name}}-botin apurit käyttävät mallia {{model}}, koska se on halvempi.",
+    automatic:
+      "{{name}}-botin apurit tekevät isojen tehtävien osia mallilla {{model}}, koska se on halvempi.",
     change: "Vaihda",
     saved: "Uudet apurit käyttävät mallia {{model}}",
     savedOwn: "Uudet apurit käyttävät Botin omaa mallia",

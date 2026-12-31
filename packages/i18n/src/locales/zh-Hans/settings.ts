@@ -897,6 +897,18 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      updateReady: {
+        title: "更新会在后台准备好",
+        body: "从下次更新起，Helpovi 会在你安装之前先下载并检查新版本，你等待的时间更短。",
+      },
+      ownModel: {
+        title: "主 Bot 保持自己的模型",
+        body: "为主 Bot 选择模型后，即使你更改了其他 Bot 的默认模型，它也会继续使用所选的模型。",
+      },
+      saferConnections: {
+        title: "修复了一个安全漏洞",
+        body: "此前，互联网上的人有可能让 Helpovi 停止运行。这个版本已修复该漏洞，你无需做任何操作。",
+      },
       oneYes: {
         title: "同意一次，涵盖所有工作",
         body: "给工作区完全授权后，Bot 发送消息、修改记录、在上限内购买都不再询问。只需在“授权范围”中授权一次。",

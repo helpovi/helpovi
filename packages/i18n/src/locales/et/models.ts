@@ -69,7 +69,8 @@ export const models: Translated = {
     title: "Abiliste mudel",
     description: "Abilised on Boti koopiad, kes teevad suure ülesande eri osi korraga.",
     note: "Kui abilistel on oma mudel ja see ei saa vastata, siis nad varumudelile üle ei lähe.",
-    automatic: "Boti {{name}} abilised kasutavad mudelit {{model}}, sest see maksab vähem.",
+    automatic:
+      "Suurte ülesannete osade jaoks kasutavad Boti {{name}} abilised mudelit {{model}}, sest see maksab vähem.",
     change: "Muuda",
     saved: "Uued abilised kasutavad mudelit {{model}}",
     savedOwn: "Uued abilised kasutavad Boti enda mudelit",

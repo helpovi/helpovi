@@ -992,6 +992,18 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      updateReady: {
+        title: "Actualizările se pregătesc în fundal",
+        body: "Începând cu următoarea actualizare, Helpovi descarcă și verifică versiunea nouă înainte să o instalezi, așa că ai mai puțin de așteptat.",
+      },
+      ownModel: {
+        title: "Botul principal își păstrează propriul model",
+        body: "Când alegi un model pentru Botul principal, acesta rămâne cu el, chiar dacă schimbi modelul implicit al celorlalți Boți.",
+      },
+      saferConnections: {
+        title: "O vulnerabilitate de securitate a fost închisă",
+        body: "Cineva de pe internet ar fi putut face ca Helpovi să nu mai funcționeze. Această versiune închide vulnerabilitatea, iar tu nu ai nimic de făcut.",
+      },
       oneYes: {
         title: "Un singur da pentru toată munca",
         body: "Cu acces complet pentru spațiul de lucru, Boții trimit mesaje, modifică înregistrări și cumpără în limita stabilită de tine fără să mai întrebe. Îl acorzi o dată în Politica operațională.",

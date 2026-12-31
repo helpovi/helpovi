@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "De diensten waarmee je Bots nadenken.",
   machine: {
     defaultBot: "De standaardbot",
+    defaultFooter: "{{name}} gebruikt dit model, en nieuwe Bots op deze computer beginnen ermee.",
   },
   loadError: "De modellen laden lukt nu niet. Controleer of Hermes draait en probeer het opnieuw.",
   readOnly: "Alleen degene die Helpovi heeft geïnstalleerd, kan modellen en diensten wijzigen.",
   defaultTitle: "Standaardmodel",
   defaultNone: "Nog geen",
+  defaultFooter:
+    "Nieuwe Bots beginnen met dit model, en elke Bot zonder eigen model of model van het team gebruikt het. Een Bot waarvoor op de eigen pagina een model is gekozen, houdt dat model.",
   pickTitle: "Standaardmodel",
   cancel: "Annuleren",
   saved: "{{model}} is nu het standaardmodel",
@@ -36,6 +39,7 @@ export const accounts: Translated = {
     rowAnonymous: "Inlog verlopen",
     until: "Ingelogd tot {{date}}",
     soon: "Deze inlog eindigt op {{date}}. Log vóór die tijd opnieuw in, zodat geen Bot hoeft te stoppen.",
+    card: "De inlog bij {{service}} is verlopen. Bots kunnen deze dienst pas weer gebruiken als er iemand opnieuw inlogt.",
     sheet:
       "De inlog van {{account}} is verlopen. Bots kunnen {{name}} pas weer gebruiken als er iemand opnieuw inlogt.",
     sheetAnonymous:

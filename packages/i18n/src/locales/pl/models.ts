@@ -74,7 +74,8 @@ export const models: Translated = {
     description:
       "Pomocnicy to kopie Bota, które jednocześnie pracują nad częściami dużego zadania.",
     note: "Gdy pomocnicy mają własny model, a on nie może odpowiedzieć, nie przełączają się na model zapasowy.",
-    automatic: "Pomocnicy Bota {{name}} używają modelu {{model}}, bo kosztuje mniej.",
+    automatic:
+      "Przy częściach dużego zadania pomocnicy Bota {{name}} używają modelu {{model}}, bo kosztuje mniej.",
     change: "Zmień",
     saved: "Nowi pomocnicy będą używać modelu {{model}}",
     savedOwn: "Nowi pomocnicy będą używać modelu Bota",

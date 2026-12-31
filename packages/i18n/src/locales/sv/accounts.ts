@@ -5,12 +5,16 @@ export const accounts: Translated = {
   intro: "Tjänsterna som dina Botar tänker med.",
   machine: {
     defaultBot: "Standardboten",
+    defaultFooter:
+      "{{name}} använder den här modellen, och nya Botar på den här datorn börjar med den.",
   },
   loadError:
     "Det går inte att ladda modellerna just nu. Kontrollera att Hermes är igång och försök igen.",
   readOnly: "Bara den som installerade Helpovi kan ändra modeller och tjänster.",
   defaultTitle: "Standardmodell",
   defaultNone: "Ingen än",
+  defaultFooter:
+    "Nya Botar börjar med den här modellen, och alla Botar som varken har en egen modell eller en från sitt team använder den. En Bot vars modell har valts på Botens egen sida behåller den.",
   pickTitle: "Standardmodell",
   cancel: "Avbryt",
   saved: "{{model}} är nu standardmodell",
@@ -37,6 +41,7 @@ export const accounts: Translated = {
     rowAnonymous: "Inloggningen har gått ut",
     until: "Inloggad till den {{date}}",
     soon: "Den här inloggningen går ut den {{date}}. Logga in igen innan dess, så att ingen Bot behöver stanna.",
+    card: "Inloggningen på {{service}} har gått ut. Botarna kan inte använda tjänsten förrän någon loggar in igen.",
     sheet:
       "Inloggningen för {{account}} har gått ut. Botarna kan inte använda {{name}} förrän någon loggar in igen.",
     sheetAnonymous:

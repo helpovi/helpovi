@@ -55,9 +55,12 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} iko tayari",
     localTitle: "Sasisha Helpovi ya kompyuta hii",
     versions: "Kutoka {{from}} hadi {{to}}",
-    restart: "Programu itajifunga, itasakinisha toleo jipya, kisha itafunguka tena.",
+    restart:
+      "Toleo jipya limepakuliwa. Programu itajifunga, kisha itafunguka tena ikiwa na toleo hilo.",
     server:
-      "Kisha itasasisha Helpovi ya kompyuta hii. Huhifadhi data kwanza, na toleo jipya lisipoanza, hurudi yenyewe kwenye la sasa.",
+      "Helpovi ya kompyuta hii itasasishwa pia. Sasisho huhifadhi data kwanza, na toleo jipya lisipoanza, hurudi lenyewe kwenye la sasa.",
+    updating: "Inasasisha Helpovi. Programu itajifunga na kufunguka tena yenyewe.",
+    updatingLocal: "Inasasisha Helpovi ya kompyuta hii. Ukurasa huu utarudi wenyewe.",
     local:
       "Helpovi ya kompyuta hii ni ya toleo la zamani kuliko programu hii. Sasisho huhifadhi data kwanza, na toleo jipya lisipoanza, hurudi lenyewe kwenye la sasa.",
     away: "Helpovi haitapatikana kwa kama dakika moja inapoanza upya. Bot wataendelea na kazi zao.",

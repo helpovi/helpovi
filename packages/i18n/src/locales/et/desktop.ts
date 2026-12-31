@@ -55,9 +55,12 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} on valmis",
     localTitle: "Uuenda selle arvuti Helpovi",
     versions: "Versioonilt {{from}} versioonile {{to}}",
-    restart: "Rakendus sulgub, installib uue versiooni ja avaneb uuesti.",
+    restart:
+      "Uus versioon on alla laaditud. Rakendus sulgub ja avaneb uuesti juba uue versiooniga.",
     server:
-      "Seejärel uuendab see selles arvutis olevat Helpovi. Enne salvestatakse andmed ja kui uus versioon ei käivitu, taastub praegune iseenesest.",
+      "Uueneb ka selles arvutis olev Helpovi. Enne salvestatakse andmed ja kui uus versioon ei käivitu, taastub praegune iseenesest.",
+    updating: "Helpovi uueneb. Rakendus sulgub ja avaneb ise uuesti.",
+    updatingLocal: "Selles arvutis olev Helpovi uueneb. See leht tuleb ise tagasi.",
     local:
       "Selles arvutis olev Helpovi on vanem kui see rakendus. Enne uuendamist salvestatakse andmed ja kui uus versioon ei käivitu, taastub praegune iseenesest.",
     away: "Taaskäivitamise ajal pole Helpovi umbes minuti jooksul kättesaadav. Botid jätkavad oma tööd.",

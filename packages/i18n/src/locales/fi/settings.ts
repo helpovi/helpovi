@@ -986,6 +986,18 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      updateReady: {
+        title: "Päivitykset valmistellaan taustalla",
+        body: "Seuraavasta päivityksestä alkaen Helpovi lataa ja tarkistaa uuden version jo ennen kuin asennat sen, joten odotat vähemmän.",
+      },
+      ownModel: {
+        title: "Pääbotti pitää oman mallinsa",
+        body: "Kun valitset pääbotille mallin, se käyttää sitä silloinkin, kun vaihdat muiden Bottien oletusmallin.",
+      },
+      saferConnections: {
+        title: "Tietoturva-aukko on korjattu",
+        body: "Joku internetissä olisi voinut pysäyttää Helpovin. Tämä versio korjaa aukon, eikä sinun tarvitse tehdä mitään.",
+      },
       oneYes: {
         title: "Yksi kyllä kaikkeen työhön",
         body: "Kun työtilalla on täydet oikeudet, Botit lähettävät viestejä, muuttavat tietueita ja ostavat rajasi puitteissa kysymättä uudelleen. Annat ne kerran kohdassa Toimintaperiaatteet.",

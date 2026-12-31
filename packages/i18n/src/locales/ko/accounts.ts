@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "봇이 생각할 때 쓰는 서비스예요.",
   machine: {
     defaultBot: "기본 봇",
+    defaultFooter: "{{name}} 봇이 이 모델을 쓰고, 이 컴퓨터의 새 봇도 이 모델로 시작해요.",
   },
   loadError: "지금은 모델을 불러올 수 없어요. Hermes가 실행 중인지 확인하고 다시 시도해 주세요.",
   readOnly: "Helpovi를 설치한 사람만 모델과 서비스를 변경할 수 있어요.",
   defaultTitle: "기본 모델",
   defaultNone: "아직 없음",
+  defaultFooter:
+    "새 봇은 이 모델로 시작해요. 봇에도 팀에도 따로 정한 모델이 없으면 이 모델을 써요. 봇 페이지에서 모델을 고른 봇은 그 모델을 그대로 써요.",
   pickTitle: "기본 모델",
   cancel: "취소",
   saved: "이제 {{model}} 모델이 기본 모델이에요",
@@ -35,6 +38,7 @@ export const accounts: Translated = {
     rowAnonymous: "로그인 만료",
     until: "로그인 만료: {{date}}",
     soon: "이 로그인의 만료일: {{date}}. 봇이 멈추지 않도록 그 전에 다시 로그인하세요.",
+    card: "{{service}} 로그인이 만료됐어요. 누군가 다시 로그인할 때까지 봇이 이 서비스를 쓸 수 없어요.",
     sheet:
       "{{account}} 로그인이 만료됐어요. 누군가 다시 로그인할 때까지 봇이 {{name}} 서비스를 쓸 수 없어요.",
     sheetAnonymous:

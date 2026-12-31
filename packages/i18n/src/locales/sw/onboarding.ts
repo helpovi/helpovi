@@ -92,6 +92,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} yuko tayari",
     body: "Mwambie Bot wako ungependa akusaidie nini kwanza.",
+    model: "{{name}} hufikiria kwa kutumia {{model}}.",
     meet: "Kutana na {{name}}",
     needsModel: "Unganisha modeli kwenye Mipangilio ili Bot wako aweze kujibu.",
     start: "Anza gumzo",

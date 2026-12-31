@@ -66,7 +66,7 @@ export const models: Translated = {
     title: "帮手的模型",
     description: "帮手是 Bot 的副本，可以同时处理一项大任务的不同部分。",
     note: "为帮手单独选择模型后，如果这个模型无法回答，帮手不会改用备用模型。",
-    automatic: "{{name}} 的帮手使用 {{model}}，因为费用更低。",
+    automatic: "处理大任务的各个部分时，{{name}} 的帮手使用 {{model}}，因为费用更低。",
     change: "更改",
     saved: "新的帮手将使用 {{model}}",
     savedOwn: "新的帮手将使用 Bot 自己的模型",

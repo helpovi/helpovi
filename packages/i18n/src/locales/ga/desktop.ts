@@ -56,9 +56,12 @@ export const desktop: Translated = {
     readyTitle: "Tá Helpovi {{version}} réidh",
     localTitle: "Nuashonraigh Helpovi ar an ríomhaire seo",
     versions: "Ó {{from}} go {{to}}",
-    restart: "Dúnfar an aip, suiteálfar an leagan nua agus osclófar arís í.",
+    restart: "Tá an leagan nua íoslódáilte. Dúnfar an aip agus osclófar arís í leis an leagan sin.",
     server:
-      "Ansin nuashonrófar Helpovi ar an ríomhaire seo. Sábhálfar na sonraí ar dtús, agus mura dtosaíonn an leagan nua, fillfidh sé ar an leagan reatha uaidh féin.",
+      "Nuashonrófar Helpovi ar an ríomhaire seo freisin. Sábhálfar na sonraí roimh an nuashonrú, agus mura dtosaíonn an leagan nua, fillfidh sé ar an leagan reatha uaidh féin.",
+    updating: "Helpovi á nuashonrú. Dúnfaidh an aip agus osclóidh sí arís uaithi féin.",
+    updatingLocal:
+      "Helpovi á nuashonrú ar an ríomhaire seo. Tiocfaidh an leathanach seo ar ais uaidh féin.",
     local:
       "Tá leagan níos sine de Helpovi ar an ríomhaire seo ná san aip. Sábhálfar na sonraí roimh an nuashonrú, agus mura dtosaíonn an leagan nua, fillfidh sé ar an leagan reatha uaidh féin.",
     away: "Beidh Helpovi as líne ar feadh nóiméid nó mar sin agus é ag atosú. Leanfaidh na Botanna lena gcuid oibre.",

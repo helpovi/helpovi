@@ -5,11 +5,15 @@ export const accounts: Translated = {
   intro: "Các dịch vụ Bot dùng để suy nghĩ.",
   machine: {
     defaultBot: "Bot mặc định",
+    defaultFooter:
+      "{{name}} dùng mô hình này, và các Bot mới trên máy tính này cũng bắt đầu với mô hình này.",
   },
   loadError: "Hiện không tải được mô hình. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
   readOnly: "Chỉ người thiết lập Helpovi mới đổi được mô hình và dịch vụ.",
   defaultTitle: "Mô hình mặc định",
   defaultNone: "Chưa có",
+  defaultFooter:
+    "Bot mới bắt đầu với mô hình này. Bot nào không có mô hình riêng và đội cũng không có thì dùng mô hình này. Bot đã được chọn mô hình ở trang riêng thì giữ nguyên mô hình đó.",
   pickTitle: "Mô hình mặc định",
   cancel: "Hủy",
   saved: "Mô hình mặc định giờ là {{model}}",
@@ -36,6 +40,7 @@ export const accounts: Translated = {
     rowAnonymous: "Phiên đăng nhập đã hết hạn",
     until: "Đã đăng nhập đến {{date}}",
     soon: "Lần đăng nhập này hết hạn ngày {{date}}. Hãy đăng nhập lại trước đó để không Bot nào phải dừng.",
+    card: "Phiên đăng nhập {{service}} đã hết hạn. Bot chưa dùng được dịch vụ này cho đến khi có người đăng nhập lại.",
     sheet:
       "Phiên đăng nhập của {{account}} đã hết hạn. Bot chưa dùng được {{name}} cho đến khi có người đăng nhập lại.",
     sheetAnonymous:

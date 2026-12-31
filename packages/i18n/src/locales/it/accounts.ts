@@ -5,12 +5,16 @@ export const accounts: Translated = {
   intro: "I servizi con cui ragionano i tuoi Bot.",
   machine: {
     defaultBot: "Il Bot predefinito",
+    defaultFooter:
+      "{{name}} usa questo modello e i nuovi Bot su questo computer iniziano con lo stesso.",
   },
   loadError:
     "Impossibile caricare i modelli al momento. Controlla che Hermes sia in esecuzione e riprova.",
   readOnly: "Può modificare modelli e servizi solo chi ha installato Helpovi.",
   defaultTitle: "Modello predefinito",
   defaultNone: "Ancora nessuno",
+  defaultFooter:
+    "I nuovi Bot iniziano con questo modello, e lo usa ogni Bot che non ha un modello proprio né del suo team. Un Bot con un modello scelto nella sua pagina mantiene quello.",
   pickTitle: "Modello predefinito",
   cancel: "Annulla",
   saved: "Ora il modello predefinito è {{model}}",
@@ -38,6 +42,7 @@ export const accounts: Translated = {
     rowAnonymous: "Accesso scaduto",
     until: "Accesso valido fino al {{date}}",
     soon: "Questo accesso termina il {{date}}. Accedi di nuovo prima di allora, così nessun Bot deve fermarsi.",
+    card: "L’accesso a {{service}} è scaduto. I Bot non possono usare questo servizio finché qualcuno non accede di nuovo.",
     sheet:
       "L’accesso di {{account}} è scaduto. I Bot non possono usare {{name}} finché qualcuno non accede di nuovo.",
     sheetAnonymous:

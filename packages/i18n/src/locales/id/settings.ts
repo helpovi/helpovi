@@ -967,6 +967,18 @@ export const settings: Translated = {
     done: "Mengerti",
     open: "Buka",
     notes: {
+      updateReady: {
+        title: "Pembaruan disiapkan di latar belakang",
+        body: "Mulai pembaruan berikutnya, Helpovi mengunduh dan memeriksa versi baru sebelum Anda menginstalnya, jadi waktu tunggunya lebih singkat.",
+      },
+      ownModel: {
+        title: "Bot utama tetap memakai modelnya sendiri",
+        body: "Saat Anda memilih model untuk Bot utama, model itu tetap dipakai, meskipun model default untuk Bot lain diubah.",
+      },
+      saferConnections: {
+        title: "Satu celah keamanan ditutup",
+        body: "Sebelumnya, seseorang di internet bisa saja membuat Helpovi berhenti bekerja. Versi ini menutup celah itu, dan Anda tidak perlu melakukan apa pun.",
+      },
       oneYes: {
         title: "Satu persetujuan untuk semua pekerjaan",
         body: "Dengan akses penuh untuk ruang kerja, Bot mengirim pesan, mengubah data, dan membeli dalam batas tanpa bertanya lagi. Cukup berikan sekali di Kebijakan operasional.",

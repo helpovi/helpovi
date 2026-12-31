@@ -77,7 +77,7 @@ export const models: Translated = {
       "Is cóipeanna den Bhot iad na cúntóirí. Oibríonn siad ar chodanna de thasc mór ag an am céanna.",
     note: "Má tá a samhail féin ag na cúntóirí, ní bhogann siad go samhail chúltaca nuair nach bhfuil sí in ann freagairt.",
     automatic:
-      "Úsáideann cúntóirí an Bhot {{name}} an tsamhail {{model}}, mar go bhfuil sí níos saoire.",
+      "Le haghaidh codanna de thasc mór, úsáideann cúntóirí an Bhot {{name}} an tsamhail {{model}}, mar go bhfuil sí níos saoire.",
     change: "Athraigh",
     saved: "Úsáidfidh cúntóirí nua {{model}}",
     savedOwn: "Úsáidfidh cúntóirí nua samhail an Bhot féin",

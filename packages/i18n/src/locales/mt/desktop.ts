@@ -55,9 +55,12 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} lest",
     localTitle: "Aġġorna Helpovi fuq dan il-kompjuter",
     versions: "Minn {{from}} għal {{to}}",
-    restart: "L-app tingħalaq, tinstalla l-verżjoni l-ġdida u terġa’ tinfetaħ.",
+    restart: "Il-verżjoni l-ġdida niżlet. L-app tingħalaq u terġa’ tinfetaħ biha.",
     server:
-      "Imbagħad taġġorna Helpovi fuq dan il-kompjuter. L-ewwel tissejvja d-dejta, u jekk il-verżjoni l-ġdida ma tibdiex, tmur lura waħedha għal dik ta’ bħalissa.",
+      "Jiġi aġġornat ukoll Helpovi fuq dan il-kompjuter. L-aġġornament l-ewwel jissejvja d-dejta, u jekk il-verżjoni l-ġdida ma tibdiex, imur lura waħdu għal dik ta’ bħalissa.",
+    updating: "Helpovi qed jiġi aġġornat. L-app tingħalaq u terġa’ tinfetaħ waħedha.",
+    updatingLocal:
+      "Helpovi fuq dan il-kompjuter qed jiġi aġġornat. Din il-paġna terġa’ tidher waħedha.",
     local:
       "Helpovi fuq dan il-kompjuter għandu verżjoni eqdem minn din l-app. L-aġġornament l-ewwel jissejvja d-dejta, u jekk il-verżjoni l-ġdida ma tibdiex, imur lura waħdu għal dik ta’ bħalissa.",
     away: "Helpovi jieqaf għal madwar minuta waqt li jirristartja. Il-Bots ikomplu x-xogħol li jkollhom f’idejhom.",

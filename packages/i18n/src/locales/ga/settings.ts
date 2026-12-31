@@ -1033,6 +1033,18 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      updateReady: {
+        title: "Ullmhaítear nuashonruithe sa chúlra",
+        body: "Ón gcéad nuashonrú eile ar aghaidh, íoslódálfaidh agus seiceálfaidh Helpovi leagan nua sula suiteálann tú é, agus mar sin beidh níos lú fanachta ort.",
+      },
+      ownModel: {
+        title: "Coinníonn do phríomh-Bhot a shamhail féin",
+        body: "Nuair a roghnaíonn tú samhail do do phríomh-Bhot, fanann sé léi, fiú má athraíonn tú an tsamhail réamhshocraithe do na Botanna eile.",
+      },
+      saferConnections: {
+        title: "Dúnadh leochaileacht slándála",
+        body: "D’fhéadfadh duine éigin ar an idirlíon stop a chur le Helpovi. Dúnann an leagan seo an leochaileacht sin, agus níl aon rud le déanamh agat.",
+      },
       oneYes: {
         title: "Toil amháin don obair ar fad",
         body: "Le rochtain iomlán don spás oibre, seolann na Botanna teachtaireachtaí, athraíonn siad taifid agus ceannaíonn siad laistigh de do theorainn gan fiafraí arís. Tugann tú uair amháin í faoi Polasaí oibriúcháin.",

@@ -69,7 +69,7 @@ export const models: Translated = {
     title: "Mô hình của phụ tá",
     description: "Phụ tá là bản sao của Bot, cùng lúc làm các phần khác nhau của một việc lớn.",
     note: "Khi có mô hình riêng, phụ tá không chuyển sang mô hình dự phòng nếu mô hình đó không trả lời được.",
-    automatic: "Phụ tá của {{name}} dùng {{model}} vì rẻ hơn.",
+    automatic: "Khi làm các phần của một việc lớn, phụ tá của {{name}} dùng {{model}} vì rẻ hơn.",
     change: "Thay đổi",
     saved: "Phụ tá mới sẽ dùng {{model}}",
     savedOwn: "Phụ tá mới sẽ dùng mô hình của chính Bot",

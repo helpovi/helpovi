@@ -56,9 +56,12 @@ export const desktop: Translated = {
     readyTitle: "„Helpovi {{version}}“ paruoštas",
     localTitle: "Atnaujinkite „Helpovi“ šiame kompiuteryje",
     versions: "Iš {{from}} į {{to}}",
-    restart: "Programa užsidarys, įdiegs naują versiją ir vėl atsidarys.",
+    restart: "Nauja versija atsisiųsta. Programa užsidarys ir vėl atsidarys jau atnaujinta.",
     server:
-      "Tada bus atnaujintas šiame kompiuteryje veikiantis „Helpovi“. Pirma išsaugomi duomenys, o jei nauja versija nepasileis, savaime bus grąžinta dabartinė.",
+      "Šiame kompiuteryje veikiantis „Helpovi“ taip pat bus atnaujintas. Pirma išsaugomi duomenys, o jei nauja versija nepasileis, savaime bus grąžinta dabartinė.",
+    updating: "Atnaujinamas „Helpovi“. Programa pati užsidarys ir vėl atsidarys.",
+    updatingLocal:
+      "Atnaujinamas šiame kompiuteryje veikiantis „Helpovi“. Šis puslapis vėl atsidarys savaime.",
     local:
       "Šiame kompiuteryje veikiantis „Helpovi“ senesnis už šią programą. Atnaujinant pirma išsaugomi duomenys, o jei nauja versija nepasileis, savaime bus grąžinta dabartinė.",
     away: "Kol „Helpovi“ pasileis iš naujo, maždaug minutę jis neveiks. Botai pradėtų darbų nenutrauks.",

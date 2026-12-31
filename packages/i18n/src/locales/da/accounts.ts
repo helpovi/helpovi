@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "De tjenester, dine Bots tænker med.",
   machine: {
     defaultBot: "Standardbotten",
+    defaultFooter: "{{name}} bruger denne model, og nye Bots på denne computer starter med den.",
   },
   loadError: "Modellerne kan ikke hentes lige nu. Tjek, at Hermes kører, og prøv igen.",
   readOnly: "Kun den, der har installeret Helpovi, kan ændre modeller og tjenester.",
   defaultTitle: "Standardmodel",
   defaultNone: "Ingen endnu",
+  defaultFooter:
+    "Nye Bots starter med denne model, og alle Bots, der hverken har deres egen model eller en fra deres team, bruger den. En Bot, hvis model er valgt på dens egen side, beholder den model.",
   pickTitle: "Standardmodel",
   cancel: "Annuller",
   saved: "{{model}} er nu standardmodel",
@@ -36,6 +39,7 @@ export const accounts: Translated = {
     rowAnonymous: "Login er udløbet",
     until: "Logget ind indtil {{date}}",
     soon: "Dette login udløber den {{date}}. Log ind igen inden da, så ingen Bot må stoppe.",
+    card: "Login til {{service}} er udløbet. Dine Bots kan ikke bruge tjenesten, før nogen logger ind igen.",
     sheet:
       "Login for {{account}} er udløbet. Dine Bots kan ikke bruge {{name}}, før nogen logger ind igen.",
     sheetAnonymous:

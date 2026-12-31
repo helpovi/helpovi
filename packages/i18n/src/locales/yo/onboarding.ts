@@ -92,6 +92,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} ti ṣe tán",
     body: "Sọ fún Bot rẹ ohun tí o fẹ́ kó kọ́kọ́ bá ọ ṣe.",
+    model: "{{model}} ni {{name}} fi ń ronú.",
     meet: "Pàdé {{name}}",
     needsModel: "So módẹ́lì pọ̀ nínú Ààtò kí Bot rẹ lè máa fèsì.",
     start: "Bẹ̀rẹ̀ ìtàkùrọ̀sọ",

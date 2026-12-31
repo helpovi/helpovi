@@ -989,6 +989,18 @@ export const settings: Translated = {
     done: "Rozumím",
     open: "Otevřít",
     notes: {
+      updateReady: {
+        title: "Aktualizace se připravují na pozadí",
+        body: "Od příští aktualizace bude Helpovi novou verzi stahovat a kontrolovat ještě předtím, než ji nainstalujete, takže se čekání zkrátí.",
+      },
+      ownModel: {
+        title: "Hlavní Bot si nechá svůj model",
+        body: "Když hlavnímu Botovi vyberete model, zůstane u něj, i když změníte výchozí model ostatních Botů.",
+      },
+      saferConnections: {
+        title: "Bezpečnostní chyba je opravená",
+        body: "Kvůli této chybě by někdo z internetu mohl Helpovi zastavit. Tato verze ji odstraňuje a vy nemusíte nic dělat.",
+      },
       oneYes: {
         title: "Jeden souhlas pro veškerou práci",
         body: "S plným přístupem pro pracovní prostor posílají Boti zprávy, mění záznamy a nakupují do vašeho limitu bez dalšího ptaní. Udělíte ho jednou v provozních zásadách.",

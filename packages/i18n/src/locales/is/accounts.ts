@@ -5,12 +5,15 @@ export const accounts: Translated = {
   intro: "Þjónusturnar sem Bottarnir þínir hugsa með.",
   machine: {
     defaultBot: "Sjálfgefni Bottinn",
+    defaultFooter: "{{name}} notar þetta líkan og nýir Bottar á þessari tölvu byrja með það.",
   },
   loadError:
     "Ekki er hægt að sækja líkönin núna. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
   readOnly: "Aðeins sá sem setti Helpovi upp getur breytt líkönum og þjónustum.",
   defaultTitle: "Sjálfgefið líkan",
   defaultNone: "Ekkert enn",
+  defaultFooter:
+    "Nýir Bottar byrja með þetta líkan og allir Bottar sem hafa hvorki eigið líkan né líkan frá teyminu sínu nota það. Botti heldur því líkani sem var valið á hans eigin síðu.",
   pickTitle: "Sjálfgefið líkan",
   cancel: "Hætta við",
   saved: "Sjálfgefið líkan er nú {{model}}",
@@ -37,6 +40,7 @@ export const accounts: Translated = {
     rowAnonymous: "Innskráning útrunnin",
     until: "Innskráningin gildir til {{date}}",
     soon: "Þessi innskráning rennur út {{date}}. Skráðu þig inn aftur fyrir þann tíma, svo enginn Botti þurfi að stöðvast.",
+    card: "Innskráningin hjá þjónustunni {{service}} er útrunnin. Bottar geta ekki notað hana fyrr en einhver skráir sig aftur inn.",
     sheet:
       "Innskráningin er útrunnin: {{account}}. Bottar geta ekki notað {{name}} fyrr en einhver skráir sig aftur inn.",
     sheetAnonymous:

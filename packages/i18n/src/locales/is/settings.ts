@@ -968,6 +968,18 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      updateReady: {
+        title: "Uppfærslur eru undirbúnar í bakgrunni",
+        body: "Frá og með næstu uppfærslu sækir Helpovi nýja útgáfu og athugar hana áður en þú setur hana upp. Þá þarftu að bíða skemur.",
+      },
+      ownModel: {
+        title: "Aðalbottinn þinn heldur sínu eigin líkani",
+        body: "Þegar þú velur líkan fyrir aðalbottann þinn heldur hann því, jafnvel þótt þú breytir sjálfgefna líkaninu fyrir hina Bottana.",
+      },
+      saferConnections: {
+        title: "Öryggisgalli hefur verið lagaður",
+        body: "Einhver á netinu hefði getað stöðvað Helpovi. Þessi útgáfa lokar þeirri glufu og þú þarft ekkert að gera.",
+      },
       oneYes: {
         title: "Eitt já fyrir alla vinnuna",
         body: "Með fullum aðgangi fyrir vinnusvæðið senda Bottar skilaboð, breyta færslum og kaupa innan hámarksins án þess að spyrja aftur. Þú veitir hann einu sinni undir „Starfsstefna“.",

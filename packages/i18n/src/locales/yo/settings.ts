@@ -952,6 +952,18 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      updateReady: {
+        title: "Ìmúdójúìwọ̀n ń múra sílẹ̀ lábẹ́lẹ̀",
+        body: "Láti ìmúdójúìwọ̀n tó kàn lọ, Helpovi á máa gba ẹ̀yà tuntun sílẹ̀, á sì yẹ̀ ẹ́ wò kí o tó fi sórí ẹ̀rọ. Ìdúródè rẹ á wá dín kù.",
+      },
+      ownModel: {
+        title: "Bot gbòógì rẹ kì í kúrò lórí módẹ́lì rẹ̀",
+        body: "Tí o bá yan módẹ́lì fún Bot gbòógì rẹ, orí rẹ̀ ló máa wà, kódà tí o bá yí módẹ́lì àtilẹ̀wá àwọn Bot yòókù padà.",
+      },
+      saferConnections: {
+        title: "A ti dí àlébù ààbò kan",
+        body: "Ẹnì kan lórí ayélujára ì bá ti lè dá iṣẹ́ Helpovi dúró. Ẹ̀yà yìí dí àlébù náà, o kò sì nílò láti ṣe ohunkóhun.",
+      },
       oneYes: {
         title: "Bẹ́ẹ̀ ni kan fún gbogbo iṣẹ́",
         body: "Pẹ̀lú àyè kíkún fún ibi iṣẹ́, àwọn Bot ń fi àtẹ̀jíṣẹ́ ránṣẹ́, ń yí àkọsílẹ̀ padà, wọ́n sì ń rà nǹkan láàárín ààlà rẹ láìbéèrè mọ́. O máa fúnni ní i lẹ́ẹ̀kan ní Ìlànà ìṣàkóso.",

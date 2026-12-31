@@ -67,7 +67,8 @@ export const models: Translated = {
     title: "Módẹ́lì àwọn olùrànlọ́wọ́",
     description: "Olùrànlọ́wọ́ jẹ́ àdàkọ Bot náà. Wọ́n máa ń pín iṣẹ́ ńlá ṣe lẹ́ẹ̀kan náà.",
     note: "Tí àwọn olùrànlọ́wọ́ bá ní módẹ́lì tiwọn, wọn kì í bọ́ sórí módẹ́lì àfirọ́pò nígbà tí kò bá lè dáhùn.",
-    automatic: "Àwọn olùrànlọ́wọ́ {{name}} ń lo {{model}}, nítorí pé iye owó rẹ̀ kéré.",
+    automatic:
+      "Fún àwọn apá iṣẹ́ ńlá, àwọn olùrànlọ́wọ́ {{name}} ń lo {{model}}, nítorí pé iye owó rẹ̀ kéré.",
     change: "Yí padà",
     saved: "Àwọn olùrànlọ́wọ́ tuntun máa lo {{model}}",
     savedOwn: "Àwọn olùrànlọ́wọ́ tuntun máa lo módẹ́lì Bot náà fúnra rẹ̀",

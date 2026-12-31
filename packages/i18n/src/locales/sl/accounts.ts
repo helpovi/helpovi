@@ -5,12 +5,15 @@ export const accounts: Translated = {
   intro: "Storitve, s katerimi razmišljajo vaši Boti.",
   machine: {
     defaultBot: "Privzeti Bot",
+    defaultFooter: "{{name}} uporablja ta model, novi Boti na tem računalniku pa začnejo z njim.",
   },
   loadError:
     "Modelov trenutno ni mogoče naložiti. Preverite, ali Hermes deluje, in poskusite znova.",
   readOnly: "Modele in storitve lahko spreminja samo oseba, ki je namestila Helpovi.",
   defaultTitle: "Privzeti model",
   defaultNone: "Ni še izbran",
+  defaultFooter:
+    "Novi Boti začnejo s tem modelom, uporablja pa ga tudi vsak Bot, ki nima ne svojega modela ne modela svoje ekipe. Bot, ki ste mu model izbrali na njegovi strani, ga obdrži.",
   pickTitle: "Privzeti model",
   cancel: "Prekliči",
   saved: "Privzeti model je zdaj {{model}}",
@@ -39,6 +42,7 @@ export const accounts: Translated = {
     rowAnonymous: "Prijava je potekla",
     until: "Prijavljeni ste do: {{date}}",
     soon: "Ta prijava poteče: {{date}}. Pred tem se znova prijavite, da se nobenemu Botu ne bo treba ustaviti.",
+    card: "Prijava v storitev {{service}} je potekla. Boti je ne morejo uporabljati, dokler se nekdo znova ne prijavi.",
     sheet:
       "Prijava za {{account}} je potekla. Boti ne morejo uporabljati storitve {{name}}, dokler se nekdo znova ne prijavi.",
     sheetAnonymous:

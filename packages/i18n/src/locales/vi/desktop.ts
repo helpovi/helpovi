@@ -55,9 +55,11 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} đã sẵn sàng",
     localTitle: "Cập nhật Helpovi trên máy tính này",
     versions: "Từ {{from}} lên {{to}}",
-    restart: "Ứng dụng sẽ đóng, cài đặt phiên bản mới rồi mở lại.",
+    restart: "Đã tải xuống phiên bản mới. Ứng dụng sẽ đóng rồi mở lại với phiên bản đó.",
     server:
-      "Sau đó, ứng dụng cập nhật Helpovi trên máy tính này. Dữ liệu được lưu trước; nếu phiên bản mới không khởi động được, Helpovi tự quay lại phiên bản hiện tại.",
+      "Helpovi trên máy tính này cũng được cập nhật. Dữ liệu được lưu trước; nếu phiên bản mới không khởi động được, Helpovi tự quay lại phiên bản hiện tại.",
+    updating: "Đang cập nhật Helpovi. Ứng dụng sẽ tự đóng rồi mở lại.",
+    updatingLocal: "Đang cập nhật Helpovi trên máy tính này. Trang này sẽ tự hiện lại.",
     local:
       "Helpovi trên máy tính này cũ hơn ứng dụng. Khi cập nhật, dữ liệu được lưu trước; nếu phiên bản mới không khởi động được, Helpovi tự quay lại phiên bản hiện tại.",
     away: "Helpovi sẽ tạm ngừng khoảng một phút để khởi động lại. Bot không bị mất việc đang làm.",

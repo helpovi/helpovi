@@ -90,6 +90,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} ዝግጁ ነው",
     body: "መጀመሪያ በምን እንዲረዳዎ እንደሚፈልጉ ለቦትዎ ይንገሩት።",
+    model: "{{name}} የሚያስበው በ{{model}} ነው።",
     meet: "ከ{{name}} ጋር ተዋወቅ",
     needsModel: "ቦትዎ ምላሽ እንዲሰጥ በቅንብሮች ውስጥ ሞዴል ያገናኙ።",
     start: "መወያየት ጀምር",

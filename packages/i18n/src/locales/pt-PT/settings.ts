@@ -1000,6 +1000,18 @@ export const settings: Translated = {
     done: "Percebi",
     open: "Abrir",
     notes: {
+      updateReady: {
+        title: "As atualizações são preparadas em segundo plano",
+        body: "A partir da próxima atualização, o Helpovi transfere e verifica a nova versão antes de a instalares, para esperares menos.",
+      },
+      ownModel: {
+        title: "O teu Bot principal mantém o seu próprio modelo",
+        body: "Quando escolhes um modelo para o teu Bot principal, ele fica com esse, mesmo que mudes o modelo predefinido dos outros Bots.",
+      },
+      saferConnections: {
+        title: "Uma falha de segurança foi corrigida",
+        body: "Alguém na internet poderia ter feito o Helpovi deixar de funcionar. Esta versão corrige essa falha e não tens de fazer nada.",
+      },
       oneYes: {
         title: "Um só sim para todo o trabalho",
         body: "Com acesso total para o espaço de trabalho, os Bots enviam mensagens, alteram registos e compram dentro do teu limite sem voltar a perguntar. Concedes isto uma vez em Política operacional.",

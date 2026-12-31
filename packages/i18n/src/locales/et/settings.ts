@@ -972,6 +972,18 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      updateReady: {
+        title: "Uuendused valmivad taustal",
+        body: "Alates järgmisest uuendusest laadib Helpovi uue versiooni alla ja kontrollib seda juba enne, kui sa selle installid. Nii pead vähem ootama.",
+      },
+      ownModel: {
+        title: "Põhibot jääb oma mudeli juurde",
+        body: "Kui valid põhibotile mudeli, kasutab ta seda ka siis, kui muudad teiste Bottide vaikemudelit.",
+      },
+      saferConnections: {
+        title: "Turvanõrkus on kõrvaldatud",
+        body: "Keegi internetist oleks võinud Helpovi töö peatada. See versioon kõrvaldab nõrkuse ja sa ei pea midagi tegema.",
+      },
       oneYes: {
         title: "Üks jah kogu töö jaoks",
         body: "Kui tööruumil on täielik juurdepääs, saadavad Botid sõnumeid, muudavad kirjeid ja ostavad sinu limiidi piires uuesti küsimata. Annad selle üks kord jaotises „Tegevuspõhimõtted“.",

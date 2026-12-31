@@ -66,7 +66,7 @@ export const models: Translated = {
     title: "도우미 모델",
     description: "도우미는 큰 일을 나눠서 동시에 처리하는 봇의 복사본이에요.",
     note: "도우미에 모델을 따로 정하면, 그 모델이 답하지 못해도 예비 모델로 바뀌지 않아요.",
-    automatic: "{{name}}의 도우미는 비용이 덜 드는 {{model}} 모델을 사용해요.",
+    automatic: "큰 일을 나눠서 할 때 {{name}}의 도우미는 비용이 덜 드는 {{model}} 모델을 써요.",
     change: "변경",
     saved: "새 도우미는 {{model}} 모델을 써요",
     savedOwn: "새 도우미는 봇과 같은 모델을 써요",

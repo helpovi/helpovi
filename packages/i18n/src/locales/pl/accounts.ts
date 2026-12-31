@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "Usługi, dzięki którym myślą twoje Boty.",
   machine: {
     defaultBot: "Domyślny Bot",
+    defaultFooter: "{{name}} używa tego modelu, a nowe Boty na tym komputerze od niego zaczynają.",
   },
   loadError: "Teraz nie można wczytać modeli. Sprawdź, czy Hermes działa, i spróbuj ponownie.",
   readOnly: "Modele i usługi może zmieniać tylko osoba, która zainstalowała Helpovi.",
   defaultTitle: "Model domyślny",
   defaultNone: "Jeszcze brak",
+  defaultFooter:
+    "Nowe Boty zaczynają od tego modelu. Używa go też każdy Bot, który nie ma modelu własnego ani modelu zespołu. Bot, któremu wybrano model na jego stronie, zostaje przy nim.",
   pickTitle: "Model domyślny",
   cancel: "Anuluj",
   saved: "{{model}} to teraz model domyślny",
@@ -38,6 +41,7 @@ export const accounts: Translated = {
     rowAnonymous: "Logowanie wygasło",
     until: "Zalogowano do {{date}}",
     soon: "To logowanie wygaśnie {{date}}. Zaloguj się wcześniej ponownie, żeby żaden Bot nie musiał przerywać pracy.",
+    card: "Logowanie do usługi {{service}} wygasło. Boty nie mogą z niej korzystać, dopóki ktoś nie zaloguje się ponownie.",
     sheet:
       "Logowanie na konto {{account}} wygasło. Boty nie mogą korzystać z usługi {{name}}, dopóki ktoś nie zaloguje się ponownie.",
     sheetAnonymous:

@@ -92,6 +92,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} on valmis",
     body: "Kerro Botillesi, missä haluat ensimmäiseksi apua.",
+    model: "{{name}} käyttää mallia {{model}}.",
     meet: "Tapaa {{name}}",
     needsModel: "Yhdistä asetuksissa malli, jotta Bottisi voi vastata.",
     start: "Aloita keskustelu",

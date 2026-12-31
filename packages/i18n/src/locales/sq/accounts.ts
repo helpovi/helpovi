@@ -5,12 +5,15 @@ export const accounts: Translated = {
   intro: "Shërbimet me të cilat mendojnë Botët e tu.",
   machine: {
     defaultBot: "Boti i parazgjedhur",
+    defaultFooter: "{{name}} përdor këtë model, dhe Botët e rinj në këtë kompjuter nisin me të.",
   },
   loadError:
     "Modelet nuk ngarkohen dot tani. Kontrollo nëse Hermes po punon, pastaj provo përsëri.",
   readOnly: "Modelet dhe shërbimet i ndryshon vetëm personi që instaloi Helpovi.",
   defaultTitle: "Modeli i parazgjedhur",
   defaultNone: "Ende asnjë",
+  defaultFooter:
+    "Botët e rinj nisin me këtë model, dhe e përdor çdo Bot që nuk ka model të vetin a të ekipit. Një Bot që e ka modelin të zgjedhur në faqen e vet e mban atë.",
   pickTitle: "Modeli i parazgjedhur",
   cancel: "Anulo",
   saved: "Modeli i parazgjedhur tani është {{model}}",
@@ -37,6 +40,7 @@ export const accounts: Translated = {
     rowAnonymous: "Hyrja skadoi",
     until: "Hyrja vlen deri: {{date}}",
     soon: "Kjo hyrje mbaron më {{date}}. Hyr përsëri para asaj date, që të mos ndalet asnjë Bot.",
+    card: "Hyrja në shërbimin {{service}} skadoi. Botët nuk e përdorin dot derisa dikush të hyjë përsëri.",
     sheet:
       "Hyrja për {{account}} skadoi. Botët nuk e përdorin dot shërbimin {{name}} derisa dikush të hyjë përsëri.",
     sheetAnonymous:

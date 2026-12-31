@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "Služby, vďaka ktorým vaše Boty premýšľajú.",
   machine: {
     defaultBot: "Predvolený Bot",
+    defaultFooter: "{{name}} používa tento model a nové Boty na tomto počítači s ním začínajú.",
   },
   loadError: "Modely sa teraz nedajú načítať. Skontrolujte, či beží Hermes, a skúste to znova.",
   readOnly: "Modely a služby môže zmeniť iba ten, kto nainštaloval Helpovi.",
   defaultTitle: "Predvolený model",
   defaultNone: "Zatiaľ žiadny",
+  defaultFooter:
+    "Nové Boty začínajú s týmto modelom a používa ho každý Bot, ktorý nemá vlastný model ani model svojho tímu. Bot, ktorému ste model vybrali na jeho stránke, si ho ponechá.",
   pickTitle: "Predvolený model",
   cancel: "Zrušiť",
   saved: "Predvolený model je teraz {{model}}",
@@ -38,6 +41,7 @@ export const accounts: Translated = {
     rowAnonymous: "Prihlásenie vypršalo",
     until: "Prihlásenie platí do: {{date}}",
     soon: "Posledný deň tohto prihlásenia: {{date}} Prihláste sa znova skôr, aby sa žiaden Bot nemusel zastaviť.",
+    card: "Prihlásenie do služby {{service}} vypršalo. Kým sa niekto znova neprihlási, Boty ju nemôžu používať.",
     sheet:
       "Prihlásenie účtu {{account}} vypršalo. Kým sa niekto znova neprihlási, Boty nemôžu používať službu {{name}}.",
     sheetAnonymous:

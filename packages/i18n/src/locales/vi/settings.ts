@@ -968,6 +968,18 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      updateReady: {
+        title: "Bản cập nhật được chuẩn bị sẵn trong nền",
+        body: "Từ lần cập nhật tới, Helpovi tải xuống và kiểm tra phiên bản mới trước khi bạn cài đặt, nên bạn đỡ phải chờ.",
+      },
+      ownModel: {
+        title: "Bot chính giữ mô hình riêng",
+        body: "Khi bạn chọn mô hình cho Bot chính, Bot chính giữ nguyên mô hình đó, kể cả khi bạn đổi mô hình mặc định của các Bot khác.",
+      },
+      saferConnections: {
+        title: "Đã khắc phục một lỗ hổng bảo mật",
+        body: "Trước đây, ai đó trên internet có khả năng làm Helpovi ngừng hoạt động. Phiên bản này đã vá lỗ hổng đó, bạn không cần làm gì.",
+      },
       oneYes: {
         title: "Đồng ý một lần cho mọi việc",
         body: "Khi không gian làm việc được cấp toàn quyền, Bot gửi tin nhắn, sửa bản ghi và mua trong hạn mức mà không hỏi lại. Bạn chỉ cấp một lần trong Chính sách vận hành.",

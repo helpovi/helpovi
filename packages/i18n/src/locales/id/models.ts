@@ -68,7 +68,8 @@ export const models: Translated = {
     description:
       "Asisten adalah salinan Bot yang mengerjakan bagian-bagian tugas besar secara bersamaan.",
     note: "Jika punya model sendiri, asisten tidak beralih ke model cadangan saat model itu tidak bisa menjawab.",
-    automatic: "Asisten {{name}} memakai {{model}} karena lebih murah.",
+    automatic:
+      "Untuk bagian-bagian tugas besar, asisten {{name}} memakai {{model}} karena lebih murah.",
     change: "Ubah",
     saved: "Asisten baru akan memakai {{model}}",
     savedOwn: "Asisten baru akan memakai model yang sama dengan Bot",

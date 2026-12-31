@@ -95,6 +95,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} ist bereit",
     body: "Erzähl deinem Bot, wobei du zuerst Hilfe möchtest.",
+    model: "{{name}} denkt mit {{model}}.",
     meet: "{{name}} kennenlernen",
     needsModel: "Verbinde in den Einstellungen ein Modell, damit dein Bot antworten kann.",
     start: "Chat starten",

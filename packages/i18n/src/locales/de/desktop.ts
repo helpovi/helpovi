@@ -56,9 +56,13 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} ist bereit",
     localTitle: "Helpovi auf diesem Computer aktualisieren",
     versions: "Von {{from}} auf {{to}}",
-    restart: "Die App schließt sich, installiert die neue Version und öffnet sich wieder.",
+    restart:
+      "Die neue Version ist heruntergeladen. Die App schließt sich und öffnet sich damit wieder.",
     server:
-      "Danach aktualisiert sie Helpovi auf diesem Computer. Vorher sichert sie die Daten, und falls die neue Version nicht startet, kehrt sie von selbst zur aktuellen zurück.",
+      "Auch Helpovi auf diesem Computer wird aktualisiert. Das Update sichert zuerst die Daten, und falls die neue Version nicht startet, kehrt es von selbst zur aktuellen zurück.",
+    updating: "Helpovi wird aktualisiert. Die App schließt sich und öffnet sich von selbst wieder.",
+    updatingLocal:
+      "Helpovi auf diesem Computer wird aktualisiert. Diese Seite kommt von selbst zurück.",
     local:
       "Auf diesem Computer läuft Helpovi in einer älteren Version als diese App. Das Update sichert zuerst die Daten, und falls die neue Version nicht startet, kehrt es von selbst zur aktuellen zurück.",
     away: "Während des Neustarts ist Helpovi etwa eine Minute lang nicht erreichbar. Die Bots setzen ihre laufende Arbeit fort.",

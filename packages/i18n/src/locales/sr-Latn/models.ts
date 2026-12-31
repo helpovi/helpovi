@@ -71,7 +71,8 @@ export const models: Translated = {
     title: "Model za pomoćnike",
     description: "Pomoćnici su kopije Bota koje istovremeno rade na delovima većeg posla.",
     note: "Kad pomoćnici imaju svoj model, a on ne može da odgovori, ne prelaze na rezervni.",
-    automatic: "Pomoćnici Bota {{name}} koriste {{model}} jer je jeftiniji.",
+    automatic:
+      "Za delove velikog zadatka pomoćnici Bota {{name}} koriste {{model}} jer je jeftiniji.",
     change: "Promeni",
     saved: "Novi pomoćnici će koristiti {{model}}",
     savedOwn: "Novi pomoćnici će koristiti isti model kao Bot",

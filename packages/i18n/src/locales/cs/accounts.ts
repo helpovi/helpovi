@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "Služby, jejichž modely vaši Boti používají.",
   machine: {
     defaultBot: "Výchozí Bot",
+    defaultFooter: "{{name}} používá tento model a noví Boti na tomto počítači s ním začínají.",
   },
   loadError: "Modely teď nejdou načíst. Zkontrolujte, jestli Hermes běží, a zkuste to znovu.",
   readOnly: "Modely a služby může měnit jen ten, kdo nainstaloval Helpovi.",
   defaultTitle: "Výchozí model",
   defaultNone: "Zatím žádný",
+  defaultFooter:
+    "Noví Boti začínají s tímto modelem a používá ho každý Bot, který nemá vlastní model ani model svého týmu. Bot, který má model vybraný na své stránce, si ho ponechá.",
   pickTitle: "Výchozí model",
   cancel: "Zrušit",
   saved: "Výchozí model je teď {{model}}",
@@ -38,6 +41,7 @@ export const accounts: Translated = {
     rowAnonymous: "Přihlášení vypršelo",
     until: "Přihlášení platí do {{date}}",
     soon: "Toto přihlášení skončí {{date}}. Přihlaste se do té doby znovu, aby se žádný Bot nemusel zastavit.",
+    card: "Přihlášení ke službě {{service}} vypršelo. Dokud se někdo znovu nepřihlásí, Boti ji nemůžou používat.",
     sheet:
       "Přihlášení k účtu {{account}} vypršelo. Dokud se někdo znovu nepřihlásí, Boti nemůžou službu {{name}} používat.",
     sheetAnonymous:

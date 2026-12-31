@@ -5,12 +5,16 @@ export const accounts: Translated = {
   intro: "Serviciile cu care gândesc Boții tăi.",
   machine: {
     defaultBot: "Botul implicit",
+    defaultFooter:
+      "{{name}} folosește acest model, iar Boții noi de pe acest computer pornesc cu el.",
   },
   loadError:
     "Modelele nu se pot încărca momentan. Verifică dacă Hermes rulează, apoi încearcă din nou.",
   readOnly: "Doar persoana care a instalat Helpovi poate modifica modelele și serviciile.",
   defaultTitle: "Model implicit",
   defaultNone: "Încă niciunul",
+  defaultFooter:
+    "Boții noi pornesc cu acest model și îl folosește orice Bot care nu are un model propriu sau al echipei. Un Bot al cărui model a fost ales în pagina lui îl păstrează pe acela.",
   pickTitle: "Model implicit",
   cancel: "Anulează",
   saved: "Modelul implicit este acum {{model}}",
@@ -38,6 +42,7 @@ export const accounts: Translated = {
     rowAnonymous: "Conectare expirată",
     until: "Conectat până pe {{date}}",
     soon: "Această conectare expiră pe {{date}}. Conectează-te din nou înainte, ca niciun Bot să nu fie nevoit să se oprească.",
+    card: "Conectarea la {{service}} a expirat. Boții nu pot folosi acest serviciu până când cineva se conectează din nou.",
     sheet:
       "Conectarea cu {{account}} a expirat. Boții nu pot folosi {{name}} până când cineva se conectează din nou.",
     sheetAnonymous:

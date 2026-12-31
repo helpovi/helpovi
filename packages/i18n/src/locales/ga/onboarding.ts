@@ -94,6 +94,7 @@ export const onboarding: Translated = {
   done: {
     title: "Tá {{name}} réidh",
     body: "Inis do do Bhot cén cúnamh atá uait ar dtús.",
+    model: "Smaoiníonn {{name}} leis an tsamhail {{model}}.",
     meet: "Cuir aithne ar an mBot {{name}}",
     needsModel: "Ceangail samhail sna socruithe ionas go mbeidh do Bhot in ann freagairt.",
     start: "Tosaigh an comhrá",

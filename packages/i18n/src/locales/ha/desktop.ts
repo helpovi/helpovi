@@ -55,9 +55,11 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} ya shirya",
     localTitle: "Sabunta Helpovi na wannan kwamfutar",
     versions: "Daga {{from}} zuwa {{to}}",
-    restart: "Manhajar za ta rufe, ta girka sabuwar sigar, ta sake buɗewa.",
+    restart: "An sauke sabuwar sigar. Manhajar za ta rufe, sannan ta sake buɗewa da ita.",
     server:
-      "Sannan za ta sabunta Helpovi na wannan kwamfutar. Za a fara ajiye bayanai, kuma idan sabuwar sigar ba ta fara aiki ba, zai koma sigar yanzu da kansa.",
+      "Za a sabunta Helpovi na wannan kwamfutar ma. Za a fara ajiye bayanai, kuma idan sabuwar sigar ba ta fara aiki ba, zai koma sigar yanzu da kansa.",
+    updating: "Ana sabunta Helpovi. Manhajar za ta rufe ta sake buɗewa da kanta.",
+    updatingLocal: "Ana sabunta Helpovi na wannan kwamfutar. Wannan shafin zai dawo da kansa.",
     local:
       "Sigar Helpovi na wannan kwamfutar ta fi ta wannan manhajar tsufa. Za a fara ajiye bayanai, kuma idan sabuwar sigar ba ta fara aiki ba, zai koma sigar yanzu da kansa.",
     away: "Helpovi zai ɗan tsaya na kusan minti ɗaya yayin da ake sake kunna shi. Bots za su ci gaba da ayyukansu.",

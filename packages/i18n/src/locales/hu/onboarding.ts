@@ -93,6 +93,7 @@ export const onboarding: Translated = {
   done: {
     title: "{{name}} készen áll",
     body: "Mondd el a Botodnak, miben segítsen először.",
+    model: "{{name}} ezzel a modellel gondolkodik: {{model}}.",
     meet: "Ismerd meg az új Botodat: {{name}}",
     needsModel:
       "Csatlakoztass egy modellt a „Beállítások” oldalon, hogy a Botod válaszolni tudjon.",

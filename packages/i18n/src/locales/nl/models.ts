@@ -71,7 +71,8 @@ export const models: Translated = {
     description:
       "Helpers zijn kopieën van de Bot die tegelijk aan onderdelen van een grote taak werken.",
     note: "Hebben helpers een eigen model, dan schakelen ze niet over op een reservemodel als dat model niet kan antwoorden.",
-    automatic: "De helpers van {{name}} gebruiken {{model}}, omdat dat minder kost.",
+    automatic:
+      "Voor delen van een grote taak gebruiken de helpers van {{name}} het model {{model}}, omdat dat minder kost.",
     change: "Wijzigen",
     saved: "Nieuwe helpers gebruiken {{model}}",
     savedOwn: "Nieuwe helpers gebruiken het model van de Bot zelf",

@@ -94,6 +94,7 @@ export const onboarding: Translated = {
   done: {
     title: "Botas {{name}} paruoštas",
     body: "Papasakokite Botui, kuo pirmiausia padėti.",
+    model: "{{name}} naudoja modelį {{model}}.",
     meet: "Susipažinti su Botu {{name}}",
     needsModel: "Prijunkite modelį nustatymuose, kad Botas galėtų atsakyti.",
     start: "Pradėti pokalbį",

@@ -998,6 +998,18 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      updateReady: {
+        title: "Naujiniai paruošiami fone",
+        body: "Nuo kito naujinio „Helpovi“ atsisiųs ir patikrins naują versiją dar prieš jums ją įdiegiant, todėl laukti reikės trumpiau.",
+      },
+      ownModel: {
+        title: "Pagrindinis Botas išlaiko savo modelį",
+        body: "Kai pagrindiniam Botui pasirenkate modelį, jis lieka prie jo, net jei pakeičiate kitų Botų numatytąjį modelį.",
+      },
+      saferConnections: {
+        title: "Pašalinta saugos spraga",
+        body: "Kas nors iš interneto būtų galėjęs sustabdyti „Helpovi“ darbą. Ši versija tą spragą pašalina, jums nieko daryti nereikia.",
+      },
       oneYes: {
         title: "Vienas „taip“ visiems darbams",
         body: "Kai darbo erdvei suteikta visa prieiga, Botai siunčia žinutes, keičia įrašus ir perka neviršydami jūsų limito, daugiau neklausdami. Ją suteikiate vieną kartą skiltyje Veiklos politika.",

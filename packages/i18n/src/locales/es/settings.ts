@@ -996,6 +996,18 @@ export const settings: Translated = {
     done: "Entendido",
     open: "Abrir",
     notes: {
+      updateReady: {
+        title: "Las actualizaciones se preparan en segundo plano",
+        body: "A partir de la próxima actualización, Helpovi descarga y revisa la nueva versión antes de que la instales, así esperas menos.",
+      },
+      ownModel: {
+        title: "Tu Bot principal conserva su propio modelo",
+        body: "Cuando eliges un modelo para tu Bot principal, se queda con ese, aunque cambies el predeterminado de los demás Bots.",
+      },
+      saferConnections: {
+        title: "Se cerró una falla de seguridad",
+        body: "Alguien en internet habría podido hacer que Helpovi dejara de funcionar. Esta versión cierra esa falla y no tienes que hacer nada.",
+      },
       oneYes: {
         title: "Un solo sí para todo el trabajo",
         body: "Con acceso total para el espacio de trabajo, los Bots envían mensajes, cambian registros y compran dentro de tu límite sin volver a preguntar. Lo das una sola vez en Política operativa.",

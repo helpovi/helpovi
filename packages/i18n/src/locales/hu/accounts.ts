@@ -5,12 +5,16 @@ export const accounts: Translated = {
   intro: "Ezekkel a szolgáltatásokkal gondolkodnak a Botjaid.",
   machine: {
     defaultBot: "Az alapértelmezett Bot",
+    defaultFooter:
+      "{{name}} ezt a modellt használja, és az új Botok is ezzel indulnak ezen a számítógépen.",
   },
   loadError:
     "A modellek most nem tölthetők be. Ellenőrizd, hogy fut-e a Hermes, majd próbáld újra.",
   readOnly: "A modelleket és a szolgáltatásokat csak az módosíthatja, aki a Helpovit telepítette.",
   defaultTitle: "Alapértelmezett modell",
   defaultNone: "Még nincs",
+  defaultFooter:
+    "Az új Botok ezzel a modellel indulnak, és ezt használja minden Bot, akinek sem saját modellje, sem csapatmodellje nincs. Ha egy Bot modelljét a saját oldalán választották ki, az nem változik.",
   pickTitle: "Alapértelmezett modell",
   cancel: "Mégse",
   saved: "Az új alapértelmezett modell: {{model}}",
@@ -37,6 +41,7 @@ export const accounts: Translated = {
     rowAnonymous: "Lejárt a bejelentkezés",
     until: "Bejelentkezve eddig: {{date}}",
     soon: "Ez a bejelentkezés ekkor jár le: {{date}}. Jelentkezz be újra előtte, hogy egy Botnak se kelljen leállnia.",
+    card: "Lejárt a bejelentkezés ide: {{service}}. A Botok addig nem használhatják, amíg valaki újra be nem jelentkezik.",
     sheet:
       "Lejárt a bejelentkezés: {{name}}, {{account}}. A Botok addig nem használhatják, amíg valaki újra be nem jelentkezik.",
     sheetAnonymous:

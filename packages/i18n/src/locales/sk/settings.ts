@@ -992,6 +992,18 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otvoriť",
     notes: {
+      updateReady: {
+        title: "Aktualizácie sa pripravujú na pozadí",
+        body: "Od ďalšej aktualizácie bude Helpovi novú verziu sťahovať a kontrolovať ešte predtým, ako ju nainštalujete, takže budete čakať kratšie.",
+      },
+      ownModel: {
+        title: "Hlavný Bot si ponechá svoj model",
+        body: "Keď hlavnému Botovi vyberiete model, zostane pri ňom, aj keď zmeníte predvolený model ostatných Botov.",
+      },
+      saferConnections: {
+        title: "Bezpečnostná chyba je opravená",
+        body: "Pre túto chybu by niekto z internetu mohol Helpovi zastaviť. Táto verzia ju odstraňuje a vy nemusíte nič robiť.",
+      },
       oneYes: {
         title: "Jeden súhlas na všetku prácu",
         body: "S plným prístupom pre pracovný priestor posielajú Boty správy, menia záznamy a nakupujú do vášho limitu bez ďalšieho pýtania. Udelíte ho raz v zásadách fungovania.",

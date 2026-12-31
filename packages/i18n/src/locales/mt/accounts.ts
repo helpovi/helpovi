@@ -5,11 +5,15 @@ export const accounts: Translated = {
   intro: "Is-servizzi li bihom jaħsbu l-Bots tiegħek.",
   machine: {
     defaultBot: "Bot default",
+    defaultFooter:
+      "Dan hu l-mudell ta’ {{name}}, u jibdew bih ukoll il-Bots il-ġodda fuq dan il-kompjuter.",
   },
   loadError: "Il-mudelli ma llowdjawx. Ara li Hermes qed jaħdem u erġa’ pprova.",
   readOnly: "Jista’ jibdel il-mudelli u s-servizzi biss min installa Helpovi.",
   defaultTitle: "Mudell default",
   defaultNone: "Għad m’hemm xejn",
+  defaultFooter:
+    "Il-Bots il-ġodda jibdew b’dan il-mudell, u jużah kull Bot li m’għandux mudell tiegħu jew tat-tim tiegħu. Bot li l-mudell tiegħu ntgħażel fil-paġna tiegħu jżomm dak il-mudell.",
   pickTitle: "Mudell default",
   cancel: "Ikkanċella",
   saved: "Il-mudell default issa hu {{model}}",
@@ -39,6 +43,7 @@ export const accounts: Translated = {
     rowAnonymous: "Id-dħul skada",
     until: "Id-dħul jiskadi: {{date}}",
     soon: "Dan id-dħul jiskadi: {{date}}. Erġa’ idħol qabel, biex l-ebda Bot ma jkollu jieqaf.",
+    card: "Id-dħul għal {{service}} skada. Il-Bots ma jistgħux jużaw dan is-servizz sakemm xi ħadd jerġa’ jidħol.",
     sheet:
       "Id-dħul ta’ {{account}} skada. Il-Bots ma jistgħux jużaw {{name}} sakemm xi ħadd jerġa’ jidħol.",
     sheetAnonymous:

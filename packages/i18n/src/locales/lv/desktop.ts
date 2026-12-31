@@ -56,9 +56,11 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} ir gatavs",
     localTitle: "Atjaunināt Helpovi šajā datorā",
     versions: "No {{from}} uz {{to}}",
-    restart: "Lietotne aizvērsies, instalēs jauno versiju un atvērsies no jauna.",
+    restart: "Jaunā versija ir lejupielādēta. Lietotne aizvērsies un atvērsies no jauna jau ar to.",
     server:
-      "Pēc tam tā atjauninās Helpovi šajā datorā. Vispirms tā saglabās datus, un, ja jaunā versija nesāks darboties, tiks atjaunota pašreizējā.",
+      "Tiks atjaunināts arī Helpovi šajā datorā. Atjauninājums vispirms saglabās datus, un, ja jaunā versija nesāks darboties, pats atgriezīsies pie pašreizējās.",
+    updating: "Atjaunina Helpovi. Lietotne pati aizvērsies un atvērsies no jauna.",
+    updatingLocal: "Atjaunina Helpovi šajā datorā. Šī lapa pati atvērsies no jauna.",
     local:
       "Helpovi šajā datorā ir vecāks par šo lietotni. Pirms atjaunināšanas tiks saglabāti dati, un, ja jaunā versija nesāks darboties, tiks atjaunota pašreizējā.",
     away: "Kamēr Helpovi restartējas, tas apmēram minūti nebūs pieejams. Boti iesākto darbu turpinās.",

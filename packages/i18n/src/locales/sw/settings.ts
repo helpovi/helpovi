@@ -989,6 +989,18 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      updateReady: {
+        title: "Masasisho huandaliwa chinichini",
+        body: "Kuanzia sasisho lijalo, Helpovi itapakua na kukagua toleo jipya kabla hujalisakinisha, kwa hiyo utasubiri muda mfupi zaidi.",
+      },
+      ownModel: {
+        title: "Bot wako mkuu hubaki na modeli yake",
+        body: "Ukichagua modeli ya Bot wako mkuu, atabaki nayo hata ukibadilisha modeli chaguomsingi ya Bot wengine.",
+      },
+      saferConnections: {
+        title: "Udhaifu wa usalama umezibwa",
+        body: "Mtu fulani kwenye intaneti angeweza kuifanya Helpovi iache kufanya kazi. Toleo hili linaziba udhaifu huo, na huhitaji kufanya chochote.",
+      },
       oneYes: {
         title: "Ukubali mmoja kwa kazi zote",
         body: "Ukilipa eneo la kazi ruhusa kamili, Bot hutuma jumbe, hubadilisha rekodi na kununua ndani ya kikomo chako bila kuuliza tena. Unaitoa mara moja kwenye Sera ya uendeshaji.",

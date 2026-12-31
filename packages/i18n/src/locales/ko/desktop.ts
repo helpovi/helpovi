@@ -55,9 +55,11 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} 준비됨",
     localTitle: "이 컴퓨터의 Helpovi 업데이트",
     versions: "{{from}} 버전에서 {{to}} 버전으로",
-    restart: "앱이 닫히고 새 버전을 설치한 뒤 다시 열려요.",
+    restart: "새 버전을 다운로드했어요. 앱이 닫혔다가 새 버전으로 다시 열려요.",
     server:
-      "그다음 이 컴퓨터의 Helpovi를 업데이트해요. 데이터를 먼저 저장해 두고, 새 버전이 시작되지 않으면 알아서 지금 버전으로 되돌아가요.",
+      "이 컴퓨터의 Helpovi도 함께 업데이트해요. 데이터를 먼저 저장해 두고, 새 버전이 시작되지 않으면 알아서 지금 버전으로 되돌아가요.",
+    updating: "Helpovi를 업데이트하고 있어요. 앱이 자동으로 닫혔다가 다시 열려요.",
+    updatingLocal: "이 컴퓨터의 Helpovi를 업데이트하고 있어요. 이 페이지는 자동으로 다시 나타나요.",
     local:
       "이 컴퓨터의 Helpovi가 이 앱보다 이전 버전이에요. 업데이트하면 데이터를 먼저 저장해 두고, 새 버전이 시작되지 않으면 알아서 지금 버전으로 되돌아가요.",
     away: "Helpovi가 다시 시작하는 동안 1분 정도 쓸 수 없어요. 봇은 하던 일을 계속해요.",

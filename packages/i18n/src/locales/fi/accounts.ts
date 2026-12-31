@@ -5,12 +5,16 @@ export const accounts: Translated = {
   intro: "Palvelut, joiden avulla Bottisi ajattelevat.",
   machine: {
     defaultBot: "Oletusbotti",
+    defaultFooter:
+      "{{name}} käyttää tätä mallia, ja tämän tietokoneen uudet Botit aloittavat sillä.",
   },
   loadError:
     "Malleja ei voi ladata juuri nyt. Tarkista, että Hermes on käynnissä, ja yritä uudelleen.",
   readOnly: "Vain Helpovin asentaja voi muuttaa malleja ja palveluja.",
   defaultTitle: "Oletusmalli",
   defaultNone: "Ei vielä mallia",
+  defaultFooter:
+    "Uudet Botit aloittavat tällä mallilla. Sitä käyttävät myös kaikki Botit, joilla ei ole omaa eikä tiimin mallia. Jos Botin malli on valittu sen omalla sivulla, se pysyy ennallaan.",
   pickTitle: "Oletusmalli",
   cancel: "Peruuta",
   saved: "Oletusmalli on nyt {{model}}",
@@ -37,6 +41,7 @@ export const accounts: Translated = {
     rowAnonymous: "Kirjautuminen on vanhentunut",
     until: "Kirjautuminen voimassa: {{date}} asti",
     soon: "Tämä kirjautuminen päättyy: {{date}}. Kirjaudu uudelleen sitä ennen, ettei yhdenkään Botin tarvitse pysähtyä.",
+    card: "Palvelun {{service}} kirjautuminen on vanhentunut. Botit eivät voi käyttää palvelua, ennen kuin joku kirjautuu uudelleen.",
     sheet:
       "Tilin {{account}} kirjautuminen on vanhentunut. Botit eivät voi käyttää palvelua {{name}}, ennen kuin joku kirjautuu uudelleen.",
     sheetAnonymous:

@@ -5,11 +5,14 @@ export const accounts: Translated = {
   intro: "Pakalpojumi, kuru modeļus izmanto Boti.",
   machine: {
     defaultBot: "Noklusējuma Bots",
+    defaultFooter: "{{name}} izmanto šo modeli, un jaunie Boti šajā datorā sāk ar to.",
   },
   loadError: "Pašlaik nevar ielādēt modeļus. Pārbaudiet, vai Hermes darbojas, un mēģiniet vēlreiz.",
   readOnly: "Modeļus un pakalpojumus var mainīt tikai cilvēks, kurš instalēja Helpovi.",
   defaultTitle: "Noklusējuma modelis",
   defaultNone: "Vēl nav",
+  defaultFooter:
+    "Jaunie Boti sāk ar šo modeli, un to izmanto katrs Bots, kuram nav ne sava, ne komandas modeļa. Bots, kura modelis izvēlēts tā paša lapā, paliek pie izvēlētā.",
   pickTitle: "Noklusējuma modelis",
   cancel: "Atcelt",
   saved: "Noklusējuma modelis tagad ir {{model}}",
@@ -37,6 +40,7 @@ export const accounts: Translated = {
     rowAnonymous: "Pierakstīšanās derīgums beidzies",
     until: "Pierakstīšanās derīga līdz {{date}}",
     soon: "Šīs pierakstīšanās derīguma termiņš: {{date}}. Pierakstieties vēlreiz pirms tam, lai nevienam Botam nebūtu jāapstājas.",
+    card: "Pakalpojuma {{service}} pierakstīšanās derīgums ir beidzies. Boti nevar to izmantot, līdz kāds pierakstās vēlreiz.",
     sheet:
       "Konta {{account}} pierakstīšanās derīgums ir beidzies. Boti nevar izmantot pakalpojumu {{name}}, līdz kāds pierakstās vēlreiz.",
     sheetAnonymous:

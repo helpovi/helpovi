@@ -975,6 +975,18 @@ export const settings: Translated = {
     done: "Forstået",
     open: "Åbn",
     notes: {
+      updateReady: {
+        title: "Opdateringer gøres klar i baggrunden",
+        body: "Fra og med næste opdatering downloader og tjekker Helpovi en ny version, før du installerer den, så du skal vente mindre.",
+      },
+      ownModel: {
+        title: "Din hovedbot beholder sin egen model",
+        body: "Når du vælger en model til din hovedbot, holder den fast i den, også selvom du skifter standardmodellen for de andre Bots.",
+      },
+      saferConnections: {
+        title: "Et sikkerhedshul er lukket",
+        body: "Nogen på internettet kunne have fået Helpovi til at holde op med at virke. Denne version lukker hullet, og du skal ikke gøre noget.",
+      },
       oneYes: {
         title: "Ét ja til alt arbejdet",
         body: "Med fuld adgang for arbejdsområdet sender Bots beskeder, ændrer poster og køber inden for din grænse uden at spørge igen. Du giver den én gang under Retningslinjer.",

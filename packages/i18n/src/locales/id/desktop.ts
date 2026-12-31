@@ -55,9 +55,12 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} siap",
     localTitle: "Perbarui Helpovi di komputer ini",
     versions: "Dari {{from}} ke {{to}}",
-    restart: "Aplikasi akan ditutup, menginstal versi baru, lalu terbuka lagi.",
+    restart: "Versi baru sudah diunduh. Aplikasi akan ditutup, lalu terbuka lagi dengan versi itu.",
     server:
-      "Setelah itu, Helpovi di komputer ini ikut diperbarui. Datanya disimpan lebih dulu, dan jika versi baru gagal dijalankan, versi sekarang dipulihkan secara otomatis.",
+      "Helpovi di komputer ini ikut diperbarui. Datanya disimpan lebih dulu, dan jika versi baru gagal dijalankan, versi sekarang dipulihkan secara otomatis.",
+    updating: "Helpovi sedang diperbarui. Aplikasi akan tertutup dan terbuka lagi secara otomatis.",
+    updatingLocal:
+      "Helpovi di komputer ini sedang diperbarui. Halaman ini akan muncul kembali secara otomatis.",
     local:
       "Versi Helpovi di komputer ini lebih lama daripada versi aplikasi ini. Pembaruan menyimpan datanya lebih dulu, dan jika versi baru gagal dijalankan, versi sekarang dipulihkan secara otomatis.",
     away: "Helpovi tidak bisa dibuka sekitar satu menit selama dimulai ulang. Bot tetap melanjutkan pekerjaannya.",

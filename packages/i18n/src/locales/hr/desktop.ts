@@ -55,9 +55,12 @@ export const desktop: Translated = {
     readyTitle: "Helpovi {{version}} je spreman",
     localTitle: "Ažurirajte Helpovi na ovom računalu",
     versions: "S verzije {{from}} na {{to}}",
-    restart: "Aplikacija će se zatvoriti, instalirati novu verziju i ponovno otvoriti.",
+    restart:
+      "Nova verzija je preuzeta. Aplikacija će se zatvoriti i ponovno otvoriti u novoj verziji.",
     server:
-      "Zatim će ažurirati Helpovi na ovom računalu. Prvo sprema podatke, a ako se nova verzija ne pokrene, automatski vraća sadašnju.",
+      "Ažurira se i Helpovi na ovom računalu. Ažuriranje prvo sprema podatke, a ako se nova verzija ne pokrene, automatski vraća sadašnju.",
+    updating: "Helpovi se ažurira. Aplikacija će se sama zatvoriti i ponovno otvoriti.",
+    updatingLocal: "Helpovi na ovom računalu se ažurira. Ova će se stranica sama vratiti.",
     local:
       "Helpovi na ovom računalu stariji je od ove aplikacije. Ažuriranje prvo sprema podatke, a ako se nova verzija ne pokrene, automatski vraća sadašnju.",
     away: "Helpovi neće biti dostupan otprilike minutu dok se ponovno pokreće. Botovi nastavljaju posao koji su započeli.",
