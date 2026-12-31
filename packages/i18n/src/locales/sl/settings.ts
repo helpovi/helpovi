@@ -994,6 +994,10 @@ export const settings: Translated = {
     done: "Razumem",
     open: "Odpri",
     notes: {
+      remoteBack: {
+        title: "Oddaljeni dostop se vrne sam",
+        body: "Če se povezava, prek katere se Helpovi odpira od drugod, ustavi, se sama znova zažene. Vrne jo tudi popravilo.",
+      },
       assistantsDoAll: {
         title: "Vaš asistent UI zmore vse, kar zmorete vi",
         body: "ChatGPT, Claude in drugi asistenti, ki jih povežete, zdaj vedo, kako se tukaj dela, in lahko naredijo vse, kar lahko vi, tudi z datotekami in nastavitvami.",

@@ -977,6 +977,10 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      remoteBack: {
+        title: "Shiga daga nesa na dawowa da kansa",
+        body: "Idan haɗin da ke buɗe Helpovi daga wani wuri ya tsaya, zai sake farawa da kansa. Gyara ma na dawo da shi.",
+      },
       assistantsDoAll: {
         title: "Mataimakinku na AI zai iya yin duk abin da kuke iya yi",
         body: "ChatGPT, Claude da sauran waɗanda kuka haɗa yanzu sun san yadda ake aiki a nan, kuma za su iya yin abin da kuke iya yi, har da fayiloli da saituna.",

@@ -972,6 +972,10 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      remoteBack: {
+        title: "Kaugjuurdepääs taastub ise",
+        body: "Kui ühendus, mille kaudu Helpovi mujalt avaneb, katkeb, käivitub see ise uuesti. Ka parandamine taastab selle.",
+      },
       assistantsDoAll: {
         title: "Sinu enda tehisaruassistent oskab kõike, mida sinagi",
         body: "ChatGPT, Claude ja teised assistendid, kelle ühendad, teavad nüüd, kuidas siin tööd tehakse, ja saavad teha sedasama mis sina, ka failide ja seadetega.",

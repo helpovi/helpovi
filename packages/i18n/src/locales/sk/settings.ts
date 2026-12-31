@@ -992,6 +992,10 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otvoriť",
     notes: {
+      remoteBack: {
+        title: "Vzdialený prístup sa obnoví sám",
+        body: "Keď sa spojenie, cez ktoré sa Helpovi otvára odinakiaľ, zastaví, samo sa znova spustí. Obnoví ho aj oprava.",
+      },
       assistantsDoAll: {
         title: "Váš AI asistent tu dokáže všetko, čo vy",
         body: "ChatGPT, Claude a ďalší pripojení asistenti už vedia, ako sa tu pracuje, a dokážu to, čo vy, vrátane práce so súbormi a nastaveniami.",

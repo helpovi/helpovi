@@ -897,6 +897,10 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      remoteBack: {
+        title: "远程访问会自动恢复",
+        body: "用来从其他地方打开 Helpovi 的连接如果中断，会自动重新启动。修复也能让它恢复。",
+      },
       assistantsDoAll: {
         title: "你能做的事，你的 AI 助手都能做",
         body: "你连接的 ChatGPT、Claude 等助手现在了解这里的做事方式。你能做的它们都能做，包括处理文件和更改设置。",

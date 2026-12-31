@@ -971,6 +971,10 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      remoteBack: {
+        title: "Qasja në distancë kthehet vetë",
+        body: "Nëse ndalet lidhja që e hap Helpovi nga vende të tjera, ajo nis përsëri vetë. E kthen edhe riparimi.",
+      },
       assistantsDoAll: {
         title: "Asistenti yt i IA-së mund të bëjë gjithçka që bën ti",
         body: "ChatGPT, Claude dhe të tjerët që lidh tani e dinë si punohet këtu dhe mund të bëjnë çdo gjë që mund të bësh ti, edhe me skedarët dhe cilësimet.",

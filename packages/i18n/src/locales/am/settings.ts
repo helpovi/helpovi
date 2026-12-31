@@ -913,6 +913,10 @@ export const settings: Translated = {
     done: "ገባኝ",
     open: "ክፈት",
     notes: {
+      remoteBack: {
+        title: "የርቀት መዳረሻ በራሱ ይመለሳል",
+        body: "Helpovi ከሌላ ቦታ እንዲከፈት የሚያደርገው ግንኙነት ከተቋረጠ በራሱ እንደገና ይጀምራል። ጥገናውም ይመልሰዋል።",
+      },
       assistantsDoAll: {
         title: "የራስዎ የAI ረዳት እርስዎ የሚችሉትን ሁሉ ማድረግ ይችላል",
         body: "ያገናኟቸው ChatGPT፣ Claude እና ሌሎችም አሁን እዚህ ሥራ እንዴት እንደሚሠራ ያውቃሉ። ፋይሎችን እና ቅንብሮችን ጨምሮ እርስዎ የሚችሉትን ማድረግ ይችላሉ።",

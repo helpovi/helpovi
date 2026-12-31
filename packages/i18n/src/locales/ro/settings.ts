@@ -992,6 +992,10 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      remoteBack: {
+        title: "Accesul la distanță revine singur",
+        body: "Dacă se oprește conexiunea prin care Helpovi se deschide din alte locuri, pornește din nou singură. O readuce și repararea.",
+      },
       assistantsDoAll: {
         title: "Propriul tău asistent AI poate face tot ce poți face tu",
         body: "ChatGPT, Claude și ceilalți asistenți pe care îi conectezi știu acum cum se lucrează aici și pot face ce poți face și tu, inclusiv cu fișiere și setări.",

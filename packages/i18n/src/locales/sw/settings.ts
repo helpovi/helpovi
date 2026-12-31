@@ -989,6 +989,10 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      remoteBack: {
+        title: "Ufikiaji wa mbali hurudi wenyewe",
+        body: "Muunganisho unaofungua Helpovi kutoka mahali pengine ukisimama, huanza tena wenyewe. Kurekebisha pia huurudisha.",
+      },
       assistantsDoAll: {
         title: "Msaidizi wako wa akili bandia anaweza kufanya yote unayoweza",
         body: "ChatGPT, Claude na wengine unaowaunganisha sasa wanajua jinsi kazi inavyofanywa hapa na wanaweza kufanya unachoweza kufanya, pamoja na faili na mipangilio.",

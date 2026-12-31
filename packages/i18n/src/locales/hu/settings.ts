@@ -983,6 +983,10 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      remoteBack: {
+        title: "A távoli elérés magától helyreáll",
+        body: "Ha leáll a kapcsolat, amelyen át a Helpovi máshonnan megnyílik, magától újraindul. A javítás is helyreállítja.",
+      },
       assistantsDoAll: {
         title: "A saját AI-asszisztensed mindent megtehet, amit te",
         body: "A ChatGPT, a Claude és a többi csatlakoztatott asszisztens most már tudja, hogyan folyik itt a munka, és megteheti, amit te, a fájlokkal és a beállításokkal is.",

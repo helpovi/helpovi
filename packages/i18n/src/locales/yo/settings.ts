@@ -952,6 +952,10 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      remoteBack: {
+        title: "Ìwọlé láti òkèèrè ń padà fúnra rẹ̀",
+        body: "Bí ìsopọ̀ tó ń ṣí Helpovi láti ibòmíràn bá dúró, yóò tún bẹ̀rẹ̀ fúnra rẹ̀. Àtúnṣe náà ń dá a padà.",
+      },
       assistantsDoAll: {
         title: "Olùrànlọ́wọ́ AI rẹ lè ṣe gbogbo ohun tí o lè ṣe",
         body: "ChatGPT, Claude àti àwọn mìíràn tí o so pọ̀ ti mọ bí iṣẹ́ ṣe ń lọ níbí báyìí, wọ́n sì lè ṣe ohun tí o lè ṣe, títí kan fáìlì àti ààtò.",

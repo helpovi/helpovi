@@ -982,6 +982,10 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      remoteBack: {
+        title: "Attālā piekļuve atjaunojas pati",
+        body: "Ja savienojums, ar kuru Helpovi atver no citurienes, apstājas, tas pats sākas no jauna. To atjauno arī labošana.",
+      },
       assistantsDoAll: {
         title: "Jūsu MI asistents var visu, ko varat jūs",
         body: "ChatGPT, Claude un citi asistenti, ko savienojat, tagad zina, kā šeit notiek darbs, un var darīt visu, ko varat jūs, arī strādāt ar failiem un iestatījumiem.",

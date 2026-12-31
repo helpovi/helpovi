@@ -1000,6 +1000,10 @@ export const settings: Translated = {
     done: "Percebi",
     open: "Abrir",
     notes: {
+      remoteBack: {
+        title: "O acesso remoto volta sozinho",
+        body: "Se a ligação que abre o Helpovi noutros locais parar, recomeça sozinha. A reparação também a repõe.",
+      },
       assistantsDoAll: {
         title: "O teu próprio assistente de IA pode fazer tudo o que tu podes",
         body: "O ChatGPT, o Claude e outros que ligues já sabem como se trabalha aqui e podem fazer o que tu podes, incluindo com ficheiros e definições.",

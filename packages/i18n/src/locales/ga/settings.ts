@@ -1033,6 +1033,10 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      remoteBack: {
+        title: "Tagann an chianrochtain ar ais uaithi féin",
+        body: "Má stopann an nasc a osclaíonn Helpovi ó áiteanna eile, tosaíonn sé arís uaidh féin. Tugann an deisiúchán ar ais é freisin.",
+      },
       assistantsDoAll: {
         title: "Tá do chúntóir AI féin in ann gach rud a dhéanann tusa a dhéanamh",
         body: "Tá a fhios anois ag ChatGPT, Claude agus cúntóirí eile a cheanglaíonn tú conas a dhéantar obair anseo, agus tá siad in ann an rud céanna a dhéanamh leatsa, le comhaid agus socruithe san áireamh.",

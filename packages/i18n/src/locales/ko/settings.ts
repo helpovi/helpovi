@@ -952,6 +952,10 @@ export const settings: Translated = {
     done: "확인",
     open: "열기",
     notes: {
+      remoteBack: {
+        title: "원격 접속이 저절로 복구돼요",
+        body: "다른 곳에서 Helpovi를 여는 연결이 멈추면 저절로 다시 시작돼요. 복구를 실행해도 다시 연결돼요.",
+      },
       assistantsDoAll: {
         title: "내 AI 어시스턴트가 내가 할 수 있는 일을 모두 할 수 있어요",
         body: "연결한 ChatGPT, Claude 같은 어시스턴트가 이제 여기서 일하는 방식을 알아요. 파일과 설정까지, 내가 할 수 있는 일을 똑같이 할 수 있어요.",

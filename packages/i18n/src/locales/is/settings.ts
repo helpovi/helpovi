@@ -968,6 +968,10 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      remoteBack: {
+        title: "Fjaraðgangur kemur aftur af sjálfu sér",
+        body: "Ef tengingin sem opnar Helpovi annars staðar frá stöðvast fer hún sjálf aftur í gang. Viðgerð kemur henni líka í gang.",
+      },
       assistantsDoAll: {
         title: "Þinn eigin gervigreindaraðstoðarmaður getur allt sem þú getur",
         body: "ChatGPT, Claude og aðrir sem þú tengir vita nú hvernig unnið er hér og geta gert það sem þú getur gert, líka með skrár og stillingar.",

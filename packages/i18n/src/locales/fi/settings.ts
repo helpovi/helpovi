@@ -986,6 +986,10 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      remoteBack: {
+        title: "Etäkäyttö palaa itsestään",
+        body: "Jos yhteys, jolla Helpovi avautuu muualta, pysähtyy, se käynnistyy itse uudelleen. Myös korjaus palauttaa sen.",
+      },
       assistantsDoAll: {
         title: "Oma tekoälyavustajasi voi tehdä kaiken, mitä sinäkin",
         body: "ChatGPT, Claude ja muut yhdistämäsi avustajat tietävät nyt, miten täällä työskennellään. Ne voivat tehdä samat asiat kuin sinä, myös tiedostoissa ja asetuksissa.",

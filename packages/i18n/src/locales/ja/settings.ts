@@ -977,6 +977,10 @@ export const settings: Translated = {
     done: "OK",
     open: "開く",
     notes: {
+      remoteBack: {
+        title: "リモートアクセスが自動で復旧します",
+        body: "外出先などからHelpoviを開くための接続が止まっても、自動で再開します。修復でも元に戻ります。",
+      },
       assistantsDoAll: {
         title: "自分のAIアシスタントに、自分ができることをすべて任せられます",
         body: "接続したChatGPTやClaudeなどが、ここでの仕事の進め方を理解するようになりました。ファイルや設定も含めて、自分と同じことができます。",

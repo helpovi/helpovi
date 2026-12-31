@@ -1003,6 +1003,10 @@ export const settings: Translated = {
     done: "Ho capito",
     open: "Apri",
     notes: {
+      remoteBack: {
+        title: "L’accesso remoto torna da solo",
+        body: "Se la connessione che apre Helpovi da altri luoghi si ferma, riparte da sola. Anche la riparazione la ripristina.",
+      },
       assistantsDoAll: {
         title: "Il tuo assistente IA può fare tutto ciò che puoi fare tu",
         body: "ChatGPT, Claude e gli altri che colleghi ora sanno come si lavora qui e possono fare ciò che puoi fare tu, anche con file e impostazioni.",

@@ -968,6 +968,10 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      remoteBack: {
+        title: "Truy cập từ xa tự hoạt động trở lại",
+        body: "Nếu kết nối giúp mở Helpovi từ nơi khác bị dừng, kết nối sẽ tự chạy lại. Việc khắc phục cũng khôi phục kết nối này.",
+      },
       assistantsDoAll: {
         title: "Trợ lý AI của bạn làm được mọi việc bạn làm được",
         body: "ChatGPT, Claude và các trợ lý khác mà bạn kết nối giờ đã biết cách làm việc ở đây và làm được những gì bạn làm được, kể cả với tệp và cài đặt.",

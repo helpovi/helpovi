@@ -998,6 +998,10 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      remoteBack: {
+        title: "Nuotolinė prieiga atsistato pati",
+        body: "Jei ryšys, per kurį „Helpovi“ atsidaro iš kitur, sustoja, jis pats pasileidžia iš naujo. Jį atkuria ir taisymas.",
+      },
       assistantsDoAll: {
         title: "Jūsų dirbtinio intelekto asistentas gali viską, ką galite jūs",
         body: "„ChatGPT“, „Claude“ ir kiti prijungti asistentai dabar žino, kaip čia dirbama, ir gali daryti viską, ką galite jūs, taip pat tvarkyti failus ir nustatymus.",

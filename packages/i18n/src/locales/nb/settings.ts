@@ -974,6 +974,10 @@ export const settings: Translated = {
     done: "Greit",
     open: "Åpne",
     notes: {
+      remoteBack: {
+        title: "Fjerntilgang kommer tilbake av seg selv",
+        body: "Hvis forbindelsen som åpner Helpovi fra andre steder, stopper, starter den igjen av seg selv. En reparasjon får den også i gang.",
+      },
       assistantsDoAll: {
         title: "Din egen KI-assistent kan gjøre alt du kan",
         body: "ChatGPT, Claude og andre du kobler til, vet nå hvordan arbeidet gjøres her, og kan gjøre det du kan, også med filer og innstillinger.",

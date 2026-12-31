@@ -993,6 +993,10 @@ export const settings: Translated = {
     done: "Begrepen",
     open: "Openen",
     notes: {
+      remoteBack: {
+        title: "Toegang op afstand komt vanzelf terug",
+        body: "Als de verbinding stopt waarmee Helpovi ergens anders opent, start die vanzelf opnieuw. Herstellen brengt die ook terug.",
+      },
       assistantsDoAll: {
         title: "Je eigen AI-assistent kan alles wat jij kunt",
         body: "ChatGPT, Claude en andere assistenten die je koppelt, weten nu hoe het werk hier gaat en kunnen doen wat jij kunt, ook met bestanden en instellingen.",

@@ -1003,6 +1003,10 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      remoteBack: {
+        title: "L-aċċess mill-bogħod jerġa’ lura waħdu",
+        body: "Jekk tieqaf il-konnessjoni li tiftaħ Helpovi minn postijiet oħra, terġa’ tibda waħedha. It-tiswija ġġibha lura wkoll.",
+      },
       assistantsDoAll: {
         title: "L-assistent tal-AI tiegħek jista’ jagħmel dak kollu li tista’ int",
         body: "ChatGPT, Claude u assistenti oħra li tqabbad issa jafu kif isir ix-xogħol hawn u jistgħu jagħmlu dak li tista’ tagħmel int, inklużi l-fajls u s-settings.",
