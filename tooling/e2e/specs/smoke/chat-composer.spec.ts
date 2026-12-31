@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 import { describeViolations, scanAccessibility } from "../../src/accessibility.ts";
 import { rpc } from "../../src/account.ts";
@@ -603,6 +603,12 @@ test("files go with a message: a picture and a document, picked or dropped", asy
   const sent = log(page).locator('[data-role="user"]').filter({ hasText: text }).last();
   await expect(sent.locator("img")).toBeVisible({ timeout: 30_000 });
   await expect(sent).toContainText(/notes( \(\d+\))?\.txt/);
+  // The Bot looks at the picture before its reply starts, and the message is stored with the turn.
+  const answered = (message: Locator) =>
+    expect(message.locator("xpath=following::article[1]")).toContainText("Fake reply:", {
+      timeout: 60_000,
+    });
+  await answered(sent);
   await expect(log(page).locator('article[aria-busy="true"]')).toHaveCount(0, { timeout: 60_000 });
   await page.reload();
   const stored = log(page).locator('[data-role="user"]').filter({ hasText: text }).last();
@@ -646,6 +652,7 @@ test("files go with a message: a picture and a document, picked or dropped", asy
   });
   const more = `And this one ${tag()}`;
   await say(page, more);
+  await answered(log(page).locator('[data-role="user"]').filter({ hasText: more }).last());
   await expect(log(page).locator('article[aria-busy="true"]')).toHaveCount(0, { timeout: 60_000 });
   await page.reload();
   const last = log(page).locator('[data-role="user"]').filter({ hasText: more }).last();

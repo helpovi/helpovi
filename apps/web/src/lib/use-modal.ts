@@ -24,7 +24,9 @@ export const inOwnLayer = (event: KeyboardEvent<HTMLElement>) =>
 /**
  * Shows the dialog modally while the component that holds it is mounted, then gives focus back to
  * what opened it: taking a modal dialog out of the page does not, as closing it does. `returnTo` is
- * where focus goes when that is not what had it, as for a dialog that took another's place.
+ * where focus goes when that is not what had it, as for a dialog that took another's place. It gets
+ * the focus before the dialog opens, because Escape has the browser give focus back on its own, to
+ * what had it then, and React keeps it there.
  */
 export function useModalWhileMounted(
   ref: RefObject<HTMLDialogElement | null>,
@@ -33,6 +35,7 @@ export function useModalWhileMounted(
   useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
+    returnTo?.current?.focus({ preventScroll: true });
     const opener = returnTo?.current ?? openerOf(document.activeElement);
     dialog.showModal();
     return () => {

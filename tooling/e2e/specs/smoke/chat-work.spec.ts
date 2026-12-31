@@ -464,7 +464,10 @@ test("a reply's chart shows in place and its sheet is a card that downloads; a m
   await picture.click();
   await expect(lightbox.locator("img[data-lightbox-image]")).toBeVisible({ timeout: 30_000 });
   await expect(lightbox.locator("[data-lightbox-download]")).toBeVisible();
-  await expect(lightbox.locator("[data-lightbox-next]"), "it is the only one").toHaveCount(0);
+  await expect(
+    lightbox.locator("[data-lightbox-next]:enabled"),
+    "no picture comes after the newest",
+  ).toHaveCount(0);
   await accessible(page);
   await page.keyboard.press("Escape");
   await expect(lightbox).toHaveCount(0);
