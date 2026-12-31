@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Kirjuta Botile {{name}}",
   send: "Saada",
   stop: "Peata",
+  stopWords: "stopp, stopp nüüd, lõpeta, lõpeta ära, lõpeta kohe, palun lõpeta, jäta järele, peatu",
   back: "Tagasi",
   openBot: "Teave ja seaded",
   hello: "Tere, mina olen {{name}}",
@@ -403,6 +404,10 @@ export const chat: Translated = {
     thought: "Mõttekäik",
     looksAgain: "Veel saatmata. {{name}} otsib, mida ta polnud lugenud.",
     risky: "{{name}} luges väljastpoolt tulnud sisu. Selle tekst võib püüda talle käske anda.",
+  },
+  took: {
+    reply: "Vastamiseks kulus {{duration}}",
+    withSteps: "Vastamiseks kulus {{duration}}, sellest sammudele {{steps}}.",
   },
   duration: {
     s: "{{count}} s",

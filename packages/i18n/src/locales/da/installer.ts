@@ -76,7 +76,8 @@ export const installer: Translated = {
       "Installer denne version, og genstart; opdaterer Hermes først, når versionen kræver det, eller med --hermes",
     updateCheck:
       "Prøv opdateringen på en kopi af dine data, og se, hvad den ville gøre; den version, der kører, bliver, som den er",
-    rollback: "Gå tilbage til den version, der var installeret før denne",
+    rollback:
+      "Gå tilbage til den version, der var installeret før denne; --data henter også de data tilbage, der blev gemt før opdateringen",
     connect: "Ændr, hvor Helpovi kan åbnes fra",
     quick: "Åbn en midlertidig offentlig adresse uden en Cloudflare-konto, indtil Ctrl+C",
     serve: "Kør serveren i denne terminal (det er den, baggrundstjenesten kører)",
@@ -582,7 +583,7 @@ export const installer: Translated = {
     wrongKey: "Gendannelsesnøglen passer ikke til backuppen.",
     notABackup: "Filen er ikke en backup fra Helpovi, eller den er beskadiget.",
     otherVersion:
-      "Backuppen er taget af en anden version af Helpovi eller Hermes, så intet blev ændret. Gendan den med den version, der tog den, og opdater bagefter.",
+      "Backuppen er taget af en nyere version af Helpovi eller Hermes, så intet blev ændret. Opdater først Helpovi her, og gendan den så.",
     otherAccess:
       "Denne Helpovi har allerede konti, og de afviger fra dem i backuppen, så intet blev ændret. Gendan backuppen i en ny, tom Helpovi, før nogen opretter en konto dér.",
     nextStart:
@@ -616,9 +617,24 @@ export const installer: Translated = {
     incompatible:
       "Denne version kan ikke læse ID’erne på arbejdsområdets Bots. Gendan den tidligere version med dens egen database og dens egne arbejdsmapper.",
     newerData:
-      "Intet blev ændret. Den version, du kører nu, har ændret databasen, så den tidligere version kan ikke åbne den.",
-    savedData:
-      "Databasen, som den var før opdateringen, ligger i {{saved}}. Vil du tilbage til den, så kør helpovi stop, flyt {{file}} og filerne ved siden af, der ender på -wal, -shm og -journal, til en anden mappe, kopiér den gemte database til {{file}}, og kør helpovi rollback igen. Det, der er registreret i Helpovi siden opdateringen, mangler så.",
+      "Intet blev ændret. Den version, du kører nu, har ændret dine data, så den tidligere version kan ikke bruge dem, som de er.",
+    askData:
+      "Denne version har ændret dine data, så hvis du går tilbage, bliver de også sat tilbage til tidspunktet {{at}}. Det, der er gemt i Helpovi siden da, vil mangle. En kopi af den nuværende database bliver gemt. Vil du gå tilbage?",
+    askMemory:
+      "Denne version har ændret Botternes hukommelse, så hvis du går tilbage, bliver den også sat tilbage til tidspunktet {{at}}. Det, dine Bots har lært siden da, vil mangle. Vil du gå tilbage?",
+    askBoth:
+      "Denne version har ændret både dine data og Botternes hukommelse, så hvis du går tilbage, bliver begge dele også sat tilbage til tidspunktet {{at}}. Det, der er gemt i Helpovi, og det, dine Bots har lært siden da, vil mangle. En kopi af den nuværende database bliver gemt. Vil du gå tilbage?",
+    withData:
+      "Kør helpovi rollback --data for at gå tilbage alligevel, med dine data fra tidspunktet {{at}}. Det, der er gemt siden da, vil så mangle; det, der er i brug i dag, bliver gemt ved siden af.",
+    stopFirst: "Intet blev ændret. Stop Helpovi først, og kør så dette igen.",
+    dataBack:
+      "Dine data fra før opdateringen er tilbage. Den database, der var i brug, ligger her: {{kept}}",
+    dataFailed:
+      "Dine data fra før opdateringen kunne ikke lægges tilbage, så denne version bliver.",
+    memory: "Henter hukommelsen fra før opdateringen tilbage",
+    memoryBack: "Hukommelsen er, som den var før opdateringen",
+    memoryFailed:
+      "Hukommelsen kunne ikke gå tilbage til sin tidligere version. Dine Bots arbejder uden den; dens data fra før opdateringen ligger her: {{file}}",
     none: "Der er ingen tidligere version at gå tilbage til.",
     done: "Tilbage på {{folder}}.",
   },

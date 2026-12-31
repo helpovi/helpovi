@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "확인할 일",
+    disk: {
+      elevated: "서버의 디스크 공간이 줄어들고 있어요",
+      critical: "서버의 디스크가 거의 가득 찼어요",
+      text: "{{total}} 중 {{free}} 남았어요. 가득 차면 봇이 멈추고 새로 한 일이 사라져요. 백업, 다운로드, 녹화 파일 때문에 남은 공간이 금세 없어질 수 있어요.",
+      ask: "{{name}}에게 공간을 차지하는 항목 찾기 맡기기",
+      draft:
+        "서버의 디스크가 거의 가득 찼어. {{total}} 중 {{free}} 남았어. 공간을 가장 많이 차지하는 것을 찾아서 무엇을 지워도 되는지 알려 줘. 내가 좋다고 하기 전에는 아무것도 삭제하지 마.",
+    },
     suggestions_other: "제안 {{count}}개",
     emptyTitle: "확인할 일이 없어요",
     emptyBody: "봇이 결정이나 답변을 요청하면 여기에 표시돼요.",

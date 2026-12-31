@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "An kasa buɗe manhajar.",
   opening: "Ana buɗe {{app}}",
   about: "Game da {{app}}",
+  install: "Girka {{app}} a matsayin manhaja ta kanta",
   pages: "Shafukan {{app}}",
   missing: {
     title: "Wannan manhajar ba ta nan",

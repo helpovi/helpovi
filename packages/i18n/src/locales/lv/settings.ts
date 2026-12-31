@@ -372,7 +372,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi nevarēja pārbaudīt šo rezerves kopiju. Izvēlieties citu, pilnīgu kopiju.",
         otherVersion:
-          "Šo rezerves kopiju izveidoja cita Helpovi vai Hermes versija, tāpēc nekas netika mainīts. Atjaunojiet to ar versiju, kas to izveidoja, un pēc tam atjauniniet.",
+          "Šo rezerves kopiju izveidoja jaunāka Helpovi vai Hermes versija, tāpēc nekas netika mainīts. Vispirms atjauniniet Helpovi šeit un pēc tam atjaunojiet no kopijas.",
         otherAccess:
           "Konti vai atļaujas šeit ir mainījušās kopš šīs rezerves kopijas, vai arī tā ir no citas darbvietas, tāpēc nekas netika mainīts. Atjaunojiet to jaunā, tukšā Helpovi, pirms tur kāds izveido kontu.",
         undoPoint: "Neizdevās vispirms nokopēt pašreizējos datus, tāpēc nekas nav atjaunots.",
@@ -982,6 +982,26 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      assistantsDoAll: {
+        title: "Jūsu MI asistents var visu, ko varat jūs",
+        body: "ChatGPT, Claude un citi asistenti, ko savienojat, tagad zina, kā šeit notiek darbs, un var darīt visu, ko varat jūs, arī strādāt ar failiem un iestatījumiem.",
+      },
+      loginsFile: {
+        title: "Daudz pierakstīšanās datu vienā reizē",
+        body: "Eksportējiet paroles no pārlūka un izvēlieties failu Bota lapā „Paroles”. Jūs izlemjat, kurus pierakstīšanās datus Bots saņems.",
+      },
+      fasterChat: {
+        title: "Čatā viss notiek ātrāk",
+        body: "Atbildiet uz Bota jautājumu ar numuru, atgrieziet iepriekšējās ziņas ar augšupvērsto bultiņu un rakstiet „stop”, lai apturētu atbildi.",
+      },
+      lastDay: {
+        title: "Rutīnas var beigties pašas",
+        body: "Norādiet rutīnai pēdējo dienu, un pēc tās rutīna vairs netiks palaista.",
+      },
+      safeReturn: {
+        title: "Vecās kopijas darbojas, un atgriezties ir drošāk",
+        body: "Helpovi tagad atjauno arī no rezerves kopijām, ko izveidojušas agrākas versijas, un, atgriežoties pie iepriekšējās versijas, var atgriezt arī saglabātos datus.",
+      },
       updateReady: {
         title: "Atjauninājumi tiek sagatavoti fonā",
         body: "Sākot ar nākamo atjauninājumu, Helpovi lejupielādēs un pārbaudīs jauno versiju, pirms to instalēsiet, tāpēc būs mazāk jāgaida.",

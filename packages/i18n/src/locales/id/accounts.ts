@@ -296,6 +296,9 @@ export const accounts: Translated = {
     pick: "Pilih model untuk memulai",
     save: "Hubungkan {{name}}",
     saving: "Menghubungkan…",
+    keep: "Tetap pakai",
+    withoutTools:
+      "Server sudah terhubung, tetapi {{model}} menjawab tanpa memakai alat yang diminta. Bot bekerja dengan alat: file, web, rutinitas. Pilih model lain, atau pakai model ini hanya untuk chat.",
     badAddress: "Itu sepertinya bukan alamat. Coba tulis seperti 192.168.1.20:11434.",
     unreachable:
       "Hermes tidak bisa terhubung ke alamat itu. Periksa alamatnya dan pastikan server berjalan.",

@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Mesazh për {{name}}",
   send: "Dërgo",
   stop: "Ndal",
+  stopWords: "ndalo, ndalu, stop, ndal tani, ndalo tani, ndalo të lutem",
   back: "Prapa",
   openBot: "Rreth Botit dhe cilësimet",
   hello: "Përshëndetje, unë jam {{name}}",
@@ -406,6 +407,10 @@ export const chat: Translated = {
     thought: "Të menduarit",
     looksAgain: "Ende pa dërguar. {{name}} po shikon atë që nuk e kishte lexuar.",
     risky: "{{name}} lexoi përmbajtje nga jashtë, ku ka tekst që mund të përpiqet të japë urdhra.",
+  },
+  took: {
+    reply: "U përgjigj për {{duration}}",
+    withSteps: "U përgjigj për {{duration}}, nga të cilat {{steps}} shkuan për hapat.",
   },
   duration: {
     s: "{{count}} sek",

@@ -258,6 +258,8 @@ export const palette: Translated = {
       close: "Pa dé",
       send: "Fi ránṣẹ́",
       newLine: "Ìlà tuntun",
+      recall: "Tí àpótí bá ṣófo: àtẹ̀jíṣẹ́ rẹ àtijọ́",
+      answer: "Fi nọ́ńbà dáhùn ìbéèrè",
       slash: "Àṣẹ",
       find: "Wá nínú ìtàkùrọ̀sọ",
       findPrevious: "Èyí tó ṣáájú",

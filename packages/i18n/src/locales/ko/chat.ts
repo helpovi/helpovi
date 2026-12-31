@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "{{name}}에게 메시지 보내기",
   send: "보내기",
   stop: "중지",
+  stopWords: "멈춰, 멈춰 줘, 그만, 그만해, 그만해 줘, 이제 그만, 중지해, 중지해 줘, 스톱",
   back: "뒤로",
   openBot: "정보와 설정",
   hello: "안녕하세요, {{name}}입니다",
@@ -391,6 +392,10 @@ export const chat: Translated = {
     thought: "생각",
     looksAgain: "아직 보내지 않았어요. {{name}} 봇이 읽지 않은 내용을 확인하는 중이에요.",
     risky: "{{name}} 봇이 읽은 외부 콘텐츠에 봇에게 지시를 내리려는 듯한 글이 있어요.",
+  },
+  took: {
+    reply: "{{duration}} 만에 답장함",
+    withSteps: "{{duration}} 만에 답장했어요. 그중 단계에 걸린 시간: {{steps}}.",
   },
   duration: {
     s: "{{count}}초",

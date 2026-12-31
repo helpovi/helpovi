@@ -260,6 +260,8 @@ export const palette: Translated = {
       close: "Tutup",
       send: "Kirim",
       newLine: "Baris baru",
+      recall: "Saat kotak pesan kosong: pesan Anda sebelumnya",
+      answer: "Jawab pertanyaan dengan nomor",
       slash: "Perintah",
       find: "Cari di chat",
       findPrevious: "Hasil sebelumnya",

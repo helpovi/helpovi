@@ -1796,6 +1796,8 @@ export const company: Translated = {
       startsFrom: "bắt đầu từ kết quả khác",
       skill: "kỹ năng làm theo",
       check: "kiểm tra trước khi chạy",
+      groupId: "nhóm nhận kết quả",
+      until: "ngày cuối cùng",
       on: "bật hay tạm dừng",
     },
     cardsArchived_one: "{{name}} đã đưa {{count}} công việc xong vào kho lưu trữ",

@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "닫기",
       send: "보내기",
       newLine: "줄바꿈",
+      recall: "입력창이 비어 있을 때: 이전에 보낸 메시지",
+      answer: "번호로 질문에 답하기",
       slash: "명령어",
       find: "채팅에서 찾기",
       findPrevious: "이전 결과",

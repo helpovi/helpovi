@@ -260,6 +260,8 @@ export const palette: Translated = {
       close: "Bezárás",
       send: "Küldés",
       newLine: "Új sor",
+      recall: "Üres mezőben: a korábbi üzeneteid",
+      answer: "Válasz egy kérdésre a számával",
       slash: "Parancsok",
       find: "Keresés a csevegésben",
       findPrevious: "Előző találat",

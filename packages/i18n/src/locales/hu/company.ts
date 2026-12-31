@@ -1810,6 +1810,8 @@ export const company: Translated = {
       startsFrom: "más eredményből indul",
       skill: "követett készség",
       check: "ellenőrzés futás előtt",
+      groupId: "az eredményeket megkapó csoport",
+      until: "utolsó nap",
       on: "bekapcsolva vagy szüneteltetve",
     },
     cardsArchived_one: "{{name}} egy kész feladatot az archívumba tett",

@@ -371,7 +371,7 @@ export const settings: Translated = {
         notABackup:
           "A Helpovi nem tudta ellenőrizni ezt a mentést. Válassz egy másik, teljes mentést.",
         otherVersion:
-          "Ezt a mentést a Helpovi vagy a Hermes másik verziója készítette, ezért semmi sem változott. Állítsd vissza azzal a verzióval, amely készítette, és utána frissíts.",
+          "Ezt a mentést a Helpovi vagy a Hermes újabb verziója készítette, ezért semmi sem változott. Előbb frissítsd itt a Helpovit, majd állítsd vissza a mentést.",
         otherAccess:
           "Az itteni fiókok vagy jogosultságok megváltoztak a mentés óta, vagy a mentés egy másik munkaterületről való, ezért semmi sem változott. Állítsd vissza egy új, üres Helpoviba, mielőtt ott bárki fiókot hozna létre.",
         undoPoint:
@@ -983,6 +983,26 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      assistantsDoAll: {
+        title: "A saját AI-asszisztensed mindent megtehet, amit te",
+        body: "A ChatGPT, a Claude és a többi csatlakoztatott asszisztens most már tudja, hogyan folyik itt a munka, és megteheti, amit te, a fájlokkal és a beállításokkal is.",
+      },
+      loginsFile: {
+        title: "Adj hozzá sok bejelentkezést egyszerre",
+        body: "Exportáld a jelszavaidat a böngésződből, és válaszd ki a fájlt egy Bot „Jelszavak” oldalán. Te döntöd el, mely bejelentkezéseket kapja meg a Bot.",
+      },
+      fasterChat: {
+        title: "Gyorsabb csevegés",
+        body: "Válaszolj a Bot kérdésére a számával, hozd vissza a korábbi üzeneteidet a felfelé nyíllal, és írd be, hogy „állj”, ha le akarod állítani a választ.",
+      },
+      lastDay: {
+        title: "A rutinok maguktól is véget érhetnek",
+        body: "Adj meg egy utolsó napot a rutinnak, és utána nem fut le többé.",
+      },
+      safeReturn: {
+        title: "Működnek a régebbi mentések, és biztonságosabb a visszatérés",
+        body: "A Helpovi már a korábbi verziókkal készült biztonsági mentéseket is visszaállítja, és ha visszatérsz az előző verzióra, a mentett adataidat is visszahozhatod.",
+      },
       updateReady: {
         title: "A frissítések a háttérben készülnek elő",
         body: "A következő frissítéstől kezdve a Helpovi már a telepítés előtt letölti és ellenőrzi az új verziót, így kevesebbet kell várnod.",

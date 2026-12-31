@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Para você",
+    disk: {
+      elevated: "O disco do servidor está enchendo",
+      critical: "O disco do servidor está quase cheio",
+      text: "Espaço livre: {{free}} de {{total}}. Quando o disco encher, os Bots param e o trabalho novo se perde. Backups, downloads e gravações podem ocupar o que resta em pouco tempo.",
+      ask: "Pedir para {{name}} achar o que ocupa espaço",
+      draft:
+        "O disco do servidor está quase cheio: restam {{free}} livres de {{total}}. Descubra o que ocupa mais espaço e me diga o que pode sair. Não exclua nada antes de eu dizer que sim.",
+    },
     suggestions_one: "{{count}} sugestão",
     suggestions_many: "{{count}} de sugestões",
     suggestions_other: "{{count}} sugestões",

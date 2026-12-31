@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "مراسلة {{name}}",
   send: "إرسال",
   stop: "إيقاف",
+  stopWords: "توقف, توقّف, توقف الآن, توقف من فضلك, قف, أوقف الرد",
   back: "رجوع",
   openBot: "نبذة وإعدادات",
   hello: "مرحبًا، أنا {{name}}",
@@ -421,6 +422,10 @@ export const chat: Translated = {
     thought: "التفكير",
     looksAgain: "لم يُرسل بعد. يبحث البوت {{name}} عما لم يقرأه.",
     risky: "قرأ البوت {{name}} محتوى من الخارج فيه نص قد يحاول توجيه أوامر إليه.",
+  },
+  took: {
+    reply: "تم الرد خلال {{duration}}",
+    withSteps: "تم الرد خلال {{duration}}، منها {{steps}} للخطوات.",
   },
   duration: {
     s: "{{count}} ث",

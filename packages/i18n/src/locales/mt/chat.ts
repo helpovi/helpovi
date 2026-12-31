@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Ikteb lil {{name}}",
   send: "Ibgħat",
   stop: "Waqqaf",
+  stopWords: "ieqaf, ieqaf issa, ieqaf hemm, waqqaf issa, waqqafha, stop issa",
   back: "Lura",
   openBot: "Dwar u settings",
   hello: "Merħba, jien {{name}}",
@@ -438,6 +439,10 @@ export const chat: Translated = {
     looksAgain: "Għadha ma ntbagħtitx. Il-Bot {{name}} qed ifittex dak li ma kienx qara.",
     risky:
       "Il-Bot {{name}} qara kontenut minn barra, b’kitba li forsi qed tipprova tagħti l-ordnijiet.",
+  },
+  took: {
+    reply: "Wieġeb fi {{duration}}",
+    withSteps: "Wieġeb fi {{duration}}. Il-passi ħadu {{steps}} minnhom.",
   },
   duration: {
     s: "{{count}} s",

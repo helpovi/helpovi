@@ -74,7 +74,8 @@ export const installer: Translated = {
       "Cài đặt phiên bản này rồi khởi động lại; cập nhật Hermes trước nếu phiên bản này cần hoặc khi có --hermes",
     updateCheck:
       "Thử bản cập nhật trên một bản sao dữ liệu và cho biết kết quả sẽ ra sao; phiên bản đang chạy giữ nguyên",
-    rollback: "Quay lại phiên bản đã cài ngay trước phiên bản này",
+    rollback:
+      "Quay lại phiên bản đã cài ngay trước phiên bản này; thêm --data để đưa cả dữ liệu đã lưu trước khi cập nhật trở lại",
     connect: "Đổi cách mọi người truy cập Helpovi",
     quick: "Mở địa chỉ công khai tạm thời đến khi nhấn Ctrl+C, không cần tài khoản Cloudflare",
     serve: "Chạy máy chủ trong cửa sổ dòng lệnh này (dịch vụ dùng lệnh này)",
@@ -574,7 +575,7 @@ export const installer: Translated = {
     wrongKey: "Khóa khôi phục này không mở được bản sao lưu.",
     notABackup: "Tệp này không phải là bản sao lưu của Helpovi, hoặc đã bị hỏng.",
     otherVersion:
-      "Bản sao lưu này do một phiên bản Helpovi hoặc Hermes khác tạo nên không thay đổi gì. Khôi phục bằng phiên bản đã tạo bản sao lưu, rồi cập nhật sau.",
+      "Bản sao lưu này do một phiên bản Helpovi hoặc Hermes mới hơn tạo nên không thay đổi gì. Hãy cập nhật Helpovi ở đây trước, rồi khôi phục.",
     otherAccess:
       "Helpovi này đã có tài khoản và khác với tài khoản trong bản sao lưu nên không thay đổi gì. Khôi phục bản sao lưu vào một Helpovi mới, trống trước khi có người tạo tài khoản ở đó.",
     nextStart:
@@ -610,9 +611,23 @@ export const installer: Translated = {
     incompatible:
       "Phiên bản này không đọc được ID Bot của không gian làm việc. Hãy khôi phục phiên bản trước cùng cơ sở dữ liệu và thư mục làm việc của phiên bản đó.",
     newerData:
-      "Không thay đổi gì. Phiên bản bạn đang chạy đã đổi cơ sở dữ liệu nên phiên bản cũ không mở được.",
-    savedData:
-      "Cơ sở dữ liệu trước lần cập nhật đó nằm ở {{saved}}. Để quay về, chạy helpovi stop, chuyển {{file}} và các tệp bên cạnh kết thúc bằng -wal, -shm và -journal sang thư mục khác, sao chép cơ sở dữ liệu đã lưu thành {{file}}, rồi chạy lại helpovi rollback. Những gì ghi trong Helpovi kể từ lần cập nhật sẽ bị mất.",
+      "Không thay đổi gì. Phiên bản bạn đang chạy đã đổi dữ liệu nên phiên bản trước không dùng được dữ liệu ở dạng hiện tại.",
+    askData:
+      "Phiên bản này đã đổi dữ liệu, nên khi quay lại phiên bản trước, dữ liệu cũng trở về như lúc {{at}}. Những gì ghi trong Helpovi từ đó đến nay sẽ bị mất. Một bản sao của cơ sở dữ liệu hôm nay được giữ lại. Quay lại phiên bản trước?",
+    askMemory:
+      "Phiên bản này đã đổi bộ nhớ của Bot, nên khi quay lại phiên bản trước, bộ nhớ cũng trở về như lúc {{at}}. Những gì Bot học được từ đó đến nay sẽ bị mất. Quay lại phiên bản trước?",
+    askBoth:
+      "Phiên bản này đã đổi dữ liệu và bộ nhớ của Bot, nên khi quay lại phiên bản trước, cả hai cũng trở về như lúc {{at}}. Những gì ghi trong Helpovi và những gì Bot học được từ đó đến nay sẽ bị mất. Một bản sao của cơ sở dữ liệu hôm nay được giữ lại. Quay lại phiên bản trước?",
+    withData:
+      "Để vẫn quay lại phiên bản trước với dữ liệu như lúc {{at}}, chạy helpovi rollback --data. Những gì ghi từ đó đến nay sẽ bị mất; dữ liệu đang dùng hôm nay được cất riêng.",
+    stopFirst: "Không thay đổi gì. Hãy dừng Helpovi trước, rồi chạy lại lệnh này.",
+    dataBack: "Dữ liệu trước khi cập nhật đã trở lại. Cơ sở dữ liệu vừa dùng được giữ ở {{kept}}",
+    dataFailed:
+      "Không đưa được dữ liệu trước khi cập nhật trở lại nên phiên bản này được giữ nguyên.",
+    memory: "Đang đưa bộ nhớ trước khi cập nhật trở lại",
+    memoryBack: "Bộ nhớ đã trở lại như trước khi cập nhật",
+    memoryFailed:
+      "Không đưa được bộ nhớ về phiên bản trước. Bot vẫn làm việc khi không có bộ nhớ; dữ liệu bộ nhớ trước khi cập nhật nằm ở {{file}}",
     none: "Không có phiên bản nào trước đó để quay lại.",
     done: "Đã quay lại {{folder}}.",
   },

@@ -312,6 +312,9 @@ export const accounts: Translated = {
     pick: "Agħżel mudell biex tibda",
     save: "Ikkonnettja {{name}}",
     saving: "Qed jikkonnettja…",
+    keep: "Użah xorta waħda",
+    withoutTools:
+      "Is-server hu konness, imma l-mudell {{model}} wieġeb mingħajr ma uża l-għodda li ntalab juża. Il-Bots jaħdmu bl-għodod: fajls, il-web, rutini. Agħżel mudell ieħor, jew uża dan biex titkellem biss.",
     badAddress: "Dan ma jidhirx li hu indirizz. Ipprova xi ħaġa bħal 192.168.1.20:11434.",
     unreachable: "Hermes ma laħaqx dan l-indirizz. Iċċekkjah, u ara li s-server qed jaħdem.",
     needsKey: "Dan is-server irid ċavetta tal-API.",

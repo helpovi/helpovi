@@ -71,6 +71,50 @@ export const passwords: Translated = {
     saved: "Imehifadhiwa kwa {{names}}",
     partlySaved: "Imehifadhiwa kwa {{saved}}. Haikuhifadhiwa kwa {{failed}}.",
   },
+  file: {
+    open: "Ongeza mengi kutoka faili",
+    title: "Maelezo ya kuingia kutoka faili kwa {{name}}",
+    intro:
+      "Hamishia manenosiri yako nje kama faili ya CSV kutoka kwenye kivinjari au kidhibiti cha manenosiri, kisha uichague hapa. Wewe ndiye unayechagua maelezo ya kuingia ambayo {{name}} atapata. Faili inasomwa kwenye kifaa hiki, na ni maelezo unayochagua tu yanayotumwa.",
+    choose: "Chagua faili",
+    pick: "{{name}} anaweza kutumia yapi?",
+    pickAll: "Chagua yote",
+    pickNone: "Ondoa uteuzi wote",
+    pickNote:
+      "Chagua tu yale ambayo {{name}} anahitaji kwa kazi yake. Unaweza kuongeza mengine baadaye.",
+    codeNote:
+      "Palipoandikwa “pamoja na misimbo ya kuingia”, faili ina pia ufunguo wa kithibitishaji. Hapo {{name}} hutengeneza misimbo mwenyewe na kuingia bila simu yako.",
+    nothingNew: "Faili hii haina maelezo ya kuingia yanayoweza kuongezwa.",
+    leftOut_one: "Safu mlalo {{count}} imeachwa",
+    leftOut_other: "Safu mlalo {{count}} zimeachwa",
+    row: "Safu mlalo {{row}}",
+    reason: {
+      site: "Haina anwani ya tovuti inayoanza na https.",
+      password: "Haina nenosiri, kwa mfano kwa sababu huingia kwa ufunguo wa siri.",
+      identifier: "Haina jina la mtumiaji wala barua pepe.",
+      cells: "Ina seli nyingi kuliko safu wima za faili.",
+      long: "Mojawapo ya thamani zake ni ndefu mno.",
+      repeat: "Safu mlalo iliyotangulia ina tovuti na jina la mtumiaji hilohilo.",
+      saved: "Tayari imehifadhiwa.",
+    },
+    save_one: "Hifadhi maelezo ya akaunti {{count}}",
+    save_other: "Hifadhi maelezo ya akaunti {{count}}",
+    saving: "Inahifadhi {{at}} kati ya {{count}}…",
+    saved_one: "Maelezo ya kuingia ya akaunti {{count}} yamehifadhiwa kwa {{name}}.",
+    saved_other: "Maelezo ya kuingia ya akaunti {{count}} yamehifadhiwa kwa {{name}}.",
+    deleteFile:
+      "Futa faili sasa, na uondoe vilivyo kwenye pipa la taka. Yeyote atakayeifungua anaweza kusoma kila nenosiri lililomo.",
+    notSaved_one: "Akaunti {{count}} haikuhifadhiwa",
+    notSaved_other: "Akaunti {{count}} hazikuhifadhiwa",
+    done: "Nimemaliza",
+    problem: {
+      unreadable: "Faili hii haiwezi kusomwa kama jedwali. Ihamishie nje kama CSV tena.",
+      tooLarge:
+        "Faili hii ni kubwa kuliko MB 5. Hamishia nje maelezo ya kuingia peke yake, kama CSV.",
+      noLogins:
+        "Hakuna maelezo ya kuingia yaliyopatikana. Faili inahitaji safu wima za anwani ya tovuti na nenosiri.",
+    },
+  },
   failure: {
     unavailable: "Hermes hii haihifadhi manenosiri ya Bot.",
     origin: "Andika tovuti kama github.com.",

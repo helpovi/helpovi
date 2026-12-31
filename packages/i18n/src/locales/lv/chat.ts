@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Rakstiet Botam {{name}}",
   send: "Sūtīt",
   stop: "Apturēt",
+  stopWords: "stop, apstājies, beidz, pārtrauc, stop stop, apstājies lūdzu",
   back: "Atpakaļ",
   openBot: "Informācija un iestatījumi",
   hello: "Sveiki, es esmu {{name}}",
@@ -413,6 +414,10 @@ export const chat: Translated = {
     looksAgain: "Vēl nav nosūtīts. {{name}} uzmeklē to, kas vēl nav izlasīts.",
     risky:
       "{{name}} izlasīja saturu no ārpuses. Tajā ir teksts, kas, iespējams, mēģina dot rīkojumus.",
+  },
+  took: {
+    reply: "Atbildēja {{duration}} laikā",
+    withSteps: "Atbildēja {{duration}} laikā, no tā soļi aizņēma {{steps}}.",
   },
   duration: {
     s: "{{count}} s",

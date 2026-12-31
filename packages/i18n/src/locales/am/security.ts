@@ -35,7 +35,7 @@ export const security: Translated = {
     save: "የይለፍ ቃሉን አስቀምጥ",
     saving: "በማስቀመጥ ላይ…",
     saved: "የይለፍ ቃሉ ተቀምጧል።",
-    changed: "የይለፍ ቃሉ ተቀይሯል። በሌሎች መሣሪያዎችዎ ላይ ከመለያዎ ወጥተዋል።",
+    changed: "የይለፍ ቃሉ ተቀይሯል። በሌሎች መሣሪያዎችዎ ላይ ከመለያዎ ወጥተዋል፤ የAI ረዳቶችዎ ግንኙነትም ተቋርጧል።",
     cancel: "ይቅር",
   },
   authenticator: {
@@ -84,7 +84,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "የHelpovi የስልክ መተግበሪያ",
     title: "መሣሪያዎች",
-    footer: "ከአንድ መሣሪያ ሲወጡ እዚያ ያለው መግቢያ ያበቃል። በመሣሪያው እንደገና መግባት ይቻላል።",
+    footer:
+      "ከአንድ መሣሪያ ሲወጡ እዚያ ያለው መግቢያ ያበቃል። በመሣሪያው እንደገና መግባት ይቻላል። ከሌሎች መሣሪያዎች ሁሉ ሲወጡ የAI ረዳቶችዎ ግንኙነትም ይቋረጣል።",
     thisDevice: "ይህ መሣሪያ",
     lastActive: "መጨረሻ ጥቅም ላይ የዋለው፦ {{time}}",
     desktop: "የHelpovi ዴስክቶፕ መተግበሪያ",

@@ -300,6 +300,9 @@ export const accounts: Translated = {
     pick: "Kies een model om mee te beginnen",
     save: "{{name}} koppelen",
     saving: "Koppelen…",
+    keep: "Toch gebruiken",
+    withoutTools:
+      "De server is gekoppeld, maar {{model}} heeft geantwoord zonder de gevraagde tool te gebruiken. Bots werken met tools: bestanden, het web, routines. Kies een ander model of gebruik dit alleen om te chatten.",
     badAddress: "Dit lijkt geen adres. Probeer iets als 192.168.1.20:11434.",
     unreachable: "Hermes kan dit adres niet bereiken. Controleer het adres en of de server draait.",
     needsKey: "Deze server vraagt om een API-sleutel.",

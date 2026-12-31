@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Tallenna salasana",
     saving: "Tallennetaan…",
     saved: "Salasana tallennettu.",
-    changed: "Salasana vaihdettu. Muut laitteesi on kirjattu ulos.",
+    changed:
+      "Salasana vaihdettu. Muut laitteesi on kirjattu ulos ja tekoälyavustajiesi yhteys on katkaistu.",
     cancel: "Peruuta",
   },
   authenticator: {
@@ -90,7 +91,7 @@ export const security: Translated = {
     phoneApp: "Helpovi-puhelinsovellus",
     title: "Laitteet",
     footer:
-      "Kun kirjaat laitteen ulos, sen kirjautuminen päättyy. Laitteella voi kirjautua uudelleen.",
+      "Kun kirjaat laitteen ulos, sen kirjautuminen päättyy. Laitteella voi kirjautua uudelleen. Kaikkien muiden laitteiden uloskirjaus katkaisee myös tekoälyavustajiesi yhteyden.",
     thisDevice: "Tämä laite",
     lastActive: "Viimeksi käytössä: {{time}}",
     desktop: "Helpovin työpöytäsovellus",

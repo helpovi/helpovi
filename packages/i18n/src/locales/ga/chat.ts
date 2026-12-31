@@ -6,6 +6,8 @@ export const chat: Translated = {
   placeholder: "Teachtaireacht chuig {{name}}",
   send: "Seol",
   stop: "Stop",
+  stopWords:
+    "stop anois, stop é, stop é sin, stop le do thoil, stad, stad anois, stad de sin, stad le do thoil",
   back: "Siar",
   openBot: "Maidir leis agus socruithe",
   hello: "Haigh, is mise {{name}}",
@@ -452,6 +454,10 @@ export const chat: Translated = {
     looksAgain: "Níor seoladh é fós. Tá {{name}} ag cuardach an méid nach raibh léite aige.",
     risky:
       "Léigh {{name}} rud ón taobh amuigh, agus d’fhéadfadh cuid den téacs ann a bheith ag iarraidh orduithe a thabhairt.",
+  },
+  took: {
+    reply: "Thóg an freagra {{duration}}",
+    withSteps: "Thóg an freagra {{duration}}. Chuaigh {{steps}} de sin ar na céimeanna.",
   },
   duration: {
     s: "{{count}} s",

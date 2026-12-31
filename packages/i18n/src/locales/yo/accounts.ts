@@ -288,6 +288,9 @@ export const accounts: Translated = {
     pick: "Yan módẹ́lì tí wàá fi bẹ̀rẹ̀",
     save: "So {{name}} pọ̀",
     saving: "Ń so pọ̀…",
+    keep: "Lò ó bẹ́ẹ̀",
+    withoutTools:
+      "Sáfà náà ti so pọ̀, àmọ́ {{model}} dáhùn láìlo irinṣẹ́ tí a ní kó lò. Irinṣẹ́ ni àwọn Bot fi ń ṣiṣẹ́: fáìlì, ayélujára, iṣẹ́ déédéé. Yan módẹ́lì mìíràn, tàbí lo èyí fún ọ̀rọ̀ sísọ nìkan.",
     badAddress: "Ìyẹn kò jọ àdírẹ́sì. Gbìyànjú irú èyí: 192.168.1.20:11434.",
     unreachable: "Hermes kò lè dé àdírẹ́sì yẹn. Yẹ̀ ẹ́ wò, kí o sì rí i dájú pé sáfà náà ń ṣiṣẹ́.",
     needsKey: "Sáfà yìí nílò kọ́kọ́rọ́ API.",

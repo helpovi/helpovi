@@ -78,7 +78,8 @@ export const installer: Translated = {
       "Instaluje tę wersję i uruchamia ją ponownie; najpierw aktualizuje Hermesa, jeśli ta wersja tego wymaga albo podasz --hermes",
     updateCheck:
       "Sprawdza aktualizację na kopii danych i mówi, co by zrobiła; działająca wersja pozostaje bez zmian",
-    rollback: "Wraca do wersji zainstalowanej przed obecną",
+    rollback:
+      "Wraca do wersji zainstalowanej przed obecną; --data przywraca też dane zapisane przed aktualizacją",
     connect: "Zmienia sposób dostępu do aplikacji Helpovi",
     quick: "Otwiera tymczasowy adres publiczny bez konta Cloudflare, do naciśnięcia Ctrl+C",
     serve: "Uruchamia serwer w tym terminalu (tego polecenia używa usługa)",
@@ -600,7 +601,7 @@ export const installer: Translated = {
     wrongKey: "Ten klucz odzyskiwania nie otwiera tej kopii.",
     notABackup: "Ten plik nie jest kopią zapasową Helpovi albo jest uszkodzony.",
     otherVersion:
-      "Tę kopię zapasową utworzyła inna wersja Helpovi lub Hermesa, więc nic nie zmieniono. Przywróć ją wersją, która ją utworzyła, a potem zaktualizuj.",
+      "Tę kopię zapasową utworzyła nowsza wersja Helpovi lub Hermesa, więc nic nie zmieniono. Najpierw zaktualizuj Helpovi tutaj, a potem przywróć kopię.",
     otherAccess:
       "Ten Helpovi ma już konta i różnią się od tych w kopii, więc nic nie zmieniono. Przywróć kopię w nowym, pustym Helpovi, zanim ktoś założy tam konto.",
     nextStart:
@@ -635,9 +636,23 @@ export const installer: Translated = {
     incompatible:
       "Ta wersja nie odczyta ID Botów z obszaru roboczego. Przywróć wcześniejszą wersję razem z jej własną bazą danych i folderami roboczymi.",
     newerData:
-      "Nic nie zmieniono. Obecna wersja zmieniła bazę danych, więc wcześniejsza nie może jej otworzyć.",
-    savedData:
-      "Baza danych sprzed tej aktualizacji jest w {{saved}}. Aby do niej wrócić, uruchom helpovi stop, przenieś {{file}} i leżące obok pliki kończące się na -wal, -shm i -journal do innego folderu, skopiuj zapisaną bazę do {{file}} i ponownie uruchom helpovi rollback. To, co zapisano w Helpovi od aktualizacji, zniknie.",
+      "Nic nie zmieniono. Obecna wersja zmieniła dane, więc wcześniejsza nie może z nich korzystać w tej postaci.",
+    askData:
+      "Ta wersja zmieniła dane, więc powrót przywróci też dane w stanie z: {{at}}. Zabraknie tego, co od tamtej pory zapisano w Helpovi. Kopia dzisiejszej bazy danych zostanie zachowana. Wrócić?",
+    askMemory:
+      "Ta wersja zmieniła pamięć Botów, więc powrót przywróci też pamięć w stanie z: {{at}}. Zabraknie tego, czego Boty nauczyły się od tamtej pory. Wrócić?",
+    askBoth:
+      "Ta wersja zmieniła dane i pamięć Botów, więc powrót przywróci jedno i drugie w stanie z: {{at}}. Zabraknie tego, co od tamtej pory zapisano w Helpovi i czego nauczyły się Boty. Kopia dzisiejszej bazy danych zostanie zachowana. Wrócić?",
+    withData:
+      "Żeby mimo to wrócić z danymi w stanie z: {{at}}, uruchom helpovi rollback --data. Zabraknie wtedy tego, co zapisano od tamtej pory; dane używane dzisiaj zostaną odłożone na bok.",
+    stopFirst: "Nic nie zmieniono. Najpierw zatrzymaj Helpovi, a potem uruchom to ponownie.",
+    dataBack:
+      "Przywrócono dane sprzed aktualizacji. Baza danych, która była w użyciu, jest zachowana w {{kept}}",
+    dataFailed: "Nie udało się przywrócić danych sprzed aktualizacji, więc ta wersja zostaje.",
+    memory: "Przywracanie pamięci sprzed aktualizacji",
+    memoryBack: "Pamięć jest taka jak przed aktualizacją",
+    memoryFailed:
+      "Nie udało się przywrócić wcześniejszej wersji pamięci. Boty działają bez niej; jej dane sprzed aktualizacji są w {{file}}",
     none: "Nie ma wcześniejszej wersji, do której można wrócić.",
     done: "Przywrócono wersję {{folder}}.",
   },

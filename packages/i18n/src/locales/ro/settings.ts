@@ -375,7 +375,7 @@ export const settings: Translated = {
         wrongKey: "Această cheie de recuperare nu deschide backupul.",
         notABackup: "Helpovi nu a putut verifica acest backup. Alege alt backup complet.",
         otherVersion:
-          "Backupul a fost făcut de altă versiune de Helpovi sau Hermes, deci nu s-a schimbat nimic. Restaurează-l cu versiunea care l-a făcut și actualizează după aceea.",
+          "Backupul a fost făcut de o versiune mai nouă de Helpovi sau Hermes, deci nu s-a schimbat nimic. Actualizează întâi Helpovi aici, apoi restaurează backupul.",
         otherAccess:
           "Conturile sau permisiunile de aici s-au schimbat de la acest backup sau el vine din alt spațiu de lucru, deci nu s-a schimbat nimic. Restaurează-l într-un Helpovi nou și gol, înainte să creeze cineva un cont acolo.",
         undoPoint:
@@ -992,6 +992,26 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      assistantsDoAll: {
+        title: "Propriul tău asistent AI poate face tot ce poți face tu",
+        body: "ChatGPT, Claude și ceilalți asistenți pe care îi conectezi știu acum cum se lucrează aici și pot face ce poți face și tu, inclusiv cu fișiere și setări.",
+      },
+      loginsFile: {
+        title: "Adaugă multe date de conectare deodată",
+        body: "Exportă parolele din browser și alege fișierul în pagina Parole a unui Bot. Tu decizi ce date de conectare primește Botul.",
+      },
+      fasterChat: {
+        title: "Mai rapid în conversație",
+        body: "Răspunde la întrebarea unui Bot după număr, readu mesajele anterioare cu săgeata sus și scrie „oprește-te” ca să închei un răspuns.",
+      },
+      lastDay: {
+        title: "Rutinele se pot încheia automat",
+        body: "Dă-i unei rutine o ultimă zi, iar după ea nu mai rulează.",
+      },
+      safeReturn: {
+        title: "Backupurile vechi funcționează, iar revenirea este mai sigură",
+        body: "Helpovi restaurează acum backupuri făcute de o versiune anterioară, iar când revii la versiunea dinainte poate readuce și datele salvate.",
+      },
       updateReady: {
         title: "Actualizările se pregătesc în fundal",
         body: "Începând cu următoarea actualizare, Helpovi descarcă și verifică versiunea nouă înainte să o instalezi, așa că ai mai puțin de așteptat.",

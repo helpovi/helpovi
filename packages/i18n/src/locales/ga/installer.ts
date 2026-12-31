@@ -79,7 +79,8 @@ export const installer: Translated = {
       "Suiteáil an leagan seo agus atosaigh; nuashonraítear Hermes ar dtús má theastaíonn sé ón leagan seo, nó le --hermes",
     updateCheck:
       "Triail an nuashonrú ar chóip de na sonraí agus féach cad a dhéanfadh sé; fanann an leagan atá ag rith mar atá sé",
-    rollback: "Fill ar an leagan a bhí suiteáilte roimhe seo",
+    rollback:
+      "Fill ar an leagan a bhí suiteáilte roimhe seo; tugann --data ar ais freisin na sonraí a sábháladh roimh an nuashonrú",
     connect: "Athraigh an chaoi a gceanglaíonn daoine le Helpovi",
     quick: "Oscail seoladh poiblí sealadach gan cuntas Cloudflare, go dtí Ctrl+C",
     serve: "Rith an freastalaí sa teirminéal seo (is é an t-ordú seo a ritheann an tseirbhís)",
@@ -615,7 +616,7 @@ export const installer: Translated = {
     wrongKey: "Ní osclaíonn an eochair athshlánaithe seo an cúltaca.",
     notABackup: "Ní cúltaca Helpovi é an comhad seo, nó tá sé millte.",
     otherVersion:
-      "Rinne leagan eile de Helpovi nó de Hermes an cúltaca seo, mar sin níor athraíodh aon rud. Athchóirigh é leis an leagan a rinne é, agus nuashonraigh ina dhiaidh sin.",
+      "Rinne leagan níos nuaí de Helpovi nó de Hermes an cúltaca seo, mar sin níor athraíodh aon rud. Nuashonraigh Helpovi anseo ar dtús, agus athchóirigh an cúltaca ina dhiaidh sin.",
     otherAccess:
       "Tá cuntais sa Helpovi seo cheana, agus níl siad mar an gcéanna leis na cinn sa chúltaca, mar sin níor athraíodh aon rud. Athchóirigh an cúltaca i Helpovi nua folamh sula gcruthaíonn aon duine cuntas ann.",
     nextStart:
@@ -652,9 +653,24 @@ export const installer: Translated = {
     incompatible:
       "Ní féidir leis an leagan seo ID na mBotanna sa spás oibre a léamh. Athchóirigh an leagan roimhe seo lena bhunachar sonraí agus a fhillteáin oibre féin.",
     newerData:
-      "Níor athraíodh aon rud. D’athraigh an leagan atá ag rith agat anois an bunachar sonraí, mar sin ní féidir leis an leagan roimhe é a oscailt.",
-    savedData:
-      "Tá an bunachar sonraí mar a bhí roimh an nuashonrú sin ag {{saved}}. Chun dul ar ais chuige, rith helpovi stop, bog {{file}} agus na comhaid in aice leis a chríochnaíonn le -wal, -shm agus -journal go fillteán eile, cóipeáil an bunachar sonraí a sábháladh go {{file}}, agus rith helpovi rollback arís. Beidh an méid a taifeadadh in Helpovi ón nuashonrú ar iarraidh ansin.",
+      "Níor athraíodh aon rud. D’athraigh an leagan atá ag rith agat anois na sonraí, mar sin ní féidir leis an leagan roimhe iad a úsáid mar atá siad.",
+    askData:
+      "D’athraigh an leagan seo na sonraí, mar sin má fhilleann tú, cuirfear na sonraí ar ais freisin mar a bhí siad roimhe ({{at}}). Beidh aon rud a taifeadadh in Helpovi ó shin ar iarraidh. Coinnítear cóip de bhunachar sonraí an lae inniu. Ar mhaith leat filleadh?",
+    askMemory:
+      "D’athraigh an leagan seo cuimhne na mBotanna, mar sin má fhilleann tú, cuirfear an chuimhne ar ais freisin mar a bhí sí roimhe ({{at}}). Beidh aon rud a d’fhoghlaim na Botanna ó shin ar iarraidh. Ar mhaith leat filleadh?",
+    askBoth:
+      "D’athraigh an leagan seo na sonraí agus cuimhne na mBotanna, mar sin má fhilleann tú, cuirfear an dá rud ar ais freisin mar a bhí siad roimhe ({{at}}). Beidh aon rud a taifeadadh in Helpovi agus aon rud a d’fhoghlaim na Botanna ó shin ar iarraidh. Coinnítear cóip de bhunachar sonraí an lae inniu. Ar mhaith leat filleadh?",
+    withData:
+      "Chun filleadh mar sin féin, leis na sonraí mar a bhí siad roimhe ({{at}}), rith helpovi rollback --data. Beidh aon rud a taifeadadh ó shin ar iarraidh; coinnítear a bhfuil in úsáid inniu i leataobh.",
+    stopFirst: "Níor athraíodh aon rud. Stop Helpovi ar dtús, agus rith é seo arís.",
+    dataBack:
+      "Tá na sonraí ó roimh an nuashonrú ar ais. Tá an bunachar sonraí a bhí in úsáid coinnithe anseo: {{kept}}",
+    dataFailed:
+      "Níorbh fhéidir na sonraí ó roimh an nuashonrú a chur ar ais, mar sin fanann an leagan seo.",
+    memory: "An chuimhne ó roimh an nuashonrú á cur ar ais",
+    memoryBack: "Tá an chuimhne mar a bhí sí roimh an nuashonrú",
+    memoryFailed:
+      "Níorbh fhéidir an chuimhne a chur ar ais go dtí an leagan roimhe. Oibríonn na Botanna gan í; tá a cuid sonraí ó roimh an nuashonrú anseo: {{file}}",
     none: "Níl leagan níos luaithe ann le filleadh air.",
     done: "Ar ais ar {{folder}}.",
   },

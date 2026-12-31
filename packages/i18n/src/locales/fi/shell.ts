@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Sinulle",
+    disk: {
+      elevated: "Palvelimen levy on täyttymässä",
+      critical: "Palvelimen levy on melkein täynnä",
+      text: "Vapaana {{free}} / {{total}}. Kun levy täyttyy, Botit pysähtyvät ja uusi työ menetetään. Varmuuskopiot, ladatut tiedostot ja tallenteet voivat viedä loputkin tilasta nopeasti.",
+      ask: "Pyydä {{name}}-bottia selvittämään, mikä vie tilaa",
+      draft:
+        "Palvelimen levy on melkein täynnä: vapaana {{free}} / {{total}}. Selvitä, mikä vie eniten tilaa, ja kerro, mitä voi poistaa. Älä poista mitään, ennen kuin annan luvan.",
+    },
     suggestions_one: "{{count}} ehdotus",
     suggestions_other: "{{count}} ehdotusta",
     emptyTitle: "Mikään ei odota sinua",

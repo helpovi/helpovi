@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "{{name}}へのメッセージ",
   send: "送信",
   stop: "停止",
+  stopWords: "ストップ, 止めて, とめて, 止まって, やめて, もうやめて, 停止して",
   back: "戻る",
   openBot: "詳細と設定",
   hello: "こんにちは、{{name}}です",
@@ -393,6 +394,10 @@ export const chat: Translated = {
     looksAgain: "まだ送信していません。{{name}}は未読の内容を確認しています。",
     risky:
       "{{name}}が外部の内容を読みました。その中に、ボットに指示を出そうとしている可能性のある文章があります。",
+  },
+  took: {
+    reply: "{{duration}}で返信しました",
+    withSteps: "{{duration}}で返信しました。そのうち手順にかかった時間は{{steps}}です。",
   },
   duration: {
     s: "{{count}}秒",

@@ -260,6 +260,8 @@ export const palette: Translated = {
       close: "Sulge",
       send: "Saada",
       newLine: "Uus rida",
+      recall: "Tühjas väljas: sinu varasemad sõnumid",
+      answer: "Vasta küsimusele numbriga",
       slash: "Käsud",
       find: "Otsi vestlusest",
       findPrevious: "Eelmine vaste",

@@ -215,6 +215,8 @@
   "shortcuts.actions.close": "d7cf5045",
   "shortcuts.actions.send": "31d32c96",
   "shortcuts.actions.newLine": "018d9172",
+  "shortcuts.actions.recall": "99ade996",
+  "shortcuts.actions.answer": "76d9fa11",
   "shortcuts.actions.slash": "a771b966",
   "shortcuts.actions.find": "b0e176e7",
   "shortcuts.actions.findPrevious": "bc7e3390",

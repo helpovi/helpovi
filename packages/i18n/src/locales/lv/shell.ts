@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Jums",
+    disk: {
+      elevated: "Servera disks pildās",
+      critical: "Servera disks ir gandrīz pilns",
+      text: "Brīvi {{free}} no {{total}}. Kad vieta beigsies, Boti apstāsies un jaunais darbs pazudīs. Rezerves kopijas, lejupielādētie faili un ieraksti var ātri aizņemt atlikušo vietu.",
+      ask: "Uzticēt Botam {{name}} atrast, kas aizņem vietu",
+      draft:
+        "Servera disks ir gandrīz pilns: brīvi {{free}} no {{total}}. Atrodi, kas aizņem visvairāk vietas, un pasaki, ko var dzēst. Neko nedzēs, kamēr nepiekrītu.",
+    },
     suggestions_zero: "{{count}} ieteikumu",
     suggestions_one: "{{count}} ieteikums",
     suggestions_other: "{{count}} ieteikumi",

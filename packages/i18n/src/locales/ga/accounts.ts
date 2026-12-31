@@ -320,6 +320,9 @@ export const accounts: Translated = {
     pick: "Roghnaigh samhail le tosú",
     save: "Ceangail {{name}}",
     saving: "Á cheangal…",
+    keep: "Úsáid í mar sin féin",
+    withoutTools:
+      "Tá an freastalaí ceangailte, ach d’fhreagair {{model}} gan an uirlis a theastaigh a úsáid. Bíonn Botanna ag obair le huirlisí: comhaid, an gréasán, gnáthaimh. Roghnaigh samhail eile, nó ná húsáid í seo ach le haghaidh comhrá.",
     badAddress: "Níl cuma seolta air sin. Triail rud éigin mar 192.168.1.20:11434.",
     unreachable:
       "Ní bhfuair Hermes aon fhreagra ón seoladh sin. Féach an bhfuil an seoladh i gceart agus an freastalaí ag rith.",

@@ -36,7 +36,7 @@ export const security: Translated = {
     save: "Uložit heslo",
     saving: "Ukládání…",
     saved: "Heslo uloženo.",
-    changed: "Heslo změněno. Vaše ostatní zařízení jsou odhlášená.",
+    changed: "Heslo změněno. Vaše ostatní zařízení jsou odhlášená a AI asistenti odpojení.",
     cancel: "Zrušit",
   },
   authenticator: {
@@ -89,7 +89,7 @@ export const security: Translated = {
     phoneApp: "Aplikace Helpovi pro telefon",
     title: "Zařízení",
     footer:
-      "Když zařízení odhlásíte, přihlášení na něm skončí. Znovu se na něm můžete přihlásit kdykoli.",
+      "Když zařízení odhlásíte, přihlášení na něm skončí. Znovu se na něm můžete přihlásit kdykoli. Odhlášením všech ostatních zařízení odpojíte i své AI asistenty.",
     thisDevice: "Toto zařízení",
     lastActive: "Naposledy aktivní: {{time}}",
     desktop: "Aplikace Helpovi pro počítač",

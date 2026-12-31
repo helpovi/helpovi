@@ -265,6 +265,8 @@ export const palette: Translated = {
       close: "Dún",
       send: "Seol",
       newLine: "Líne nua",
+      recall: "I mbosca folamh: do theachtaireachtaí níos luaithe",
+      answer: "Freagair ceist lena huimhir",
       slash: "Orduithe",
       find: "Cuardaigh sa chomhrá",
       findPrevious: "An toradh roimhe seo",

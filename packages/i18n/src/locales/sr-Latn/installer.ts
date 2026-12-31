@@ -76,7 +76,8 @@ export const installer: Translated = {
       "Instalira ovu verziju i restartuje server; pre toga ažurira Hermes ako je ovoj verziji potrebno ili ako navedete --hermes",
     updateCheck:
       "Isprobava ažuriranje na kopiji podataka i javlja šta bi se promenilo; verzija koja radi ostaje kakva jeste",
-    rollback: "Vraća verziju koja je bila instalirana pre ove",
+    rollback:
+      "Vraća verziju koja je bila instalirana pre ove; --data vraća i podatke sačuvane pre ažuriranja",
     connect: "Menja način na koji ljudi pristupaju Helpoviju",
     quick: "Otvara privremenu javnu adresu bez Cloudflare naloga, sve do Ctrl+C",
     serve: "Pokreće server u ovom terminalu (ovu komandu koristi pozadinska usluga)",
@@ -591,7 +592,7 @@ export const installer: Translated = {
     wrongKey: "Ovaj ključ za oporavak ne otvara rezervnu kopiju.",
     notABackup: "Ovaj fajl nije rezervna kopija Helpovija ili je oštećen.",
     otherVersion:
-      "Ovu rezervnu kopiju napravila je druga verzija Helpovija ili Hermesa, pa ništa nije promenjeno. Vratite je verzijom koja ju je napravila, a ažurirajte posle toga.",
+      "Ovu rezervnu kopiju napravila je novija verzija Helpovija ili Hermesa, pa ništa nije promenjeno. Prvo ovde ažurirajte Helpovi, a zatim vratite kopiju.",
     otherAccess:
       "Ovaj Helpovi već ima naloge i oni se razlikuju od onih u rezervnoj kopiji, pa ništa nije promenjeno. Vratite kopiju u nov, prazan Helpovi pre nego što iko tamo napravi nalog.",
     nextStart:
@@ -626,9 +627,23 @@ export const installer: Translated = {
     incompatible:
       "Ova verzija ne može da čita ID-ove Botova u radnom prostoru. Vratite raniju verziju zajedno sa njenom bazom podataka i radnim folderima.",
     newerData:
-      "Ništa nije promenjeno. Verzija koja sada radi promenila je bazu podataka, pa ranija verzija ne može da je otvori.",
-    savedData:
-      "Baza podataka kakva je bila pre tog ažuriranja nalazi se na {{saved}}. Da biste se vratili na nju, pokrenite helpovi stop, premestite {{file}} i fajlove pored njega koji se završavaju na -wal, -shm i -journal u drugi folder, kopirajte sačuvanu bazu na {{file}} i ponovo pokrenite helpovi rollback. Tada nedostaje ono što je u Helpoviju zabeleženo od ažuriranja.",
+      "Ništa nije promenjeno. Verzija koja sada radi promenila je podatke, pa ranija verzija ne može da ih koristi ovakve kakvi jesu.",
+    askData:
+      "Ova verzija je promenila podatke, pa se povratkom i oni vraćaju na stanje: {{at}}. Nedostajaće ono što je otad zabeleženo u Helpoviju. Kopija današnje baze podataka ostaje sačuvana. Da li želite da se vratite?",
+    askMemory:
+      "Ova verzija je promenila memoriju Botova, pa se povratkom i ona vraća na stanje: {{at}}. Nedostajaće ono što su Botovi otad naučili. Da li želite da se vratite?",
+    askBoth:
+      "Ova verzija je promenila podatke i memoriju Botova, pa se povratkom i jedno i drugo vraća na stanje: {{at}}. Nedostajaće ono što je otad zabeleženo u Helpoviju i što su Botovi naučili. Kopija današnje baze podataka ostaje sačuvana. Da li želite da se vratite?",
+    withData:
+      "Da biste se ipak vratili, sa podacima u stanju {{at}}, pokrenite helpovi rollback --data. Tada nedostaje ono što je otad zabeleženo, a podaci koji se danas koriste čuvaju se sa strane.",
+    stopFirst: "Ništa nije promenjeno. Prvo zaustavite Helpovi, a zatim ponovo pokrenite ovo.",
+    dataBack:
+      "Vraćeni su podaci od pre ažuriranja. Baza podataka koja se dosad koristila sačuvana je na putanji {{kept}}",
+    dataFailed: "Podaci od pre ažuriranja nisu vraćeni, pa ostaje ova verzija.",
+    memory: "Vraća se memorija od pre ažuriranja",
+    memoryBack: "Memorija je kakva je bila pre ažuriranja",
+    memoryFailed:
+      "Memorija nije vraćena na raniju verziju. Botovi rade i bez nje, a njeni podaci od pre ažuriranja nalaze se na putanji {{file}}",
     none: "Nema ranije verzije na koju biste mogli da se vratite.",
     done: "Vraćena je verzija {{folder}}.",
   },

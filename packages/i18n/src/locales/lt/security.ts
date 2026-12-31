@@ -38,7 +38,8 @@ export const security: Translated = {
     save: "Išsaugoti slaptažodį",
     saving: "Išsaugoma…",
     saved: "Slaptažodis išsaugotas.",
-    changed: "Slaptažodis pakeistas. Kiti jūsų įrenginiai atjungti.",
+    changed:
+      "Slaptažodis pakeistas. Kiti jūsų įrenginiai ir dirbtinio intelekto asistentai atjungti.",
     cancel: "Atšaukti",
   },
   authenticator: {
@@ -93,7 +94,7 @@ export const security: Translated = {
     phoneApp: "„Helpovi“ telefono programėlė",
     title: "Įrenginiai",
     footer:
-      "Atjungus įrenginį, jame nebebūsite prisijungę. Vėliau jame galėsite prisijungti iš naujo.",
+      "Atjungus įrenginį, jame nebebūsite prisijungę. Vėliau jame galėsite prisijungti iš naujo. Atjungus visus kitus įrenginius, atjungiami ir jūsų dirbtinio intelekto asistentai.",
     thisDevice: "Šis įrenginys",
     lastActive: "Paskutinį kartą naudota: {{time}}",
     desktop: "„Helpovi“ darbalaukio programa",

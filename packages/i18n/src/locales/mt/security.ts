@@ -36,7 +36,8 @@ export const security: Translated = {
     save: "Issejvja l-password",
     saving: "Qed jissejvja…",
     saved: "Il-password ġiet issejvjata.",
-    changed: "Il-password inbidlet. L-apparati l-oħra tiegħek ħarġu mill-kont.",
+    changed:
+      "Il-password inbidlet. L-apparati l-oħra tiegħek ħarġu mill-kont u l-assistenti tal-AI tiegħek ġew skonnettjati.",
     cancel: "Ikkanċella",
   },
   authenticator: {
@@ -88,7 +89,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "App tal-mowbajl ta’ Helpovi",
     title: "Apparati",
-    footer: "Meta toħroġ minn apparat, id-dħul jintemm fuqu. Tista’ terġa’ tidħol minnu.",
+    footer:
+      "Meta toħroġ minn apparat, id-dħul jintemm fuqu. Tista’ terġa’ tidħol minnu. Jekk toħroġ mill-oħrajn kollha, jiġu skonnettjati wkoll l-assistenti tal-AI tiegħek.",
     thisDevice: "Dan l-apparat",
     lastActive: "L-aħħar użu: {{time}}",
     desktop: "App tad-desktop ta’ Helpovi",

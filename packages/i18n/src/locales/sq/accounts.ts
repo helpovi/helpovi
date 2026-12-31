@@ -297,6 +297,9 @@ export const accounts: Translated = {
     pick: "Zgjidh një model për fillim",
     save: "Lidh serverin {{name}}",
     saving: "Po lidhet…",
+    keep: "Përdore gjithsesi",
+    withoutTools:
+      "Serveri u lidh, por modeli {{model}} u përgjigj pa përdorur mjetin që iu kërkua. Botët punojnë me mjete: skedarë, internet, rutina. Zgjidh një model tjetër ose përdore këtë vetëm për të biseduar.",
     badAddress: "Kjo nuk duket si adresë. Provo diçka si 192.168.1.20:11434.",
     unreachable: "Kjo adresë nuk iu përgjigj Hermes. Kontrollo adresën dhe nëse serveri po punon.",
     needsKey: "Ky server kërkon një çelës API.",

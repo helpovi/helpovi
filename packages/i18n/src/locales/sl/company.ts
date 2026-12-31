@@ -1938,6 +1938,8 @@ export const company: Translated = {
       startsFrom: "začne iz drugega rezultata",
       skill: "veščina, ki ji sledi",
       check: "preverjanje pred zagonom",
+      groupId: "skupina, ki dobi rezultate",
+      until: "zadnji dan",
       on: "vklopljena ali ustavljena",
     },
     cardsArchived_one: "{{name}}: v arhiv premaknjena {{count}} končana naloga",

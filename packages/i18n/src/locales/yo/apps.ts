@@ -14,6 +14,7 @@ export const apps: Translated = {
   openFailed: "Áàpù náà kò ṣí.",
   opening: "Ń ṣí {{app}}",
   about: "Nípa {{app}}",
+  install: "Fi {{app}} sórí ẹ̀rọ bí áàpù tirẹ̀",
   pages: "Ojú ìwé {{app}}",
   missing: {
     title: "Áàpù yìí kò sí níbí",

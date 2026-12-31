@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "{{name}} کو پیغام لکھیں",
   send: "بھیجیں",
   stop: "روکیں",
+  stopWords: "رکیں, رک جائیں, رکو, رک جاؤ, ابھی روکیں, اسے روکیں, بس کریں",
   back: "واپس",
   openBot: "تعارف اور سیٹنگز",
   hello: "سلام، میں {{name}} ہوں",
@@ -406,6 +407,10 @@ export const chat: Translated = {
     looksAgain: "ابھی نہیں بھیجا۔ {{name}} نے جو نہیں پڑھا تھا، اسے دیکھ رہا ہے۔",
     risky:
       "{{name}} نے باہر کا مواد پڑھا جس میں ایسا متن ہے جو شاید بوٹ کو حکم دینے کی کوشش کر رہا ہو۔",
+  },
+  took: {
+    reply: "{{duration}} میں جواب دیا",
+    withSteps: "{{duration}} میں جواب دیا۔ اس میں سے {{steps}} مرحلوں میں لگے۔",
   },
   duration: {
     s: "{{count}} سیکنڈ",

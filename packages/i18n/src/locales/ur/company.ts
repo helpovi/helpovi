@@ -1796,6 +1796,8 @@ export const company: Translated = {
       startsFrom: "کسی اور نتیجے سے شروع ہونا",
       skill: "جس مہارت پر چلتی ہے",
       check: "چلنے سے پہلے کی جانچ",
+      groupId: "نتائج پانے والا گروپ",
+      until: "آخری دن",
       on: "آن یا موقوف",
     },
     cardsArchived_one: "{{name}} نے ایک مکمل ٹاسک کو آرکائیو کیا",

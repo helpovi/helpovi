@@ -1716,6 +1716,8 @@ export const company: Translated = {
       startsFrom: "ó ń bẹ̀rẹ̀ láti inú àbájáde mìíràn",
       skill: "ìmọ̀ iṣẹ́ tó ń tẹ̀lé",
       check: "àyẹ̀wò kó tó ṣiṣẹ́",
+      groupId: "ẹgbẹ́ tó ń gba àbájáde",
+      until: "ọjọ́ tó kẹ́yìn",
       on: "títàn tàbí ìdúró ná",
     },
     cardsArchived_other: "{{name}} kó iṣẹ́ {{count}} tó ti parí sí àká",

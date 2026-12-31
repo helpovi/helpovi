@@ -38,7 +38,8 @@ export const security: Translated = {
     save: "Simpan kata sandi",
     saving: "Menyimpan…",
     saved: "Kata sandi disimpan.",
-    changed: "Kata sandi diubah. Perangkat Anda yang lain sudah dikeluarkan.",
+    changed:
+      "Kata sandi diubah. Perangkat Anda yang lain sudah dikeluarkan dan koneksi asisten AI diputuskan.",
     cancel: "Batal",
   },
   authenticator: {
@@ -91,7 +92,7 @@ export const security: Translated = {
     phoneApp: "Aplikasi ponsel Helpovi",
     title: "Perangkat",
     footer:
-      "Login di perangkat yang dikeluarkan langsung berakhir, tetapi perangkat itu bisa masuk lagi.",
+      "Login di perangkat yang dikeluarkan langsung berakhir, tetapi perangkat itu bisa masuk lagi. Mengeluarkan semua perangkat lain juga memutuskan koneksi asisten AI Anda.",
     thisDevice: "Perangkat ini",
     lastActive: "Aktif {{time}}",
     desktop: "Aplikasi desktop Helpovi",

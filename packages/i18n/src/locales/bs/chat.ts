@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Pišite Botu {{name}}",
   send: "Pošalji",
   stop: "Zaustavi",
+  stopWords: "stop, stani, prestani, zaustavi se, prekini",
   back: "Nazad",
   openBot: "O Botu i postavke",
   hello: "Zdravo, ja sam {{name}}",
@@ -412,6 +413,10 @@ export const chat: Translated = {
     looksAgain: "Još nije poslano. {{name}} traži ono što nije pročitao.",
     risky:
       "Bot {{name}} je pročitao sadržaj izvana. U njemu ima teksta koji možda pokušava davati uputstva.",
+  },
+  took: {
+    reply: "Trajanje odgovora: {{duration}}",
+    withSteps: "Trajanje odgovora: {{duration}}, od toga koraci: {{steps}}.",
   },
   duration: {
     s: "{{count}} s",

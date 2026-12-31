@@ -6,6 +6,8 @@ export const chat: Translated = {
   placeholder: "Skrifaðu hér og {{name}} svarar",
   send: "Senda",
   stop: "Stöðva",
+  stopWords:
+    "hættu, hættu núna, hættu þessu, hættu strax, stopp, stoppaðu, stoppaðu núna, viltu hætta",
   back: "Til baka",
   openBot: "Um Bottann og stillingar",
   hello: "Hæ, ég heiti {{name}}",
@@ -412,6 +414,10 @@ export const chat: Translated = {
     thought: "Hugsun",
     looksAgain: "Ekki sent enn. {{name}} flettir upp því sem var ólesið.",
     risky: "{{name}} las efni utan frá með texta sem gæti verið að reyna að gefa fyrirmæli.",
+  },
+  took: {
+    reply: "Svaraði á {{duration}}",
+    withSteps: "Svaraði á {{duration}}. Þar af tóku skrefin {{steps}}.",
   },
   duration: {
     s: "{{count}} sek.",

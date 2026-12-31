@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Μήνυμα προς {{name}}",
   send: "Αποστολή",
   stop: "Διακοπή",
+  stopWords: "σταμάτα, σταματα, στοπ, σταμάτα τώρα, σταμάτα το, σταμάτα σε παρακαλώ",
   back: "Πίσω",
   openBot: "Πληροφορίες και ρυθμίσεις",
   hello: "Γεια σας, με λένε {{name}}",
@@ -412,6 +413,10 @@ export const chat: Translated = {
     thought: "Σκέψη",
     looksAgain: "Δεν στάλθηκε ακόμα. {{name}} βλέπει όσα δεν είχε διαβάσει.",
     risky: "{{name}} διάβασε εξωτερικό περιεχόμενο με κείμενο που ίσως προσπαθεί να δώσει εντολές.",
+  },
+  took: {
+    reply: "Απάντησε σε {{duration}}",
+    withSteps: "Απάντησε σε {{duration}}, από τα οποία {{steps}} για τα βήματα.",
   },
   duration: {
     s: "{{count}} δ.",

@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "Затваряне",
       send: "Изпращане",
       newLine: "Нов ред",
+      recall: "При празно поле: предишните ви съобщения",
+      answer: "Отговор на въпрос с номер",
       slash: "Команди",
       find: "Търсене в чата",
       findPrevious: "Предишен резултат",

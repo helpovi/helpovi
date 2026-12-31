@@ -81,7 +81,8 @@ export const installer: Translated = {
       "Diese Version installieren und neu starten; Hermes wird zuerst aktualisiert, wenn diese Version das verlangt oder du --hermes angibst",
     updateCheck:
       "Das Update an einer Kopie der Daten testen und zeigen, was es tun würde; die laufende Version bleibt, wie sie ist",
-    rollback: "Zur vorher installierten Version zurückkehren",
+    rollback:
+      "Zur vorher installierten Version zurückkehren; --data stellt auch die Daten wieder her, die vor dem Update gesichert wurden",
     connect: "Ändern, wie Helpovi erreichbar ist",
     quick: "Eine vorübergehende öffentliche Adresse ohne Cloudflare-Konto öffnen, bis Strg+C",
     serve: "Den Server in diesem Terminal ausführen (das macht auch der Dienst)",
@@ -602,7 +603,7 @@ export const installer: Translated = {
     wrongKey: "Dieser Wiederherstellungsschlüssel passt nicht zum Backup.",
     notABackup: "Diese Datei ist kein Helpovi-Backup oder sie ist beschädigt.",
     otherVersion:
-      "Eine andere Version von Helpovi oder Hermes hat dieses Backup erstellt, deshalb wurde nichts geändert. Stelle es mit der Version wieder her, die es erstellt hat, und aktualisiere danach.",
+      "Eine neuere Version von Helpovi oder Hermes hat dieses Backup erstellt, deshalb wurde nichts geändert. Aktualisiere zuerst Helpovi hier und stelle das Backup dann wieder her.",
     otherAccess:
       "Dieses Helpovi hat schon Konten, und sie unterscheiden sich von denen im Backup, deshalb wurde nichts geändert. Stelle das Backup in ein neues, leeres Helpovi wieder her, bevor dort jemand ein Konto erstellt.",
     nextStart:
@@ -641,9 +642,25 @@ export const installer: Translated = {
     incompatible:
       "Diese Version kann die Bot-IDs des Workspace nicht lesen. Stelle die frühere Version mit ihrer eigenen Datenbank und ihren Arbeitsordnern wieder her.",
     newerData:
-      "Nichts wurde geändert. Die Version, die du jetzt nutzt, hat die Datenbank geändert, deshalb kann die frühere Version sie nicht öffnen.",
-    savedData:
-      "Die Datenbank, wie sie vor diesem Update war, liegt unter {{saved}}. Um zu ihr zurückzukehren, führe helpovi stop aus, verschiebe {{file}} und die Dateien daneben, die auf -wal, -shm und -journal enden, in einen anderen Ordner, kopiere die gespeicherte Datenbank nach {{file}} und führe helpovi rollback noch einmal aus. Was seit dem Update in Helpovi erfasst wurde, fehlt dann.",
+      "Nichts wurde geändert. Die Version, die du jetzt nutzt, hat die Daten geändert, deshalb kann die frühere Version sie so nicht verwenden.",
+    askData:
+      "Diese Version hat die Daten geändert. Wenn du zurückkehrst, werden deshalb auch die Daten zurückgesetzt, auf diesen Stand: {{at}}. Was seitdem in Helpovi gespeichert wurde, fehlt dann. Eine Kopie der heutigen Datenbank bleibt erhalten. Zurückkehren?",
+    askMemory:
+      "Diese Version hat das Gedächtnis der Bots geändert. Wenn du zurückkehrst, wird deshalb auch das Gedächtnis zurückgesetzt, auf diesen Stand: {{at}}. Was die Bots seitdem gelernt haben, fehlt dann. Zurückkehren?",
+    askBoth:
+      "Diese Version hat die Daten und das Gedächtnis der Bots geändert. Wenn du zurückkehrst, wird deshalb auch beides zurückgesetzt, auf diesen Stand: {{at}}. Was seitdem in Helpovi gespeichert wurde und was die Bots gelernt haben, fehlt dann. Eine Kopie der heutigen Datenbank bleibt erhalten. Zurückkehren?",
+    withData:
+      "Um trotzdem zurückzukehren, führe helpovi rollback --data aus. Die Daten haben dann diesen Stand: {{at}}. Was seitdem gespeichert wurde, fehlt dann; die heute verwendeten Daten werden gesondert aufbewahrt.",
+    stopFirst:
+      "Nichts wurde geändert. Stoppe zuerst Helpovi und führe den Befehl dann noch einmal aus.",
+    dataBack:
+      "Die Daten von vor dem Update sind wieder da. Die bisher verwendete Datenbank liegt hier: {{kept}}",
+    dataFailed:
+      "Die Daten von vor dem Update konnten nicht wiederhergestellt werden, deshalb bleibt diese Version.",
+    memory: "Das Gedächtnis von vor dem Update wird wiederhergestellt",
+    memoryBack: "Das Gedächtnis ist wieder auf dem Stand vor dem Update",
+    memoryFailed:
+      "Das Gedächtnis konnte nicht zur früheren Version zurückkehren. Die Bots arbeiten ohne Gedächtnis weiter; die Daten von vor dem Update liegen hier: {{file}}",
     none: "Es gibt keine frühere Version, zu der du zurückkehren kannst.",
     done: "Wieder auf Version {{folder}}.",
   },

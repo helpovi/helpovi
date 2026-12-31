@@ -38,7 +38,7 @@ export const security: Translated = {
     save: "Enregistrer le mot de passe",
     saving: "Enregistrement…",
     saved: "Mot de passe enregistré.",
-    changed: "Mot de passe modifié. Vos autres appareils ont été déconnectés.",
+    changed: "Mot de passe modifié. Vos autres appareils et vos assistants IA ont été déconnectés.",
     cancel: "Annuler",
   },
   authenticator: {
@@ -93,7 +93,7 @@ export const security: Translated = {
     phoneApp: "Appli mobile Helpovi",
     title: "Appareils",
     footer:
-      "Déconnecter un appareil met fin à la session ouverte dessus. Il pourra se reconnecter.",
+      "Déconnecter un appareil met fin à la session ouverte dessus. Il pourra se reconnecter. Déconnecter tous les autres déconnecte aussi vos assistants IA.",
     thisDevice: "Cet appareil",
     lastActive: "Dernière activité : {{time}}",
     desktop: "Appli de bureau Helpovi",

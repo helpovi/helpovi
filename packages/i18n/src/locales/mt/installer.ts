@@ -80,7 +80,8 @@ export const installer: Translated = {
       "Installa din il-verżjoni u rristartja; jaġġorna Hermes l-ewwel meta din il-verżjoni teħtieġu, jew b’--hermes",
     updateCheck:
       "Ipprova l-aġġornament fuq kopja tad-dejta u ara x’kien jagħmel; il-verżjoni ta’ bħalissa tibqa’ kif inhi",
-    rollback: "Mur lura għall-verżjoni li kienet installata qabel din",
+    rollback:
+      "Mur lura għall-verżjoni li kienet installata qabel din; --data jġib lura wkoll id-dejta ssejvjata qabel l-aġġornament",
     connect: "Ibdel kif jidħlu n-nies f’Helpovi",
     quick: "Iftaħ indirizz pubbliku temporanju mingħajr kont ta’ Cloudflare, sa Ctrl+C",
     serve: "Ħaddem is-server f’dan it-terminal (is-servizz iħaddem dan)",
@@ -609,7 +610,7 @@ export const installer: Translated = {
     wrongKey: "Din iċ-ċavetta tal-irkupru ma tiftaħx il-backup.",
     notABackup: "Dan il-fajl mhux backup ta’ Helpovi, jew għandu l-ħsara.",
     otherVersion:
-      "Dan il-backup sar b’verżjoni oħra ta’ Helpovi jew ta’ Hermes, għalhekk ma nbidel xejn. Irkuprah bil-verżjoni li għamlitu, u aġġorna wara.",
+      "Dan il-backup sar b’verżjoni iktar ġdida ta’ Helpovi jew ta’ Hermes, għalhekk ma nbidel xejn. L-ewwel aġġorna Helpovi hawn, imbagħad irkuprah.",
     otherAccess:
       "Dan in-Helpovi diġà għandu kontijiet, u mhumiex l-istess bħal dawk tal-backup, għalhekk ma nbidel xejn. Irkupra l-backup f’Helpovi ġdid u vojt qabel ma xi ħadd joħloq kont hemm.",
     nextStart:
@@ -647,9 +648,23 @@ export const installer: Translated = {
     incompatible:
       "Din il-verżjoni ma tistax taqra l-IDs tal-Bots tal-ispazju tax-xogħol. Irkupra l-verżjoni ta’ qabel bid-database u l-folders tax-xogħol tagħha.",
     newerData:
-      "Ma nbidel xejn. Il-verżjoni li qed tħaddem issa bidlet id-database, għalhekk il-verżjoni ta’ qabel ma tistax tiftaħha.",
-    savedData:
-      "Id-database kif kienet qabel dak l-aġġornament tinsab f’{{saved}}. Biex terġa’ lura għaliha, ħaddem helpovi stop, mexxi {{file}} u l-fajls ta’ ħdejh li jispiċċaw b’-wal, -shm u -journal f’folder ieħor, ikkopja d-database issejvjata f’{{file}}, u erġa’ ħaddem helpovi rollback. Dak li tniżżel f’Helpovi wara l-aġġornament imbagħad ikun nieqes.",
+      "Ma nbidel xejn. Il-verżjoni li qed tħaddem issa bidlet id-dejta, għalhekk il-verżjoni ta’ qabel ma tistax tużaha kif inhi.",
+    askData:
+      "Din il-verżjoni bidlet id-dejta, għalhekk jekk tmur lura, id-dejta terġa’ tkun kif kienet dakinhar: {{at}}. Dak li ġie rreġistrat f’Helpovi minn dakinhar ’l hawn ikun nieqes. Tinżamm kopja tad-database tal-lum. Trid tmur lura?",
+    askMemory:
+      "Din il-verżjoni bidlet il-memorja tal-Bots, għalhekk jekk tmur lura, il-memorja terġa’ tkun kif kienet dakinhar: {{at}}. Dak li tgħallmu l-Bots minn dakinhar ’l hawn ikun nieqes. Trid tmur lura?",
+    askBoth:
+      "Din il-verżjoni bidlet id-dejta u l-memorja tal-Bots, għalhekk jekk tmur lura, it-tnejn jerġgħu jkunu kif kienu dakinhar: {{at}}. Dak li ġie rreġistrat f’Helpovi u dak li tgħallmu l-Bots minn dakinhar ’l hawn ikun nieqes. Tinżamm kopja tad-database tal-lum. Trid tmur lura?",
+    withData:
+      "Biex xorta tmur lura, ħaddem helpovi rollback --data. Id-dejta terġa’ tkun kif kienet dakinhar: {{at}}. Dak li ġie rreġistrat minn dakinhar ’l hawn ikun nieqes; dak li qed jintuża llum jinżamm fil-ġenb.",
+    stopFirst: "Ma nbidel xejn. L-ewwel waqqaf Helpovi, imbagħad erġa’ ħaddem dan il-kmand.",
+    dataBack:
+      "Id-dejta ta’ qabel l-aġġornament reġgħet lura. Id-database li kienet qed tintuża qiegħda hawn: {{kept}}",
+    dataFailed: "Id-dejta ta’ qabel l-aġġornament ma ġietx lura, għalhekk tibqa’ din il-verżjoni.",
+    memory: "Qed iġib lura l-memorja ta’ qabel l-aġġornament",
+    memoryBack: "Il-memorja hi kif kienet qabel l-aġġornament",
+    memoryFailed:
+      "Il-memorja ma marritx lura għall-verżjoni ta’ qabel. Il-Bots jaħdmu mingħajrha; id-dejta tagħha ta’ qabel l-aġġornament qiegħda hawn: {{file}}",
     none: "M’hemmx verżjoni ta’ qabel li tmur lura għaliha.",
     done: "Mort lura għal {{folder}}.",
   },

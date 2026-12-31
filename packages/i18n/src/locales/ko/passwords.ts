@@ -70,6 +70,43 @@ export const passwords: Translated = {
     saved: "저장한 봇: {{names}}",
     partlySaved: "저장한 봇: {{saved}}. 저장하지 못한 봇: {{failed}}.",
   },
+  file: {
+    open: "파일에서 한꺼번에 추가",
+    title: "파일에서 {{name}} 봇에 로그인 정보 추가",
+    intro:
+      "브라우저나 비밀번호 관리 앱에서 비밀번호를 CSV 파일로 내보낸 다음 여기에서 고르세요. {{name}} 봇에 줄 로그인 정보는 직접 고를 수 있어요. 파일은 이 기기에서 읽고, 고른 로그인 정보만 보내요.",
+    choose: "파일 선택",
+    pick: "{{name}} 봇이 어떤 로그인 정보를 쓸 수 있나요?",
+    pickAll: "모두 선택",
+    pickNone: "모두 선택 해제",
+    pickNote: "{{name}} 봇이 일하는 데 필요한 것만 고르세요. 나중에 더 추가할 수 있어요.",
+    codeNote:
+      "“인증 코드 포함”이라고 표시된 항목은 파일에 인증 앱 키도 들어 있어요. {{name}} 봇이 코드를 직접 만들어서 휴대폰 없이도 로그인해요.",
+    nothingNew: "이 파일에는 추가할 수 있는 로그인 정보가 없어요.",
+    leftOut_other: "{{count}}개 행 제외됨",
+    row: "{{row}}번째 행",
+    reason: {
+      site: "https로 시작하는 웹 주소가 없어요.",
+      password: "비밀번호가 없어요. 패스키로 로그인하는 사이트일 수 있어요.",
+      identifier: "아이디나 이메일이 없어요.",
+      cells: "파일의 열보다 셀이 더 많아요.",
+      long: "값 하나가 너무 길어요.",
+      repeat: "앞의 행에 같은 사이트와 아이디가 있어요.",
+      saved: "이미 저장되어 있어요.",
+    },
+    save_other: "로그인 정보 {{count}}개 저장",
+    saving: "저장 중… {{at}}/{{count}}",
+    saved_other: "{{name}} 봇에 로그인 정보 {{count}}개를 저장했어요.",
+    deleteFile:
+      "지금 파일을 삭제하고 휴지통도 비우세요. 이 파일을 여는 사람은 누구나 안에 있는 비밀번호를 모두 볼 수 있어요.",
+    notSaved_other: "{{count}}개 저장 실패",
+    done: "완료",
+    problem: {
+      unreadable: "이 파일은 표로 읽을 수 없어요. CSV로 다시 내보내 주세요.",
+      tooLarge: "이 파일은 5MB보다 커요. 로그인 정보만 CSV로 내보내 주세요.",
+      noLogins: "로그인 정보를 찾지 못했어요. 파일에 웹 주소 열과 비밀번호 열이 있어야 해요.",
+    },
+  },
   failure: {
     unavailable: "이 Hermes는 봇의 비밀번호 저장을 지원하지 않아요.",
     origin: "github.com 같은 사이트 주소를 입력하세요.",

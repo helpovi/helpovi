@@ -302,6 +302,9 @@ export const accounts: Translated = {
     pick: "Izaberite model za početak",
     save: "Poveži {{name}}",
     saving: "Povezuje se…",
+    keep: "Ipak ga koristi",
+    withoutTools:
+      "Server je povezan, ali {{model}} odgovara bez alatke koju je trebalo upotrebiti. Botovi rade pomoću alatki: fajlova, interneta, rutina. Izaberite drugi model ili ovaj koristite samo za ćaskanje.",
     badAddress: "Ovo ne liči na adresu. Probajte nešto kao 192.168.1.20:11434.",
     unreachable:
       "Hermes ne može da dođe do te adrese. Proverite da li je tačna i da li server radi.",

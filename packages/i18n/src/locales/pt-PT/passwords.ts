@@ -74,6 +74,53 @@ export const passwords: Translated = {
     saved: "Guardado para {{names}}",
     partlySaved: "Guardado para {{saved}}. Não foi possível guardar para {{failed}}.",
   },
+  file: {
+    open: "Adicionar várias de um ficheiro",
+    title: "Credenciais de um ficheiro para {{name}}",
+    intro:
+      "Exporta as tuas palavras-passe para um ficheiro CSV a partir do browser ou do gestor de palavras-passe e escolhe-o aqui. És tu que decides que credenciais {{name}} recebe. O ficheiro é lido neste dispositivo e só são enviadas as credenciais que escolheres.",
+    choose: "Escolher ficheiro",
+    pick: "Quais pode {{name}} usar?",
+    pickAll: "Escolher todas",
+    pickNone: "Não escolher nenhuma",
+    pickNote: "Escolhe só o necessário para o trabalho de {{name}}. Podes adicionar mais depois.",
+    codeNote:
+      "Onde diz “com códigos de verificação”, o ficheiro também inclui a chave da app de autenticação. Assim, {{name}} gera os códigos por conta própria e inicia sessão sem o teu telemóvel.",
+    nothingNew: "Este ficheiro não tem credenciais que possam ser adicionadas.",
+    leftOut_one: "{{count}} linha ignorada",
+    leftOut_many: "{{count}} de linhas ignoradas",
+    leftOut_other: "{{count}} linhas ignoradas",
+    row: "Linha {{row}}",
+    reason: {
+      site: "Não tem um endereço Web que comece por https.",
+      password:
+        "Não tem palavra-passe, por exemplo porque o início de sessão é feito com uma chave de acesso.",
+      identifier: "Não tem nome de utilizador nem email.",
+      cells: "Tem mais células do que o ficheiro tem colunas.",
+      long: "Um dos valores é demasiado longo.",
+      repeat: "Uma linha anterior tem o mesmo site e nome de utilizador.",
+      saved: "Já está guardada.",
+    },
+    save_one: "Guardar {{count}} credencial",
+    save_many: "Guardar {{count}} de credenciais",
+    save_other: "Guardar {{count}} credenciais",
+    saving: "A guardar {{at}} de {{count}}…",
+    saved_one: "{{count}} credencial guardada para {{name}}.",
+    saved_many: "{{count}} de credenciais guardadas para {{name}}.",
+    saved_other: "{{count}} credenciais guardadas para {{name}}.",
+    deleteFile:
+      "Elimina o ficheiro agora e esvazia o lixo. Quem o abrir pode ler todas as palavras-passe que contém.",
+    notSaved_one: "{{count}} não guardada",
+    notSaved_many: "{{count}} não guardadas",
+    notSaved_other: "{{count}} não guardadas",
+    done: "Concluído",
+    problem: {
+      unreadable: "Não é possível ler este ficheiro como tabela. Volta a exportá-lo como CSV.",
+      tooLarge: "Este ficheiro tem mais de 5 MB. Exporta só as credenciais, como CSV.",
+      noLogins:
+        "Nenhuma credencial encontrada. O ficheiro precisa de colunas para o endereço Web e a palavra-passe.",
+    },
+  },
   failure: {
     unavailable: "Este Hermes não guarda palavras-passe para os Bots.",
     origin: "Introduz um site, por exemplo github.com.",

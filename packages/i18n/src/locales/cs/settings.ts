@@ -376,7 +376,7 @@ export const settings: Translated = {
         wrongKey: "Tento obnovovací klíč zálohu neotevře.",
         notABackup: "Zálohu se nepodařilo ověřit. Vyberte jinou, úplnou zálohu.",
         otherVersion:
-          "Tuto zálohu vytvořila jiná verze Helpovi nebo Hermesu, proto se nic nezměnilo. Obnovte ji verzí, která ji vytvořila, a potom aktualizujte.",
+          "Tuto zálohu vytvořila novější verze Helpovi nebo Hermesu, proto se nic nezměnilo. Nejdřív tady aktualizujte Helpovi a potom zálohu obnovte.",
         otherAccess:
           "Účty nebo oprávnění se tady od této zálohy změnily, nebo pochází z jiného pracovního prostoru, proto se nic nezměnilo. Obnovte ji do nového, prázdného Helpovi dřív, než tam někdo vytvoří účet.",
         undoPoint: "Současný stav se nepodařilo předem zálohovat, takže se nic neobnovilo.",
@@ -989,6 +989,26 @@ export const settings: Translated = {
     done: "Rozumím",
     open: "Otevřít",
     notes: {
+      assistantsDoAll: {
+        title: "Váš AI asistent tu zvládne všechno co vy",
+        body: "ChatGPT, Claude a další propojení asistenti teď vědí, jak se tu pracuje, a zvládnou totéž co vy, včetně souborů a nastavení.",
+      },
+      loginsFile: {
+        title: "Přidejte mnoho přihlášení najednou",
+        body: "Exportujte hesla z prohlížeče a vyberte soubor na stránce „Hesla“ daného Bota. Které přihlašovací údaje Bot dostane, určíte vy.",
+      },
+      fasterChat: {
+        title: "V chatu to jde rychleji",
+        body: "Na otázku Bota odpovězte číslem vybrané možnosti, dřívější zprávy vyvolejte šipkou nahoru a odpověď ukončete tím, že napíšete „stop“.",
+      },
+      lastDay: {
+        title: "Rutiny můžou samy skončit",
+        body: "Nastavte rutině poslední den a potom se už nespustí.",
+      },
+      safeReturn: {
+        title: "Starší zálohy fungují a návrat je bezpečnější",
+        body: "Helpovi teď obnoví i zálohy z dřívější verze a návrat k předchozí verzi může vrátit také vaše uložená data.",
+      },
       updateReady: {
         title: "Aktualizace se připravují na pozadí",
         body: "Od příští aktualizace bude Helpovi novou verzi stahovat a kontrolovat ještě předtím, než ji nainstalujete, takže se čekání zkrátí.",

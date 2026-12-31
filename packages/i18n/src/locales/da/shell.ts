@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Til dig",
+    disk: {
+      elevated: "Serverens disk er ved at være fyldt",
+      critical: "Serverens disk er næsten fuld",
+      text: "Ledig plads: {{free}} af {{total}}. Når disken er fyldt, stopper dine Bots, og nyt arbejde går tabt. Backupper, downloads og optagelser kan hurtigt bruge resten af pladsen.",
+      ask: "Bed {{name}} finde ud af, hvad der fylder",
+      draft:
+        "Serverens disk er næsten fuld. Ledig plads: {{free}} af {{total}}. Find ud af, hvad der fylder mest, og fortæl mig, hvad der kan slettes. Slet ikke noget, før jeg siger ja.",
+    },
     suggestions_one: "{{count}} forslag",
     suggestions_other: "{{count}} forslag",
     emptyTitle: "Intet venter på dig",

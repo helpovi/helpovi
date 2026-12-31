@@ -372,7 +372,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi nije uspeo da potvrdi da je ova kopija ispravna. Izaberite drugu, potpunu kopiju.",
         otherVersion:
-          "Ovu rezervnu kopiju napravila je druga verzija Helpovija ili Hermesa, pa ništa nije promenjeno. Vratite je verzijom koja ju je napravila, a ažurirajte posle toga.",
+          "Ovu rezervnu kopiju napravila je novija verzija Helpovija ili Hermesa, pa ništa nije promenjeno. Prvo ovde ažurirajte Helpovi, a zatim vratite kopiju.",
         otherAccess:
           "Nalozi ili dozvole ovde su se promenili posle ove kopije, ili je iz drugog radnog prostora, pa ništa nije promenjeno. Vratite je u nov, prazan Helpovi pre nego što iko tamo napravi nalog.",
         undoPoint: "Kopija sadašnjeg stanja nije napravljena, pa ništa nije vraćeno.",
@@ -981,6 +981,26 @@ export const settings: Translated = {
     done: "Važi",
     open: "Otvori",
     notes: {
+      assistantsDoAll: {
+        title: "Vaš AI asistent može sve što i vi",
+        body: "ChatGPT, Claude i drugi asistenti koje povežete sada znaju kako se ovde radi i mogu sve što i vi, uključujući fajlove i podešavanja.",
+      },
+      loginsFile: {
+        title: "Dodajte više prijava odjednom",
+        body: "Izvezite lozinke iz pregledača i izaberite fajl na stranici „Lozinke“ tog Bota. Vi birate koje će podatke za prijavu Bot dobiti.",
+      },
+      fasterChat: {
+        title: "Brže u ćaskanju",
+        body: "Odgovorite na pitanje Bota brojem izabranog odgovora, vratite ranije poruke strelicom nagore i napišite „stani“ da prekinete odgovor.",
+      },
+      lastDay: {
+        title: "Rutine mogu same da se završe",
+        body: "Zadajte rutini poslednji dan i posle njega se više neće pokretati.",
+      },
+      safeReturn: {
+        title: "Starije kopije rade, a povratak je bezbedniji",
+        body: "Helpovi sada vraća i rezervne kopije iz ranijih verzija, a povratak na prethodnu verziju može da vrati i vaše sačuvane podatke.",
+      },
       updateReady: {
         title: "Ažuriranja se pripremaju u pozadini",
         body: "Od sledećeg ažuriranja Helpovi preuzima i proverava novu verziju pre nego što je instalirate, pa ćete kraće čekati.",

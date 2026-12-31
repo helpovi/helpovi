@@ -72,6 +72,49 @@ export const passwords: Translated = {
     saved: "Mentve. Megkapta: {{names}}.",
     partlySaved: "Megkapta: {{saved}}. Nem kapta meg: {{failed}}.",
   },
+  file: {
+    open: "Több hozzáadása fájlból",
+    title: "Bejelentkezések fájlból: {{name}}",
+    intro:
+      "Exportáld a jelszavaidat CSV-fájlként a böngésződből vagy a jelszókezelődből, majd válaszd ki itt a fájlt. Te döntöd el, mely bejelentkezéseket kapja meg {{name}}. A fájlt ez a készülék olvassa be, és csak a kiválasztott bejelentkezéseket küldi el.",
+    choose: "Fájl kiválasztása",
+    pick: "Melyikeket használhatja {{name}}?",
+    pickAll: "Összes kijelölése",
+    pickNone: "Kijelölés megszüntetése",
+    pickNote:
+      "Csak azt válaszd ki, ami {{name}} munkájához kell. Később is hozzáadhatsz továbbiakat.",
+    codeNote:
+      "Ahol az áll, hogy „bejelentkezési kóddal”, ott a fájlban a hitelesítő kulcs is benne van. Ilyenkor {{name}} maga készíti el a kódokat, és a telefonod nélkül jelentkezik be.",
+    nothingNew: "Ebben a fájlban nincs hozzáadható bejelentkezés.",
+    leftOut_one: "{{count}} sor kimaradt",
+    leftOut_other: "{{count}} sor kimaradt",
+    row: "{{row}}. sor",
+    reason: {
+      site: "Nincs benne https-sel kezdődő webcím.",
+      password: "Nincs benne jelszó, például mert azonosítókulccsal kell bejelentkezni.",
+      identifier: "Nincs benne felhasználónév vagy e-mail-cím.",
+      cells: "Több cella van benne, mint ahány oszlop a fájlban.",
+      long: "Az egyik értéke túl hosszú.",
+      repeat: "Egy korábbi sorban ugyanez a webhely és felhasználónév szerepel.",
+      saved: "Már mentve van.",
+    },
+    save_one: "{{count}} bejelentkezés mentése",
+    save_other: "{{count}} bejelentkezés mentése",
+    saving: "Mentés: {{at}} / {{count}}…",
+    saved_one: "{{count}} bejelentkezés mentve {{name}} részére.",
+    saved_other: "{{count}} bejelentkezés mentve {{name}} részére.",
+    deleteFile:
+      "Töröld most a fájlt, és ürítsd ki a lomtárat. Aki megnyitja, a benne lévő összes jelszót elolvashatja.",
+    notSaved_one: "{{count}} nincs mentve",
+    notSaved_other: "{{count}} nincs mentve",
+    done: "Kész",
+    problem: {
+      unreadable: "Ez a fájl nem olvasható táblázatként. Exportáld újra CSV-ként.",
+      tooLarge: "Ez a fájl nagyobb, mint 5 MB. Csak a bejelentkezéseket exportáld, CSV-ként.",
+      noLogins:
+        "Nem található bejelentkezés. A fájlban kell egy oszlop a webcímnek és egy a jelszónak.",
+    },
+  },
   failure: {
     unavailable: "Ez a Hermes nem tárol jelszavakat a Botoknak.",
     origin: "Egy webhelyet adj meg, például github.com.",

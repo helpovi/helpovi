@@ -1769,6 +1769,8 @@ export const company: Translated = {
       startsFrom: "از نتیجهٔ دیگری شروع می‌شود",
       skill: "مهارتی که دنبال می‌کند",
       check: "بررسی پیش از اجرا",
+      groupId: "گروهی که نتیجه‌ها را می‌گیرد",
+      until: "آخرین روز",
       on: "روشن یا متوقف",
     },
     cardsArchived_one: "{{name}} {{count}} کار انجام‌شده را بایگانی کرد",

@@ -1817,6 +1817,8 @@ export const company: Translated = {
       startsFrom: "byrjar út frá annarri niðurstöðu",
       skill: "færni sem er fylgt",
       check: "athugun fyrir keyrslu",
+      groupId: "hópur sem fær niðurstöðurnar",
+      until: "síðasti dagur",
       on: "kveikt eða í hléi",
     },
     cardsArchived_one: "{{name}} setti {{count}} lokið verkefni í geymslu",

@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Za vas",
+    disk: {
+      elevated: "Na disku poslužitelja ponestaje prostora",
+      critical: "Disk poslužitelja gotovo je pun",
+      text: "Slobodno: {{free}} od {{total}}. Kad se disk napuni, Botovi staju, a novi se rad gubi. Sigurnosne kopije, preuzimanja i snimke mogu brzo potrošiti ostatak prostora.",
+      ask: "Neka {{name}} pronađe što zauzima prostor",
+      draft:
+        "Disk poslužitelja gotovo je pun. Slobodno: {{free}} od {{total}}. Pronađi što zauzima najviše prostora i reci mi što se može izbrisati. Ne briši ništa dok ne odobrim.",
+    },
     suggestions_one: "{{count}} prijedlog",
     suggestions_few: "{{count}} prijedloga",
     suggestions_other: "{{count}} prijedloga",

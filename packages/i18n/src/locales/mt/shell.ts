@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Għalik",
+    disk: {
+      elevated: "Id-disk tas-server qed jimtela",
+      critical: "Id-disk tas-server kważi mimli",
+      text: "Spazju ħieles: {{free}} minn {{total}}. Meta d-disk jimtela, il-Bots jieqfu u x-xogħol il-ġdid jintilef. Il-backups, id-downloads u r-rekordings jistgħu jimlew li fadal fi żmien qasir.",
+      ask: "Staqsi lil {{name}} x’qed jieħu l-ispazju",
+      draft:
+        "Id-disk tas-server kważi mimli: fadal {{free}} ħielsa minn {{total}}. Sib x’qed jieħu l-iktar spazju u għidli x’jista’ jitneħħa. Tħassar xejn qabel ma ngħid iva.",
+    },
     suggestions_one: "Suġġeriment wieħed",
     suggestions_two: "Żewġ suġġerimenti",
     suggestions_few: "{{count}} suġġerimenti",

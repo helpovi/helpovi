@@ -78,7 +78,8 @@ export const installer: Translated = {
       "Installera den här versionen och starta om; Hermes uppdateras före Helpovi om versionen kräver det eller om du anger --hermes",
     updateCheck:
       "Prova uppdateringen på en kopia av dina data och se vad den skulle göra; versionen som körs påverkas inte",
-    rollback: "Gå tillbaka till versionen som var installerad före den här",
+    rollback:
+      "Gå tillbaka till versionen som var installerad före den här; --data återställer också de data som sparades före uppdateringen",
     connect: "Ändra hur Helpovi nås",
     quick: "Öppna en tillfällig publik adress utan Cloudflare-konto, fram till Ctrl+C",
     serve: "Kör servern i den här terminalen (det är det här bakgrundstjänsten kör)",
@@ -589,7 +590,7 @@ export const installer: Translated = {
     wrongKey: "Återställningsnyckeln passar inte till säkerhetskopian.",
     notABackup: "Filen är ingen säkerhetskopia från Helpovi, eller så är den skadad.",
     otherVersion:
-      "Säkerhetskopian togs av en annan version av Helpovi eller Hermes, så inget ändrades. Återställ den med versionen som tog den och uppdatera efter det.",
+      "Säkerhetskopian togs av en nyare version av Helpovi eller Hermes, så inget ändrades. Uppdatera Helpovi här först och återställ den sedan.",
     otherAccess:
       "Det här Helpovi har redan konton som skiljer sig från dem i säkerhetskopian, så inget ändrades. Återställ kopian i ett nytt, tomt Helpovi innan någon skapar ett konto där.",
     nextStart:
@@ -625,9 +626,24 @@ export const installer: Translated = {
     incompatible:
       "Den här versionen kan inte läsa Botarnas ID:n i arbetsytan. Återställ den tidigare versionen tillsammans med databasen och arbetsmapparna som hör till den.",
     newerData:
-      "Inget ändrades. Versionen du kör nu har ändrat databasen, så den tidigare versionen kan inte öppna den.",
-    savedData:
-      "Databasen som den var före uppdateringen finns i {{saved}}. För att gå tillbaka till den, kör helpovi stop, flytta {{file}} och filerna bredvid som slutar på -wal, -shm och -journal till en annan mapp, kopiera den sparade databasen till {{file}} och kör helpovi rollback igen. Det som har registrerats i Helpovi sedan uppdateringen saknas då.",
+      "Inget ändrades. Versionen du kör nu har ändrat dina data, så den tidigare versionen kan inte använda dem som de är.",
+    askData:
+      "Den här versionen har ändrat dina data. Om du går tillbaka återställs därför även de, som de var {{at}}. Det som har sparats i Helpovi efter det kommer att saknas. En kopia av dagens databas behålls. Vill du gå tillbaka?",
+    askMemory:
+      "Den här versionen har ändrat Botarnas minne. Om du går tillbaka återställs därför även minnet, som det var {{at}}. Det som Botarna har lärt sig efter det kommer att saknas. Vill du gå tillbaka?",
+    askBoth:
+      "Den här versionen har ändrat både dina data och Botarnas minne. Om du går tillbaka återställs därför båda, som de var {{at}}. Det som har sparats i Helpovi och det som Botarna har lärt sig efter det kommer att saknas. En kopia av dagens databas behålls. Vill du gå tillbaka?",
+    withData:
+      "Kör helpovi rollback --data om du ändå vill gå tillbaka, med dina data som de var {{at}}. Det som har sparats efter det kommer då att saknas; det som används i dag sparas vid sidan av.",
+    stopFirst: "Inget ändrades. Stoppa Helpovi först och kör det här igen.",
+    dataBack:
+      "Dina data från före uppdateringen är tillbaka. Databasen som användes finns kvar här: {{kept}}",
+    dataFailed:
+      "Det gick inte att återställa dina data från före uppdateringen, så den här versionen är kvar.",
+    memory: "Återställer minnet från före uppdateringen",
+    memoryBack: "Minnet är som det var före uppdateringen",
+    memoryFailed:
+      "Minnet kunde inte gå tillbaka till sin tidigare version. Botarna jobbar utan det; minnets data från före uppdateringen finns här: {{file}}",
     none: "Det finns ingen tidigare version att gå tillbaka till.",
     done: "Tillbaka på {{folder}}.",
   },

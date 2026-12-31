@@ -98,6 +98,7 @@ export const routines: Translated = {
     custom: "Dengan jadwal khusus",
     other: "Jadwalnya diatur di tempat lain",
     inZone: "{{schedule}} ({{zone}})",
+    until: "{{schedule}}, sampai {{day}}",
     onBotClock: "{{schedule}} (waktu Bot)",
   },
   moment: {
@@ -216,6 +217,10 @@ export const routines: Translated = {
     days: "Hari",
     day: "Hari",
     date: "Tanggal",
+    ends: "Berakhir",
+    endsNever: "Tidak pernah",
+    endsOn: "Pada hari tertentu",
+    endsDay: "Hari terakhir berjalan",
     everyDay: "Setiap hari",
     weekdays: "Hari kerja",
     weekends: "Akhir pekan",
@@ -266,6 +271,8 @@ export const routines: Translated = {
       line: "Ini bukan baris cron lima bagian yang bisa dijalankan.",
       start: "Isi apa yang ditunggu rutinitas.",
       past: "Waktu itu sudah lewat. Pilih waktu yang akan datang.",
+      until:
+        "Rutinitas ini tidak akan sempat berjalan sampai hari itu. Pilih hari yang lebih akhir.",
     },
   },
   created: "Rutinitas ditambahkan. Selanjutnya {{name}} yang mengurus.",

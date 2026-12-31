@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Fyrir þig",
+    disk: {
+      elevated: "Diskur netþjónsins er að fyllast",
+      critical: "Diskur netþjónsins er næstum fullur",
+      text: "Laust pláss: {{free}} af {{total}}. Þegar diskurinn fyllist stöðvast Bottarnir og ný vinna glatast. Öryggisafrit, sóttar skrár og upptökur geta fyllt það sem eftir er á skömmum tíma.",
+      ask: "Láta Bottann {{name}} finna hvað tekur pláss",
+      draft:
+        "Diskur netþjónsins er næstum fullur. Laust pláss: {{free}} af {{total}}. Finndu hvað tekur mest pláss og segðu mér hverju má eyða. Ekki eyða neinu fyrr en ég segi já.",
+    },
     suggestions_one: "{{count}} tillaga",
     suggestions_other: "{{count}} tillögur",
     emptyTitle: "Ekkert bíður þín",

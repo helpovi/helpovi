@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Kọ̀wé sí {{name}}",
   send: "Fi ránṣẹ́",
   stop: "Dá a dúró",
+  stopWords: "dúró, duro, dúró báyìí, duro bayii, dá dúró, da duro, dá èsì dúró, má sọ̀rọ̀ mọ́",
   back: "Padà",
   openBot: "Nípa rẹ̀ àti ààtò",
   hello: "Pẹ̀lẹ́ o, èmi ni {{name}}",
@@ -397,6 +398,10 @@ export const chat: Translated = {
     looksAgain: "Kò tíì lọ. {{name}} ń wo ohun tí kò tíì kà.",
     risky:
       "{{name}} ka ohun kan tó wá láti ìta. Ọ̀rọ̀ kan wà nínú rẹ̀ tó lè máa gbìyànjú láti pàṣẹ fún un.",
+  },
+  took: {
+    reply: "Ó dáhùn láàárín {{duration}}",
+    withSteps: "Ó dáhùn láàárín {{duration}}. Ìgbésẹ̀ rẹ̀ gba {{steps}} nínú rẹ̀.",
   },
   duration: {
     s: "ìṣ àáyá {{count}}",

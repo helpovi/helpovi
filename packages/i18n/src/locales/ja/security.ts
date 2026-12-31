@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "パスワードを保存",
     saving: "保存中…",
     saved: "パスワードを保存しました。",
-    changed: "パスワードを変更しました。ほかのデバイスはログアウトされました。",
+    changed:
+      "パスワードを変更しました。ほかのデバイスはログアウトされ、AIアシスタントの接続は解除されました。",
     cancel: "キャンセル",
   },
   authenticator: {
@@ -91,7 +92,7 @@ export const security: Translated = {
     phoneApp: "Helpoviスマートフォンアプリ",
     title: "デバイス",
     footer:
-      "ログアウトすると、そのデバイスでのログインが終了します。あとでもう一度ログインできます。",
+      "ログアウトすると、そのデバイスでのログインが終了します。あとでもう一度ログインできます。ほかのすべてのデバイスからログアウトすると、AIアシスタントの接続も解除されます。",
     thisDevice: "このデバイス",
     lastActive: "最終使用: {{time}}",
     desktop: "Helpoviデスクトップアプリ",

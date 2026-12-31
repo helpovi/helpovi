@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Kirim pesan ke {{name}}",
   send: "Kirim",
   stop: "Hentikan",
+  stopWords: "berhenti, berhenti dulu, berhenti sekarang, stop dulu, setop, hentikan sekarang",
   back: "Kembali",
   openBot: "Tentang dan pengaturan",
   hello: "Hai, saya {{name}}",
@@ -407,6 +408,10 @@ export const chat: Translated = {
     looksAgain: "Belum terkirim. {{name}} sedang melihat yang belum dibacanya.",
     risky:
       "{{name}} membaca konten dari luar. Di dalamnya ada teks yang mungkin mencoba memberi perintah.",
+  },
+  took: {
+    reply: "Dibalas dalam {{duration}}",
+    withSteps: "Dibalas dalam {{duration}}, termasuk {{steps}} untuk langkah-langkahnya.",
   },
   duration: {
     s: "{{count}} dtk",

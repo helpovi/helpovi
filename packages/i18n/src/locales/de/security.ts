@@ -38,7 +38,8 @@ export const security: Translated = {
     save: "Passwort speichern",
     saving: "Wird gespeichert…",
     saved: "Passwort gespeichert.",
-    changed: "Passwort geändert. Deine anderen Geräte sind abgemeldet.",
+    changed:
+      "Passwort geändert. Deine anderen Geräte sind abgemeldet und deine KI-Assistenten getrennt.",
     cancel: "Abbrechen",
   },
   authenticator: {
@@ -94,7 +95,7 @@ export const security: Translated = {
     phoneApp: "Helpovi-Handy-App",
     title: "Geräte",
     footer:
-      "Wenn du ein Gerät abmeldest, endet die Anmeldung dort. Du kannst dich auf dem Gerät wieder anmelden.",
+      "Wenn du ein Gerät abmeldest, endet die Anmeldung dort. Du kannst dich auf dem Gerät wieder anmelden. Wenn du alle anderen abmeldest, werden auch deine KI-Assistenten getrennt.",
     thisDevice: "Dieses Gerät",
     lastActive: "Zuletzt aktiv: {{time}}",
     desktop: "Helpovi-Desktop-App",

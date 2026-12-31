@@ -1797,6 +1797,8 @@ export const company: Translated = {
       startsFrom: "starter fra et andet resultat",
       skill: "færdighed, der følges",
       check: "tjek før kørslen",
+      groupId: "gruppe, der får resultaterne",
+      until: "sidste dag",
       on: "slået til eller på pause",
     },
     cardsArchived_one: "{{name}} lagde én færdig opgave i arkivet",

@@ -1833,6 +1833,8 @@ export const company: Translated = {
       startsFrom: "begint met een ander resultaat",
       skill: "gevolgde vaardigheid",
       check: "controle vóór de uitvoering",
+      groupId: "groep die de resultaten krijgt",
+      until: "laatste dag",
       on: "aan of gepauzeerd",
     },
     cardsArchived_one: "{{name}} heeft één voltooide taak in het archief gezet",

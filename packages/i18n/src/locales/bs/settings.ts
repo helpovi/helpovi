@@ -372,7 +372,7 @@ export const settings: Translated = {
         wrongKey: "Ovaj ključ za oporavak ne otvara kopiju.",
         notABackup: "Helpovi nije mogao provjeriti ovu kopiju. Odaberite drugu, potpunu.",
         otherVersion:
-          "Ovu sigurnosnu kopiju napravila je druga verzija Helpovija ili Hermesa, pa ništa nije promijenjeno. Vratite je verzijom koja ju je napravila, a zatim ažurirajte.",
+          "Ovu sigurnosnu kopiju napravila je novija verzija Helpovija ili Hermesa, pa ništa nije promijenjeno. Prvo ovdje ažurirajte Helpovi, a zatim vratite kopiju.",
         otherAccess:
           "Računi ili dozvole ovdje promijenili su se od ove kopije, ili je iz drugog radnog prostora, pa ništa nije promijenjeno. Vratite je u nov, prazan Helpovi prije nego što iko tamo napravi račun.",
         undoPoint: "Ništa nije vraćeno jer se prvo nije mogla napraviti kopija trenutnog stanja.",
@@ -982,6 +982,26 @@ export const settings: Translated = {
     done: "Razumijem",
     open: "Otvori",
     notes: {
+      assistantsDoAll: {
+        title: "Vaš AI asistent može sve što i vi",
+        body: "ChatGPT, Claude i drugi asistenti koje povežete sada znaju kako se ovdje radi i mogu sve što i vi, uključujući fajlove i postavke.",
+      },
+      loginsFile: {
+        title: "Dodajte više prijava odjednom",
+        body: "Izvezite lozinke iz preglednika i odaberite fajl na Botovoj stranici „Lozinke”. Vi birate koje će podatke za prijavu Bot dobiti.",
+      },
+      fasterChat: {
+        title: "Brže u razgovoru",
+        body: "Odgovorite na Botovo pitanje brojem odabranog odgovora, vratite ranije poruke strelicom gore i napišite „stani” da prekinete odgovor.",
+      },
+      lastDay: {
+        title: "Rutine mogu same završiti",
+        body: "Zadajte rutini posljednji dan i poslije njega se više neće pokretati.",
+      },
+      safeReturn: {
+        title: "Starije kopije rade, a povratak je sigurniji",
+        body: "Helpovi sada vraća i sigurnosne kopije iz ranijih verzija, a povratak na prethodnu verziju može vratiti i vaše sačuvane podatke.",
+      },
       updateReady: {
         title: "Ažuriranja se pripremaju u pozadini",
         body: "Od sljedećeg ažuriranja Helpovi preuzima i provjerava novu verziju prije nego što je instalirate, pa ćete kraće čekati.",

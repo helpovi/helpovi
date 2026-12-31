@@ -76,7 +76,8 @@ export const installer: Translated = {
       "Instalon këtë version dhe riniset; kur duhet për këtë version, ose me --hermes, përditëson më parë Hermes",
     updateCheck:
       "E provon përditësimin në një kopje të të dhënave dhe tregon çfarë do të bënte; versioni që po punon nuk preket",
-    rollback: "Kthehet te versioni që ishte instaluar para këtij",
+    rollback:
+      "Kthehet te versioni që ishte instaluar para këtij; me --data rikthehen edhe të dhënat e ruajtura para përditësimit",
     connect: "Ndryshon mënyrën si hyjnë njerëzit në Helpovi",
     quick: "Hap një adresë publike të përkohshme pa llogari në Cloudflare, deri në Ctrl+C",
     serve: "E mban serverin të ndezur në këtë terminal (këtë ekzekuton shërbimi)",
@@ -587,7 +588,7 @@ export const installer: Translated = {
     wrongKey: "Ky çelës rikuperimi nuk e hap kopjen rezervë.",
     notABackup: "Ky skedar nuk është kopje rezervë e Helpovi ose është i dëmtuar.",
     otherVersion:
-      "Këtë kopje rezervë e bëri një version tjetër i Helpovi ose i Hermes, prandaj nuk u ndryshua asgjë. Restauroje me versionin që e bëri dhe përditëso më pas.",
+      "Këtë kopje rezervë e bëri një version më i ri i Helpovi ose i Hermes, prandaj nuk u ndryshua asgjë. Përditëso më parë Helpovi këtu, pastaj restauro kopjen.",
     otherAccess:
       "Ky Helpovi ka tashmë llogari, dhe ato ndryshojnë nga ato të kopjes rezervë, prandaj nuk u ndryshua asgjë. Restauroje kopjen në një Helpovi të ri e bosh, para se dikush të krijojë llogari aty.",
     nextStart:
@@ -623,9 +624,23 @@ export const installer: Translated = {
     incompatible:
       "Ky version nuk i lexon dot ID-të e Botëve të hapësirës së punës. Restauro versionin e mëparshëm bashkë me bazën e vet të të dhënave dhe dosjet e punës.",
     newerData:
-      "Nuk u ndryshua asgjë. Versioni që ke tani e ka ndryshuar bazën e të dhënave, prandaj versioni i mëparshëm nuk e hap dot.",
-    savedData:
-      "Baza e të dhënave siç ishte para atij përditësimi është te {{saved}}. Për t’u kthyer tek ajo, ekzekuto helpovi stop, zhvendos {{file}} dhe skedarët pranë tij që mbarojnë me -wal, -shm dhe -journal në një dosje tjetër, kopjo bazën e ruajtur te {{file}} dhe ekzekuto përsëri helpovi rollback. Atëherë mungon ajo që u regjistrua në Helpovi pas përditësimit.",
+      "Nuk u ndryshua asgjë. Versioni që ke tani i ka ndryshuar të dhënat, prandaj versioni i mëparshëm nuk i përdor dot ashtu siç janë.",
+    askData:
+      "Ky version i ka ndryshuar të dhënat, prandaj me kthimin edhe ato bëhen siç ishin më {{at}}. Do të mungojë ajo që u regjistrua në Helpovi që atëherë. Ruhet një kopje e bazës së sotme të të dhënave. Të kthehet versioni i mëparshëm?",
+    askMemory:
+      "Ky version e ka ndryshuar kujtesën e Botëve, prandaj me kthimin edhe kujtesa bëhet siç ishte më {{at}}. Do të mungojë ajo që Botët mësuan që atëherë. Të kthehet versioni i mëparshëm?",
+    askBoth:
+      "Ky version i ka ndryshuar të dhënat dhe kujtesën e Botëve, prandaj me kthimin edhe ato bëhen siç ishin më {{at}}. Do të mungojë ajo që u regjistrua në Helpovi dhe ajo që Botët mësuan që atëherë. Ruhet një kopje e bazës së sotme të të dhënave. Të kthehet versioni i mëparshëm?",
+    withData:
+      "Për t’u kthyer gjithsesi te të dhënat siç ishin më {{at}}, ekzekuto helpovi rollback --data. Atëherë mungon ajo që u regjistrua më pas, ndërsa ajo që përdoret sot ruhet veçmas.",
+    stopFirst: "Nuk u ndryshua asgjë. Ndale më parë Helpovi, pastaj ekzekutoje përsëri komandën.",
+    dataBack:
+      "Të dhënat e para përditësimit u rikthyen. Baza e të dhënave që ishte në përdorim ruhet te {{kept}}",
+    dataFailed: "Të dhënat e para përditësimit nuk u rikthyen dot, prandaj mbetet ky version.",
+    memory: "Po rikthehet kujtesa e para përditësimit",
+    memoryBack: "Kujtesa është siç ishte para përditësimit",
+    memoryFailed:
+      "Kujtesa nuk u kthye dot te versioni i mëparshëm. Botët punojnë edhe pa të. Të dhënat e saj para përditësimit janë te {{file}}",
     none: "Nuk ka version të mëparshëm ku të kthehesh.",
     done: "U kthye versioni {{folder}}.",
   },

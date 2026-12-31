@@ -14,6 +14,7 @@ export const apps: Translated = {
   openFailed: "应用打开失败。",
   opening: "正在打开 {{app}}",
   about: "关于 {{app}}",
+  install: "将 {{app}} 安装为独立应用",
   pages: "{{app}} 的页面",
   missing: {
     title: "这个应用不在这里",

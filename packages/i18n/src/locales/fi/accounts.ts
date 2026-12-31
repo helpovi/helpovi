@@ -299,6 +299,9 @@ export const accounts: Translated = {
     pick: "Valitse malli, jolla aloitat",
     save: "Yhdistä {{name}}",
     saving: "Yhdistetään…",
+    keep: "Käytä silti",
+    withoutTools:
+      "Palvelin on yhdistetty, mutta {{model}} vastasi käyttämättä työkalua, jota pyydettiin käyttämään. Botit tekevät työnsä työkaluilla: tiedostot, verkko, rutiinit. Valitse toinen malli tai käytä tätä vain keskusteluun.",
     badAddress: "Tämä ei näytä osoitteelta. Kokeile esimerkiksi muotoa 192.168.1.20:11434.",
     unreachable:
       "Hermes ei saanut yhteyttä osoitteeseen. Tarkista osoite ja se, että palvelin on käynnissä.",

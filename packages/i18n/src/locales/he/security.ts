@@ -36,7 +36,7 @@ export const security: Translated = {
     save: "שמירת הסיסמה",
     saving: "שומר…",
     saved: "הסיסמה נשמרה.",
-    changed: "הסיסמה השתנתה. יצאתם מהחשבון בכל שאר המכשירים.",
+    changed: "הסיסמה השתנתה. יצאתם מהחשבון בכל שאר המכשירים, ועוזרי ה-AI שלכם נותקו.",
     cancel: "ביטול",
   },
   authenticator: {
@@ -86,7 +86,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "אפליקציית הטלפון של Helpovi",
     title: "מכשירים",
-    footer: "היציאה מנתקת את המכשיר מהחשבון. אפשר להיכנס ממנו שוב.",
+    footer:
+      "היציאה מנתקת את המכשיר מהחשבון. אפשר להיכנס ממנו שוב. יציאה מכל שאר המכשירים מנתקת גם את עוזרי ה-AI שלכם.",
     thisDevice: "המכשיר הזה",
     lastActive: "פעילות אחרונה: {{time}}",
     desktop: "האפליקציה של Helpovi למחשב",

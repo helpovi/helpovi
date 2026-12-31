@@ -299,6 +299,9 @@ export const accounts: Translated = {
     pick: "Escolha um modelo para começar",
     save: "Conectar {{name}}",
     saving: "Conectando…",
+    keep: "Usar mesmo assim",
+    withoutTools:
+      "O servidor está conectado, mas {{model}} respondeu sem usar a ferramenta que foi pedida. Os Bots trabalham com ferramentas: arquivos, web, rotinas. Escolha outro modelo ou use este só para conversar.",
     badAddress: "Isto não parece ser um endereço. Tente algo como 192.168.1.20:11434.",
     unreachable:
       "O Hermes não conseguiu acessar esse endereço. Confira se ele está certo e se o servidor está em execução.",

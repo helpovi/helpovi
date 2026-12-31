@@ -306,6 +306,9 @@ export const accounts: Translated = {
     pick: "Alege un model pentru început",
     save: "Conectează {{name}}",
     saving: "Se conectează…",
+    keep: "Folosește-l oricum",
+    withoutTools:
+      "Serverul este conectat, dar {{model}} a răspuns fără să folosească instrumentul cerut. Boții lucrează cu instrumente: fișiere, web, rutine. Alege alt model sau folosește-l pe acesta doar pentru conversații.",
     badAddress: "Aceasta nu pare o adresă. Încearcă ceva ca 192.168.1.20:11434.",
     unreachable:
       "Hermes nu a putut ajunge la această adresă. Verific-o și asigură-te că serverul rulează.",

@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Jums",
+    disk: {
+      elevated: "Serverio diskas pildosi",
+      critical: "Serverio diskas beveik pilnas",
+      text: "Laisva {{free}} iš {{total}}. Kai vieta baigsis, Botai sustos, o nauji darbai dings. Atsarginės kopijos, atsisiųsti failai ir įrašai likusią vietą gali greitai užpildyti.",
+      ask: "Pavesti Botui {{name}} rasti, kas užima vietą",
+      draft:
+        "Serverio diskas beveik pilnas: laisva {{free}} iš {{total}}. Rask, kas užima daugiausia vietos, ir pasakyk, ką galima ištrinti. Nieko netrink, kol nesutiksiu.",
+    },
     suggestions_one: "{{count}} pasiūlymas",
     suggestions_few: "{{count}} pasiūlymai",
     suggestions_many: "{{count}} pasiūlymo",

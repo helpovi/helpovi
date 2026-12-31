@@ -306,6 +306,9 @@ export const accounts: Translated = {
     pick: "Pasirinkite modelį pradžiai",
     save: "Prijungti „{{name}}“",
     saving: "Prijungiama…",
+    keep: "Vis tiek naudoti",
+    withoutTools:
+      "Serveris prijungtas, bet modelis {{model}} atsakė nepanaudojęs įrankio, nors to buvo prašoma. Botai dirba naudodami įrankius: failus, internetą, rutinas. Pasirinkite kitą modelį arba šį naudokite tik pokalbiams.",
     badAddress: "Tai nepanašu į adresą. Bandykite, pavyzdžiui, 192.168.1.20:11434.",
     unreachable:
       "„Hermes“ nepavyko pasiekti šio adreso. Patikrinkite adresą ir ar serveris veikia.",

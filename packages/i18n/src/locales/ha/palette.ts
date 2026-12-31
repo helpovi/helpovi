@@ -258,6 +258,8 @@ export const palette: Translated = {
       close: "Rufe",
       send: "Aika",
       newLine: "Sabon layi",
+      recall: "Idan akwatin babu komai: saƙonninku na baya",
+      answer: "Amsa tambaya da lambarta",
       slash: "Umarnai",
       find: "Nemo a hira",
       findPrevious: "Sakamakon baya",

@@ -79,7 +79,8 @@ export const installer: Translated = {
       "Installer denne versjonen og start på nytt; oppdaterer Hermes først når versjonen trenger det, eller med --hermes",
     updateCheck:
       "Prøv oppdateringen på en kopi av dataene og vis hva den ville gjort; versjonen som kjører, blir som den er",
-    rollback: "Gå tilbake til versjonen som var installert før denne",
+    rollback:
+      "Gå tilbake til versjonen som var installert før denne; --data henter også tilbake dataene som ble lagret før oppdateringen",
     connect: "Endre hvordan folk når Helpovi",
     quick: "Åpne en midlertidig offentlig adresse uten Cloudflare-konto, frem til Ctrl+C",
     serve: "Kjør serveren i denne terminalen (det er dette bakgrunnstjenesten kjører)",
@@ -589,7 +590,7 @@ export const installer: Translated = {
     wrongKey: "Denne gjenopprettingsnøkkelen åpner ikke sikkerhetskopien.",
     notABackup: "Denne filen er ikke en sikkerhetskopi fra Helpovi, eller så er den skadet.",
     otherVersion:
-      "En annen versjon av Helpovi eller Hermes har laget denne sikkerhetskopien, så ingenting ble endret. Gjenopprett den med versjonen som laget den, og oppdater etterpå.",
+      "En nyere versjon av Helpovi eller Hermes har laget denne sikkerhetskopien, så ingenting ble endret. Oppdater Helpovi her først, og gjenopprett den etterpå.",
     otherAccess:
       "Denne Helpovi har allerede kontoer, og de er forskjellige fra dem i sikkerhetskopien, så ingenting ble endret. Gjenopprett sikkerhetskopien i en ny, tom Helpovi før noen oppretter en konto der.",
     nextStart:
@@ -626,9 +627,24 @@ export const installer: Translated = {
     incompatible:
       "Denne versjonen kan ikke lese Bot-ID-ene i arbeidsområdet. Gjenopprett den tidligere versjonen med sin egen database og sine egne arbeidsmapper.",
     newerData:
-      "Ingenting ble endret. Versjonen du kjører nå, har endret databasen, så den tidligere versjonen kan ikke åpne den.",
-    savedData:
-      "Databasen slik den var før den oppdateringen, ligger i {{saved}}. For å gå tilbake til den, kjør helpovi stop, flytt {{file}} og filene ved siden av som slutter på -wal, -shm og -journal til en annen mappe, kopier den lagrede databasen til {{file}}, og kjør helpovi rollback på nytt. Det som er registrert i Helpovi siden oppdateringen, mangler da.",
+      "Ingenting ble endret. Versjonen du kjører nå, har endret dataene, så den tidligere versjonen kan ikke bruke dem slik de er.",
+    askData:
+      "Denne versjonen har endret dataene, så hvis du går tilbake, blir også de satt tilbake til slik de var {{at}}. Det som er lagret i Helpovi siden da, vil mangle. En kopi av dagens database blir tatt vare på. Vil du gå tilbake?",
+    askMemory:
+      "Denne versjonen har endret minnet til Botene, så hvis du går tilbake, blir også minnet satt tilbake til slik det var {{at}}. Det Botene har lært siden da, vil mangle. Vil du gå tilbake?",
+    askBoth:
+      "Denne versjonen har endret både dataene og minnet til Botene, så hvis du går tilbake, blir også begge deler satt tilbake til slik de var {{at}}. Det som er lagret i Helpovi, og det Botene har lært siden da, vil mangle. En kopi av dagens database blir tatt vare på. Vil du gå tilbake?",
+    withData:
+      "Kjør helpovi rollback --data for å gå tilbake likevel, med dataene slik de var {{at}}. Det som er lagret siden da, vil mangle; det som er i bruk i dag, blir tatt vare på ved siden av.",
+    stopFirst: "Ingenting ble endret. Stopp Helpovi først, og kjør dette på nytt.",
+    dataBack:
+      "Dataene fra før oppdateringen er tilbake. Databasen som var i bruk, ligger her: {{kept}}",
+    dataFailed:
+      "Kunne ikke gjenopprette dataene fra før oppdateringen, så denne versjonen blir værende.",
+    memory: "Gjenoppretter minnet fra før oppdateringen",
+    memoryBack: "Minnet er slik det var før oppdateringen",
+    memoryFailed:
+      "Minnet kunne ikke gå tilbake til den tidligere versjonen. Botene jobber uten det; dataene i minnet fra før oppdateringen ligger her: {{file}}",
     none: "Det finnes ingen tidligere versjon å gå tilbake til.",
     done: "Tilbake på {{folder}}.",
   },

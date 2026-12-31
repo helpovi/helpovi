@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "待你处理",
+    disk: {
+      elevated: "服务器的磁盘空间越来越少",
+      critical: "服务器的磁盘快满了",
+      text: "共 {{total}}，剩余 {{free}}。磁盘满了以后，Bot 会停止工作，新的工作内容会丢失。备份、下载和录制的文件可能很快就会用完剩余空间。",
+      ask: "让 {{name}} 找出占用空间的内容",
+      draft:
+        "服务器的磁盘快满了：共 {{total}}，剩余 {{free}}。帮我找出最占空间的内容，告诉我哪些可以删除。在我同意之前，不要删除任何东西。",
+    },
     suggestions_other: "{{count}} 条建议",
     emptyTitle: "没有事情等你处理",
     emptyBody: "Bot 需要你做决定或回答时，会显示在这里。",

@@ -303,6 +303,9 @@ export const accounts: Translated = {
     pick: "Vyberte model pro začátek",
     save: "Propojit {{name}}",
     saving: "Propojování…",
+    keep: "Přesto použít",
+    withoutTools:
+      "Server je propojený, ale {{model}} odpovídá, aniž by použil nástroj, který použít měl. Boti pracují s nástroji: se soubory, webem, rutinami. Vyberte jiný model, nebo tento používejte jen k povídání.",
     badAddress: "Toto nevypadá jako adresa. Zkuste něco jako 192.168.1.20:11434.",
     unreachable:
       "Na této adrese se Hermesu nikdo neozval. Zkontrolujte adresu i to, jestli server běží.",

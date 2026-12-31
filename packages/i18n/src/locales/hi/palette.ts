@@ -265,6 +265,8 @@ export const palette: Translated = {
       close: "बंद करें",
       send: "भेजें",
       newLine: "नई लाइन",
+      recall: "खाली बॉक्स में: आपके पिछले मैसेज",
+      answer: "नंबर से सवाल का जवाब दें",
       slash: "कमांड",
       find: "चैट में खोजें",
       findPrevious: "पिछला नतीजा",

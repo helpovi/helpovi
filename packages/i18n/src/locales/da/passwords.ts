@@ -72,6 +72,49 @@ export const passwords: Translated = {
     saved: "Gemt til {{names}}",
     partlySaved: "Gemt til {{saved}}. Ikke gemt til {{failed}}.",
   },
+  file: {
+    open: "Tilføj mange fra en fil",
+    title: "Logins fra en fil til {{name}}",
+    intro:
+      "Eksporter dine adgangskoder som en CSV-fil fra din browser eller adgangskodeadministrator, og vælg den her. Du vælger, hvilke logins {{name}} får. Filen bliver læst på denne enhed, og kun de logins, du vælger, bliver sendt.",
+    choose: "Vælg filen",
+    pick: "Hvilke må {{name}} bruge?",
+    pickAll: "Vælg alle",
+    pickNone: "Fravælg alle",
+    pickNote: "Vælg kun det, {{name}} skal bruge til sit arbejde. Du kan tilføje flere senere.",
+    codeNote:
+      "Hvor der står “med loginkoder”, indeholder filen også nøglen til loginkoder. {{name}} laver så selv koderne og logger ind uden din telefon.",
+    nothingNew: "Der er ingen logins i filen, der kan tilføjes.",
+    leftOut_one: "{{count}} række er udeladt",
+    leftOut_other: "{{count}} rækker er udeladt",
+    row: "Række {{row}}",
+    reason: {
+      site: "Der mangler en webadresse, der begynder med https.",
+      password:
+        "Der mangler en adgangskode, for eksempel fordi der logges ind med en adgangsnøgle.",
+      identifier: "Der mangler et brugernavn eller en mailadresse.",
+      cells: "Rækken har flere celler, end filen har kolonner.",
+      long: "En af værdierne er for lang.",
+      repeat: "En tidligere række har samme websted og brugernavn.",
+      saved: "Det er allerede gemt.",
+    },
+    save_one: "Gem {{count}} login",
+    save_other: "Gem {{count}} logins",
+    saving: "Gemmer {{at}} af {{count}}…",
+    saved_one: "{{count}} login er gemt til {{name}}.",
+    saved_other: "{{count}} logins er gemt til {{name}}.",
+    deleteFile:
+      "Slet filen nu, og tøm papirkurven. Alle, der åbner den, kan læse hver eneste adgangskode i den.",
+    notSaved_one: "{{count}} blev ikke gemt",
+    notSaved_other: "{{count}} blev ikke gemt",
+    done: "Færdig",
+    problem: {
+      unreadable: "Filen kan ikke læses som en tabel. Eksporter den som CSV igen.",
+      tooLarge: "Filen er større end 5 MB. Eksporter kun dine logins, som CSV.",
+      noLogins:
+        "Der blev ikke fundet nogen logins. Filen skal have kolonner til webadressen og adgangskoden.",
+    },
+  },
   failure: {
     unavailable: "Denne Hermes opbevarer ikke adgangskoder til Bots.",
     origin: "Skriv et websted, for eksempel github.com.",

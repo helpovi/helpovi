@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "Sluiten",
       send: "Versturen",
       newLine: "Nieuwe regel",
+      recall: "In een leeg vak: je eerdere berichten",
+      answer: "Een vraag met het nummer beantwoorden",
       slash: "Commando’s",
       find: "Zoeken in chat",
       findPrevious: "Vorig resultaat",

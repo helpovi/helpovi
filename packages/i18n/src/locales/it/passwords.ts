@@ -72,6 +72,53 @@ export const passwords: Translated = {
     saved: "Salvataggio completato per {{names}}",
     partlySaved: "Salvataggio completato per {{saved}}, non riuscito per {{failed}}.",
   },
+  file: {
+    open: "Aggiungi più voci da un file",
+    title: "Credenziali da un file per {{name}}",
+    intro:
+      "Esporta le password in un file CSV dal browser o dal gestore di password, poi sceglilo qui. Decidi tu quali credenziali dare a {{name}}. Il file viene letto su questo dispositivo e vengono inviate solo le credenziali che scegli.",
+    choose: "Scegli file",
+    pick: "Quali può usare {{name}}?",
+    pickAll: "Scegli tutte",
+    pickNone: "Non scegliere nessuna",
+    pickNote:
+      "Scegli solo ciò che serve a {{name}} per il suo lavoro. Puoi aggiungerne altre più avanti.",
+    codeNote:
+      "Dove leggi “con codici di accesso”, il file contiene anche la chiave di autenticazione. Così {{name}} genera i codici in autonomia e accede senza il tuo telefono.",
+    nothingNew: "Questo file non contiene credenziali da aggiungere.",
+    leftOut_one: "{{count}} riga esclusa",
+    leftOut_many: "{{count}} di righe escluse",
+    leftOut_other: "{{count}} righe escluse",
+    row: "Riga {{row}}",
+    reason: {
+      site: "Non ha un indirizzo web che inizia con https.",
+      password: "Non ha una password, per esempio perché si accede con una passkey.",
+      identifier: "Non ha né nome utente né email.",
+      cells: "Ha più celle delle colonne del file.",
+      long: "Uno dei valori è troppo lungo.",
+      repeat: "Una riga precedente ha lo stesso sito e lo stesso nome utente.",
+      saved: "È già salvata.",
+    },
+    save_one: "Salva {{count}} voce",
+    save_many: "Salva {{count}} di voci",
+    save_other: "Salva {{count}} voci",
+    saving: "Salvataggio di {{at}} su {{count}}…",
+    saved_one: "{{count}} voce salvata per {{name}}.",
+    saved_many: "{{count}} di voci salvate per {{name}}.",
+    saved_other: "{{count}} voci salvate per {{name}}.",
+    deleteFile:
+      "Elimina subito il file e svuota il cestino. Chi lo apre può leggere tutte le password che contiene.",
+    notSaved_one: "{{count}} non salvata",
+    notSaved_many: "{{count}} non salvate",
+    notSaved_other: "{{count}} non salvate",
+    done: "Fine",
+    problem: {
+      unreadable: "Impossibile leggere questo file come tabella. Esportalo di nuovo in CSV.",
+      tooLarge: "Questo file supera i 5 MB. Esporta solo le credenziali, in CSV.",
+      noLogins:
+        "Nessuna credenziale trovata. Il file deve avere una colonna per l’indirizzo web e una per la password.",
+    },
+  },
   failure: {
     unavailable: "Questo Hermes non conserva password per i Bot.",
     origin: "Inserisci un sito, per esempio github.com.",

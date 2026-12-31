@@ -80,7 +80,8 @@ export const installer: Translated = {
       "Installeert deze versie en start opnieuw; werkt eerst Hermes bij als deze versie dat nodig heeft, of met --hermes",
     updateCheck:
       "Probeert de update uit op een kopie van de gegevens en meldt wat er zou gebeuren; de huidige versie blijft zoals die is",
-    rollback: "Gaat terug naar de versie die hiervoor was geïnstalleerd",
+    rollback:
+      "Gaat terug naar de versie die hiervoor was geïnstalleerd; --data zet ook de gegevens terug die vóór de update zijn bewaard",
     connect: "Wijzigt hoe mensen Helpovi bereiken",
     quick: "Opent een tijdelijk openbaar adres zonder Cloudflare-account, tot Ctrl+C",
     serve: "Draait de server in deze terminal (de achtergrondservice gebruikt dit)",
@@ -596,7 +597,7 @@ export const installer: Translated = {
     wrongKey: "Met deze herstelsleutel gaat de back-up niet open.",
     notABackup: "Dit bestand is geen back-up van Helpovi of het is beschadigd.",
     otherVersion:
-      "Een andere versie van Helpovi of Hermes heeft deze back-up gemaakt, dus er is niets gewijzigd. Zet hem terug met de versie die hem maakte, en werk daarna bij.",
+      "Een nieuwere versie van Helpovi of Hermes heeft deze back-up gemaakt, dus er is niets gewijzigd. Werk eerst Helpovi hier bij en zet de back-up daarna terug.",
     otherAccess:
       "Deze Helpovi heeft al accounts en die verschillen van de accounts in de back-up, dus er is niets gewijzigd. Zet de back-up terug in een nieuwe, lege Helpovi voordat iemand er een account aanmaakt.",
     nextStart:
@@ -634,9 +635,24 @@ export const installer: Translated = {
     incompatible:
       "Deze versie kan de ID’s van de Bots in de werkruimte niet lezen. Zet de eerdere versie terug met de eigen database en werkmappen.",
     newerData:
-      "Er is niets gewijzigd. De versie die je nu draait heeft de database gewijzigd, dus de eerdere versie kan die niet openen.",
-    savedData:
-      "De database zoals die vóór die update was, staat op {{saved}}. Om daarnaar terug te gaan, voer je helpovi stop uit, verplaats je {{file}} en de bestanden ernaast die eindigen op -wal, -shm en -journal naar een andere map, kopieer je de bewaarde database naar {{file}} en voer je helpovi rollback opnieuw uit. Wat sinds de update in Helpovi is vastgelegd, ontbreekt dan.",
+      "Er is niets gewijzigd. De versie die je nu draait heeft de gegevens gewijzigd, dus de eerdere versie kan ze zo niet gebruiken.",
+    askData:
+      "Deze versie heeft de gegevens gewijzigd. Ga je terug, dan worden ook de gegevens teruggezet zoals ze waren op {{at}}. Wat sindsdien in Helpovi is vastgelegd, ontbreekt dan. Een kopie van de huidige database wordt bewaard. Teruggaan?",
+    askMemory:
+      "Deze versie heeft het geheugen van de Bots gewijzigd. Ga je terug, dan wordt ook het geheugen teruggezet zoals het was op {{at}}. Wat Bots sindsdien hebben geleerd, ontbreekt dan. Teruggaan?",
+    askBoth:
+      "Deze versie heeft de gegevens en het geheugen van de Bots gewijzigd. Ga je terug, dan worden ook die allebei teruggezet zoals ze waren op {{at}}. Wat sindsdien in Helpovi is vastgelegd en wat Bots hebben geleerd, ontbreekt dan. Een kopie van de huidige database wordt bewaard. Teruggaan?",
+    withData:
+      "Wil je toch teruggaan, met de gegevens zoals ze waren op {{at}}, voer dan helpovi rollback --data uit. Wat sindsdien is vastgelegd, ontbreekt dan; wat nu in gebruik is, wordt apart bewaard.",
+    stopFirst: "Er is niets gewijzigd. Stop eerst Helpovi en voer dit daarna opnieuw uit.",
+    dataBack:
+      "De gegevens van vóór de update zijn teruggezet. De database die in gebruik was, is bewaard in {{kept}}",
+    dataFailed:
+      "De gegevens van vóór de update terugzetten is niet gelukt, dus deze versie blijft.",
+    memory: "Het geheugen van vóór de update terugzetten",
+    memoryBack: "Het geheugen is weer zoals vóór de update",
+    memoryFailed:
+      "Het geheugen terugzetten naar de eerdere versie is niet gelukt. Bots werken zonder geheugen door; de gegevens van vóór de update staan in {{file}}",
     none: "Er is geen eerdere versie om naar terug te gaan.",
     done: "Terug op {{folder}}.",
   },

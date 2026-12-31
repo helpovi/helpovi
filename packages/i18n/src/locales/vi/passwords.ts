@@ -71,6 +71,48 @@ export const passwords: Translated = {
     saved: "Đã lưu cho {{names}}",
     partlySaved: "Đã lưu cho {{saved}}. Không lưu được cho {{failed}}.",
   },
+  file: {
+    open: "Thêm nhiều mục từ tệp",
+    title: "Thông tin đăng nhập từ tệp cho {{name}}",
+    intro:
+      "Xuất mật khẩu từ trình duyệt hoặc trình quản lý mật khẩu thành tệp CSV, rồi chọn tệp ở đây. Bạn chọn {{name}} được dùng thông tin đăng nhập nào. Tệp được đọc ngay trên thiết bị này, và chỉ những thông tin đăng nhập bạn chọn mới được gửi đi.",
+    choose: "Chọn tệp",
+    pick: "{{name}} được dùng những mục nào?",
+    pickAll: "Chọn tất cả",
+    pickNone: "Bỏ chọn tất cả",
+    pickNote: "Chỉ chọn những gì {{name}} cần cho công việc. Bạn có thể thêm sau.",
+    codeNote:
+      "Với những mục ghi “có mã đăng nhập”, tệp còn chứa khóa của ứng dụng xác thực. Khi đó {{name}} sẽ tự tạo mã và đăng nhập mà không cần điện thoại của bạn.",
+    nothingNew: "Tệp này không có thông tin đăng nhập nào để thêm.",
+    leftOut_one: "Đã bỏ qua {{count}} dòng",
+    leftOut_other: "Đã bỏ qua {{count}} dòng",
+    row: "Dòng {{row}}",
+    reason: {
+      site: "Không có địa chỉ web bắt đầu bằng https.",
+      password: "Không có mật khẩu, chẳng hạn vì trang này đăng nhập bằng khóa truy cập.",
+      identifier: "Không có tên đăng nhập hoặc email.",
+      cells: "Có nhiều ô hơn số cột của tệp.",
+      long: "Có một giá trị quá dài.",
+      repeat: "Một dòng phía trên có cùng trang web và tên đăng nhập.",
+      saved: "Mục này đã được lưu.",
+    },
+    save_one: "Lưu {{count}} thông tin đăng nhập",
+    save_other: "Lưu {{count}} thông tin đăng nhập",
+    saving: "Đang lưu {{at}}/{{count}}…",
+    saved_one: "Đã lưu {{count}} thông tin đăng nhập cho {{name}}.",
+    saved_other: "Đã lưu {{count}} thông tin đăng nhập cho {{name}}.",
+    deleteFile:
+      "Hãy xóa tệp ngay và dọn sạch thùng rác. Bất kỳ ai mở tệp đều đọc được mọi mật khẩu trong đó.",
+    notSaved_one: "Không lưu được {{count}} mục",
+    notSaved_other: "Không lưu được {{count}} mục",
+    done: "Xong",
+    problem: {
+      unreadable: "Không đọc được tệp này dưới dạng bảng. Hãy xuất lại thành CSV.",
+      tooLarge: "Tệp này lớn hơn 5 MB. Hãy chỉ xuất thông tin đăng nhập, ở dạng CSV.",
+      noLogins:
+        "Không tìm thấy thông tin đăng nhập nào. Tệp cần có cột địa chỉ web và cột mật khẩu.",
+    },
+  },
   failure: {
     unavailable: "Hermes này không giữ mật khẩu cho Bot.",
     origin: "Nhập một trang web như github.com.",

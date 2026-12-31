@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Sulle",
+    disk: {
+      elevated: "Serveri ketas hakkab täis saama",
+      critical: "Serveri ketas on peaaegu täis",
+      text: "Vaba ruumi on {{free}} / {{total}}. Kui ketas täis saab, jäävad Botid seisma ja uus töö läheb kaotsi. Varukoopiad, allalaadimised ja salvestised võivad ülejäänud ruumi kiiresti ära kasutada.",
+      ask: "Palu Botil {{name}} leida, mis ruumi võtab",
+      draft:
+        "Serveri ketas on peaaegu täis: vaba ruumi on {{free}} / {{total}}. Uuri välja, mis võtab kõige rohkem ruumi, ja ütle, mida võib kustutada. Ära kustuta midagi enne, kui olen nõus.",
+    },
     suggestions_one: "{{count}} ettepanek",
     suggestions_other: "{{count}} ettepanekut",
     emptyTitle: "Miski ei oota sind",

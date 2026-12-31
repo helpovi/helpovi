@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Rubuta wa {{name}} saƙo",
   send: "Aika",
   stop: "Tsayar",
+  stopWords: "tsaya, tsaya haka, tsaya yanzu, ka tsaya, dakata, ka dakata, tsayar da amsar",
   back: "Baya",
   openBot: "Bayani da saituna",
   hello: "Sannu, sunana {{name}}",
@@ -416,6 +417,10 @@ export const chat: Translated = {
     looksAgain: "Ba a aika ba tukuna. {{name}} na duba abin da bai karanta ba.",
     risky:
       "Bot {{name}} ya karanta wani abu daga waje. Akwai rubutu a ciki da zai iya ƙoƙarin ba shi umarni.",
+  },
+  took: {
+    reply: "An amsa cikin {{duration}}",
+    withSteps: "An amsa cikin {{duration}}. Matakan sun ɗauki {{steps}} daga ciki.",
   },
   duration: {
     s: "daƙiƙa {{count}}",

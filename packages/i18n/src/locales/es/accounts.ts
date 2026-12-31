@@ -303,6 +303,9 @@ export const accounts: Translated = {
     pick: "Elige un modelo para empezar",
     save: "Conectar {{name}}",
     saving: "Conectando…",
+    keep: "Usarlo de todos modos",
+    withoutTools:
+      "El servidor está conectado, pero {{model}} respondió sin usar la herramienta que se le pidió. Los Bots trabajan con herramientas: archivos, la web, rutinas. Elige otro modelo o usa este solo para conversar.",
     badAddress: "Eso no parece una dirección. Prueba con algo como 192.168.1.20:11434.",
     unreachable:
       "Hermes no pudo conectarse a esa dirección. Revísala, y revisa también que el servidor esté en marcha.",

@@ -260,6 +260,8 @@ export const palette: Translated = {
       close: "Schließen",
       send: "Senden",
       newLine: "Neue Zeile",
+      recall: "In einem leeren Feld: deine früheren Nachrichten",
+      answer: "Eine Frage per Nummer beantworten",
       slash: "Befehle",
       find: "Im Chat suchen",
       findPrevious: "Vorheriger Treffer",

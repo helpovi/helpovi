@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Fún ọ",
+    disk: {
+      elevated: "Dísìkì sáfà ti ń kún",
+      critical: "Dísìkì sáfà ti fẹ́rẹ̀ẹ́ kún",
+      text: "Àyè tó ṣẹ́ kù: {{free}} nínú {{total}}. Tí dísìkì bá kún, àwọn Bot máa dúró, iṣẹ́ tuntun sì máa sọnù. Ẹ̀dà ìpamọ́, ohun tí a gbà sílẹ̀ àti ohùn tàbí fídíò tí a ká lè gba ìyókù láàárín àkókò díẹ̀.",
+      ask: "Bi {{name}} ní ohun tó ń gba àyè",
+      draft:
+        "Dísìkì sáfà ti fẹ́rẹ̀ẹ́ kún: {{free}} ló ṣẹ́ kù nínú {{total}}. Wá ohun tó ń gba àyè jù, kí o sì sọ èyí tó ṣeé pa rẹ́ fún mi. Má pa ohunkóhun rẹ́ kí n tó gbà.",
+    },
     suggestions_other: "Àbá {{count}}",
     emptyTitle: "Kò sí ohun tó ń dúró dè ọ́",
     emptyBody: "Tí Bot kan bá nílò ìpinnu tàbí ìdáhùn rẹ, ibí ni wàá ti rí i.",

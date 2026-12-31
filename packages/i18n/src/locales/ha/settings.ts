@@ -369,7 +369,7 @@ export const settings: Translated = {
         wrongKey: "Wannan mabuɗin dawo da bayanai bai buɗe kwafin ba.",
         notABackup: "Helpovi ya kasa tantance wannan kwafin. Ku zaɓi wani cikakken kwafi.",
         otherVersion:
-          "Wata sigar Helpovi ko Hermes ce ta yi wannan kwafin ajiya, don haka ba a canza komai ba. Ku dawo da shi da sigar da ta yi shi, ku sabunta bayan haka.",
+          "Wata sigar Helpovi ko Hermes mafi sabuwa ce ta yi wannan kwafin ajiya, don haka ba a canza komai ba. Ku fara sabunta Helpovi a nan, sannan ku dawo da shi.",
         otherAccess:
           "Asusai ko izini na nan sun canza tun wannan kwafin ajiya, ko na wani wurin aiki ne, don haka ba a canza komai ba. Ku dawo da shi a sabon Helpovi da babu komai a ciki kafin kowa ya ƙirƙiri asusu a can.",
         undoPoint: "An kasa yin kwafin abin da ke nan yanzu, don haka ba a dawo da komai ba.",
@@ -977,6 +977,26 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      assistantsDoAll: {
+        title: "Mataimakinku na AI zai iya yin duk abin da kuke iya yi",
+        body: "ChatGPT, Claude da sauran waɗanda kuka haɗa yanzu sun san yadda ake aiki a nan, kuma za su iya yin abin da kuke iya yi, har da fayiloli da saituna.",
+      },
+      loginsFile: {
+        title: "Ƙara bayanan shiga da yawa a lokaci ɗaya",
+        body: "Ku fitar da kalmomin sirrinku daga burauza, ku zaɓi fayil ɗin a shafin Kalmomin sirri na Bot. Ku ne za ku zaɓi bayanan shigar da Bot ɗin zai samu.",
+      },
+      fasterChat: {
+        title: "Hira ta fi sauri",
+        body: "Ku amsa tambayar Bot da lambarta, ku dawo da saƙonninku na baya da kibiya sama, ku kuma rubuta “tsaya” don tsayar da amsa.",
+      },
+      lastDay: {
+        title: "Ayyukan kullum na iya ƙarewa da kansu",
+        body: "Ku ba aikin kullum rana ta ƙarshe, zai tsaya bayanta.",
+      },
+      safeReturn: {
+        title: "Tsofaffin kwafin ajiya na aiki, komawa kuma ta fi aminci",
+        body: "Yanzu Helpovi na dawo da kwafin ajiya da wata sigar baya ta yi, kuma komawa sigar baya na iya dawo da bayananku da aka ajiye ma.",
+      },
       updateReady: {
         title: "Ana shirya sabuntawa a bayan fage",
         body: "Daga sabuntawa ta gaba, Helpovi zai riƙa sauke sabuwar siga ya duba ta kafin ku girka ta, don haka jiranku zai ragu.",

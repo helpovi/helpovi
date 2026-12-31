@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Appen kunne ikke åbnes.",
   opening: "Åbner {{app}}",
   about: "Om {{app}}",
+  install: "Installer {{app}} som en selvstændig app",
   pages: "Sider i {{app}}",
   missing: {
     title: "Appen findes ikke",

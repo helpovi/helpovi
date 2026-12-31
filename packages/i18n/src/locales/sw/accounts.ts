@@ -296,6 +296,9 @@ export const accounts: Translated = {
     pick: "Chagua modeli ya kuanzia",
     save: "Unganisha {{name}}",
     saving: "Inaunganisha…",
+    keep: "Itumie hata hivyo",
+    withoutTools:
+      "Seva imeunganishwa, lakini {{model}} imejibu bila kutumia zana iliyoombwa kutumia. Bot hufanya kazi kwa zana: faili, intaneti, taratibu. Chagua modeli nyingine, au tumia hii kwa mazungumzo tu.",
     badAddress: "Hiyo haionekani kuwa anwani. Jaribu kitu kama 192.168.1.20:11434.",
     unreachable:
       "Hermes imeshindwa kufikia anwani hiyo. Iangalie, na uhakikishe seva inafanya kazi.",

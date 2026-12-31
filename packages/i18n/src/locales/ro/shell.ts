@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Pentru tine",
+    disk: {
+      elevated: "Discul serverului se umple",
+      critical: "Discul serverului este aproape plin",
+      text: "Spațiu liber: {{free}} din {{total}}. Când discul se umple, Boții se opresc și munca nouă se pierde. Backupurile, descărcările și înregistrările pot ocupa în scurt timp ce a mai rămas.",
+      ask: "Cere-i Botului {{name}} să afle ce ocupă spațiul",
+      draft:
+        "Discul serverului este aproape plin: spațiu liber {{free}} din {{total}}. Află ce ocupă cel mai mult spațiu și spune-mi ce se poate șterge. Nu șterge nimic înainte să spun da.",
+    },
     suggestions_one: "O sugestie",
     suggestions_few: "{{count}} sugestii",
     suggestions_other: "{{count}} de sugestii",

@@ -1756,6 +1756,8 @@ export const company: Translated = {
       startsFrom: "दूसरे नतीजे से शुरू होता है",
       skill: "किस स्किल पर चलता है",
       check: "चलने से पहले की जाँच",
+      groupId: "नतीजे पाने वाला ग्रुप",
+      until: "आखिरी दिन",
       on: "चालू या पॉज़",
     },
     cardsArchived_one: "{{name}} ने {{count}} पूरा हुआ टास्क आर्काइव में डाला",

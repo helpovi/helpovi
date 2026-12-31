@@ -260,6 +260,8 @@ export const palette: Translated = {
       close: "Zavrieť",
       send: "Odoslať",
       newLine: "Nový riadok",
+      recall: "V prázdnom poli: vaše predchádzajúce správy",
+      answer: "Odpovedať na otázku číslom možnosti",
       slash: "Príkazy",
       find: "Hľadať v čete",
       findPrevious: "Predchádzajúci výsledok",

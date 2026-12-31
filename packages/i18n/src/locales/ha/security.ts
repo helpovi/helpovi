@@ -36,7 +36,8 @@ export const security: Translated = {
     save: "Ajiye kalmar sirri",
     saving: "Ana ajiyewa…",
     saved: "An ajiye kalmar sirri.",
-    changed: "An canza kalmar sirri. An fita daga sauran na’urorinku.",
+    changed:
+      "An canza kalmar sirri. An fita daga sauran na’urorinku, an kuma katse haɗin mataimakanku na AI.",
     cancel: "Soke",
   },
   authenticator: {
@@ -90,7 +91,7 @@ export const security: Translated = {
     phoneApp: "Manhajar waya ta Helpovi",
     title: "Na’urori",
     footer:
-      "Idan kuka fita daga wata na’ura, sai an sake shiga kafin a yi amfani da Helpovi a kanta.",
+      "Idan kuka fita daga wata na’ura, sai an sake shiga kafin a yi amfani da Helpovi a kanta. Fita daga duk sauran na’urori na katse haɗin mataimakanku na AI ma.",
     thisDevice: "Wannan na’urar",
     lastActive: "Amfanin ƙarshe: {{time}}",
     desktop: "Manhajar Helpovi ta kwamfuta",

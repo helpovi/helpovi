@@ -79,7 +79,8 @@ export const installer: Translated = {
       "Sakinisha toleo hili na uanzishe upya; husasisha Hermes kwanza toleo hili likiihitaji, au ukitumia --hermes",
     updateCheck:
       "Jaribu sasisho kwenye nakala ya data na uone lingefanya nini; toleo linalofanya kazi hubaki lilivyo",
-    rollback: "Rudi kwenye toleo lililosakinishwa kabla ya hili",
+    rollback:
+      "Rudi kwenye toleo lililosakinishwa kabla ya hili; --data hurejesha pia data iliyohifadhiwa kabla ya sasisho",
     connect: "Badilisha njia ya watu kufikia Helpovi",
     quick: "Fungua anwani ya umma ya muda bila akaunti ya Cloudflare, hadi ubonyeze Ctrl+C",
     serve: "Endesha seva kwenye terminal hii (huduma huendesha amri hii)",
@@ -591,7 +592,7 @@ export const installer: Translated = {
     wrongKey: "Ufunguo huu wa kurejesha data haufungui nakala rudufu hii.",
     notABackup: "Faili hii si nakala rudufu ya Helpovi, au imeharibika.",
     otherVersion:
-      "Nakala rudufu hii ilitengenezwa na toleo lingine la Helpovi au Hermes, kwa hiyo hakuna kilichobadilishwa. Irejeshe kwa toleo lililoitengeneza, kisha usasishe baada ya hapo.",
+      "Nakala rudufu hii ilitengenezwa na toleo jipya zaidi la Helpovi au Hermes, kwa hiyo hakuna kilichobadilishwa. Sasisha Helpovi hapa kwanza, kisha uirejeshe.",
     otherAccess:
       "Helpovi hii tayari ina akaunti, na zinatofautiana na zilizo kwenye nakala rudufu, kwa hiyo hakuna kilichobadilishwa. Rejesha nakala rudufu kwenye Helpovi mpya na tupu kabla mtu yeyote hajafungua akaunti humo.",
     nextStart:
@@ -626,9 +627,23 @@ export const installer: Translated = {
     incompatible:
       "Toleo hili haliwezi kusoma ID za Bot za eneo la kazi. Rejesha toleo la awali pamoja na hifadhidata na folda zake za kazi.",
     newerData:
-      "Hakuna kilichobadilishwa. Toleo unalotumia sasa limebadilisha hifadhidata, kwa hiyo toleo la awali haliwezi kuifungua.",
-    savedData:
-      "Hifadhidata kama ilivyokuwa kabla ya sasisho hilo iko {{saved}}. Ili kuirudia, endesha helpovi stop, hamishia folda nyingine {{file}} na faili zilizo kando yake zinazoishia na -wal, -shm na -journal, nakili hifadhidata iliyohifadhiwa kwenye {{file}}, kisha uendeshe helpovi rollback tena. Yaliyorekodiwa kwenye Helpovi tangu sasisho hayatakuwepo.",
+      "Hakuna kilichobadilishwa. Toleo unalotumia sasa limebadilisha data, kwa hiyo toleo la awali haliwezi kuitumia ilivyo.",
+    askData:
+      "Toleo hili limebadilisha data, kwa hiyo ukirudi nyuma, data pia itarudi ilivyokuwa wakati huu: {{at}}. Yaliyorekodiwa kwenye Helpovi tangu wakati huo yatakosekana. Nakala ya hifadhidata ya leo itahifadhiwa. Ungependa kurudi?",
+    askMemory:
+      "Toleo hili limebadilisha kumbukumbu za Bot, kwa hiyo ukirudi nyuma, kumbukumbu pia zitarudi zilivyokuwa wakati huu: {{at}}. Yale ambayo Bot wamejifunza tangu wakati huo yatakosekana. Ungependa kurudi?",
+    askBoth:
+      "Toleo hili limebadilisha data na kumbukumbu za Bot, kwa hiyo ukirudi nyuma, zote mbili zitarudi zilivyokuwa wakati huu: {{at}}. Yaliyorekodiwa kwenye Helpovi na yale ambayo Bot wamejifunza tangu wakati huo yatakosekana. Nakala ya hifadhidata ya leo itahifadhiwa. Ungependa kurudi?",
+    withData:
+      "Ili kurudi hata hivyo na data ilivyokuwa {{at}}, endesha helpovi rollback --data. Yaliyorekodiwa tangu wakati huo yatakosekana; data inayotumika leo itawekwa kando.",
+    stopFirst: "Hakuna kilichobadilishwa. Simamisha Helpovi kwanza, kisha uendeshe amri hii tena.",
+    dataBack:
+      "Data ya kabla ya sasisho imerudi. Hifadhidata iliyokuwa ikitumika imehifadhiwa kwenye {{kept}}",
+    dataFailed: "Imeshindwa kurejesha data ya kabla ya sasisho, kwa hiyo toleo hili linabaki.",
+    memory: "Inarejesha kumbukumbu za kabla ya sasisho",
+    memoryBack: "Kumbukumbu ziko kama zilivyokuwa kabla ya sasisho",
+    memoryFailed:
+      "Imeshindwa kurudisha kumbukumbu kwenye toleo la awali. Bot wanafanya kazi bila hizo; data yake ya kabla ya sasisho iko kwenye {{file}}",
     none: "Hakuna toleo la awali la kurejesha.",
     done: "Imerudi kwenye {{folder}}.",
   },

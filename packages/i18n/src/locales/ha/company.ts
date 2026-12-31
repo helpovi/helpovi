@@ -1807,6 +1807,8 @@ export const company: Translated = {
       startsFrom: "farawa daga wani sakamako",
       skill: "ƙwarewar da yake bi",
       check: "dubawa kafin gudanarwa",
+      groupId: "rukunin da ke karɓar sakamako",
+      until: "rana ta ƙarshe",
       on: "a kunne ko an dakatar",
     },
     cardsArchived_one: "{{name}}: an adana aiki ɗaya da aka gama",

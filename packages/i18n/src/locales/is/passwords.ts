@@ -72,6 +72,48 @@ export const passwords: Translated = {
     saved: "Vistað hjá: {{names}}",
     partlySaved: "Vistað hjá: {{saved}}. Ekki vistað hjá: {{failed}}.",
   },
+  file: {
+    open: "Bæta mörgum við úr skrá",
+    title: "Innskráningar úr skrá: {{name}}",
+    intro:
+      "Flyttu lykilorðin þín út sem CSV-skrá úr vafranum eða lykilorðastjóranum og veldu hana hér. Þú velur hvaða innskráningar {{name}} fær. Skráin er lesin á þessu tæki og aðeins innskráningarnar sem þú velur eru sendar.",
+    choose: "Velja skrána",
+    pick: "Hverjar þeirra má {{name}} nota?",
+    pickAll: "Velja allar",
+    pickNone: "Velja enga",
+    pickNote: "Veldu aðeins það sem {{name}} þarf í vinnunni. Þú getur bætt fleirum við síðar.",
+    codeNote:
+      "Þar sem stendur „með innskráningarkóðum“ er lykillinn úr auðkenningarforritinu líka í skránni. {{name}} býr þá sjálfkrafa til kóðana og skráir sig inn án símans þíns.",
+    nothingNew: "Í þessari skrá er engin innskráning sem hægt er að bæta við.",
+    leftOut_one: "{{count}} línu sleppt",
+    leftOut_other: "{{count}} línum sleppt",
+    row: "Lína {{row}}",
+    reason: {
+      site: "Veffang sem byrjar á https vantar.",
+      password: "Lykilorð vantar, til dæmis af því að innskráningin notar aðgangslykil.",
+      identifier: "Notandanafn eða netfang vantar.",
+      cells: "Fleiri reitir eru í línunni en dálkar í skránni.",
+      long: "Eitt gildanna er of langt.",
+      repeat: "Sama vefsvæði og notandanafn eru í fyrri línu.",
+      saved: "Þegar vistuð.",
+    },
+    save_one: "Vista {{count}} innskráningu",
+    save_other: "Vista {{count}} innskráningar",
+    saving: "Vistar {{at}} af {{count}}…",
+    saved_one: "{{count}} innskráning vistuð fyrir Bottann {{name}}.",
+    saved_other: "{{count}} innskráningar vistaðar fyrir Bottann {{name}}.",
+    deleteFile:
+      "Eyddu skránni núna og tæmdu ruslið. Hver sem opnar hana getur lesið öll lykilorðin í henni.",
+    notSaved_one: "{{count}} ekki vistuð",
+    notSaved_other: "{{count}} ekki vistaðar",
+    done: "Lokið",
+    problem: {
+      unreadable: "Ekki er hægt að lesa þessa skrá sem töflu. Flyttu hana aftur út sem CSV.",
+      tooLarge: "Þessi skrá er stærri en 5 MB. Flyttu aðeins innskráningarnar út, sem CSV.",
+      noLogins:
+        "Engar innskráningar fundust. Í skránni þurfa að vera dálkar fyrir veffang og lykilorð.",
+    },
+  },
   failure: {
     unavailable: "Hermes geymir ekki lykilorð fyrir Botta í þessari uppsetningu.",
     origin: "Sláðu inn vefsvæði, til dæmis github.com.",

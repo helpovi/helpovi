@@ -16,6 +16,7 @@ export const apps: Translated = {
   openFailed: "האפליקציה לא נפתחה.",
   opening: "פותח את {{app}}",
   about: "על {{app}}",
+  install: "התקנת {{app}} כאפליקציה נפרדת",
   pages: "הדפים של {{app}}",
   missing: {
     title: "האפליקציה הזאת לא נמצאת כאן",

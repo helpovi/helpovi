@@ -35,7 +35,7 @@ export const security: Translated = {
     save: "保存密码",
     saving: "正在保存…",
     saved: "已保存密码。",
-    changed: "已更改密码，其他设备均已退出登录。",
+    changed: "已更改密码。其他设备均已退出登录，AI 助手也已断开连接。",
     cancel: "取消",
   },
   authenticator: {
@@ -84,7 +84,7 @@ export const security: Translated = {
   devices: {
     phoneApp: "Helpovi 手机应用",
     title: "设备",
-    footer: "设备退出登录后，可以在那台设备上重新登录。",
+    footer: "设备退出登录后，可以在那台设备上重新登录。退出其他所有设备时，AI 助手也会断开连接。",
     thisDevice: "这台设备",
     lastActive: "上次使用：{{time}}",
     desktop: "Helpovi 桌面应用",

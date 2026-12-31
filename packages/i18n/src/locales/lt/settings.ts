@@ -380,7 +380,7 @@ export const settings: Translated = {
         wrongKey: "Šis atkūrimo raktas kopijos neatveria.",
         notABackup: "„Helpovi“ nepavyko patikrinti šios kopijos. Pasirinkite kitą pilną kopiją.",
         otherVersion:
-          "Šią kopiją sukūrė kita „Helpovi“ ar „Hermes“ versija, todėl niekas nepakeista. Atkurkite ją su ją sukūrusia versija, o tada atnaujinkite.",
+          "Šią kopiją sukūrė naujesnė „Helpovi“ ar „Hermes“ versija, todėl niekas nepakeista. Pirma čia atnaujinkite „Helpovi“, tada atkurkite kopiją.",
         otherAccess:
           "Po šios kopijos sukūrimo čia pasikeitė paskyros ar leidimai arba kopija yra iš kitos darbo erdvės, todėl niekas nepakeista. Atkurkite ją į naują, tuščią „Helpovi“, kol ten niekas nesusikūrė paskyros.",
         undoPoint:
@@ -998,6 +998,26 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      assistantsDoAll: {
+        title: "Jūsų dirbtinio intelekto asistentas gali viską, ką galite jūs",
+        body: "„ChatGPT“, „Claude“ ir kiti prijungti asistentai dabar žino, kaip čia dirbama, ir gali daryti viską, ką galite jūs, taip pat tvarkyti failus ir nustatymus.",
+      },
+      loginsFile: {
+        title: "Daug prisijungimo duomenų vienu kartu",
+        body: "Eksportuokite slaptažodžius iš naršyklės ir pasirinkite failą Boto puslapyje „Slaptažodžiai“. Jūs sprendžiate, kuriuos prisijungimo duomenis gaus Botas.",
+      },
+      fasterChat: {
+        title: "Pokalbyje viskas greičiau",
+        body: "Atsakykite į Boto klausimą numeriu, susigrąžinkite ankstesnes žinutes rodykle aukštyn ir parašykite „sustok“, kai norite sustabdyti atsakymą.",
+      },
+      lastDay: {
+        title: "Rutinos gali baigtis pačios",
+        body: "Nustatykite paskutinę rutinos dieną, ir po jos rutina nebebus vykdoma.",
+      },
+      safeReturn: {
+        title: "Senos kopijos veikia, o grįžti saugiau",
+        body: "„Helpovi“ dabar atkuria ir ankstesnių versijų sukurtas atsargines kopijas, o grįžtant prie ankstesnės versijos gali grąžinti ir išsaugotus duomenis.",
+      },
       updateReady: {
         title: "Naujiniai paruošiami fone",
         body: "Nuo kito naujinio „Helpovi“ atsisiųs ir patikrins naują versiją dar prieš jums ją įdiegiant, todėl laukti reikės trumpiau.",

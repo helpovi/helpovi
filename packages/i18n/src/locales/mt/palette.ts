@@ -262,6 +262,8 @@ export const palette: Translated = {
       close: "Agħlaq",
       send: "Ibgħat",
       newLine: "Linja ġdida",
+      recall: "F’kaxxa vojta: il-messaġġi tiegħek ta’ qabel",
+      answer: "Wieġeb mistoqsija bin-numru",
       slash: "Kmandi",
       find: "Fittex fiċ-chat",
       findPrevious: "Riżultat ta’ qabel",

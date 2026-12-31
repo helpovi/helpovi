@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "Loka",
       send: "Senda",
       newLine: "Ný lína",
+      recall: "Í tómum reit: eldri skilaboðin þín",
+      answer: "Svara spurningu með númeri",
       slash: "Skipanir",
       find: "Leita í spjalli",
       findPrevious: "Fyrri niðurstaða",

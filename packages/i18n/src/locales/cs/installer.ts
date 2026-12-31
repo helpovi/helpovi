@@ -77,7 +77,8 @@ export const installer: Translated = {
       "Nainstaluje tuto verzi a restartuje; když to verze vyžaduje nebo s volbou --hermes, aktualizuje nejdřív Hermes",
     updateCheck:
       "Vyzkouší aktualizaci na kopii dat a řekne, co by udělala; běžící verze se nezmění",
-    rollback: "Vrátí verzi nainstalovanou před touto",
+    rollback:
+      "Vrátí verzi nainstalovanou před touto; s volbou --data vrátí i data uložená před aktualizací",
     connect: "Změní, jak se lidé k Helpovi dostanou",
     quick: "Otevře dočasnou veřejnou adresu bez účtu Cloudflare; platí, dokud nestisknete Ctrl+C",
     serve: "Spustí server v tomto terminálu (tento příkaz používá služba)",
@@ -596,7 +597,7 @@ export const installer: Translated = {
     wrongKey: "Tento obnovovací klíč zálohu neotevře.",
     notABackup: "Tento soubor není záloha Helpovi, nebo je poškozený.",
     otherVersion:
-      "Tuto zálohu vytvořila jiná verze Helpovi nebo Hermesu, proto se nic nezměnilo. Obnovte ji verzí, která ji vytvořila, a potom aktualizujte.",
+      "Tuto zálohu vytvořila novější verze Helpovi nebo Hermesu, proto se nic nezměnilo. Nejdřív tady aktualizujte Helpovi a potom zálohu obnovte.",
     otherAccess:
       "Tento Helpovi už má účty a liší se od těch v záloze, proto se nic nezměnilo. Obnovte zálohu do nového, prázdného Helpovi dřív, než tam někdo vytvoří účet.",
     nextStart:
@@ -631,9 +632,23 @@ export const installer: Translated = {
     incompatible:
       "Tato verze neumí číst ID Botů v pracovním prostoru. Obnovte starší verzi i s její databází a pracovními složkami.",
     newerData:
-      "Nic se nezměnilo. Verze, kterou teď používáte, změnila databázi, takže ji dřívější verze nedokáže otevřít.",
-    savedData:
-      "Databáze, jak vypadala před tou aktualizací, je na {{saved}}. Chcete-li se k ní vrátit, spusťte helpovi stop, přesuňte {{file}} a soubory vedle něj s koncovkami -wal, -shm a -journal do jiné složky, zkopírujte uloženou databázi na {{file}} a znovu spusťte helpovi rollback. Co se v Helpovi zaznamenalo od aktualizace, pak bude chybět.",
+      "Nic se nezměnilo. Verze, kterou teď používáte, změnila data, takže je dřívější verze v této podobě nedokáže použít.",
+    askData:
+      "Tato verze změnila data, takže se s návratem vrátí i data do stavu: {{at}}. Co se od té doby v Helpovi zaznamenalo, bude chybět. Kopie dnešní databáze zůstane uložená. Vrátit se?",
+    askMemory:
+      "Tato verze změnila paměť Botů, takže se s návratem vrátí i paměť do stavu: {{at}}. Co se Boti od té doby naučili, bude chybět. Vrátit se?",
+    askBoth:
+      "Tato verze změnila data i paměť Botů, takže se s návratem obojí vrátí do stavu: {{at}}. Co se od té doby v Helpovi zaznamenalo a co se Boti naučili, bude chybět. Kopie dnešní databáze zůstane uložená. Vrátit se?",
+    withData:
+      "Chcete-li se přesto vrátit s daty ve stavu {{at}}, spusťte helpovi rollback --data. Co se od té doby zaznamenalo, pak bude chybět; dnes používaná data zůstanou uložená stranou.",
+    stopFirst: "Nic se nezměnilo. Nejdřív zastavte Helpovi a potom to spusťte znovu.",
+    dataBack:
+      "Data z doby před aktualizací jsou zpět. Dosud používaná databáze je uložená na {{kept}}",
+    dataFailed: "Data z doby před aktualizací se nepodařilo vrátit, proto zůstává tato verze.",
+    memory: "Vracení paměti z doby před aktualizací",
+    memoryBack: "Paměť je ve stavu před aktualizací",
+    memoryFailed:
+      "Paměť se nepodařilo vrátit na dřívější verzi. Boti pracují i bez ní; její data z doby před aktualizací jsou na {{file}}",
     none: "Není žádná starší verze, ke které by se šlo vrátit.",
     done: "Znovu běží {{folder}}.",
   },

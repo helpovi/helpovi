@@ -374,7 +374,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi ei pystynyt vahvistamaan tätä varmuuskopiota. Valitse toinen, täydellinen varmuuskopio.",
         otherVersion:
-          "Varmuuskopion on tehnyt toinen Helpovin tai Hermeksen versio, joten mitään ei muutettu. Palauta se sillä versiolla, joka sen teki, ja päivitä vasta sen jälkeen.",
+          "Varmuuskopion on tehnyt uudempi Helpovin tai Hermeksen versio, joten mitään ei muutettu. Päivitä ensin tämä Helpovi ja palauta varmuuskopio sen jälkeen.",
         otherAccess:
           "Täkäläiset tilit tai oikeudet ovat muuttuneet tämän varmuuskopion jälkeen, tai se on toisesta työtilasta, joten mitään ei muutettu. Palauta se uuteen, tyhjään Helpoviin ennen kuin kukaan luo siellä tilin.",
         undoPoint:
@@ -986,6 +986,26 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      assistantsDoAll: {
+        title: "Oma tekoälyavustajasi voi tehdä kaiken, mitä sinäkin",
+        body: "ChatGPT, Claude ja muut yhdistämäsi avustajat tietävät nyt, miten täällä työskennellään. Ne voivat tehdä samat asiat kuin sinä, myös tiedostoissa ja asetuksissa.",
+      },
+      loginsFile: {
+        title: "Lisää useat kirjautumistiedot kerralla",
+        body: "Vie salasanasi selaimesta ja valitse tiedosto Botin Salasanat-sivulla. Sinä valitset, mitkä kirjautumistiedot Botti saa.",
+      },
+      fasterChat: {
+        title: "Keskustelu sujuu nopeammin",
+        body: "Vastaa Botin kysymykseen numerolla, hae aiemmat viestisi ylänuolella ja keskeytä vastaus kirjoittamalla ”lopeta”.",
+      },
+      lastDay: {
+        title: "Rutiinit voivat päättyä itsestään",
+        body: "Anna rutiinille viimeinen päivä, niin sitä ei enää suoriteta sen jälkeen.",
+      },
+      safeReturn: {
+        title: "Vanhat varmuuskopiot toimivat, ja paluu on turvallisempaa",
+        body: "Helpovi palauttaa nyt myös aiempien versioiden varmuuskopiot. Kun palaat edelliseen versioon, voit saada takaisin myös tallennetut tietosi.",
+      },
       updateReady: {
         title: "Päivitykset valmistellaan taustalla",
         body: "Seuraavasta päivityksestä alkaen Helpovi lataa ja tarkistaa uuden version jo ennen kuin asennat sen, joten odotat vähemmän.",

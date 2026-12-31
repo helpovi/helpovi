@@ -17,6 +17,7 @@ export const apps: Translated = {
   openFailed: "Не ўдалося адкрыць праграму.",
   opening: "Адкрываецца {{app}}",
   about: "Пра праграму {{app}}",
+  install: "Усталяваць {{app}} як асобную праграму",
   pages: "Старонкі праграмы {{app}}",
   missing: {
     title: "Гэтай праграмы тут няма",

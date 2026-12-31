@@ -367,7 +367,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi kunne ikke bekrefte denne sikkerhetskopien. Velg en annen fullstendig sikkerhetskopi.",
         otherVersion:
-          "En annen versjon av Helpovi eller Hermes har laget denne sikkerhetskopien, så ingenting ble endret. Gjenopprett den med versjonen som laget den, og oppdater etterpå.",
+          "En nyere versjon av Helpovi eller Hermes har laget denne sikkerhetskopien, så ingenting ble endret. Oppdater Helpovi her først, og gjenopprett den etterpå.",
         otherAccess:
           "Kontoene eller tillatelsene her er endret siden denne sikkerhetskopien, eller den er fra et annet arbeidsområde, så ingenting ble endret. Gjenopprett den i en ny, tom Helpovi før noen oppretter en konto der.",
         undoPoint:
@@ -974,6 +974,26 @@ export const settings: Translated = {
     done: "Greit",
     open: "Åpne",
     notes: {
+      assistantsDoAll: {
+        title: "Din egen KI-assistent kan gjøre alt du kan",
+        body: "ChatGPT, Claude og andre du kobler til, vet nå hvordan arbeidet gjøres her, og kan gjøre det du kan, også med filer og innstillinger.",
+      },
+      loginsFile: {
+        title: "Legg til mange innlogginger på én gang",
+        body: "Eksporter passordene dine fra nettleseren, og velg filen på siden Passord hos en Bot. Du velger hvilke innlogginger Boten får.",
+      },
+      fasterChat: {
+        title: "Raskere i chatten",
+        body: "Svar på spørsmålet fra en Bot med nummeret, hent frem de tidligere meldingene dine med pil opp, og skriv «stopp» for å avbryte et svar.",
+      },
+      lastDay: {
+        title: "Rutiner kan slutte av seg selv",
+        body: "Gi en rutine en siste dag, så stopper den etterpå.",
+      },
+      safeReturn: {
+        title: "Eldre sikkerhetskopier virker, og det er tryggere å gå tilbake",
+        body: "Helpovi gjenoppretter nå sikkerhetskopier fra tidligere versjoner, og når du går tilbake til forrige versjon, kan du også få tilbake de lagrede dataene dine.",
+      },
       updateReady: {
         title: "Oppdateringer gjøres klare i bakgrunnen",
         body: "Fra og med neste oppdatering laster Helpovi ned og sjekker en ny versjon før du installerer den, så du slipper å vente så lenge.",

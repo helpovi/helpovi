@@ -73,6 +73,48 @@ export const passwords: Translated = {
     saved: "Salvestatud: {{names}}",
     partlySaved: "Salvestatud: {{saved}}. Salvestamata: {{failed}}.",
   },
+  file: {
+    open: "Lisa failist mitu korraga",
+    title: "Sisselogimisandmed failist Botile {{name}}",
+    intro:
+      "Ekspordi oma paroolid brauserist või paroolihaldurist CSV-failina ja vali see siin. Sina valid, millised sisselogimisandmed {{name}} saab. Faili loetakse selles seadmes ja saadetakse ainult sinu valitud andmed.",
+    choose: "Vali fail",
+    pick: "Milliseid tohib {{name}} kasutada?",
+    pickAll: "Vali kõik",
+    pickNone: "Tühista valik",
+    pickNote: "Vali ainult need, mida {{name}} oma töös vajab. Hiljem saad juurde lisada.",
+    codeNote:
+      "Kus on kirjas „koos sisselogimiskoodidega“, sisaldab fail ka autentimisvõtit. Siis loob {{name}} koodid ise ja logib sisse ilma sinu telefonita.",
+    nothingNew: "Selles failis pole sisselogimisandmeid, mida lisada.",
+    leftOut_one: "{{count}} rida jäi välja",
+    leftOut_other: "{{count}} rida jäi välja",
+    row: "Rida {{row}}",
+    reason: {
+      site: "Puudub veebiaadress, mille alguses on https.",
+      password: "Parool puudub, näiteks sellepärast, et sisse logitakse pääsuvõtmega.",
+      identifier: "Puudub kasutajanimi või e-posti aadress.",
+      cells: "Real on rohkem lahtreid kui failis veerge.",
+      long: "Üks väärtustest on liiga pikk.",
+      repeat: "Varasemal real on sama veebileht ja kasutajanimi.",
+      saved: "Juba salvestatud.",
+    },
+    save_one: "Salvesta valitud ({{count}})",
+    save_other: "Salvesta valitud ({{count}})",
+    saving: "Salvestamine: {{at}} / {{count}}…",
+    saved_one: "Botile {{name}} salvestatud sisselogimisandmeid: {{count}}.",
+    saved_other: "Botile {{name}} salvestatud sisselogimisandmeid: {{count}}.",
+    deleteFile:
+      "Kustuta fail kohe ja tühjenda prügikast. Igaüks, kes faili avab, saab lugeda kõiki selles olevaid paroole.",
+    notSaved_one: "{{count}} jäi salvestamata",
+    notSaved_other: "{{count}} jäi salvestamata",
+    done: "Valmis",
+    problem: {
+      unreadable: "Seda faili ei saa tabelina lugeda. Ekspordi see uuesti CSV-vormingus.",
+      tooLarge: "See fail on suurem kui 5 MB. Ekspordi ainult sisselogimisandmed, CSV-vormingus.",
+      noLogins:
+        "Sisselogimisandmeid ei leitud. Failis peavad olema veebiaadressi ja parooli veerg.",
+    },
+  },
   failure: {
     unavailable: "See Hermes ei hoia Bottide paroole.",
     origin: "Sisesta sait, näiteks github.com.",

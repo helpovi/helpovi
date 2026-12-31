@@ -277,6 +277,9 @@ export const accounts: Translated = {
     pick: "选择一个模型开始使用",
     save: "连接 {{name}}",
     saving: "正在连接…",
+    keep: "仍然使用",
+    withoutTools:
+      "服务器已连接，但 {{model}} 回答时没有使用要求它使用的工具。Bot 靠工具做事，比如处理文件、上网、运行定时任务。请换一个模型，或者只用它来聊天。",
     badAddress: "这似乎不是有效的地址。请输入类似 192.168.1.20:11434 的地址。",
     unreachable: "Hermes 无法连接到这个地址。请检查地址，并确认服务器正在运行。",
     needsKey: "这台服务器需要 API 密钥。",

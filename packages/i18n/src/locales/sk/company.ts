@@ -1922,6 +1922,8 @@ export const company: Translated = {
       startsFrom: "začína z iného výsledku",
       skill: "zručnosť, ktorou sa riadi",
       check: "kontrola pred spustením",
+      groupId: "skupina, ktorá dostáva výsledky",
+      until: "posledný deň",
       on: "zapnutá alebo pozastavená",
     },
     cardsArchived_one: "{{name}}: jedna dokončená úloha presunutá do archívu",

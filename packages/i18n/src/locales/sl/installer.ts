@@ -79,7 +79,8 @@ export const installer: Translated = {
       "Namesti to različico in znova zažene strežnik; najprej posodobi Hermes, če ta različica to zahteva ali če dodate --hermes",
     updateCheck:
       "Preizkusi posodobitev na kopiji podatkov in pove, kaj bi naredila; delujoča različica ostane, kot je",
-    rollback: "Vrne različico, ki je bila nameščena pred to",
+    rollback:
+      "Vrne različico, ki je bila nameščena pred to; z --data vrne tudi podatke, shranjene pred posodobitvijo",
     connect: "Spremeni, kako ljudje dostopajo do Helpovija",
     quick: "Odpre začasen javni naslov brez računa Cloudflare, do Ctrl+C",
     serve: "Zažene strežnik v tem terminalu (ta ukaz izvaja storitev)",
@@ -601,7 +602,7 @@ export const installer: Translated = {
     wrongKey: "Ta obnovitveni ključ ne odpre varnostne kopije.",
     notABackup: "Ta datoteka ni varnostna kopija Helpovija ali pa je poškodovana.",
     otherVersion:
-      "To varnostno kopijo je ustvarila druga različica Helpovija ali Hermesa, zato ni bilo nič spremenjeno. Obnovite jo z različico, ki jo je ustvarila, in posodobite pozneje.",
+      "To varnostno kopijo je ustvarila novejša različica Helpovija ali Hermesa, zato ni bilo nič spremenjeno. Najprej tukaj posodobite Helpovi, nato obnovite kopijo.",
     otherAccess:
       "Ta Helpovi že ima račune, ki se razlikujejo od tistih v varnostni kopiji, zato ni bilo nič spremenjeno. Kopijo obnovite v nov, prazen Helpovi, preden tam kdo ustvari račun.",
     nextStart:
@@ -637,9 +638,23 @@ export const installer: Translated = {
     incompatible:
       "Ta različica ne zna brati ID-jev Botov delovnega prostora. Prejšnjo različico obnovite skupaj z njeno podatkovno zbirko in delovnimi mapami.",
     newerData:
-      "Nič ni bilo spremenjeno. Različica, ki zdaj teče, je spremenila podatkovno zbirko, zato je prejšnja različica ne more odpreti.",
-    savedData:
-      "Podatkovna zbirka, kakršna je bila pred to posodobitvijo, je na {{saved}}. Če se želite vrniti nanjo, zaženite helpovi stop, datoteko {{file}} in datoteke ob njej, ki se končajo na -wal, -shm in -journal, premaknite v drugo mapo, shranjeno zbirko kopirajte v {{file}} in znova zaženite helpovi rollback. Kar je bilo v Helpoviju zabeleženo po posodobitvi, potem manjka.",
+      "Nič ni bilo spremenjeno. Različica, ki zdaj teče, je spremenila podatke, zato jih prejšnja različica v tej obliki ne more uporabiti.",
+    askData:
+      "Ta različica je spremenila podatke, zato vrnitev povrne tudi podatke v stanje: {{at}}. Kar je bilo od takrat zabeleženo v Helpoviju, bo manjkalo. Kopija današnje podatkovne zbirke se ohrani. Se želite vrniti?",
+    askMemory:
+      "Ta različica je spremenila spomin Botov, zato vrnitev povrne tudi spomin v stanje: {{at}}. Kar so se Boti naučili od takrat, bo manjkalo. Se želite vrniti?",
+    askBoth:
+      "Ta različica je spremenila podatke in spomin Botov, zato vrnitev oboje povrne v stanje: {{at}}. Kar je bilo od takrat zabeleženo v Helpoviju in kar so se Boti naučili, bo manjkalo. Kopija današnje podatkovne zbirke se ohrani. Se želite vrniti?",
+    withData:
+      "Če se želite vseeno vrniti s podatki v stanju {{at}}, zaženite helpovi rollback --data. Kar je bilo zabeleženo od takrat, potem manjka; podatki, ki so v uporabi danes, se shranijo posebej.",
+    stopFirst: "Nič ni bilo spremenjeno. Najprej ustavite Helpovi, nato to zaženite znova.",
+    dataBack:
+      "Podatki izpred posodobitve so vrnjeni. Podatkovna zbirka, ki je bila v uporabi, je shranjena na {{kept}}",
+    dataFailed: "Podatkov izpred posodobitve ni bilo mogoče vrniti, zato ostane ta različica.",
+    memory: "Vračanje spomina izpred posodobitve",
+    memoryBack: "Spomin je tak kot pred posodobitvijo",
+    memoryFailed:
+      "Spomina ni bilo mogoče vrniti na prejšnjo različico. Boti delajo tudi brez njega; njegovi podatki izpred posodobitve so na {{file}}",
     none: "Ni prejšnje različice, na katero bi se lahko vrnili.",
     done: "Znova v uporabi: {{folder}}.",
   },

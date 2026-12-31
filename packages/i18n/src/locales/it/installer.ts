@@ -82,7 +82,8 @@ export const installer: Translated = {
       "Installa questa versione e riavvia; aggiorna prima Hermes se questa versione lo richiede o con --hermes",
     updateCheck:
       "Prova l’aggiornamento su una copia dei dati e dice cosa farebbe; la versione in esecuzione resta com’è",
-    rollback: "Torna alla versione installata prima di questa",
+    rollback:
+      "Torna alla versione installata prima di questa; --data riporta anche i dati salvati prima dell’aggiornamento",
     connect: "Cambia il modo in cui le persone raggiungono Helpovi",
     quick: "Apre un indirizzo pubblico temporaneo senza account Cloudflare, fino a Ctrl+C",
     serve: "Esegue il server in questo terminale (è il comando usato dal servizio)",
@@ -606,7 +607,7 @@ export const installer: Translated = {
     wrongKey: "Questa chiave di recupero non apre il backup.",
     notABackup: "Questo file non è un backup di Helpovi oppure è danneggiato.",
     otherVersion:
-      "Questo backup è stato fatto da un’altra versione di Helpovi o di Hermes, quindi non è stato modificato nulla. Ripristinalo con la versione che l’ha fatto, poi aggiorna.",
+      "Questo backup è stato fatto da una versione più recente di Helpovi o di Hermes, quindi non è stato modificato nulla. Aggiorna prima Helpovi qui, poi ripristina il backup.",
     otherAccess:
       "Questo Helpovi ha già degli account, diversi da quelli del backup, quindi non è stato modificato nulla. Ripristina il backup in un nuovo Helpovi vuoto, prima che qualcuno vi crei un account.",
     nextStart:
@@ -642,9 +643,25 @@ export const installer: Translated = {
     incompatible:
       "Questa versione non riesce a leggere gli ID dei Bot dello spazio di lavoro. Ripristina la versione precedente insieme al suo database e alle sue cartelle di lavoro.",
     newerData:
-      "Non è stato modificato nulla. La versione che usi ora ha cambiato il database, quindi la versione precedente non può aprirlo.",
-    savedData:
-      "Il database com’era prima di quell’aggiornamento è in {{saved}}. Per tornarci, esegui helpovi stop, sposta {{file}} e i file accanto che finiscono in -wal, -shm e -journal in un’altra cartella, copia il database salvato in {{file}} ed esegui di nuovo helpovi rollback. Ciò che è stato registrato in Helpovi dopo l’aggiornamento andrà poi perso.",
+      "Non è stato modificato nulla. La versione che usi ora ha cambiato i dati, quindi la versione precedente non può usarli così come sono.",
+    askData:
+      "Questa versione ha cambiato i dati, quindi tornando indietro anche i dati tornano com’erano prima dell’aggiornamento ({{at}}). Mancherà ciò che è stato registrato in Helpovi da allora. Una copia del database di oggi viene conservata. Vuoi tornare indietro?",
+    askMemory:
+      "Questa versione ha cambiato la memoria dei Bot, quindi tornando indietro anche la memoria torna com’era prima dell’aggiornamento ({{at}}). Mancherà ciò che i Bot hanno imparato da allora. Vuoi tornare indietro?",
+    askBoth:
+      "Questa versione ha cambiato i dati e la memoria dei Bot, quindi tornando indietro entrambi tornano com’erano prima dell’aggiornamento ({{at}}). Mancherà ciò che è stato registrato in Helpovi e ciò che i Bot hanno imparato da allora. Una copia del database di oggi viene conservata. Vuoi tornare indietro?",
+    withData:
+      "Per tornare comunque indietro con i dati com’erano prima dell’aggiornamento ({{at}}), esegui helpovi rollback --data. Mancherà ciò che è stato registrato da allora; i dati in uso oggi vengono conservati a parte.",
+    stopFirst:
+      "Non è stato modificato nulla. Arresta prima Helpovi, poi esegui di nuovo questo comando.",
+    dataBack:
+      "I dati di prima dell’aggiornamento sono di nuovo al loro posto. Il database che era in uso è conservato in {{kept}}",
+    dataFailed:
+      "Impossibile ripristinare i dati di prima dell’aggiornamento, quindi resta questa versione.",
+    memory: "Ripristino della memoria di prima dell’aggiornamento",
+    memoryBack: "La memoria è com’era prima dell’aggiornamento",
+    memoryFailed:
+      "Impossibile riportare la memoria alla versione precedente. I Bot lavorano senza; i dati di prima dell’aggiornamento sono in {{file}}",
     none: "Non c’è una versione precedente a cui tornare.",
     done: "Versione {{folder}} di nuovo in uso.",
   },

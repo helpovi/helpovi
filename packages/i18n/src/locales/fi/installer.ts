@@ -77,7 +77,8 @@ export const installer: Translated = {
       "Asenna tämä versio ja käynnistä uudelleen; päivittää ensin Hermeksen, jos versio vaatii sitä tai käytät valitsinta --hermes",
     updateCheck:
       "Kokeile päivitystä tietojen kopiolla ja kerro, mitä se tekisi; käynnissä oleva versio pysyy ennallaan",
-    rollback: "Palaa versioon, joka oli asennettuna ennen tätä",
+    rollback:
+      "Palaa versioon, joka oli asennettuna ennen tätä; --data palauttaa myös ennen päivitystä tallennetut tiedot",
     connect: "Muuta sitä, miten Helpoviin saa yhteyden",
     quick: "Avaa väliaikainen julkinen osoite ilman Cloudflare-tiliä, kunnes painat Ctrl+C",
     serve: "Aja palvelinta tässä päätteessä (taustapalvelu käyttää tätä)",
@@ -584,7 +585,7 @@ export const installer: Translated = {
     wrongKey: "Tämä palautusavain ei avaa varmuuskopiota.",
     notABackup: "Tiedosto ei ole Helpovin varmuuskopio, tai se on vioittunut.",
     otherVersion:
-      "Varmuuskopion on tehnyt toinen Helpovin tai Hermeksen versio, joten mitään ei muutettu. Palauta se sillä versiolla, joka sen teki, ja päivitä vasta sen jälkeen.",
+      "Varmuuskopion on tehnyt uudempi Helpovin tai Hermeksen versio, joten mitään ei muutettu. Päivitä ensin tämä Helpovi ja palauta varmuuskopio sen jälkeen.",
     otherAccess:
       "Tässä Helpovissa on jo tilejä, ja ne eroavat varmuuskopion tileistä, joten mitään ei muutettu. Palauta varmuuskopio uuteen, tyhjään Helpoviin ennen kuin kukaan luo siellä tilin.",
     nextStart:
@@ -619,9 +620,24 @@ export const installer: Translated = {
     incompatible:
       "Tämä versio ei osaa lukea työtilan Bottien tunnisteita. Palauta aiempi versio yhdessä sen oman tietokannan ja työkansioiden kanssa.",
     newerData:
-      "Mitään ei muutettu. Nykyinen versio on muuttanut tietokantaa, joten aiempi versio ei voi avata sitä.",
-    savedData:
-      "Tietokanta sellaisena kuin se oli ennen päivitystä on polussa {{saved}}. Palaa siihen suorittamalla helpovi stop, siirtämällä {{file}} ja sen vieressä olevat päätteisiin -wal, -shm ja -journal päättyvät tiedostot toiseen kansioon, kopioimalla tallennettu tietokanta polkuun {{file}} ja suorittamalla helpovi rollback uudelleen. Päivityksen jälkeen Helpoviin kirjatut tiedot puuttuvat silloin.",
+      "Mitään ei muutettu. Nykyinen versio on muuttanut tietoja, joten aiempi versio ei voi käyttää niitä sellaisinaan.",
+    askData:
+      "Tämä versio muutti tietoja, joten jos palaat, myös tiedot palautuvat aiempaan tilaansa ({{at}}). Sen jälkeen Helpoviin tallennetut asiat jäävät puuttumaan. Nykyisestä tietokannasta säilytetään kopio. Palataanko?",
+    askMemory:
+      "Tämä versio muutti Bottien muistia, joten jos palaat, myös muisti palautuu aiempaan tilaansa ({{at}}). Sen jälkeen opitut asiat jäävät Boteilta puuttumaan. Palataanko?",
+    askBoth:
+      "Tämä versio muutti tietoja ja Bottien muistia, joten jos palaat, myös ne palautuvat aiempaan tilaansa ({{at}}). Sen jälkeen Helpoviin tallennetut ja Bottien oppimat asiat jäävät puuttumaan. Nykyisestä tietokannasta säilytetään kopio. Palataanko?",
+    withData:
+      "Jos haluat silti palata ja palauttaa tiedot aiempaan tilaansa ({{at}}), suorita helpovi rollback --data. Sen jälkeen tallennetut asiat jäävät silloin puuttumaan; nyt käytössä olevat tiedot säilytetään erikseen.",
+    stopFirst: "Mitään ei muutettu. Pysäytä ensin Helpovi ja suorita tämä sitten uudelleen.",
+    dataBack:
+      "Päivitystä edeltäneet tiedot on palautettu. Käytössä ollut tietokanta on tallessa täällä: {{kept}}",
+    dataFailed:
+      "Päivitystä edeltäneitä tietoja ei voitu palauttaa, joten tämä versio jää käyttöön.",
+    memory: "Palautetaan päivitystä edeltänyttä muistia",
+    memoryBack: "Muisti on samanlainen kuin ennen päivitystä",
+    memoryFailed:
+      "Muistia ei voitu palauttaa aiempaan versioonsa. Botit toimivat ilman sitä; sen päivitystä edeltäneet tiedot ovat täällä: {{file}}",
     none: "Aiempaa versiota, johon palata, ei ole.",
     done: "Käytössä on taas {{folder}}.",
   },

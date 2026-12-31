@@ -79,7 +79,8 @@ export const installer: Translated = {
       "Instalar esta versão e reiniciar; atualiza primeiro o Hermes quando esta versão precisa disso ou com --hermes",
     updateCheck:
       "Experimentar a atualização numa cópia dos dados e dizer o que faria; a versão em funcionamento fica como está",
-    rollback: "Voltar à versão instalada antes desta",
+    rollback:
+      "Voltar à versão instalada antes desta; --data repõe também os dados guardados antes da atualização",
     connect: "Alterar a forma como as pessoas acedem ao Helpovi",
     quick: "Abrir um endereço público temporário, sem conta da Cloudflare, até Ctrl+C",
     serve: "Executar o servidor neste terminal (é o que o serviço executa)",
@@ -606,7 +607,7 @@ export const installer: Translated = {
     wrongKey: "Esta chave de recuperação não abre a cópia de segurança.",
     notABackup: "Este ficheiro não é uma cópia de segurança do Helpovi ou está danificado.",
     otherVersion:
-      "Esta cópia foi feita por outra versão do Helpovi ou do Hermes, por isso nada foi alterado. Restaura-a com a versão que a fez e atualiza depois.",
+      "Esta cópia foi feita por uma versão mais recente do Helpovi ou do Hermes, por isso nada foi alterado. Atualiza primeiro o Helpovi aqui e depois restaura a cópia.",
     otherAccess:
       "Este Helpovi já tem contas diferentes das que estão na cópia, por isso nada foi alterado. Restaura a cópia num Helpovi novo e vazio, antes de alguém criar lá uma conta.",
     nextStart:
@@ -642,9 +643,25 @@ export const installer: Translated = {
     incompatible:
       "Esta versão não consegue ler os ID dos Bots do espaço de trabalho. Restaura a versão anterior com a sua própria base de dados e as suas pastas de trabalho.",
     newerData:
-      "Nada foi alterado. A versão atual alterou a base de dados, por isso a versão anterior não a consegue abrir.",
-    savedData:
-      "A base de dados tal como estava antes dessa atualização está em {{saved}}. Para voltares a ela, executa helpovi stop, move {{file}} e os ficheiros ao lado que terminam em -wal, -shm e -journal para outra pasta, copia a base de dados guardada para {{file}} e executa novamente helpovi rollback. O que foi registado no Helpovi desde a atualização fica então em falta.",
+      "Nada foi alterado. A versão atual alterou os dados, por isso a versão anterior não os consegue usar tal como estão.",
+    askData:
+      "Esta versão alterou os dados, por isso voltar atrás também repõe os dados tal como estavam em {{at}}. Vai faltar o que foi registado no Helpovi desde então. Fica guardada uma cópia da base de dados de hoje. Queres voltar atrás?",
+    askMemory:
+      "Esta versão alterou a memória dos Bots, por isso voltar atrás também repõe a memória tal como estava em {{at}}. Vai faltar o que os Bots aprenderam desde então. Queres voltar atrás?",
+    askBoth:
+      "Esta versão alterou os dados e a memória dos Bots, por isso voltar atrás também repõe ambos tal como estavam em {{at}}. Vai faltar o que foi registado no Helpovi e o que os Bots aprenderam desde então. Fica guardada uma cópia da base de dados de hoje. Queres voltar atrás?",
+    withData:
+      "Para voltar atrás mesmo assim, com os dados tal como estavam em {{at}}, executa helpovi rollback --data. Vai faltar o que foi registado desde então; o que está em utilização hoje fica guardado à parte.",
+    stopFirst:
+      "Nada foi alterado. Começa por parar o Helpovi e depois volta a executar este comando.",
+    dataBack:
+      "Os dados de antes da atualização foram repostos. A base de dados que estava em utilização está guardada em {{kept}}",
+    dataFailed:
+      "Não foi possível repor os dados de antes da atualização, por isso esta versão mantém-se.",
+    memory: "A repor a memória de antes da atualização",
+    memoryBack: "A memória está como antes da atualização",
+    memoryFailed:
+      "Não foi possível repor a versão anterior da memória. Os Bots trabalham sem ela; os dados de antes da atualização estão em {{file}}",
     none: "Não há nenhuma versão anterior a que voltar.",
     done: "Helpovi novamente na versão {{folder}}.",
   },

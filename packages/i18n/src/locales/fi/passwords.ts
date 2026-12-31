@@ -72,6 +72,48 @@ export const passwords: Translated = {
     saved: "Tallennettu: {{names}}",
     partlySaved: "Tallennettu: {{saved}}. Ei tallennettu: {{failed}}.",
   },
+  file: {
+    open: "Lisää useita tiedostosta",
+    title: "Kirjautumistiedot tiedostosta: {{name}}",
+    intro:
+      "Vie salasanasi CSV-tiedostona selaimesta tai salasananhallinnasta ja valitse tiedosto tässä. Sinä valitset, mitkä kirjautumistiedot {{name}} saa. Tiedosto luetaan tällä laitteella, ja vain valitsemasi kirjautumistiedot lähetetään.",
+    choose: "Valitse tiedosto",
+    pick: "Mitä näistä {{name}} saa käyttää?",
+    pickAll: "Valitse kaikki",
+    pickNone: "Poista valinnat",
+    pickNote: "Valitse vain ne, joita {{name}} tarvitsee työssään. Voit lisätä muita myöhemmin.",
+    codeNote:
+      "Kun rivillä lukee ”myös kirjautumiskoodit”, tiedostossa on myös todennussovelluksen avain. Silloin {{name}} luo koodit itse ja kirjautuu ilman puhelintasi.",
+    nothingNew: "Tässä tiedostossa ei ole lisättäviä kirjautumistietoja.",
+    leftOut_one: "{{count}} rivi jätettiin pois",
+    leftOut_other: "{{count}} riviä jätettiin pois",
+    row: "Rivi {{row}}",
+    reason: {
+      site: "Verkko-osoite, jonka alussa on https, puuttuu.",
+      password: "Salasana puuttuu, esimerkiksi koska kirjautumiseen käytetään pääsyavainta.",
+      identifier: "Käyttäjänimi tai sähköpostiosoite puuttuu.",
+      cells: "Rivillä on enemmän soluja kuin tiedostossa sarakkeita.",
+      long: "Yksi arvoista on liian pitkä.",
+      repeat: "Aiemmalla rivillä on sama sivusto ja käyttäjänimi.",
+      saved: "Tallennettu jo.",
+    },
+    save_one: "Tallenna valittu ({{count}})",
+    save_other: "Tallenna valitut ({{count}})",
+    saving: "Tallennetaan {{at}} / {{count}}…",
+    saved_one: "Kirjautumistiedot tallennettu {{name}}-botille: {{count}} kpl.",
+    saved_other: "Kirjautumistiedot tallennettu {{name}}-botille: {{count}} kpl.",
+    deleteFile:
+      "Poista tiedosto nyt ja tyhjennä roskakori. Jokainen, joka avaa tiedoston, voi lukea kaikki sen salasanat.",
+    notSaved_one: "{{count}} jäi tallentamatta",
+    notSaved_other: "{{count}} jäi tallentamatta",
+    done: "Valmis",
+    problem: {
+      unreadable: "Tiedostoa ei voi lukea taulukkona. Vie se uudelleen CSV-muodossa.",
+      tooLarge: "Tiedosto on suurempi kuin 5 Mt. Vie pelkät kirjautumistiedot CSV-muodossa.",
+      noLogins:
+        "Kirjautumistietoja ei löytynyt. Tiedostossa on oltava sarakkeet verkko-osoitteelle ja salasanalle.",
+    },
+  },
   failure: {
     unavailable: "Tämä Hermes ei säilytä Bottien salasanoja.",
     origin: "Kirjoita sivusto, esimerkiksi github.com.",

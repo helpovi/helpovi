@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "Sulje",
       send: "Lähetä",
       newLine: "Uusi rivi",
+      recall: "Tyhjässä kentässä: aiemmat viestisi",
+      answer: "Vastaa kysymykseen numerolla",
       slash: "Komennot",
       find: "Hae keskustelusta",
       findPrevious: "Edellinen osuma",

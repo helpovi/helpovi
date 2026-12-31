@@ -263,6 +263,8 @@ export const palette: Translated = {
       close: "Uždaryti",
       send: "Siųsti",
       newLine: "Nauja eilutė",
+      recall: "Tuščiame lauke: ankstesnės jūsų žinutės",
+      answer: "Atsakyti į klausimą numeriu",
       slash: "Pokalbio komandos",
       find: "Ieškoti pokalbyje",
       findPrevious: "Ankstesnis atitikmuo",

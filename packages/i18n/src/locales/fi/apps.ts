@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Sovellusta ei voitu avata.",
   opening: "Avataan {{app}}",
   about: "Tietoja: {{app}}",
+  install: "Asenna {{app}} omana sovelluksenaan",
   pages: "Sivut: {{app}}",
   missing: {
     title: "Tätä sovellusta ei ole täällä",

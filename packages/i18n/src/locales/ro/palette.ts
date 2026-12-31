@@ -262,6 +262,8 @@ export const palette: Translated = {
       close: "Închide",
       send: "Trimite",
       newLine: "Rând nou",
+      recall: "Într-o casetă goală: mesajele tale anterioare",
+      answer: "Răspunde la o întrebare după număr",
       slash: "Comenzi",
       find: "Caută în conversație",
       findPrevious: "Rezultatul anterior",

@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Skriv till {{name}}",
   send: "Skicka",
   stop: "Stoppa",
+  stopWords: "stopp, stopp nu, sluta, sluta nu, snälla sluta, stoppa nu, avbryt",
   back: "Tillbaka",
   openBot: "Om och inställningar",
   hello: "Hej, jag heter {{name}}",
@@ -407,6 +408,10 @@ export const chat: Translated = {
     thought: "Tänkande",
     looksAgain: "Inte skickat än. {{name}} slår upp det den inte hade läst.",
     risky: "{{name}} läste innehåll utifrån med text som kan vara ett försök att styra Boten.",
+  },
+  took: {
+    reply: "Svarade på {{duration}}",
+    withSteps: "Svarade på {{duration}}. Stegen tog {{steps}} av den tiden.",
   },
   duration: {
     s: "{{count}} s",

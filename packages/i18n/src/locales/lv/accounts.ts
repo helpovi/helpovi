@@ -301,6 +301,9 @@ export const accounts: Translated = {
     pick: "Izvēlieties modeli, ar ko sākt",
     save: "Savienot: {{name}}",
     saving: "Savieno…",
+    keep: "Tomēr izmantot",
+    withoutTools:
+      "Serveris ir savienots, bet modelis {{model}} atbildēja, neizmantojot rīku, ko tam lūdza izmantot. Boti strādā, izmantojot rīkus: failus, internetu, rutīnas. Izvēlieties citu modeli vai izmantojiet šo tikai sarunām.",
     badAddress: "Tas neizskatās pēc adreses. Mēģiniet, piemēram, 192.168.1.20:11434.",
     unreachable:
       "Hermes nevarēja sasniegt šo adresi. Pārbaudiet adresi un to, vai serveris darbojas.",

@@ -73,6 +73,53 @@ export const passwords: Translated = {
     saved: "Saglabāts Botiem: {{names}}",
     partlySaved: "Saglabāts: {{saved}}. Neizdevās saglabāt: {{failed}}.",
   },
+  file: {
+    open: "Pievienot daudzus no faila",
+    title: "Pierakstīšanās dati no faila Botam {{name}}",
+    intro:
+      "Eksportējiet paroles no pārlūka vai paroļu pārvaldnieka kā CSV failu un izvēlieties to šeit. Jūs izlemjat, kurus pierakstīšanās datus saņems {{name}}. Failu nolasa šajā ierīcē un nosūta tikai to, ko izvēlaties.",
+    choose: "Izvēlēties failu",
+    pick: "Kurus drīkst izmantot {{name}}?",
+    pickAll: "Atlasīt visus",
+    pickNone: "Noņemt atlasi",
+    pickNote:
+      "Izvēlieties tikai to, kas Botam {{name}} vajadzīgs darbam. Vēlāk varēsiet pievienot vēl.",
+    codeNote:
+      "Kur rakstīts „ar pierakstīšanās kodiem”, failā ir arī autentifikatora atslēga. Tad {{name}} patstāvīgi veido kodus un pierakstās bez jūsu tālruņa.",
+    nothingNew: "Šajā failā nav pierakstīšanās datu, ko varētu pievienot.",
+    leftOut_zero: "Izlaistas {{count}} rindas",
+    leftOut_one: "Izlaista {{count}} rinda",
+    leftOut_other: "Izlaistas {{count}} rindas",
+    row: "Rinda {{row}}",
+    reason: {
+      site: "Nav tīmekļa adreses, kas sākas ar https.",
+      password: "Nav paroles. Iespējams, tur pierakstās ar piekļuves atslēgu.",
+      identifier: "Nav ne lietotājvārda, ne e-pasta.",
+      cells: "Šūnu ir vairāk nekā kolonnu failā.",
+      long: "Viena no vērtībām ir pārāk gara.",
+      repeat: "Iepriekš jau ir rinda ar to pašu vietni un lietotājvārdu.",
+      saved: "Jau saglabāts.",
+    },
+    save_zero: "Saglabāt {{count}} ierakstus",
+    save_one: "Saglabāt {{count}} ierakstu",
+    save_other: "Saglabāt {{count}} ierakstus",
+    saving: "Saglabā: {{at}} no {{count}}…",
+    saved_zero: "Botam {{name}} saglabāti {{count}} ieraksti.",
+    saved_one: "Botam {{name}} saglabāts {{count}} ieraksts.",
+    saved_other: "Botam {{name}} saglabāti {{count}} ieraksti.",
+    deleteFile:
+      "Izdzēsiet failu tagad un iztukšojiet atkritni. Ikviens, kas to atver, var izlasīt visas tajā esošās paroles.",
+    notSaved_zero: "Nav saglabāti {{count}} ieraksti",
+    notSaved_one: "Nav saglabāts {{count}} ieraksts",
+    notSaved_other: "Nav saglabāti {{count}} ieraksti",
+    done: "Gatavs",
+    problem: {
+      unreadable: "Šo failu nevar nolasīt kā tabulu. Eksportējiet to kā CSV vēlreiz.",
+      tooLarge: "Šis fails ir lielāks par 5 MB. Eksportējiet tikai pierakstīšanās datus kā CSV.",
+      noLogins:
+        "Pierakstīšanās dati nav atrasti. Failā vajadzīgas tīmekļa adreses un paroles kolonnas.",
+    },
+  },
   failure: {
     unavailable: "Šis Hermes neglabā Botu paroles.",
     origin: "Ievadiet vietni, piemēram, github.com.",

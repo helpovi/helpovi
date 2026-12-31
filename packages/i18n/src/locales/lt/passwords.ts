@@ -75,6 +75,58 @@ export const passwords: Translated = {
     saved: "Išsaugota: {{names}}",
     partlySaved: "Išsaugota: {{saved}}. Neišsaugota: {{failed}}.",
   },
+  file: {
+    open: "Pridėti daug iš failo",
+    title: "Prisijungimo duomenys iš failo Botui {{name}}",
+    intro:
+      "Eksportuokite slaptažodžius iš naršyklės ar slaptažodžių tvarkyklės kaip CSV failą ir pasirinkite jį čia. Jūs sprendžiate, kuriuos prisijungimo duomenis gaus {{name}}. Failas skaitomas šiame įrenginyje, o siunčiama tik tai, ką pasirinkote.",
+    choose: "Pasirinkti failą",
+    pick: "Kuriuos galės naudoti {{name}}?",
+    pickAll: "Pasirinkti visus",
+    pickNone: "Atšaukti pasirinkimą",
+    pickNote:
+      "Pasirinkite tik tai, ko Botui {{name}} reikia darbui. Vėliau galėsite pridėti daugiau.",
+    codeNote:
+      "Kur parašyta „su prisijungimo kodais“, faile yra ir autentifikavimo raktas. Tada {{name}} kodus kuria savarankiškai ir prisijungia be jūsų telefono.",
+    nothingNew: "Šiame faile nėra prisijungimo duomenų, kuriuos būtų galima pridėti.",
+    leftOut_one: "Praleista {{count}} eilutė",
+    leftOut_few: "Praleistos {{count}} eilutės",
+    leftOut_many: "Praleista {{count}} eilutės",
+    leftOut_other: "Praleista {{count}} eilučių",
+    row: "Eilutė {{row}}",
+    reason: {
+      site: "Nėra žiniatinklio adreso, kuris prasideda https.",
+      password: "Nėra slaptažodžio. Galbūt prisijungiama prieigos raktu.",
+      identifier: "Nėra nei prisijungimo vardo, nei el. pašto.",
+      cells: "Langelių daugiau, nei faile yra stulpelių.",
+      long: "Viena iš reikšmių per ilga.",
+      repeat: "Aukščiau jau yra eilutė su ta pačia svetaine ir prisijungimo vardu.",
+      saved: "Jau išsaugota.",
+    },
+    save_one: "Išsaugoti {{count}} įrašą",
+    save_few: "Išsaugoti {{count}} įrašus",
+    save_many: "Išsaugoti {{count}} įrašo",
+    save_other: "Išsaugoti {{count}} įrašų",
+    saving: "Išsaugoma: {{at}} iš {{count}}…",
+    saved_one: "Botui {{name}} išsaugotas {{count}} įrašas.",
+    saved_few: "Botui {{name}} išsaugoti {{count}} įrašai.",
+    saved_many: "Botui {{name}} išsaugota {{count}} įrašo.",
+    saved_other: "Botui {{name}} išsaugota {{count}} įrašų.",
+    deleteFile:
+      "Ištrinkite failą dabar ir ištuštinkite šiukšlinę. Kas jį atidarys, galės perskaityti visus jame esančius slaptažodžius.",
+    notSaved_one: "Neišsaugotas {{count}} įrašas",
+    notSaved_few: "Neišsaugoti {{count}} įrašai",
+    notSaved_many: "Neišsaugota {{count}} įrašo",
+    notSaved_other: "Neišsaugota {{count}} įrašų",
+    done: "Atlikta",
+    problem: {
+      unreadable:
+        "Šio failo nepavyksta perskaityti kaip lentelės. Eksportuokite jį kaip CSV dar kartą.",
+      tooLarge: "Šis failas didesnis nei 5 MB. Eksportuokite tik prisijungimo duomenis kaip CSV.",
+      noLogins:
+        "Prisijungimo duomenų nerasta. Faile turi būti žiniatinklio adreso ir slaptažodžio stulpeliai.",
+    },
+  },
   failure: {
     unavailable: "Šis „Hermes“ Botams slaptažodžių nesaugo.",
     origin: "Įveskite svetainę, pvz., github.com.",

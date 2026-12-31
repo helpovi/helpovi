@@ -361,7 +361,7 @@ export const settings: Translated = {
         wrongKey: "Kọ́kọ́rọ́ ìmúpadà yìí kò ṣí ẹ̀dà ìpamọ́ náà.",
         notABackup: "Helpovi kò lè fìdí ẹ̀dà ìpamọ́ yìí múlẹ̀. Yan ẹ̀dà ìpamọ́ mìíràn tó pé.",
         otherVersion:
-          "Ẹ̀yà Helpovi tàbí Hermes mìíràn ló ṣe ẹ̀dà ìpamọ́ yìí, nítorí náà kò sí ohun tó yí padà. Fi ẹ̀yà tó ṣe é mú un padà, kí o tó mú un dójú ìwọ̀n.",
+          "Ẹ̀yà Helpovi tàbí Hermes tó tuntun ju èyí lọ ló ṣe ẹ̀dà ìpamọ́ yìí, nítorí náà kò sí ohun tó yí padà. Kọ́kọ́ mú Helpovi dójú ìwọ̀n níbí, kí o tó mú un padà.",
         otherAccess:
           "Àkáǹtì tàbí ìyọ̀ǹda tó wà níbí ti yí padà lẹ́yìn ẹ̀dà ìpamọ́ yìí, tàbí ibi iṣẹ́ mìíràn ló ti wá, nítorí náà kò sí ohun tó yí padà. Mú un padà sínú Helpovi tuntun tó ṣófo kí ẹnikẹ́ni tó ṣẹ̀dá àkáǹtì níbẹ̀.",
         undoPoint:
@@ -952,6 +952,26 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      assistantsDoAll: {
+        title: "Olùrànlọ́wọ́ AI rẹ lè ṣe gbogbo ohun tí o lè ṣe",
+        body: "ChatGPT, Claude àti àwọn mìíràn tí o so pọ̀ ti mọ bí iṣẹ́ ṣe ń lọ níbí báyìí, wọ́n sì lè ṣe ohun tí o lè ṣe, títí kan fáìlì àti ààtò.",
+      },
+      loginsFile: {
+        title: "Fi ọ̀pọ̀ àlàyé ìwọlé kún un lẹ́ẹ̀kan náà",
+        body: "Kó ọ̀rọ̀ aṣínà rẹ jáde láti inú aṣàwákiri rẹ, kí o sì yan fáìlì náà ní ojú ìwé Ọ̀rọ̀ aṣínà Bot kan. Ìwọ lo máa yan àlàyé ìwọlé tí Bot náà máa gbà.",
+      },
+      fasterChat: {
+        title: "Ìtàkùrọ̀sọ túbọ̀ yá",
+        body: "Fi nọ́ńbà dáhùn ìbéèrè Bot, fi ọfà òkè mú àtẹ̀jíṣẹ́ rẹ àtijọ́ padà, kí o sì kọ “dúró” láti fòpin sí èsì.",
+      },
+      lastDay: {
+        title: "Iṣẹ́ déédéé lè parí fúnra rẹ̀",
+        body: "Yan ọjọ́ tó kẹ́yìn fún iṣẹ́ déédéé kan, á sì dúró lẹ́yìn ọjọ́ náà.",
+      },
+      safeReturn: {
+        title: "Ẹ̀dà ìpamọ́ àtijọ́ ń ṣiṣẹ́, pípadà sẹ́yìn sì túbọ̀ láàbò",
+        body: "Helpovi ti ń mú ẹ̀dà ìpamọ́ tí ẹ̀yà àtijọ́ ṣe padà báyìí. Tí o bá padà sí ẹ̀yà tó ṣáájú, ó tún lè mú dátà rẹ tó wà ní ìpamọ́ padà.",
+      },
       updateReady: {
         title: "Ìmúdójúìwọ̀n ń múra sílẹ̀ lábẹ́lẹ̀",
         body: "Láti ìmúdójúìwọ̀n tó kàn lọ, Helpovi á máa gba ẹ̀yà tuntun sílẹ̀, á sì yẹ̀ ẹ́ wò kí o tó fi sórí ẹ̀rọ. Ìdúródè rẹ á wá dín kù.",

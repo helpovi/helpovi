@@ -6,6 +6,8 @@ export const chat: Translated = {
   placeholder: "Mesaj pentru {{name}}",
   send: "Trimite",
   stop: "Oprește",
+  stopWords:
+    "oprește-te, opreste-te, opreste, oprește-te acum, opreste-te acum, te rog oprește-te, te rog opreste-te, stop acum, stop te rog, încetează, inceteaza",
   back: "Înapoi",
   openBot: "Despre și setări",
   hello: "Bună, sunt {{name}}",
@@ -414,6 +416,10 @@ export const chat: Translated = {
     looksAgain: "Netrimis încă. {{name}} se uită la ce nu citise.",
     risky:
       "{{name}} a citit un conținut din afară. Un text din el ar putea încerca să îi dea ordine.",
+  },
+  took: {
+    reply: "A răspuns în {{duration}}",
+    withSteps: "A răspuns în {{duration}}, din care {{steps}} pentru pași.",
   },
   duration: {
     s: "{{count}} s",

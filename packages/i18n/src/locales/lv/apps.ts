@@ -16,6 +16,7 @@ export const apps: Translated = {
   openFailed: "Neizdevās atvērt lietotni.",
   opening: "Atver lietotni {{app}}",
   about: "Par lietotni {{app}}",
+  install: "Instalēt {{app}} kā atsevišķu lietotni",
   pages: "Lietotnes {{app}} lapas",
   missing: {
     title: "Šīs lietotnes nav",

@@ -1804,6 +1804,8 @@ export const company: Translated = {
       startsFrom: "nis nga një rezultat tjetër",
       skill: "aftësia që ndjek",
       check: "kontrolli para ekzekutimit",
+      groupId: "grupi që merr rezultatet",
+      until: "dita e fundit",
       on: "aktive ose në pauzë",
     },
     cardsArchived_one: "{{name}} vendosi një detyrë të kryer në arkiv",

@@ -77,7 +77,8 @@ export const installer: Translated = {
       "Instala esta versão e reinicia; antes, atualiza o Hermes se esta versão exigir ou com --hermes",
     updateCheck:
       "Testa a atualização em uma cópia dos dados e diz o que ela faria; a versão em execução continua como está",
-    rollback: "Volta para a versão instalada antes desta",
+    rollback:
+      "Volta para a versão instalada antes desta; --data também traz de volta os dados salvos antes da atualização",
     connect: "Muda como as pessoas acessam o Helpovi",
     quick:
       "Abre um endereço público temporário, sem conta na Cloudflare, até você pressionar Ctrl+C",
@@ -598,7 +599,7 @@ export const installer: Translated = {
     wrongKey: "Esta chave de recuperação não abre o backup.",
     notABackup: "Este arquivo não é um backup do Helpovi ou está danificado.",
     otherVersion:
-      "Outra versão do Helpovi ou do Hermes fez este backup, então nada foi alterado. Restaure com a versão que o fez e atualize depois.",
+      "Uma versão mais nova do Helpovi ou do Hermes fez este backup, então nada foi alterado. Primeiro atualize o Helpovi aqui, depois restaure o backup.",
     otherAccess:
       "Este Helpovi já tem contas, e elas são diferentes das do backup, então nada foi alterado. Restaure o backup em um Helpovi novo e vazio antes que alguém crie uma conta nele.",
     nextStart:
@@ -634,9 +635,24 @@ export const installer: Translated = {
     incompatible:
       "Esta versão não consegue ler os IDs dos Bots do espaço de trabalho. Restaure a versão anterior com o banco de dados e as pastas de trabalho dela.",
     newerData:
-      "Nada foi alterado. A versão em execução mudou o banco de dados, então a versão anterior não consegue abri-lo.",
-    savedData:
-      "O banco de dados como estava antes dessa atualização está em {{saved}}. Para voltar a ele, execute helpovi stop, mova {{file}} e os arquivos ao lado que terminam em -wal, -shm e -journal para outra pasta, copie o banco salvo para {{file}} e execute helpovi rollback de novo. O que foi registrado no Helpovi desde a atualização vai faltar.",
+      "Nada foi alterado. A versão em execução mudou os dados, então a versão anterior não consegue usá-los como estão.",
+    askData:
+      "Esta versão mudou os dados, então voltar também traz de volta os dados como estavam em {{at}}. O que foi registrado no Helpovi desde então vai faltar. Uma cópia do banco de dados de hoje fica guardada. Voltar para a versão anterior?",
+    askMemory:
+      "Esta versão mudou a memória dos Bots, então voltar também traz de volta a memória como estava em {{at}}. O que os Bots aprenderam desde então vai faltar. Voltar para a versão anterior?",
+    askBoth:
+      "Esta versão mudou os dados e a memória dos Bots, então voltar também traz os dois de volta como estavam em {{at}}. O que foi registrado no Helpovi e o que os Bots aprenderam desde então vai faltar. Uma cópia do banco de dados de hoje fica guardada. Voltar para a versão anterior?",
+    withData:
+      "Para voltar mesmo assim, com os dados como estavam em {{at}}, execute helpovi rollback --data. O que foi registrado desde então vai faltar; o que está em uso hoje fica guardado à parte.",
+    stopFirst: "Nada foi alterado. Primeiro pare o Helpovi, depois execute este comando de novo.",
+    dataBack:
+      "Os dados de antes da atualização estão de volta. O banco de dados que estava em uso fica guardado em {{kept}}",
+    dataFailed:
+      "Não foi possível trazer de volta os dados de antes da atualização, então esta versão continua.",
+    memory: "Trazendo de volta a memória de antes da atualização",
+    memoryBack: "A memória está como era antes da atualização",
+    memoryFailed:
+      "Não foi possível voltar a memória para a versão anterior. Os Bots trabalham sem ela; os dados de antes da atualização estão em {{file}}",
     none: "Não há versão anterior para onde voltar.",
     done: "De volta à versão {{folder}}.",
   },

@@ -78,7 +78,8 @@ export const installer: Translated = {
       "Instalează această versiune și repornește; actualizează întâi Hermes când versiunea o cere sau cu --hermes",
     updateCheck:
       "Încearcă actualizarea pe o copie a datelor și spune ce ar face; versiunea care rulează rămâne așa cum este",
-    rollback: "Revine la versiunea instalată înainte de aceasta",
+    rollback:
+      "Revine la versiunea instalată înainte de aceasta; --data readuce și datele salvate înainte de actualizare",
     connect: "Schimbă modul în care se ajunge la Helpovi",
     quick: "Deschide o adresă publică temporară, fără cont Cloudflare, până la Ctrl+C",
     serve: "Rulează serverul în acest terminal (comanda folosită de serviciu)",
@@ -598,7 +599,7 @@ export const installer: Translated = {
     wrongKey: "Această cheie de recuperare nu deschide backupul.",
     notABackup: "Fișierul nu este un backup Helpovi sau este deteriorat.",
     otherVersion:
-      "Backupul a fost făcut de altă versiune de Helpovi sau Hermes, deci nu s-a schimbat nimic. Restaurează-l cu versiunea care l-a făcut și actualizează după aceea.",
+      "Backupul a fost făcut de o versiune mai nouă de Helpovi sau Hermes, deci nu s-a schimbat nimic. Actualizează întâi Helpovi aici, apoi restaurează backupul.",
     otherAccess:
       "Acest Helpovi are deja conturi, diferite de cele din backup, deci nu s-a schimbat nimic. Restaurează backupul într-un Helpovi nou și gol, înainte să creeze cineva un cont acolo.",
     nextStart:
@@ -633,9 +634,24 @@ export const installer: Translated = {
     incompatible:
       "Această versiune nu poate citi ID-urile Boților din spațiul de lucru. Restaurează versiunea anterioară împreună cu baza ei de date și folderele ei de lucru.",
     newerData:
-      "Nu s-a schimbat nimic. Versiunea pe care o rulezi acum a modificat baza de date, deci versiunea anterioară nu o poate deschide.",
-    savedData:
-      "Baza de date de dinainte de actualizare este la {{saved}}. Ca să revii la ea, rulează helpovi stop, mută {{file}} și fișierele de lângă el care se termină în -wal, -shm și -journal în alt folder, copiază baza de date salvată în {{file}} și rulează din nou helpovi rollback. Ce s-a înregistrat în Helpovi de la actualizare lipsește apoi.",
+      "Nu s-a schimbat nimic. Versiunea pe care o rulezi acum a modificat datele, deci versiunea anterioară nu le poate folosi așa cum sunt.",
+    askData:
+      "Această versiune a modificat datele, deci revenirea readuce și datele la starea din {{at}}. Ce s-a înregistrat în Helpovi de atunci va lipsi. Se păstrează o copie a bazei de date de azi. Revii la versiunea anterioară?",
+    askMemory:
+      "Această versiune a modificat memoria Boților, deci revenirea readuce și memoria la starea din {{at}}. Ce au învățat Boții de atunci va lipsi. Revii la versiunea anterioară?",
+    askBoth:
+      "Această versiune a modificat datele și memoria Boților, deci revenirea le readuce și pe ele la starea din {{at}}. Ce s-a înregistrat în Helpovi și ce au învățat Boții de atunci va lipsi. Se păstrează o copie a bazei de date de azi. Revii la versiunea anterioară?",
+    withData:
+      "Ca să revii totuși, cu datele în starea din {{at}}, rulează helpovi rollback --data. Ce s-a înregistrat de atunci va lipsi; datele folosite azi se păstrează separat.",
+    stopFirst: "Nu s-a schimbat nimic. Oprește întâi Helpovi, apoi rulează din nou comanda.",
+    dataBack:
+      "Datele de dinainte de actualizare au revenit. Baza de date folosită până acum se păstrează în {{kept}}",
+    dataFailed:
+      "Datele de dinainte de actualizare nu s-au putut readuce, deci rămâne această versiune.",
+    memory: "Se readuce memoria de dinainte de actualizare",
+    memoryBack: "Memoria este așa cum era înainte de actualizare",
+    memoryFailed:
+      "Memoria nu a putut reveni la versiunea anterioară. Boții lucrează fără ea; datele ei de dinainte de actualizare sunt în {{file}}",
     none: "Nu există o versiune anterioară la care să revii.",
     done: "Ai revenit la {{folder}}.",
   },

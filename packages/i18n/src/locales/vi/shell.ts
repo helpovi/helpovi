@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Dành cho bạn",
+    disk: {
+      elevated: "Ổ đĩa của máy chủ sắp đầy",
+      critical: "Ổ đĩa của máy chủ gần như đã đầy",
+      text: "Còn trống {{free}} trên tổng số {{total}}. Khi ổ đĩa đầy, Bot sẽ dừng và công việc mới bị mất. Bản sao lưu, tệp tải xuống và bản ghi hình có thể nhanh chóng chiếm hết phần còn lại.",
+      ask: "Nhờ {{name}} tìm những gì đang chiếm chỗ",
+      draft:
+        "Ổ đĩa của máy chủ gần đầy: còn trống {{free}} trên tổng số {{total}}. Tìm những gì chiếm nhiều chỗ nhất và cho tôi biết có thể xóa gì. Đừng xóa gì trước khi tôi đồng ý.",
+    },
     suggestions_one: "{{count}} đề xuất",
     suggestions_other: "{{count}} đề xuất",
     emptyTitle: "Không có việc nào đang chờ bạn",

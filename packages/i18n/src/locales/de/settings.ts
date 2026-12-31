@@ -378,7 +378,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi konnte dieses Backup nicht überprüfen. Wähle ein anderes vollständiges Backup.",
         otherVersion:
-          "Eine andere Version von Helpovi oder Hermes hat dieses Backup erstellt, deshalb wurde nichts geändert. Stelle es mit der Version wieder her, die es erstellt hat, und aktualisiere danach.",
+          "Eine neuere Version von Helpovi oder Hermes hat dieses Backup erstellt, deshalb wurde nichts geändert. Aktualisiere zuerst Helpovi hier und stelle das Backup dann wieder her.",
         otherAccess:
           "Die Konten oder Erlaubnisse hier haben sich seit diesem Backup geändert, oder es stammt aus einem anderen Workspace, deshalb wurde nichts geändert. Stelle es in ein neues, leeres Helpovi wieder her, bevor dort jemand ein Konto erstellt.",
         undoPoint:
@@ -996,6 +996,26 @@ export const settings: Translated = {
     done: "Verstanden",
     open: "Öffnen",
     notes: {
+      assistantsDoAll: {
+        title: "Dein eigener KI-Assistent kann alles, was du kannst",
+        body: "ChatGPT, Claude und andere, die du verbindest, wissen jetzt, wie hier gearbeitet wird, und können tun, was du tun kannst, auch bei Dateien und Einstellungen.",
+      },
+      loginsFile: {
+        title: "Viele Zugangsdaten auf einmal hinzufügen",
+        body: "Exportiere deine Passwörter aus deinem Browser und wähle die Datei auf der Seite „Passwörter“ eines Bots aus. Du entscheidest, welche Zugangsdaten der Bot bekommt.",
+      },
+      fasterChat: {
+        title: "Schneller im Chat",
+        body: "Beantworte die Frage eines Bots mit ihrer Nummer, hol frühere Nachrichten mit dem Pfeil nach oben zurück und schreib „stopp“, um eine Antwort zu beenden.",
+      },
+      lastDay: {
+        title: "Routinen können von selbst enden",
+        body: "Gib einer Routine einen letzten Tag, und danach läuft sie nicht mehr.",
+      },
+      safeReturn: {
+        title: "Ältere Backups funktionieren, und Zurückkehren ist sicherer",
+        body: "Helpovi stellt jetzt auch Backups einer früheren Version wieder her, und wenn du zur vorigen Version zurückkehrst, kannst du auch deine gesicherten Daten zurückholen.",
+      },
       updateReady: {
         title: "Updates werden im Hintergrund vorbereitet",
         body: "Ab dem nächsten Update lädt Helpovi eine neue Version herunter und prüft sie, bevor du sie installierst. So wartest du kürzer.",

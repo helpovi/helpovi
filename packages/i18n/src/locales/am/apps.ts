@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "መተግበሪያውን መክፈት አልተቻለም።",
   opening: "{{app}} በመክፈት ላይ",
   about: "ስለ {{app}}",
+  install: "{{app}}ን ራሱን እንደቻለ መተግበሪያ ጫን",
   pages: "የ{{app}} ገጾች",
   missing: {
     title: "ይህ መተግበሪያ እዚህ የለም",

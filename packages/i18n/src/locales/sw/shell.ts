@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Kwa ajili yako",
+    disk: {
+      elevated: "Diski ya seva inaanza kujaa",
+      critical: "Diski ya seva inakaribia kujaa kabisa",
+      text: "Nafasi iliyobaki: {{free}} kati ya {{total}}. Diski ikijaa, Bot husimama na kazi mpya hupotea. Nakala rudufu, faili zinazopakuliwa na rekodi zinaweza kumaliza nafasi iliyobaki kwa muda mfupi.",
+      ask: "Muulize {{name}} ni nini kinachojaza nafasi",
+      draft:
+        "Diski ya seva inakaribia kujaa: imebaki {{free}} kati ya {{total}}. Tafuta vinavyochukua nafasi kubwa zaidi na uniambie ni vipi vinaweza kuondolewa. Usifute chochote kabla sijakubali.",
+    },
     suggestions_one: "Pendekezo {{count}}",
     suggestions_other: "Mapendekezo {{count}}",
     emptyTitle: "Hakuna kinachokusubiri",

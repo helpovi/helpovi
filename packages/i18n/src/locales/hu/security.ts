@@ -38,7 +38,8 @@ export const security: Translated = {
     save: "Jelszó mentése",
     saving: "Mentés…",
     saved: "Jelszó mentve.",
-    changed: "Jelszó módosítva. A többi készüléked kijelentkeztetve.",
+    changed:
+      "Jelszó módosítva. A többi készüléked kijelentkeztetve, az AI-asszisztenseid leválasztva.",
     cancel: "Mégse",
   },
   authenticator: {
@@ -91,7 +92,7 @@ export const security: Translated = {
     phoneApp: "Helpovi telefonos alkalmazás",
     title: "Készülékek",
     footer:
-      "Ha kijelentkeztetsz egy készüléket, ott véget ér a bejelentkezés. Később újra be lehet jelentkezni rajta.",
+      "Ha kijelentkeztetsz egy készüléket, ott véget ér a bejelentkezés. Később újra be lehet jelentkezni rajta. Ha minden más készüléket kijelentkeztetsz, az AI-asszisztenseid is leválnak.",
     thisDevice: "Ez a készülék",
     lastActive: "Utoljára aktív: {{time}}",
     desktop: "Helpovi asztali alkalmazás",

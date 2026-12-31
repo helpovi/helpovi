@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Guardar contraseña",
     saving: "Guardando…",
     saved: "Contraseña guardada.",
-    changed: "Contraseña cambiada. Se cerró la sesión en tus otros dispositivos.",
+    changed:
+      "Contraseña cambiada. Se cerró la sesión en tus otros dispositivos y se desconectaron tus asistentes de IA.",
     cancel: "Cancelar",
   },
   authenticator: {
@@ -91,7 +92,7 @@ export const security: Translated = {
     phoneApp: "App de Helpovi para teléfono",
     title: "Dispositivos",
     footer:
-      "Al cerrar la sesión de un dispositivo, deja de tener acceso. Puede volver a iniciarla.",
+      "Al cerrar la sesión de un dispositivo, deja de tener acceso. Puede volver a iniciarla. Si cierras la sesión en todos los demás, también se desconectan tus asistentes de IA.",
     thisDevice: "Este dispositivo",
     lastActive: "Última actividad: {{time}}",
     desktop: "App de escritorio de Helpovi",

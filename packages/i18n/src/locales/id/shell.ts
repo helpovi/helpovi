@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Untuk Anda",
+    disk: {
+      elevated: "Disk server mulai penuh",
+      critical: "Disk server hampir penuh",
+      text: "Tersisa {{free}} dari {{total}}. Jika disk penuh, Bot berhenti dan pekerjaan baru hilang. Cadangan, unduhan, dan rekaman bisa menghabiskan sisanya dalam waktu singkat.",
+      ask: "Minta {{name}} mencari apa yang memakan ruang",
+      draft:
+        "Disk server hampir penuh: tersisa {{free}} dari {{total}}. Cari apa yang paling banyak memakan ruang dan beri tahu saya apa yang bisa dihapus. Jangan hapus apa pun sebelum saya setuju.",
+    },
     suggestions_other: "{{count}} saran",
     emptyTitle: "Tidak ada yang menunggu Anda",
     emptyBody: "Saat ada Bot yang perlu keputusan atau jawaban Anda, kabarnya muncul di sini.",

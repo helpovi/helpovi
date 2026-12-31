@@ -261,6 +261,8 @@ export const palette: Translated = {
       close: "Aizvērt",
       send: "Nosūtīt",
       newLine: "Jauna rinda",
+      recall: "Tukšā laukā: jūsu iepriekšējās ziņas",
+      answer: "Atbildēt uz jautājumu ar numuru",
       slash: "Komandas",
       find: "Meklēt čatā",
       findPrevious: "Iepriekšējā atbilstība",

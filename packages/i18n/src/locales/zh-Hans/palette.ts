@@ -257,6 +257,8 @@ export const palette: Translated = {
       close: "关闭",
       send: "发送",
       newLine: "换行",
+      recall: "输入框为空时：调出之前发送的消息",
+      answer: "用编号回答问题",
       slash: "命令",
       find: "在聊天中查找",
       findPrevious: "上一个匹配项",

@@ -58,7 +58,7 @@ export const installer: Translated = {
     logs: "显示服务器输出；-f 持续跟踪，--tunnel 显示隧道的输出",
     update: "安装此版本并重启；如果此版本需要，或带有 --hermes，会先更新 Hermes",
     updateCheck: "在数据副本上试运行更新，并说明会有哪些变化；正在运行的版本保持不变",
-    rollback: "回到上一个安装的版本",
+    rollback: "回到上一个安装的版本；加上 --data 还会恢复更新前保存的数据",
     connect: "更改 Helpovi 的访问方式",
     quick: "无需 Cloudflare 账号，开放一个临时公开网址，按 Ctrl+C 结束",
     serve: "在当前终端中运行服务器（后台服务运行的就是它）",
@@ -523,7 +523,7 @@ export const installer: Translated = {
     wrongKey: "这个恢复密钥无法打开备份。",
     notABackup: "这个文件不是 Helpovi 备份，或已损坏。",
     otherVersion:
-      "这个备份由另一个版本的 Helpovi 或 Hermes 生成，因此没有做任何改动。请用生成它的版本恢复，之后再更新。",
+      "这个备份由较新版本的 Helpovi 或 Hermes 生成，因此没有做任何改动。请先更新这里的 Helpovi，再恢复备份。",
     otherAccess:
       "这个 Helpovi 已经有账号，且与备份中的不同，因此没有做任何改动。请在任何人注册账号之前，把备份恢复到全新的空 Helpovi 中。",
     nextStart:
@@ -555,9 +555,21 @@ export const installer: Translated = {
   rollback: {
     incompatible:
       "此版本无法读取工作区的 Bot ID。请将更早的版本连同它自己的数据库和工作文件夹一起恢复。",
-    newerData: "没有做任何改动。当前版本已修改数据库，因此旧版本无法打开它。",
-    savedData:
-      "那次更新之前的数据库保存在 {{saved}}。要回到它，请运行 helpovi stop，把 {{file}} 以及旁边以 -wal、-shm、-journal 结尾的文件移到另一个文件夹，将保存的数据库复制到 {{file}}，再运行一次 helpovi rollback。更新以来记录在 Helpovi 中的内容会因此丢失。",
+    newerData: "没有做任何改动。当前版本已修改数据，因此旧版本无法直接使用这些数据。",
+    askData:
+      "当前版本修改过数据，所以回到上一个版本时，数据也会恢复到 {{at}} 的状态。此后记录在 Helpovi 中的内容会丢失。今天的数据库会保留一份副本。要回到上一个版本吗？",
+    askMemory:
+      "当前版本修改过 Bot 的记忆，所以回到上一个版本时，记忆也会恢复到 {{at}} 的状态。此后 Bot 记住的内容会丢失。要回到上一个版本吗？",
+    askBoth:
+      "当前版本修改过数据和 Bot 的记忆，所以回到上一个版本时，两者都会恢复到 {{at}} 的状态。此后记录在 Helpovi 中的内容和 Bot 记住的内容会丢失。今天的数据库会保留一份副本。要回到上一个版本吗？",
+    withData:
+      "如果仍要回到上一个版本，并把数据恢复到 {{at}} 的状态，请运行 helpovi rollback --data。此后记录的内容会丢失，目前使用的数据会另外保留。",
+    stopFirst: "没有做任何改动。请先停止 Helpovi，再重新运行这个命令。",
+    dataBack: "已恢复更新前的数据。之前使用的数据库保存在 {{kept}}",
+    dataFailed: "无法恢复更新前的数据，因此保留当前版本。",
+    memory: "正在恢复更新前的记忆",
+    memoryBack: "记忆已恢复到更新前的状态",
+    memoryFailed: "记忆无法回到之前的版本。没有记忆，Bot 也能工作。更新前的记忆数据保存在 {{file}}",
     none: "没有可以回到的更早版本。",
     done: "已回到 {{folder}}。",
   },

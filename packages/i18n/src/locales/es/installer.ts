@@ -80,7 +80,8 @@ export const installer: Translated = {
       "Instala esta versión y reinicia; actualiza antes Hermes si esta versión lo necesita o con --hermes",
     updateCheck:
       "Prueba la actualización en una copia de los datos y dice qué haría; la versión en marcha se queda como está",
-    rollback: "Vuelve a la versión instalada antes de esta",
+    rollback:
+      "Vuelve a la versión instalada antes de esta; --data también recupera los datos guardados antes de la actualización",
     connect: "Cambia cómo se accede a Helpovi",
     quick:
       "Abre una dirección pública temporal, sin cuenta de Cloudflare, hasta que presiones Ctrl+C",
@@ -604,7 +605,7 @@ export const installer: Translated = {
     wrongKey: "Esta clave de recuperación no abre la copia.",
     notABackup: "Este archivo no es una copia de seguridad de Helpovi o está dañado.",
     otherVersion:
-      "Otra versión de Helpovi o de Hermes hizo esta copia, así que no se cambió nada. Restáurala con la versión que la hizo y actualiza después.",
+      "Una versión más reciente de Helpovi o de Hermes hizo esta copia, así que no se cambió nada. Actualiza primero Helpovi aquí y luego restaura la copia.",
     otherAccess:
       "Este Helpovi ya tiene cuentas y son distintas de las de la copia, así que no se cambió nada. Restaura la copia en un Helpovi nuevo y vacío antes de que alguien cree una cuenta ahí.",
     nextStart:
@@ -638,9 +639,24 @@ export const installer: Translated = {
     incompatible:
       "Esta versión no puede leer los ID de los Bots del espacio de trabajo. Restaura la versión anterior con su propia base de datos y sus carpetas de trabajo.",
     newerData:
-      "No se cambió nada. La versión que usas ahora modificó la base de datos, así que la versión anterior no puede abrirla.",
-    savedData:
-      "La base de datos tal como estaba antes de esa actualización está en {{saved}}. Para volver a ella, ejecuta helpovi stop, mueve a otra carpeta {{file}} y los archivos de al lado que terminan en -wal, -shm y -journal, copia la base de datos guardada en {{file}} y ejecuta de nuevo helpovi rollback. Entonces faltará lo que se registró en Helpovi después de la actualización.",
+      "No se cambió nada. La versión que usas ahora modificó los datos, así que la versión anterior no puede usarlos tal como están.",
+    askData:
+      "Esta versión modificó los datos, así que al volver también se recuperan los datos tal como estaban el {{at}}. Faltará lo que se registró en Helpovi desde entonces. Se guarda una copia de la base de datos de hoy. ¿Volver a la versión anterior?",
+    askMemory:
+      "Esta versión modificó la memoria de los Bots, así que al volver también se recupera la memoria tal como estaba el {{at}}. Faltará lo que los Bots aprendieron desde entonces. ¿Volver a la versión anterior?",
+    askBoth:
+      "Esta versión modificó los datos y la memoria de los Bots, así que al volver también se recuperan ambos tal como estaban el {{at}}. Faltará lo que se registró en Helpovi y lo que los Bots aprendieron desde entonces. Se guarda una copia de la base de datos de hoy. ¿Volver a la versión anterior?",
+    withData:
+      "Para volver de todos modos con los datos tal como estaban el {{at}}, ejecuta helpovi rollback --data. Faltará lo que se registró desde entonces; lo que se usa hoy se guarda aparte.",
+    stopFirst: "No se cambió nada. Detén primero Helpovi y vuelve a ejecutar este comando.",
+    dataBack:
+      "Se recuperaron los datos de antes de la actualización. La base de datos que estaba en uso se guarda en {{kept}}",
+    dataFailed:
+      "No se pudieron recuperar los datos de antes de la actualización, así que se mantiene esta versión.",
+    memory: "Recuperando la memoria de antes de la actualización",
+    memoryBack: "La memoria está como antes de la actualización",
+    memoryFailed:
+      "La memoria no pudo volver a su versión anterior. Los Bots trabajan sin ella; sus datos de antes de la actualización están en {{file}}",
     none: "No hay una versión anterior a la que volver.",
     done: "De vuelta en {{folder}}.",
   },

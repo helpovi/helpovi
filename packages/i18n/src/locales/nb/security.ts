@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Lagre passordet",
     saving: "Lagrer…",
     saved: "Passordet er lagret.",
-    changed: "Passordet er endret. De andre enhetene dine er logget ut.",
+    changed:
+      "Passordet er endret. De andre enhetene dine er logget ut, og KI-assistentene dine er koblet fra.",
     cancel: "Avbryt",
   },
   authenticator: {
@@ -89,7 +90,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Helpovi-telefonapp",
     title: "Enheter",
-    footer: "Når du logger ut en enhet, avsluttes innloggingen der. Enheten kan logge inn igjen.",
+    footer:
+      "Når du logger ut en enhet, avsluttes innloggingen der. Enheten kan logge inn igjen. Logger du ut av alle andre enheter, blir også KI-assistentene dine koblet fra.",
     thisDevice: "Denne enheten",
     lastActive: "Sist aktiv: {{time}}",
     desktop: "Helpovis skrivebordsapp",

@@ -260,6 +260,8 @@ export const palette: Translated = {
       close: "Funga",
       send: "Tuma",
       newLine: "Mstari mpya",
+      recall: "Kisanduku kikiwa tupu: jumbe zako za awali",
+      answer: "Jibu swali kwa namba",
       slash: "Amri",
       find: "Tafuta kwenye gumzo",
       findPrevious: "Tokeo lililotangulia",

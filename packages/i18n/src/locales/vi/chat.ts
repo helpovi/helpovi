@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Nhắn tin cho {{name}}",
   send: "Gửi",
   stop: "Dừng",
+  stopWords: "dừng lại, dừng đi, dừng ngay, dừng lại đi, ngừng, ngừng lại, thôi dừng lại",
   back: "Quay lại",
   openBot: "Giới thiệu và cài đặt",
   hello: "Chào bạn, mình là {{name}}",
@@ -406,6 +407,10 @@ export const chat: Translated = {
     looksAgain: "Chưa gửi. {{name}} đang tìm đọc những gì chưa đọc.",
     risky:
       "{{name}} đã đọc nội dung từ bên ngoài, trong đó có đoạn văn bản có thể đang tìm cách ra lệnh cho Bot.",
+  },
+  took: {
+    reply: "Đã trả lời trong {{duration}}",
+    withSteps: "Đã trả lời trong {{duration}}, trong đó các bước mất {{steps}}.",
   },
   duration: {
     s: "{{count}} giây",

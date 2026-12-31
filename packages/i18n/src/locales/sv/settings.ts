@@ -369,7 +369,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi kunde inte verifiera säkerhetskopian. Välj en annan fullständig säkerhetskopia.",
         otherVersion:
-          "Säkerhetskopian togs av en annan version av Helpovi eller Hermes, så inget ändrades. Återställ den med versionen som tog den och uppdatera efter det.",
+          "Säkerhetskopian togs av en nyare version av Helpovi eller Hermes, så inget ändrades. Uppdatera Helpovi här först och återställ den sedan.",
         otherAccess:
           "Kontona eller rättigheterna här har ändrats sedan säkerhetskopian, eller så kommer den från en annan arbetsyta, så inget ändrades. Återställ den i ett nytt, tomt Helpovi innan någon skapar ett konto där.",
         undoPoint:
@@ -976,6 +976,26 @@ export const settings: Translated = {
     done: "Jag förstår",
     open: "Öppna",
     notes: {
+      assistantsDoAll: {
+        title: "Din egen AI-assistent kan göra allt du kan",
+        body: "ChatGPT, Claude och andra som du ansluter vet nu hur arbetet går till här och kan göra det du kan göra, även med filer och inställningar.",
+      },
+      loginsFile: {
+        title: "Lägg till många inloggningar på en gång",
+        body: "Exportera dina lösenord från webbläsaren och välj filen på Botens sida Lösenord. Du väljer vilka inloggningar Boten får.",
+      },
+      fasterChat: {
+        title: "Snabbare i chatten",
+        body: "Svara på en Bots fråga med dess nummer, hämta tillbaka dina tidigare meddelanden med uppåtpilen och skriv ”stopp” för att avbryta ett svar.",
+      },
+      lastDay: {
+        title: "Rutiner kan ta slut av sig själva",
+        body: "Ge en rutin en sista dag, så körs den inte mer efter det.",
+      },
+      safeReturn: {
+        title: "Äldre säkerhetskopior fungerar och det är säkrare att gå tillbaka",
+        body: "Helpovi återställer nu säkerhetskopior från tidigare versioner. När du går tillbaka till förra versionen kan du också få tillbaka dina sparade data.",
+      },
       updateReady: {
         title: "Uppdateringar förbereds i bakgrunden",
         body: "Från och med nästa uppdatering laddar Helpovi ner och kontrollerar en ny version innan du installerar den, så att du slipper vänta lika länge.",

@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Rakendust ei õnnestunud avada.",
   opening: "Avamine: {{app}}",
   about: "Rakenduse {{app}} teave",
+  install: "Installi {{app}} eraldi rakendusena",
   pages: "Rakenduse {{app}} lehed",
   missing: {
     title: "Seda rakendust siin pole",

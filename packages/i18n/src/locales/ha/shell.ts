@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Domin ku",
+    disk: {
+      elevated: "Faifan server na cika",
+      critical: "Faifan server ya kusa cika",
+      text: "Sararin da ya rage: {{free}} cikin {{total}}. Idan faifan ya cika, Bots za su tsaya, sabon aiki kuma zai ɓace. Kwafin ajiya, abubuwan da aka sauke da naɗe-naɗe na iya cinye abin da ya rage cikin ɗan lokaci.",
+      ask: "Tambayi {{name}} abin da ke cinye sarari",
+      draft:
+        "Faifan server ya kusa cika. Abin da ya rage: {{free}} cikin {{total}}. Nemo abin da ya fi cinye sarari, ka gaya mini abin da za a iya gogewa. Kada ka goge komai kafin na amince.",
+    },
     suggestions_one: "Abin da aka gabatar {{count}}",
     suggestions_other: "Abubuwan da aka gabatar {{count}}",
     emptyTitle: "Babu abin da ke jiranku",

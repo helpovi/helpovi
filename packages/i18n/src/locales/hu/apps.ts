@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Nem sikerült megnyitni az alkalmazást.",
   opening: "Megnyitás: {{app}}",
   about: "{{app}} névjegye",
+  install: "{{app}} telepítése külön alkalmazásként",
   pages: "{{app}} oldalai",
   missing: {
     title: "Ez az alkalmazás nincs itt",

@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Sačuvaj lozinku",
     saving: "Čuvanje…",
     saved: "Lozinka je sačuvana.",
-    changed: "Lozinka je promijenjena. Odjavljeni ste na ostalim uređajima.",
+    changed:
+      "Lozinka je promijenjena. Odjavljeni ste na ostalim uređajima, a veza s vašim AI asistentima je prekinuta.",
     cancel: "Otkaži",
   },
   authenticator: {
@@ -90,7 +91,7 @@ export const security: Translated = {
     phoneApp: "Helpovi aplikacija za telefon",
     title: "Uređaji",
     footer:
-      "Kad odjavite uređaj, prijava na njemu prestaje važiti. Na njemu se možete ponovo prijaviti.",
+      "Kad odjavite uređaj, prijava na njemu prestaje važiti. Na njemu se možete ponovo prijaviti. Odjavom svih ostalih uređaja prekida se i veza s vašim AI asistentima.",
     thisDevice: "Ovaj uređaj",
     lastActive: "Posljednja aktivnost: {{time}}",
     desktop: "Helpovi aplikacija za računar",

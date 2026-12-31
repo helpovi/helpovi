@@ -36,7 +36,8 @@ export const security: Translated = {
     save: "Lưu mật khẩu",
     saving: "Đang lưu…",
     saved: "Đã lưu mật khẩu.",
-    changed: "Đã đổi mật khẩu. Các thiết bị khác của bạn đã bị đăng xuất.",
+    changed:
+      "Đã đổi mật khẩu. Các thiết bị khác của bạn đã bị đăng xuất và các trợ lý AI đã bị ngắt kết nối.",
     cancel: "Hủy",
   },
   authenticator: {
@@ -89,7 +90,7 @@ export const security: Translated = {
     phoneApp: "Ứng dụng điện thoại Helpovi",
     title: "Thiết bị",
     footer:
-      "Đăng xuất một thiết bị sẽ kết thúc phiên đăng nhập ở đó. Thiết bị ấy vẫn đăng nhập lại được.",
+      "Đăng xuất một thiết bị sẽ kết thúc phiên đăng nhập ở đó. Thiết bị ấy vẫn đăng nhập lại được. Đăng xuất khỏi mọi thiết bị khác cũng ngắt kết nối các trợ lý AI của bạn.",
     thisDevice: "Thiết bị này",
     lastActive: "Dùng lần cuối: {{time}}",
     desktop: "Ứng dụng Helpovi trên máy tính",

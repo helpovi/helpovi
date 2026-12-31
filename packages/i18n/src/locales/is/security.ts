@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Vista lykilorð",
     saving: "Vistar…",
     saved: "Lykilorð vistað.",
-    changed: "Lykilorði breytt. Hin tækin þín hafa verið skráð út.",
+    changed:
+      "Lykilorði breytt. Hin tækin þín hafa verið skráð út og gervigreindaraðstoðarmenn þínir aftengdir.",
     cancel: "Hætta við",
   },
   authenticator: {
@@ -92,7 +93,7 @@ export const security: Translated = {
     phoneApp: "Símaforrit Helpovi",
     title: "Tæki",
     footer:
-      "Þegar þú skráir tæki út lýkur innskráningunni þar. Hægt er að skrá sig aftur inn á því.",
+      "Þegar þú skráir tæki út lýkur innskráningunni þar. Hægt er að skrá sig aftur inn á því. Ef þú skráir út á öllum öðrum tækjum aftengjast gervigreindaraðstoðarmenn þínir líka.",
     thisDevice: "Þetta tæki",
     lastActive: "Síðast í notkun: {{time}}",
     desktop: "Helpovi-tölvuforritið",

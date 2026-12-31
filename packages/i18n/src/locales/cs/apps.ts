@@ -17,6 +17,7 @@ export const apps: Translated = {
   openFailed: "Aplikaci se nepodařilo otevřít.",
   opening: "Otevírání aplikace {{app}}",
   about: "O aplikaci {{app}}",
+  install: "Nainstalovat {{app}} jako samostatnou aplikaci",
   pages: "Stránky aplikace {{app}}",
   missing: {
     title: "Tato aplikace tu není",

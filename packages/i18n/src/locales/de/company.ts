@@ -1845,6 +1845,8 @@ export const company: Translated = {
       startsFrom: "beginnt mit einem anderen Ergebnis",
       skill: "befolgter Skill",
       check: "Prüfung vor dem Durchlauf",
+      groupId: "Gruppe, die die Ergebnisse bekommt",
+      until: "letzter Tag",
       on: "an oder pausiert",
     },
     cardsArchived_one: "{{name}} hat eine erledigte Aufgabe ins Archiv gelegt",

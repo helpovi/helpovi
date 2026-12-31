@@ -71,6 +71,49 @@ export const passwords: Translated = {
     saved: "U ruajt për {{names}}",
     partlySaved: "U ruajt për {{saved}}. Nuk u ruajt për {{failed}}.",
   },
+  file: {
+    open: "Shto shumë nga një skedar",
+    title: "Të dhënat e hyrjes nga një skedar për {{name}}",
+    intro:
+      "Eksporto fjalëkalimet nga shfletuesi ose menaxheri i fjalëkalimeve si skedar CSV, pastaj zgjidhe këtu. Ti vendos cilat të dhëna hyrjeje merr {{name}}. Skedari lexohet në këtë pajisje dhe dërgohen vetëm ato që zgjedh.",
+    choose: "Zgjidh skedarin",
+    pick: "Cilat mund t’i përdorë {{name}}?",
+    pickAll: "Zgjidhi të gjitha",
+    pickNone: "Hiq zgjedhjen",
+    pickNote:
+      "Zgjidh vetëm ato që i duhen Botit {{name}} për punën. Mund të shtosh të tjera më vonë.",
+    codeNote:
+      "Ku shkruhet “me kode hyrjeje”, skedari përmban edhe çelësin e autentifikuesit. Atëherë {{name}} i krijon vetë kodet dhe hyn pa telefonin tënd.",
+    nothingNew: "Ky skedar nuk ka të dhëna hyrjeje që mund të shtohen.",
+    leftOut_one: "Një rresht u la jashtë",
+    leftOut_other: "{{count}} rreshta u lanë jashtë",
+    row: "Rreshti {{row}}",
+    reason: {
+      site: "Nuk ka adresë interneti që fillon me https.",
+      password: "Nuk ka fjalëkalim. Ndoshta aty hyhet me çelës kalimi.",
+      identifier: "Nuk ka emër përdoruesi ose email.",
+      cells: "Ka më shumë qeliza sesa kolona ka skedari.",
+      long: "Një nga vlerat është tepër e gjatë.",
+      repeat: "Një rresht më sipër ka të njëjtin sajt dhe emër përdoruesi.",
+      saved: "Është ruajtur tashmë.",
+    },
+    save_one: "Ruaj një hyrje",
+    save_other: "Ruaj {{count}} hyrje",
+    saving: "Po ruhet: {{at}} nga {{count}}…",
+    saved_one: "U ruajt një hyrje për {{name}}.",
+    saved_other: "U ruajtën {{count}} hyrje për {{name}}.",
+    deleteFile:
+      "Fshije skedarin tani dhe zbraz koshin. Kushdo që e hap mund t’i lexojë të gjitha fjalëkalimet në të.",
+    notSaved_one: "Një hyrje nuk u ruajt",
+    notSaved_other: "{{count}} hyrje nuk u ruajtën",
+    done: "U krye",
+    problem: {
+      unreadable: "Ky skedar nuk lexohet dot si tabelë. Eksportoje përsëri si CSV.",
+      tooLarge: "Ky skedar është më i madh se 5 MB. Eksporto vetëm të dhënat e hyrjes, si CSV.",
+      noLogins:
+        "Nuk u gjetën të dhëna hyrjeje. Skedarit i duhen kolona për adresën e internetit dhe fjalëkalimin.",
+    },
+  },
   failure: {
     unavailable: "Ky Hermes nuk ruan fjalëkalime për Botët.",
     origin: "Shkruaj një sajt si github.com.",

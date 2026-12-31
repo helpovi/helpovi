@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "بستن",
       send: "ارسال",
       newLine: "سطر جدید",
+      recall: "در کادر خالی: پیام‌های قبلی شما",
+      answer: "پاسخ به سؤال با شماره",
       slash: "دستورها",
       find: "جستجو در گفتگو",
       findPrevious: "نتیجهٔ قبلی",

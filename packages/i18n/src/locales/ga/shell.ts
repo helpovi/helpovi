@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Duitse",
+    disk: {
+      elevated: "Tá diosca an fhreastalaí ag líonadh",
+      critical: "Tá diosca an fhreastalaí beagnach lán",
+      text: "Tá {{free}} as {{total}} saor. Nuair a bheidh an diosca lán, stopfaidh na Botanna agus caillfear obair nua. D’fhéadfadh cúltacaí, íoslódálacha agus taifeadtaí an spás atá fágtha a líonadh go tapa.",
+      ask: "Iarr ar an mBot {{name}} a fháil amach cad atá ag líonadh an diosca",
+      draft:
+        "Tá diosca an fhreastalaí beagnach lán: tá {{free}} as {{total}} saor. Faigh amach cad a thógann an spás is mó agus inis dom cad is féidir a scriosadh. Ná scrios aon rud sula ndeirim go bhfuil sé ceart go leor.",
+    },
     suggestions_one: "Moladh amháin",
     suggestions_two: "{{count}} mholadh",
     suggestions_few: "{{count}} mholadh",

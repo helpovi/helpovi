@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Saglabāt paroli",
     saving: "Saglabā…",
     saved: "Parole saglabāta.",
-    changed: "Parole nomainīta. Citās ierīcēs jūsu konts ir izrakstīts.",
+    changed:
+      "Parole nomainīta. Citās ierīcēs jūsu konts ir izrakstīts, un jūsu MI asistenti ir atvienoti.",
     cancel: "Atcelt",
   },
   authenticator: {
@@ -89,7 +90,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Helpovi tālruņa lietotne",
     title: "Ierīces",
-    footer: "Izrakstītā ierīcē jūsu kontu nevar izmantot, līdz tajā pierakstāties no jauna.",
+    footer:
+      "Izrakstītā ierīcē jūsu kontu nevar izmantot, līdz tajā pierakstāties no jauna. Izrakstot visas pārējās ierīces, tiek atvienoti arī jūsu MI asistenti.",
     thisDevice: "Šī ierīce",
     lastActive: "Pēdējoreiz aktīva: {{time}}",
     desktop: "Helpovi datora lietotne",

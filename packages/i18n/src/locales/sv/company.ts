@@ -1811,6 +1811,8 @@ export const company: Translated = {
       startsFrom: "utgår från ett annat resultat",
       skill: "färdighet som följs",
       check: "kontroll före körningen",
+      groupId: "grupp som får resultaten",
+      until: "sista dag",
       on: "på eller pausad",
     },
     cardsArchived_one: "{{name}} lade en klar uppgift i arkivet",

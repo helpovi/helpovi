@@ -75,6 +75,54 @@ export const passwords: Translated = {
     saved: "Enregistré pour {{names}}",
     partlySaved: "Enregistré pour {{saved}}. Non enregistré pour {{failed}}.",
   },
+  file: {
+    open: "En ajouter plusieurs depuis un fichier",
+    title: "Identifiants d’un fichier pour {{name}}",
+    intro:
+      "Exportez vos mots de passe au format CSV depuis votre navigateur ou votre gestionnaire de mots de passe, puis choisissez le fichier ici. Vous décidez quels identifiants donner à {{name}}. Le fichier est lu sur cet appareil, et seuls les identifiants choisis sont envoyés.",
+    choose: "Choisir le fichier",
+    pick: "Lesquels confier à {{name}} ?",
+    pickAll: "Tout choisir",
+    pickNone: "Ne rien choisir",
+    pickNote:
+      "Choisissez uniquement ce qu’il faut à {{name}} pour son travail. Vous pourrez en ajouter plus tard.",
+    codeNote:
+      "Là où il est écrit « avec codes de connexion », le fichier contient aussi la clé d’authentification. {{name}} génère alors les codes et se connecte sans votre téléphone.",
+    nothingNew: "Ce fichier ne contient aucun identifiant à ajouter.",
+    leftOut_one: "{{count}} ligne ignorée",
+    leftOut_many: "{{count}} de lignes ignorées",
+    leftOut_other: "{{count}} lignes ignorées",
+    row: "Ligne {{row}}",
+    reason: {
+      site: "Aucune adresse web commençant par https.",
+      password:
+        "Aucun mot de passe, par exemple parce que la connexion se fait avec une clé d’accès.",
+      identifier: "Ni nom d’utilisateur ni adresse e-mail.",
+      cells: "Plus de cellules que le fichier n’a de colonnes.",
+      long: "Une des valeurs est trop longue.",
+      repeat: "Une ligne précédente a le même site et le même nom d’utilisateur.",
+      saved: "Déjà enregistré.",
+    },
+    save_one: "Enregistrer {{count}} identifiant",
+    save_many: "Enregistrer {{count}} d’identifiants",
+    save_other: "Enregistrer {{count}} identifiants",
+    saving: "Enregistrement de {{at}} sur {{count}}…",
+    saved_one: "{{count}} identifiant enregistré pour {{name}}.",
+    saved_many: "{{count}} d’identifiants enregistrés pour {{name}}.",
+    saved_other: "{{count}} identifiants enregistrés pour {{name}}.",
+    deleteFile:
+      "Supprimez le fichier maintenant et videz la corbeille. Toute personne qui l’ouvre peut lire tous les mots de passe qu’il contient.",
+    notSaved_one: "{{count}} non enregistré",
+    notSaved_many: "{{count}} non enregistrés",
+    notSaved_other: "{{count}} non enregistrés",
+    done: "Terminé",
+    problem: {
+      unreadable: "Impossible de lire ce fichier comme un tableau. Exportez-le de nouveau en CSV.",
+      tooLarge: "Ce fichier dépasse 5 Mo. Exportez uniquement les identifiants, en CSV.",
+      noLogins:
+        "Aucun identifiant trouvé. Le fichier doit avoir une colonne pour l’adresse web et une pour le mot de passe.",
+    },
+  },
   failure: {
     unavailable: "Cette version d’Hermes ne conserve pas de mots de passe pour les Bots.",
     origin: "Saisissez un site, par exemple github.com.",

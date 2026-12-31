@@ -1698,6 +1698,8 @@ export const company: Translated = {
       startsFrom: "다른 결과에서 시작",
       skill: "따르는 노하우",
       check: "실행 전 확인",
+      groupId: "결과를 받는 그룹",
+      until: "마지막 날",
       on: "켜짐 또는 일시 중지",
     },
     cardsArchived_other: "{{name}} · 완료한 작업 {{count}}개 보관",

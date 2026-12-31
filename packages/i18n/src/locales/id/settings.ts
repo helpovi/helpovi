@@ -365,7 +365,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi tidak bisa memverifikasi cadangan ini. Pilih cadangan lengkap yang lain.",
         otherVersion:
-          "Cadangan ini dibuat oleh versi Helpovi atau Hermes yang lain, jadi tidak ada yang diubah. Pulihkan dengan versi yang membuatnya, lalu perbarui setelah itu.",
+          "Cadangan ini dibuat oleh versi Helpovi atau Hermes yang lebih baru, jadi tidak ada yang diubah. Perbarui dulu Helpovi di sini, lalu pulihkan cadangannya.",
         otherAccess:
           "Akun atau izin di sini sudah berubah sejak cadangan ini, atau cadangan ini dari ruang kerja lain, jadi tidak ada yang diubah. Pulihkan ke Helpovi baru yang kosong sebelum ada yang membuat akun di sana.",
         undoPoint: "Data saat ini gagal dicadangkan lebih dulu, jadi tidak ada yang dipulihkan.",
@@ -967,6 +967,26 @@ export const settings: Translated = {
     done: "Mengerti",
     open: "Buka",
     notes: {
+      assistantsDoAll: {
+        title: "Asisten AI Anda bisa melakukan semua yang Anda bisa",
+        body: "ChatGPT, Claude, dan asisten lain yang Anda hubungkan kini tahu cara kerja di sini dan bisa melakukan semua yang Anda bisa, termasuk mengurus file dan pengaturan.",
+      },
+      loginsFile: {
+        title: "Tambahkan banyak info login sekaligus",
+        body: "Ekspor kata sandi dari browser, lalu pilih filenya di halaman Kata sandi milik Bot. Anda yang memilih info login mana yang didapat Bot.",
+      },
+      fasterChat: {
+        title: "Lebih cepat di chat",
+        body: "Jawab pertanyaan Bot dengan nomornya, munculkan lagi pesan sebelumnya dengan panah atas, dan tulis “berhenti” untuk menghentikan balasan.",
+      },
+      lastDay: {
+        title: "Rutinitas bisa berakhir sendiri",
+        body: "Tentukan hari terakhir untuk sebuah rutinitas, dan setelah hari itu rutinitas tidak berjalan lagi.",
+      },
+      safeReturn: {
+        title: "Cadangan lama bisa dipakai, dan kembali ke versi sebelumnya lebih aman",
+        body: "Helpovi kini bisa memulihkan cadangan yang dibuat versi sebelumnya. Saat Anda kembali ke versi sebelumnya, data yang tersimpan juga bisa ikut dikembalikan.",
+      },
       updateReady: {
         title: "Pembaruan disiapkan di latar belakang",
         body: "Mulai pembaruan berikutnya, Helpovi mengunduh dan memeriksa versi baru sebelum Anda menginstalnya, jadi waktu tunggunya lebih singkat.",

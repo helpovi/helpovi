@@ -378,7 +378,7 @@ export const settings: Translated = {
         notABackup:
           "O Helpovi não conseguiu validar esta cópia. Escolhe outra que esteja completa.",
         otherVersion:
-          "Esta cópia foi feita por outra versão do Helpovi ou do Hermes, por isso nada foi alterado. Restaura-a com a versão que a fez e atualiza depois.",
+          "Esta cópia foi feita por uma versão mais recente do Helpovi ou do Hermes, por isso nada foi alterado. Atualiza primeiro o Helpovi aqui e depois restaura a cópia.",
         otherAccess:
           "As contas ou permissões daqui mudaram desde esta cópia, ou ela é de outro espaço de trabalho, por isso nada foi alterado. Restaura-a num Helpovi novo e vazio, antes de alguém criar lá uma conta.",
         undoPoint:
@@ -1000,6 +1000,26 @@ export const settings: Translated = {
     done: "Percebi",
     open: "Abrir",
     notes: {
+      assistantsDoAll: {
+        title: "O teu próprio assistente de IA pode fazer tudo o que tu podes",
+        body: "O ChatGPT, o Claude e outros que ligues já sabem como se trabalha aqui e podem fazer o que tu podes, incluindo com ficheiros e definições.",
+      },
+      loginsFile: {
+        title: "Adiciona muitas credenciais de uma vez",
+        body: "Exporta as tuas palavras-passe do browser e escolhe o ficheiro na página Palavras-passe de um Bot. És tu que decides que credenciais o Bot recebe.",
+      },
+      fasterChat: {
+        title: "Mais rapidez na conversa",
+        body: "Responde à pergunta de um Bot pelo número, recupera as tuas mensagens anteriores com a seta para cima e escreve “parar” para terminar uma resposta.",
+      },
+      lastDay: {
+        title: "As rotinas podem terminar automaticamente",
+        body: "Dá um último dia a uma rotina e, depois dele, ela deixa de ser executada.",
+      },
+      safeReturn: {
+        title: "As cópias antigas funcionam e voltar atrás é mais seguro",
+        body: "O Helpovi já restaura cópias de segurança feitas por uma versão anterior, e voltar à versão de antes também pode repor os teus dados guardados.",
+      },
       updateReady: {
         title: "As atualizações são preparadas em segundo plano",
         body: "A partir da próxima atualização, o Helpovi transfere e verifica a nova versão antes de a instalares, para esperares menos.",

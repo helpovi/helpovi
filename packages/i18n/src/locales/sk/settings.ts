@@ -377,7 +377,7 @@ export const settings: Translated = {
         wrongKey: "Tento kľúč na obnovenie zálohu neotvorí.",
         notABackup: "Helpovi nedokázal túto zálohu overiť. Vyberte inú úplnú zálohu.",
         otherVersion:
-          "Túto zálohu vytvorila iná verzia Helpovi alebo Hermesu, preto sa nič nezmenilo. Obnovte ju tou verziou, ktorá ju vytvorila, a až potom aktualizujte.",
+          "Túto zálohu vytvorila novšia verzia Helpovi alebo Hermesu, preto sa nič nezmenilo. Najprv tu aktualizujte Helpovi a potom zálohu obnovte.",
         otherAccess:
           "Účty alebo oprávnenia sa tu od tejto zálohy zmenili alebo je záloha z iného pracovného priestoru, preto sa nič nezmenilo. Obnovte ju do nového, prázdneho Helpovi skôr, ako tam niekto vytvorí účet.",
         undoPoint: "Súčasný stav sa nepodarilo najprv zálohovať, preto sa nič neobnovilo.",
@@ -992,6 +992,26 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otvoriť",
     notes: {
+      assistantsDoAll: {
+        title: "Váš AI asistent tu dokáže všetko, čo vy",
+        body: "ChatGPT, Claude a ďalší pripojení asistenti už vedia, ako sa tu pracuje, a dokážu to, čo vy, vrátane práce so súbormi a nastaveniami.",
+      },
+      loginsFile: {
+        title: "Pridajte veľa prihlásení naraz",
+        body: "Exportujte heslá z prehliadača a vyberte súbor na stránke „Heslá“ daného Bota. Ktoré prihlasovacie údaje Bot dostane, určíte vy.",
+      },
+      fasterChat: {
+        title: "V čete to ide rýchlejšie",
+        body: "Na otázku Bota odpovedzte číslom vybranej možnosti, predchádzajúce správy vyvolajte šípkou nahor a odpoveď ukončite tým, že napíšete „stop“.",
+      },
+      lastDay: {
+        title: "Rutiny sa môžu samy skončiť",
+        body: "Nastavte rutine posledný deň a potom sa už nespustí.",
+      },
+      safeReturn: {
+        title: "Staršie zálohy fungujú a návrat je bezpečnejší",
+        body: "Helpovi už obnoví aj zálohy zo staršej verzie a návrat k predchádzajúcej verzii môže vrátiť aj vaše uložené údaje.",
+      },
       updateReady: {
         title: "Aktualizácie sa pripravujú na pozadí",
         body: "Od ďalšej aktualizácie bude Helpovi novú verziu sťahovať a kontrolovať ešte predtým, ako ju nainštalujete, takže budete čakať kratšie.",

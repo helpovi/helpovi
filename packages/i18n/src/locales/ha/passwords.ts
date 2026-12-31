@@ -72,6 +72,50 @@ export const passwords: Translated = {
     saved: "An ajiye don {{names}}",
     partlySaved: "An ajiye don {{saved}}. Ba a ajiye don {{failed}} ba.",
   },
+  file: {
+    open: "Ƙara da yawa daga fayil",
+    title: "Bayanan shiga daga fayil don {{name}}",
+    intro:
+      "Ku fitar da kalmomin sirrinku a matsayin fayil na CSV daga burauza ko manhajar kalmomin sirri, sannan ku zaɓe shi a nan. Ku ne za ku zaɓi bayanan shigar da za a ba {{name}}. Ana karanta fayil ɗin a wannan na’urar, kuma bayanan shigar da kuka zaɓa kawai ake aikawa.",
+    choose: "Zaɓi fayil ɗin",
+    pick: "Waɗanne ne {{name}} ke iya amfani da su?",
+    pickAll: "Zaɓi duka",
+    pickNone: "Cire duk zaɓi",
+    pickNote: "Ku zaɓi abin da {{name}} ke buƙata don aiki kawai. Za ku iya ƙara wasu daga baya.",
+    codeNote:
+      "Inda aka rubuta “tare da lambobin shiga”, fayil ɗin na ɗauke kuma da mabuɗin samar da lambobi. Sai Bot {{name}} ya samar da lambobin da kansa, ya shiga ba tare da wayarku ba.",
+    nothingNew: "Babu bayanan shigar da za a iya ƙarawa a wannan fayil ɗin.",
+    leftOut_one: "An bar layi {{count}}",
+    leftOut_other: "An bar layuka {{count}}",
+    row: "Layi na {{row}}",
+    reason: {
+      site: "Ba shi da adireshin intanet da ya fara da https.",
+      password: "Ba shi da kalmar sirri, misali saboda ana shiga da mabuɗin shiga.",
+      identifier: "Ba shi da sunan mai amfani ko imel.",
+      cells: "Akwatunansa sun fi ginshiƙan fayil ɗin yawa.",
+      long: "Ɗaya daga cikin bayanansa ya yi tsawo da yawa.",
+      repeat: "Wani layi na baya na da shafin da sunan mai amfani iri ɗaya.",
+      saved: "An riga an ajiye shi.",
+    },
+    save_one: "Ajiye bayanan asusu {{count}}",
+    save_other: "Ajiye bayanan asusai {{count}}",
+    saving: "Ana ajiye {{at}} cikin {{count}}…",
+    saved_one: "An ajiye bayanan shiga na asusu {{count}} don {{name}}.",
+    saved_other: "An ajiye bayanan shiga na asusai {{count}} don {{name}}.",
+    deleteFile:
+      "Ku goge fayil ɗin yanzu, ku kuma kwashe kwandon shara. Duk wanda ya buɗe shi zai iya karanta kowace kalmar sirri da ke cikinsa.",
+    notSaved_one: "Ba a ajiye asusu {{count}} ba",
+    notSaved_other: "Ba a ajiye asusai {{count}} ba",
+    done: "Gama",
+    problem: {
+      unreadable:
+        "Ba za a iya karanta wannan fayil ɗin a matsayin tebur ba. Ku sake fitar da shi a matsayin CSV.",
+      tooLarge:
+        "Wannan fayil ɗin ya fi 5 MB girma. Ku fitar da bayanan shiga kaɗai, a matsayin CSV.",
+      noLogins:
+        "Ba a sami bayanan shiga ba. Fayil ɗin na buƙatar ginshiƙai na adireshin intanet da kalmar sirri.",
+    },
+  },
   failure: {
     unavailable: "Wannan Hermes ba ya ajiye wa Bots kalmomin sirri.",
     origin: "Ku rubuta shafi kamar github.com.",

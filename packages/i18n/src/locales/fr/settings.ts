@@ -384,7 +384,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi n’a pas pu vérifier cette sauvegarde. Choisissez-en une autre, complète.",
         otherVersion:
-          "Une autre version de Helpovi ou d’Hermes a fait cette sauvegarde, rien n’a donc été modifié. Restaurez-la avec la version qui l’a faite, puis mettez à jour.",
+          "Une version plus récente de Helpovi ou d’Hermes a fait cette sauvegarde, rien n’a donc été modifié. Mettez d’abord à jour cette installation de Helpovi, puis restaurez la sauvegarde.",
         otherAccess:
           "Les comptes ou les autorisations d’ici ont changé depuis cette sauvegarde, ou elle vient d’un autre espace de travail, rien n’a donc été modifié. Restaurez-la dans un nouveau Helpovi vide, avant qu’un compte y soit créé.",
         undoPoint: "L’état actuel n’a pas pu être sauvegardé au préalable : rien n’a été restauré.",
@@ -1009,6 +1009,26 @@ export const settings: Translated = {
     done: "Compris",
     open: "Ouvrir",
     notes: {
+      assistantsDoAll: {
+        title: "Votre assistant IA peut faire tout ce que vous pouvez faire",
+        body: "ChatGPT, Claude et les autres assistants que vous connectez savent maintenant comment on travaille ici et peuvent faire tout ce que vous pouvez faire, y compris avec les fichiers et les paramètres.",
+      },
+      loginsFile: {
+        title: "Ajoutez beaucoup d’identifiants d’un coup",
+        body: "Exportez vos mots de passe depuis votre navigateur et choisissez le fichier sur la page Mots de passe d’un Bot. Vous décidez quels identifiants le Bot reçoit.",
+      },
+      fasterChat: {
+        title: "Allez plus vite dans la discussion",
+        body: "Répondez à la question d’un Bot par son numéro, retrouvez vos messages précédents avec la flèche vers le haut et écrivez « arrête » pour mettre fin à une réponse.",
+      },
+      lastDay: {
+        title: "Les routines peuvent s’arrêter toutes seules",
+        body: "Donnez un dernier jour à une routine, et elle s’arrête après.",
+      },
+      safeReturn: {
+        title: "Les anciennes sauvegardes fonctionnent, et revenir en arrière est plus sûr",
+        body: "Helpovi restaure maintenant les sauvegardes faites par une version antérieure, et revenir à la version précédente peut aussi rétablir vos données enregistrées.",
+      },
       updateReady: {
         title: "Les mises à jour se préparent en arrière-plan",
         body: "Dès la prochaine mise à jour, Helpovi télécharge et vérifie la nouvelle version avant que vous l’installiez. Vous attendez donc moins.",

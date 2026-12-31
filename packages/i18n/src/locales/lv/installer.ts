@@ -76,7 +76,8 @@ export const installer: Translated = {
       "Instalēt šo versiju un restartēt; ja versijai to vajag vai norādīts --hermes, vispirms atjaunina Hermes",
     updateCheck:
       "Izmēģināt atjauninājumu ar datu kopiju un pateikt, kas notiktu; esošā versija paliek, kā ir",
-    rollback: "Atgriezties pie iepriekš instalētās versijas",
+    rollback:
+      "Atgriezties pie iepriekš instalētās versijas; ar --data atgriež arī datus, kas saglabāti pirms atjaunināšanas",
     connect: "Mainīt, kā cilvēki piekļūst Helpovi",
     quick:
       "Atvērt pagaidu publisko adresi bez Cloudflare konta; tā darbojas, līdz nospiežat Ctrl+C",
@@ -587,7 +588,7 @@ export const installer: Translated = {
     wrongKey: "Ar šo atkopšanas atslēgu rezerves kopiju nevar atvērt.",
     notABackup: "Šis fails nav Helpovi rezerves kopija vai ir bojāts.",
     otherVersion:
-      "Šo rezerves kopiju izveidoja cita Helpovi vai Hermes versija, tāpēc nekas netika mainīts. Atjaunojiet to ar versiju, kas to izveidoja, un pēc tam atjauniniet.",
+      "Šo rezerves kopiju izveidoja jaunāka Helpovi vai Hermes versija, tāpēc nekas netika mainīts. Vispirms atjauniniet Helpovi šeit un pēc tam atjaunojiet no kopijas.",
     otherAccess:
       "Šajā Helpovi jau ir konti, un tie atšķiras no rezerves kopijā esošajiem, tāpēc nekas netika mainīts. Atjaunojiet kopiju jaunā, tukšā Helpovi, pirms tur kāds izveido kontu.",
     nextStart:
@@ -622,9 +623,25 @@ export const installer: Translated = {
     incompatible:
       "Šī versija nevar nolasīt darbvietas Botu ID. Atjaunojiet agrāko versiju kopā ar tās datubāzi un darba mapēm.",
     newerData:
-      "Nekas netika mainīts. Pašreizējā versija ir mainījusi datubāzi, tāpēc agrākā versija to nevar atvērt.",
-    savedData:
-      "Datubāze, kāda tā bija pirms šīs atjaunināšanas, ir šeit: {{saved}}. Lai pie tās atgrieztos, palaidiet helpovi stop, pārvietojiet {{file}} un blakus esošos failus, kas beidzas ar -wal, -shm un -journal, uz citu mapi, nokopējiet saglabāto datubāzi uz {{file}} un palaidiet helpovi rollback vēlreiz. Tad Helpovi pazudīs tas, kas pierakstīts kopš atjaunināšanas.",
+      "Nekas netika mainīts. Pašreizējā versija ir mainījusi datus, tāpēc agrākā versija tos tādus nevar izmantot.",
+    askData:
+      "Šī versija ir mainījusi datus, tāpēc, atgriežoties pie agrākās, arī dati būs tādi, kādi tie bija {{at}}. Trūks tā, kas kopš tā laika ierakstīts Helpovi. Šodienas datubāzes kopija tiks saglabāta. Vai atgriezties?",
+    askMemory:
+      "Šī versija ir mainījusi Botu atmiņu, tāpēc, atgriežoties pie agrākās, arī atmiņa būs tāda, kāda tā bija {{at}}. Trūks tā, ko Boti kopš tā laika uzzinājuši. Vai atgriezties?",
+    askBoth:
+      "Šī versija ir mainījusi datus un Botu atmiņu, tāpēc, atgriežoties pie agrākās, arī tie būs tādi, kādi bija {{at}}. Trūks tā, kas kopš tā laika ierakstīts Helpovi un ko uzzinājuši Boti. Šodienas datubāzes kopija tiks saglabāta. Vai atgriezties?",
+    withData:
+      "Lai tomēr atgrieztos pie datiem, kādi tie bija {{at}}, palaidiet helpovi rollback --data. Tad trūks tā, kas ierakstīts kopš tā laika, bet šodien izmantotie dati tiks saglabāti atsevišķi.",
+    stopFirst:
+      "Nekas netika mainīts. Vispirms apturiet Helpovi un pēc tam palaidiet komandu vēlreiz.",
+    dataBack:
+      "Dati, kādi tie bija pirms atjaunināšanas, ir atgriezti. Līdz šim izmantotā datubāze glabājas šeit: {{kept}}",
+    dataFailed:
+      "Neizdevās atgriezt datus, kādi tie bija pirms atjaunināšanas, tāpēc paliek šī versija.",
+    memory: "Atgriež atmiņu, kāda tā bija pirms atjaunināšanas",
+    memoryBack: "Atmiņa ir tāda, kāda tā bija pirms atjaunināšanas",
+    memoryFailed:
+      "Neizdevās atgriezt atmiņu agrākajā versijā. Boti strādā arī bez tās. Tās dati, kādi tie bija pirms atjaunināšanas, ir šeit: {{file}}",
     none: "Nav agrākas versijas, pie kuras atgriezties.",
     done: "Atkal darbojas {{folder}}.",
   },

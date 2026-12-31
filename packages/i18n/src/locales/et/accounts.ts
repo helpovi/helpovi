@@ -296,6 +296,9 @@ export const accounts: Translated = {
     pick: "Vali mudel, millega alustada",
     save: "Ühenda {{name}}",
     saving: "Ühendamine…",
+    keep: "Kasuta ikkagi",
+    withoutTools:
+      "Server on ühendatud, kuid {{model}} vastas ega kasutanud tööriista, mida paluti kasutada. Botid teevad tööd tööriistadega: failid, veeb, rutiinid. Vali teine mudel või kasuta seda ainult vestlemiseks.",
     badAddress: "See ei tundu olevat aadress. Proovi näiteks 192.168.1.20:11434.",
     unreachable:
       "Hermes ei saanud selle aadressiga ühendust. Kontrolli aadressi ja seda, kas server töötab.",

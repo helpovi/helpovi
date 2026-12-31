@@ -77,7 +77,8 @@ export const installer: Translated = {
       "Girka wannan sigar, a sake kunnawa; ana fara sabunta Hermes idan sigar na buƙatar haka, ko da --hermes",
     updateCheck:
       "Gwada sabuntawar a kan kwafin bayanai, a faɗi abin da za ta yi; sigar da ke aiki za ta zauna yadda take",
-    rollback: "Koma sigar da aka girka kafin wannan",
+    rollback:
+      "Koma sigar da aka girka kafin wannan; --data na dawo da bayanan da aka ajiye kafin sabuntawar ma",
     connect: "Canza yadda mutane ke shiga Helpovi",
     quick:
       "Buɗe adireshin wucin gadi na intanet ba tare da asusun Cloudflare ba, har sai an danna Ctrl+C",
@@ -587,7 +588,7 @@ export const installer: Translated = {
     wrongKey: "Wannan mabuɗin bai buɗe kwafin ajiyar ba.",
     notABackup: "Wannan fayil ɗin ba kwafin ajiyar Helpovi ba ne, ko kuma ya lalace.",
     otherVersion:
-      "Wata sigar Helpovi ko Hermes ce ta yi wannan kwafin ajiya, don haka ba a canza komai ba. Ku dawo da shi da sigar da ta yi shi, ku sabunta bayan haka.",
+      "Wata sigar Helpovi ko Hermes mafi sabuwa ce ta yi wannan kwafin ajiya, don haka ba a canza komai ba. Ku fara sabunta Helpovi a nan, sannan ku dawo da shi.",
     otherAccess:
       "Wannan Helpovi na da asusai tuni, kuma sun bambanta da na cikin kwafin ajiya, don haka ba a canza komai ba. Ku dawo da kwafin ajiya a sabon Helpovi da babu komai a ciki kafin kowa ya ƙirƙiri asusu a can.",
     nextStart:
@@ -622,9 +623,24 @@ export const installer: Translated = {
     incompatible:
       "Wannan sigar ba za ta iya karanta ID na Bots na wurin aikin ba. Ku dawo da sigar baya tare da rumbun bayananta da foldojin aikinta.",
     newerData:
-      "Ba a canza komai ba. Sigar da kuke amfani da ita yanzu ta canza rumbun bayanai, don haka sigar baya ba za ta iya buɗe shi ba.",
-    savedData:
-      "Rumbun bayanai kamar yadda yake kafin wannan sabuntawar yana {{saved}}. Don komawa gare shi, ku gudanar da helpovi stop, ku matsar da {{file}} da fayilolin da ke gefensa masu ƙarewa da -wal, -shm da -journal zuwa wata folda, ku kwafa rumbun da aka ajiye zuwa {{file}}, sannan ku sake gudanar da helpovi rollback. Abin da aka rubuta a Helpovi tun sabuntawar zai ɓace.",
+      "Ba a canza komai ba. Sigar da kuke amfani da ita yanzu ta canza bayanan, don haka sigar baya ba za ta iya amfani da su a yadda suke ba.",
+    askData:
+      "Wannan sigar ta canza bayanan, don haka idan kuka koma, bayanan ma za su koma yadda suke a wannan lokacin: {{at}}. Abin da aka rubuta a Helpovi tun daga lokacin zai ɓace. Za a ajiye kwafin rumbun bayanai na yau. A koma?",
+    askMemory:
+      "Wannan sigar ta canza ƙwaƙwalwar Bots, don haka idan kuka koma, ƙwaƙwalwar ma za ta koma yadda take a wannan lokacin: {{at}}. Abin da Bots suka koya tun daga lokacin zai ɓace. A koma?",
+    askBoth:
+      "Wannan sigar ta canza bayanan da ƙwaƙwalwar Bots, don haka idan kuka koma, dukansu biyu za su koma yadda suke a wannan lokacin: {{at}}. Abin da aka rubuta a Helpovi da abin da Bots suka koya tun daga lokacin za su ɓace. Za a ajiye kwafin rumbun bayanai na yau. A koma?",
+    withData:
+      "Don komawa duk da haka, ku gudanar da helpovi rollback --data. Bayanan za su koma yadda suke a wannan lokacin: {{at}}. Abin da aka rubuta tun daga lokacin zai ɓace; za a ajiye bayanan da ake amfani da su yau a gefe.",
+    stopFirst:
+      "Ba a canza komai ba. Ku fara tsayar da Helpovi, sannan ku sake gudanar da wannan umarnin.",
+    dataBack:
+      "Bayanan kafin sabuntawar sun dawo. An ajiye rumbun bayanan da ake amfani da shi a {{kept}}",
+    dataFailed: "An kasa mayar da bayanan kafin sabuntawar, don haka wannan sigar za ta ci gaba.",
+    memory: "Ana dawo da ƙwaƙwalwar kafin sabuntawar",
+    memoryBack: "Ƙwaƙwalwa ta koma yadda take kafin sabuntawar",
+    memoryFailed:
+      "An kasa mayar da ƙwaƙwalwa zuwa sigarta ta baya. Bots na aiki ba tare da ita ba; bayananta na kafin sabuntawar suna a {{file}}",
     none: "Babu wata sigar baya da za a koma.",
     done: "An koma {{folder}}.",
   },

@@ -307,6 +307,9 @@ export const accounts: Translated = {
     pick: "Wybierz model na początek",
     save: "Połącz serwer {{name}}",
     saving: "Łączenie…",
+    keep: "Użyj mimo to",
+    withoutTools:
+      "Serwer jest połączony, ale {{model}} odpowiada bez użycia narzędzia, o które poprosiliśmy. Boty pracują za pomocą narzędzi: plików, internetu, rutyn. Wybierz inny model albo używaj tego tylko do rozmów.",
     badAddress: "To nie wygląda na adres. Spróbuj czegoś w rodzaju 192.168.1.20:11434.",
     unreachable:
       "Hermes nie może połączyć się z tym adresem. Sprawdź go i upewnij się, że serwer działa.",

@@ -74,6 +74,53 @@ export const passwords: Translated = {
     saved: "Salvo para {{names}}",
     partlySaved: "Salvo para {{saved}}. Não foi salvo para {{failed}}.",
   },
+  file: {
+    open: "Adicionar vários de um arquivo",
+    title: "Logins de um arquivo para {{name}}",
+    intro:
+      "Exporte suas senhas como arquivo CSV do navegador ou do gerenciador de senhas e escolha o arquivo aqui. Você decide quais logins {{name}} recebe. O arquivo é lido neste dispositivo, e só os logins que você escolher são enviados.",
+    choose: "Escolher o arquivo",
+    pick: "Quais {{name}} pode usar?",
+    pickAll: "Escolher todos",
+    pickNone: "Não escolher nenhum",
+    pickNote:
+      "Escolha só o necessário para o trabalho de {{name}}. Você pode adicionar mais depois.",
+    codeNote:
+      "Onde aparece “com códigos de login”, o arquivo também tem a chave do autenticador. Assim, {{name}} gera os códigos por conta própria e entra sem o seu celular.",
+    nothingNew: "Este arquivo não tem nenhum login que possa ser adicionado.",
+    leftOut_one: "{{count}} linha ficou de fora",
+    leftOut_many: "{{count}} de linhas ficaram de fora",
+    leftOut_other: "{{count}} linhas ficaram de fora",
+    row: "Linha {{row}}",
+    reason: {
+      site: "Não tem um endereço da web que comece com https.",
+      password: "Não tem senha, por exemplo porque o login é feito com uma chave de acesso.",
+      identifier: "Não tem nome de usuário nem e-mail.",
+      cells: "Tem mais células do que o arquivo tem colunas.",
+      long: "Um dos valores é longo demais.",
+      repeat: "Uma linha anterior tem o mesmo site e nome de usuário.",
+      saved: "Este login já está salvo.",
+    },
+    save_one: "Salvar {{count}} login",
+    save_many: "Salvar {{count}} de logins",
+    save_other: "Salvar {{count}} logins",
+    saving: "Salvando {{at}} de {{count}}…",
+    saved_one: "{{count}} login salvo para {{name}}.",
+    saved_many: "{{count}} de logins salvos para {{name}}.",
+    saved_other: "{{count}} logins salvos para {{name}}.",
+    deleteFile:
+      "Exclua o arquivo agora e esvazie a lixeira. Quem abrir pode ler todas as senhas que estão nele.",
+    notSaved_one: "{{count}} não salvo",
+    notSaved_many: "{{count}} não salvos",
+    notSaved_other: "{{count}} não salvos",
+    done: "Concluir",
+    problem: {
+      unreadable: "Não é possível ler este arquivo como tabela. Exporte de novo como CSV.",
+      tooLarge: "Este arquivo tem mais de 5 MB. Exporte só os logins, como CSV.",
+      noLogins:
+        "Nenhum login encontrado. O arquivo precisa de colunas para o endereço da web e a senha.",
+    },
+  },
   failure: {
     unavailable: "Este Hermes não guarda senhas para os Bots.",
     origin: "Digite um site, como github.com.",

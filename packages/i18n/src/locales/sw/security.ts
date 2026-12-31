@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Hifadhi nenosiri",
     saving: "Inahifadhi…",
     saved: "Nenosiri limehifadhiwa.",
-    changed: "Nenosiri limebadilishwa. Vifaa vyako vingine vimeondolewa kwenye akaunti.",
+    changed:
+      "Nenosiri limebadilishwa. Vifaa vyako vingine vimeondolewa kwenye akaunti na wasaidizi wako wa akili bandia wametenganishwa.",
     cancel: "Ghairi",
   },
   authenticator: {
@@ -90,7 +91,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Programu ya simu ya Helpovi",
     title: "Vifaa",
-    footer: "Ukiondoa kifaa kwenye akaunti, kitahitaji kuingia tena ili kuitumia.",
+    footer:
+      "Ukiondoa kifaa kwenye akaunti, kitahitaji kuingia tena ili kuitumia. Ukiondoa vifaa vingine vyote, wasaidizi wako wa akili bandia pia hutenganishwa.",
     thisDevice: "Kifaa hiki",
     lastActive: "Kilitumika {{time}}",
     desktop: "Programu ya kompyuta ya Helpovi",

@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Napisz do Bota {{name}}",
   send: "Wyślij",
   stop: "Zatrzymaj",
+  stopWords: "stop, przestań, przestań już, przerwij, zatrzymaj się",
   back: "Wstecz",
   openBot: "Informacje i ustawienia",
   hello: "Cześć, tu {{name}}",
@@ -420,6 +421,10 @@ export const chat: Translated = {
     looksAgain: "Jeszcze nie wysłano. {{name}} czyta to, czego brakowało.",
     risky:
       "Treść z zewnątrz, którą czyta {{name}}, zawiera tekst, który może próbować wydawać polecenia.",
+  },
+  took: {
+    reply: "Czas odpowiedzi: {{duration}}",
+    withSteps: "Czas odpowiedzi: {{duration}}, w tym kroki: {{steps}}.",
   },
   duration: {
     s: "{{count}} s",

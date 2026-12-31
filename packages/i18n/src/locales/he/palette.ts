@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "סגירה",
       send: "שליחה",
       newLine: "שורה חדשה",
+      recall: "בתיבה ריקה: ההודעות הקודמות שלכם",
+      answer: "תשובה לשאלה לפי מספר",
       slash: "פקודות",
       find: "חיפוש בצ׳אט",
       findPrevious: "התוצאה הקודמת",

@@ -1938,6 +1938,8 @@ export const company: Translated = {
       startsFrom: "prasideda nuo kito rezultato",
       skill: "įgūdis, kuriuo remiasi",
       check: "patikrinimas prieš paleidimą",
+      groupId: "grupė, kuri gauna rezultatus",
+      until: "paskutinė diena",
       on: "įjungta ar pristabdyta",
     },
     cardsArchived_one: "{{name}} perkėlė į archyvą {{count}} atliktą užduotį",

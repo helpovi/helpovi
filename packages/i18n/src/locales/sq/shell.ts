@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Për ty",
+    disk: {
+      elevated: "Disku i serverit po mbushet",
+      critical: "Disku i serverit është gati plot",
+      text: "{{free}} nga {{total}} janë të lira. Kur të mbushet, Botët ndalen dhe puna e re humbet. Kopjet rezervë, shkarkimet dhe regjistrimet mund ta zënë shpejt hapësirën që mbetet.",
+      ask: "Kërkoji Botit {{name}} të gjejë çfarë zë vend",
+      draft:
+        "Disku i serverit është gati plot: {{free}} nga {{total}} janë të lira. Gjej çfarë zë më shumë vend dhe më thuaj çfarë mund të fshihet. Mos fshi asgjë para se të them po.",
+    },
     suggestions_one: "{{count}} sugjerim",
     suggestions_other: "{{count}} sugjerime",
     emptyTitle: "Nuk të pret asgjë",

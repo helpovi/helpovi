@@ -237,6 +237,8 @@
   "server.pick": "794be02f",
   "server.save": "1b59b93c",
   "server.saving": "c461411b",
+  "server.keep": "74366b7e",
+  "server.withoutTools": "071e2f7d",
   "server.badAddress": "2e0f86c8",
   "server.unreachable": "3d8debd6",
   "server.needsKey": "6891d9db",

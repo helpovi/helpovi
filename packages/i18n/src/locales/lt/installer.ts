@@ -75,7 +75,8 @@ export const installer: Translated = {
       "Įdiegti šią versiją ir paleisti iš naujo; jei jai reikia arba nurodyta --hermes, pirma atnaujinamas „Hermes“",
     updateCheck:
       "Išbandyti naujinį su duomenų kopija ir pasakyti, ką jis pakeistų; veikianti versija lieka tokia, kokia yra",
-    rollback: "Grįžti prie anksčiau įdiegtos versijos",
+    rollback:
+      "Grįžti prie anksčiau įdiegtos versijos; su --data grąžinami ir prieš atnaujinimą išsaugoti duomenys",
     connect: "Pakeisti, kaip žmonės pasiekia „Helpovi“",
     quick: "Atidaryti laikiną viešą adresą be „Cloudflare“ paskyros, kol paspausite Ctrl+C",
     serve: "Paleisti serverį šiame terminale (tai daro fono paslauga)",
@@ -596,7 +597,7 @@ export const installer: Translated = {
     wrongKey: "Šis atkūrimo raktas kopijos neatveria.",
     notABackup: "Šis failas nėra „Helpovi“ atsarginė kopija arba yra sugadintas.",
     otherVersion:
-      "Šią kopiją sukūrė kita „Helpovi“ ar „Hermes“ versija, todėl niekas nepakeista. Atkurkite ją su ją sukūrusia versija, o tada atnaujinkite.",
+      "Šią kopiją sukūrė naujesnė „Helpovi“ ar „Hermes“ versija, todėl niekas nepakeista. Pirma čia atnaujinkite „Helpovi“, tada atkurkite kopiją.",
     otherAccess:
       "Šiame „Helpovi“ jau yra paskyrų, ir jos skiriasi nuo esančių kopijoje, todėl niekas nepakeista. Atkurkite kopiją į naują, tuščią „Helpovi“, kol ten niekas nesusikūrė paskyros.",
     nextStart:
@@ -631,9 +632,24 @@ export const installer: Translated = {
     incompatible:
       "Ši versija negali perskaityti darbo erdvės Botų ID. Atkurkite ankstesnę versiją kartu su jos duomenų baze ir darbo aplankais.",
     newerData:
-      "Niekas nepakeista. Dabar veikianti versija pakeitė duomenų bazę, todėl ankstesnė versija jos atidaryti negali.",
-    savedData:
-      "Duomenų bazė, kokia buvo prieš tą atnaujinimą, yra {{saved}}. Norėdami prie jos grįžti, paleiskite helpovi stop, perkelkite {{file}} ir greta esančius failus su galūnėmis -wal, -shm ir -journal į kitą aplanką, nukopijuokite išsaugotą duomenų bazę į {{file}} ir vėl paleiskite helpovi rollback. Tai, kas „Helpovi“ įrašyta po atnaujinimo, tada bus prarasta.",
+      "Niekas nepakeista. Dabar veikianti versija pakeitė duomenis, todėl ankstesnė versija tokių jų naudoti negali.",
+    askData:
+      "Ši versija pakeitė duomenis, todėl grįžus ir jie bus tokie, kokie buvo {{at}}. Trūks to, kas nuo tada įrašyta „Helpovi“. Šiandieninės duomenų bazės kopija bus išsaugota. Grįžti?",
+    askMemory:
+      "Ši versija pakeitė Botų atmintį, todėl grįžus ir atmintis bus tokia, kokia buvo {{at}}. Trūks to, ką Botai nuo tada sužinojo. Grįžti?",
+    askBoth:
+      "Ši versija pakeitė duomenis ir Botų atmintį, todėl grįžus ir jie bus tokie, kokie buvo {{at}}. Trūks to, kas nuo tada įrašyta „Helpovi“ ir ką sužinojo Botai. Šiandieninės duomenų bazės kopija bus išsaugota. Grįžti?",
+    withData:
+      "Jei vis tiek norite grįžti prie duomenų, kokie jie buvo {{at}}, paleiskite helpovi rollback --data. Tada trūks to, kas įrašyta vėliau, o šiandien naudojami duomenys bus išsaugoti atskirai.",
+    stopFirst:
+      "Niekas nepakeista. Pirma sustabdykite „Helpovi“, tada paleiskite komandą dar kartą.",
+    dataBack:
+      "Duomenys, kokie buvo prieš atnaujinimą, grąžinti. Iki šiol naudota duomenų bazė saugoma čia: {{kept}}",
+    dataFailed: "Nepavyko grąžinti duomenų, kokie buvo prieš atnaujinimą, todėl lieka ši versija.",
+    memory: "Grąžinama atmintis, kokia buvo prieš atnaujinimą",
+    memoryBack: "Atmintis tokia, kokia buvo prieš atnaujinimą",
+    memoryFailed:
+      "Nepavyko grąžinti ankstesnės atminties versijos. Botai dirba ir be jos. Atminties duomenys, kokie buvo prieš atnaujinimą, yra čia: {{file}}",
     none: "Ankstesnės versijos, prie kurios būtų galima grįžti, nėra.",
     done: "Grįžta prie {{folder}}.",
   },

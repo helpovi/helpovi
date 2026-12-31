@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Napište Botovi {{name}}",
   send: "Odeslat",
   stop: "Zastavit",
+  stopWords: "stop, zastav, zastav se, přestaň, přestaň už",
   back: "Zpět",
   openBot: "Informace a nastavení",
   hello: "Dobrý den, já jsem {{name}}",
@@ -414,6 +415,10 @@ export const chat: Translated = {
     thought: "Přemýšlení",
     looksAgain: "Ještě neodesláno. {{name}} si dohledává, co nebylo přečteno.",
     risky: "Bot {{name}} přečetl obsah zvenčí a je v něm text, který se možná snaží dávat pokyny.",
+  },
+  took: {
+    reply: "Doba odpovědi: {{duration}}",
+    withSteps: "Doba odpovědi: {{duration}}, z toho kroky: {{steps}}.",
   },
   duration: {
     s: "{{count}} s",

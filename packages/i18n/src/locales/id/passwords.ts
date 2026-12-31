@@ -72,6 +72,45 @@ export const passwords: Translated = {
     saved: "Disimpan untuk {{names}}",
     partlySaved: "Disimpan untuk {{saved}}. Gagal disimpan untuk {{failed}}.",
   },
+  file: {
+    open: "Tambah banyak dari file",
+    title: "Info login dari file untuk {{name}}",
+    intro:
+      "Ekspor kata sandi dari browser atau pengelola kata sandi sebagai file CSV, lalu pilih filenya di sini. Anda yang memilih info login mana yang didapat {{name}}. File dibaca di perangkat ini, dan hanya info login yang dipilih yang dikirim.",
+    choose: "Pilih file",
+    pick: "Mana yang boleh dipakai {{name}}?",
+    pickAll: "Pilih semua",
+    pickNone: "Batalkan semua pilihan",
+    pickNote:
+      "Pilih hanya yang diperlukan {{name}} untuk pekerjaannya. Anda bisa menambahkan yang lain nanti.",
+    codeNote:
+      "Jika tertulis “dengan kode login”, file itu juga berisi kunci autentikator. {{name}} lalu membuat kodenya sendiri dan masuk tanpa ponsel Anda.",
+    nothingNew: "Tidak ada info login yang bisa ditambahkan dari file ini.",
+    leftOut_other: "{{count}} baris dilewati",
+    row: "Baris {{row}}",
+    reason: {
+      site: "Tidak ada alamat web yang diawali https.",
+      password: "Tidak ada kata sandi, misalnya karena situsnya memakai kunci sandi.",
+      identifier: "Tidak ada nama pengguna atau email.",
+      cells: "Jumlah selnya melebihi jumlah kolom di file.",
+      long: "Salah satu nilainya terlalu panjang.",
+      repeat: "Baris sebelumnya memuat situs dan nama pengguna yang sama.",
+      saved: "Sudah tersimpan.",
+    },
+    save_other: "Simpan {{count}} info login",
+    saving: "Menyimpan {{at}} dari {{count}}…",
+    saved_other: "{{count}} info login disimpan untuk {{name}}.",
+    deleteFile:
+      "Hapus file itu sekarang, lalu kosongkan tempat sampah. Siapa pun yang membukanya bisa membaca semua kata sandi di dalamnya.",
+    notSaved_other: "{{count}} gagal disimpan",
+    done: "Selesai",
+    problem: {
+      unreadable: "File ini tidak bisa dibaca sebagai tabel. Ekspor lagi sebagai CSV.",
+      tooLarge: "File ini lebih besar dari 5 MB. Ekspor info login saja, sebagai CSV.",
+      noLogins:
+        "Tidak ada info login yang ditemukan. File harus memiliki kolom alamat web dan kolom kata sandi.",
+    },
+  },
   failure: {
     unavailable: "Hermes ini tidak menyimpan kata sandi untuk Bot.",
     origin: "Masukkan situs seperti github.com.",

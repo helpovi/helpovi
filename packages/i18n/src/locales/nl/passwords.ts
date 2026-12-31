@@ -74,6 +74,49 @@ export const passwords: Translated = {
     saved: "Opgeslagen voor {{names}}",
     partlySaved: "Opgeslagen voor {{saved}}. Niet opgeslagen voor {{failed}}.",
   },
+  file: {
+    open: "Meerdere toevoegen uit een bestand",
+    title: "Inloggegevens uit een bestand voor {{name}}",
+    intro:
+      "Exporteer je wachtwoorden als CSV-bestand uit je browser of wachtwoordmanager en kies het bestand hier. Jij bepaalt welke inloggegevens {{name}} krijgt. Het bestand wordt op dit apparaat gelezen en alleen de inloggegevens die je kiest, worden verstuurd.",
+    choose: "Bestand kiezen",
+    pick: "Welke mag {{name}} gebruiken?",
+    pickAll: "Alles kiezen",
+    pickNone: "Niets kiezen",
+    pickNote:
+      "Kies alleen wat {{name}} nodig heeft voor het werk. Je kunt er later meer toevoegen.",
+    codeNote:
+      "Waar “met inlogcodes” staat, bevat het bestand ook de sleutel voor de authenticator. {{name}} maakt de codes dan zelf en logt in zonder je telefoon.",
+    nothingNew: "Dit bestand bevat geen inloggegevens die je kunt toevoegen.",
+    leftOut_one: "{{count}} rij overgeslagen",
+    leftOut_other: "{{count}} rijen overgeslagen",
+    row: "Rij {{row}}",
+    reason: {
+      site: "Geen webadres dat met https begint.",
+      password: "Geen wachtwoord, bijvoorbeeld omdat je er met een toegangssleutel inlogt.",
+      identifier: "Geen gebruikersnaam of e-mailadres.",
+      cells: "Meer cellen dan het bestand kolommen heeft.",
+      long: "Een van de waarden is te lang.",
+      repeat: "Een eerdere rij heeft dezelfde website en gebruikersnaam.",
+      saved: "Al opgeslagen.",
+    },
+    save_one: "{{count}} item opslaan",
+    save_other: "{{count}} items opslaan",
+    saving: "{{at}} van {{count}} opslaan…",
+    saved_one: "{{count}} item opgeslagen voor {{name}}.",
+    saved_other: "{{count}} items opgeslagen voor {{name}}.",
+    deleteFile:
+      "Verwijder het bestand nu en leeg de prullenbak. Iedereen die het opent, kan alle wachtwoorden erin lezen.",
+    notSaved_one: "{{count}} niet opgeslagen",
+    notSaved_other: "{{count}} niet opgeslagen",
+    done: "Klaar",
+    problem: {
+      unreadable: "Dit bestand is niet als tabel te lezen. Exporteer het opnieuw als CSV.",
+      tooLarge: "Dit bestand is groter dan 5 MB. Exporteer alleen de inloggegevens, als CSV.",
+      noLogins:
+        "Geen inloggegevens gevonden. Het bestand heeft kolommen nodig voor het webadres en het wachtwoord.",
+    },
+  },
   failure: {
     unavailable: "Deze Hermes bewaart geen wachtwoorden voor Bots.",
     origin: "Vul een website in, zoals github.com.",

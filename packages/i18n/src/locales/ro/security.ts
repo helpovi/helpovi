@@ -38,7 +38,8 @@ export const security: Translated = {
     save: "Salvează parola",
     saving: "Se salvează…",
     saved: "Parola s-a salvat.",
-    changed: "Parola s-a schimbat. Celelalte dispozitive ale tale au fost deconectate.",
+    changed:
+      "Parola s-a schimbat. Celelalte dispozitive ale tale și asistenții tăi AI au fost deconectați.",
     cancel: "Anulează",
   },
   authenticator: {
@@ -90,7 +91,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Aplicația de telefon Helpovi",
     title: "Dispozitive",
-    footer: "Un dispozitiv deconectat nu mai are acces la cont până la o nouă conectare.",
+    footer:
+      "Un dispozitiv deconectat nu mai are acces la cont până la o nouă conectare. Dacă le deconectezi pe toate celelalte, se deconectează și asistenții tăi AI.",
     thisDevice: "Acest dispozitiv",
     lastActive: "Ultima activitate: {{time}}",
     desktop: "Aplicația desktop Helpovi",

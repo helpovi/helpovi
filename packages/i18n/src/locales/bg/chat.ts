@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Съобщение до {{name}}",
   send: "Изпрати",
   stop: "Спри",
+  stopWords: "стоп, спри се, спри веднага, спри моля, моля спри, престани",
   back: "Назад",
   openBot: "Информация и настройки",
   hello: "Здравейте, аз съм {{name}}",
@@ -409,6 +410,10 @@ export const chat: Translated = {
     looksAgain: "Още не е изпратено. {{name}} преглежда това, което не беше прочетено.",
     risky:
       "{{name}} прочете външно съдържание. В него има текст, който може би се опитва да дава нареждания.",
+  },
+  took: {
+    reply: "Отговор за {{duration}}",
+    withSteps: "Отговор за {{duration}}, от които {{steps}} за стъпките.",
   },
   duration: {
     s: "{{count}} сек",

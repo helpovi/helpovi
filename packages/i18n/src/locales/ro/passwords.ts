@@ -73,6 +73,53 @@ export const passwords: Translated = {
     saved: "Salvat pentru {{names}}",
     partlySaved: "Salvat pentru {{saved}}. Nesalvat pentru {{failed}}.",
   },
+  file: {
+    open: "Adaugă mai multe dintr-un fișier",
+    title: "Date de conectare dintr-un fișier pentru {{name}}",
+    intro:
+      "Exportă parolele ca fișier CSV din browser sau din managerul de parole, apoi alege fișierul aici. Tu decizi ce date de conectare primește {{name}}. Fișierul se citește pe acest dispozitiv și se trimit doar datele de conectare pe care le alegi.",
+    choose: "Alege fișierul",
+    pick: "Pe care le poate folosi {{name}}?",
+    pickAll: "Alege tot",
+    pickNone: "Nu alege nimic",
+    pickNote:
+      "Alege doar ce îi trebuie Botului {{name}} pentru munca sa. Poți adăuga altele mai târziu.",
+    codeNote:
+      "Unde scrie „cu coduri de conectare”, fișierul conține și cheia de autentificare. Astfel, {{name}} generează codurile pe cont propriu și se conectează fără telefonul tău.",
+    nothingNew: "Fișierul nu conține date de conectare care se pot adăuga.",
+    leftOut_one: "{{count}} rând omis",
+    leftOut_few: "{{count}} rânduri omise",
+    leftOut_other: "{{count}} de rânduri omise",
+    row: "Rândul {{row}}",
+    reason: {
+      site: "Nu are o adresă web care începe cu https.",
+      password: "Nu are parolă, de exemplu pentru că te conectezi cu o cheie de acces.",
+      identifier: "Nu are nici nume de utilizator, nici e-mail.",
+      cells: "Are mai multe celule decât coloanele fișierului.",
+      long: "Una dintre valori este prea lungă.",
+      repeat: "Un rând anterior are același site și același nume de utilizator.",
+      saved: "Este deja salvat.",
+    },
+    save_one: "Salvează datele pentru {{count}} cont",
+    save_few: "Salvează datele pentru {{count}} conturi",
+    save_other: "Salvează datele pentru {{count}} de conturi",
+    saving: "Se salvează {{at}} din {{count}}…",
+    saved_one: "{{name}} are acum datele salvate pentru {{count}} cont.",
+    saved_few: "{{name}} are acum datele salvate pentru {{count}} conturi.",
+    saved_other: "{{name}} are acum datele salvate pentru {{count}} de conturi.",
+    deleteFile:
+      "Șterge fișierul acum și golește coșul de gunoi. Oricine îl deschide poate citi toate parolele din el.",
+    notSaved_one: "{{count}} nesalvat",
+    notSaved_few: "{{count}} nesalvate",
+    notSaved_other: "{{count}} nesalvate",
+    done: "Gata",
+    problem: {
+      unreadable: "Fișierul nu se poate citi ca tabel. Exportă-l din nou ca CSV.",
+      tooLarge: "Fișierul are peste 5 MB. Exportă doar datele de conectare, ca CSV.",
+      noLogins:
+        "Nu s-au găsit date de conectare. Fișierul trebuie să aibă coloane pentru adresa web și parolă.",
+    },
+  },
   failure: {
     unavailable: "Acest Hermes nu păstrează parole pentru Boți.",
     origin: "Introdu un site, de exemplu github.com.",

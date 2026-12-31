@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Wachtwoord opslaan",
     saving: "Opslaan…",
     saved: "Wachtwoord opgeslagen",
-    changed: "Wachtwoord gewijzigd. Je andere apparaten zijn uitgelogd.",
+    changed:
+      "Wachtwoord gewijzigd. Je andere apparaten zijn uitgelogd en je AI-assistenten ontkoppeld.",
     cancel: "Annuleren",
   },
   authenticator: {
@@ -90,7 +91,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Helpovi-telefoonapp",
     title: "Apparaten",
-    footer: "Log je een apparaat uit, dan moet je daar opnieuw inloggen om verder te gaan.",
+    footer:
+      "Log je een apparaat uit, dan moet je daar opnieuw inloggen om verder te gaan. Log je alle andere uit, dan worden ook je AI-assistenten ontkoppeld.",
     thisDevice: "Dit apparaat",
     lastActive: "Laatst actief: {{time}}",
     desktop: "Desktopapp van Helpovi",

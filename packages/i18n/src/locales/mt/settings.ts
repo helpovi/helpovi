@@ -378,7 +378,7 @@ export const settings: Translated = {
         wrongKey: "Din iċ-ċavetta tal-irkupru ma tiftaħx il-backup.",
         notABackup: "Helpovi ma setax jivverifika dan il-backup. Agħżel ieħor li jkun komplut.",
         otherVersion:
-          "Dan il-backup sar b’verżjoni oħra ta’ Helpovi jew ta’ Hermes, għalhekk ma nbidel xejn. Irkuprah bil-verżjoni li għamlitu, u aġġorna wara.",
+          "Dan il-backup sar b’verżjoni iktar ġdida ta’ Helpovi jew ta’ Hermes, għalhekk ma nbidel xejn. L-ewwel aġġorna Helpovi hawn, imbagħad irkuprah.",
         otherAccess:
           "Il-kontijiet jew il-permessi hawn inbidlu wara dan il-backup, jew hu minn spazju tax-xogħol ieħor, għalhekk ma nbidel xejn. Irkuprah f’Helpovi ġdid u vojt qabel ma xi ħadd joħloq kont hemm.",
         undoPoint: "Ma sarx backup ta’ dak li hemm issa, għalhekk ma ġie rkuprat xejn.",
@@ -1003,6 +1003,26 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      assistantsDoAll: {
+        title: "L-assistent tal-AI tiegħek jista’ jagħmel dak kollu li tista’ int",
+        body: "ChatGPT, Claude u assistenti oħra li tqabbad issa jafu kif isir ix-xogħol hawn u jistgħu jagħmlu dak li tista’ tagħmel int, inklużi l-fajls u s-settings.",
+      },
+      loginsFile: {
+        title: "Żid ħafna logins f’daqqa",
+        body: "Esporta l-passwords mill-browser tiegħek u agħżel il-fajl fil-paġna Passwords ta’ Bot. Int tagħżel liema logins jieħu l-Bot.",
+      },
+      fasterChat: {
+        title: "Iktar malajr fiċ-chat",
+        body: "Wieġeb il-mistoqsija ta’ Bot bin-numru tagħha, ġib lura l-messaġġi tiegħek ta’ qabel bil-vleġġa ’l fuq, u ikteb “ieqaf” biex twaqqaf risposta.",
+      },
+      lastDay: {
+        title: "Ir-rutini jistgħu jintemmu waħedhom",
+        body: "Iffissa l-aħħar jum ta’ rutina, u warajh tieqaf.",
+      },
+      safeReturn: {
+        title: "Il-backups il-qodma jaħdmu, u tmur lura b’iktar sigurtà",
+        body: "Helpovi issa jirkupra backups li saru b’verżjoni ta’ qabel, u meta tmur lura għall-verżjoni ta’ qabel tista’ ġġib lura wkoll id-dejta ssejvjata tiegħek.",
+      },
       updateReady: {
         title: "L-aġġornamenti jitħejjew fl-isfond",
         body: "Mill-aġġornament li jmiss ’il quddiem, Helpovi jniżżel u jiċċekkja l-verżjoni l-ġdida qabel ma tinstallaha, u hekk tistenna inqas.",

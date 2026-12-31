@@ -1903,6 +1903,8 @@ export const company: Translated = {
       startsFrom: "começa a partir de outro resultado",
       skill: "competência que segue",
       check: "verificação antes da execução",
+      groupId: "grupo que recebe os resultados",
+      until: "último dia",
       on: "ativa ou em pausa",
     },
     cardsArchived_one: "{{name}} arquivou uma tarefa concluída",

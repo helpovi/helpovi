@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "Mbyll",
       send: "Dërgo",
       newLine: "Rresht i ri",
+      recall: "Në fushën bosh: mesazhet e tua të mëparshme",
+      answer: "Përgjigju një pyetjeje me numër",
       slash: "Komandat",
       find: "Kërko në bisedë",
       findPrevious: "Rezultati i mëparshëm",

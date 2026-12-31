@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Neked",
+    disk: {
+      elevated: "Kezd megtelni a szerver lemeze",
+      critical: "Majdnem betelt a szerver lemeze",
+      text: "Szabad hely: {{free}} / {{total}}. Ha a lemez betelik, a Botok leállnak, és az új munka elvész. A biztonsági mentések, a letöltések és a felvételek rövid idő alatt elfoglalhatják a maradék helyet.",
+      ask: "{{name}} nézze meg, mi foglalja a helyet",
+      draft:
+        "Majdnem betelt a szerver lemeze, a szabad hely: {{free}} / {{total}}. Derítsd ki, mi foglalja a legtöbb helyet, és mondd meg, mit lehet törölni. Ne törölj semmit, amíg nem mondok igent.",
+    },
     suggestions_one: "{{count}} javaslat",
     suggestions_other: "{{count}} javaslat",
     emptyTitle: "Semmi sem vár rád",

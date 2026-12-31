@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Напишіть Боту {{name}}",
   send: "Надіслати",
   stop: "Зупинити",
+  stopWords: "стоп, стій, зупинись, зупинися, припини, зупинись будь ласка",
   back: "Назад",
   openBot: "Про Бота й налаштування",
   hello: "Привіт, я {{name}}",
@@ -417,6 +418,10 @@ export const chat: Translated = {
     looksAgain: "Ще не надіслано. {{name}} переглядає те, чого ще не читав.",
     risky:
       "Бот {{name}} прочитав матеріал ззовні. У його тексті може бути спроба давати Боту вказівки.",
+  },
+  took: {
+    reply: "Відповідь за {{duration}}",
+    withSteps: "Відповідь за {{duration}}, з них на кроки пішло {{steps}}.",
   },
   duration: {
     s: "{{count}} с",

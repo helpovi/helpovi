@@ -14,6 +14,14 @@ export const shell: Translated = {
   },
   forYou: {
     title: "Voor jou",
+    disk: {
+      elevated: "De schijf van de server raakt vol",
+      critical: "De schijf van de server is bijna vol",
+      text: "Er is {{free}} van {{total}} vrij. Is de schijf vol, dan stoppen de Bots en gaat nieuw werk verloren. Back-ups, downloads en opnamen kunnen de rest in korte tijd opmaken.",
+      ask: "{{name}} laten zoeken wat ruimte inneemt",
+      draft:
+        "De schijf van de server is bijna vol: er is {{free}} van {{total}} vrij. Zoek uit wat de meeste ruimte inneemt en vertel me wat weg kan. Verwijder niets voordat ik ja zeg.",
+    },
     suggestions_one: "{{count}} voorstel",
     suggestions_other: "{{count}} voorstellen",
     emptyTitle: "Er wacht niets op je",

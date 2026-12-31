@@ -376,7 +376,7 @@ export const settings: Translated = {
         wrongKey: "Ta obnovitveni ključ ne odpre te varnostne kopije.",
         notABackup: "Te varnostne kopije ni bilo mogoče preveriti. Izberite drugo popolno kopijo.",
         otherVersion:
-          "To varnostno kopijo je ustvarila druga različica Helpovija ali Hermesa, zato ni bilo nič spremenjeno. Obnovite jo z različico, ki jo je ustvarila, in posodobite pozneje.",
+          "To varnostno kopijo je ustvarila novejša različica Helpovija ali Hermesa, zato ni bilo nič spremenjeno. Najprej tukaj posodobite Helpovi, nato obnovite kopijo.",
         otherAccess:
           "Računi ali dovoljenja so se po tej varnostni kopiji spremenili ali pa je iz drugega delovnega prostora, zato ni bilo nič spremenjeno. Obnovite jo v nov, prazen Helpovi, preden tam kdo ustvari račun.",
         undoPoint: "Sedanjega stanja ni bilo mogoče najprej shraniti, zato ni bilo nič obnovljeno.",
@@ -994,6 +994,26 @@ export const settings: Translated = {
     done: "Razumem",
     open: "Odpri",
     notes: {
+      assistantsDoAll: {
+        title: "Vaš asistent UI zmore vse, kar zmorete vi",
+        body: "ChatGPT, Claude in drugi asistenti, ki jih povežete, zdaj vedo, kako se tukaj dela, in lahko naredijo vse, kar lahko vi, tudi z datotekami in nastavitvami.",
+      },
+      loginsFile: {
+        title: "Dodajte več prijav hkrati",
+        body: "Gesla izvozite iz brskalnika in datoteko izberite na strani »Gesla« pri Botu. Katere podatke za prijavo dobi Bot, izberete vi.",
+      },
+      fasterChat: {
+        title: "Hitreje v klepetu",
+        body: "Na vprašanje Bota odgovorite s številko izbranega odgovora, prejšnja sporočila prikličite s puščico navzgor, odgovor pa končajte tako, da napišete »ustavi«.",
+      },
+      lastDay: {
+        title: "Rutine se lahko končajo same",
+        body: "Rutini določite zadnji dan in po njem se ne zažene več.",
+      },
+      safeReturn: {
+        title: "Starejše kopije delujejo, vrnitev je varnejša",
+        body: "Helpovi zdaj obnovi tudi varnostne kopije iz prejšnjih različic, vrnitev na prejšnjo različico pa lahko povrne tudi vaše shranjene podatke.",
+      },
       updateReady: {
         title: "Posodobitve se pripravijo v ozadju",
         body: "Od naslednje posodobitve naprej Helpovi novo različico prenese in preveri, preden jo namestite, zato boste čakali manj.",

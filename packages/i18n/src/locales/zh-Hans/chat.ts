@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "给 {{name}} 发消息",
   send: "发送",
   stop: "停止",
+  stopWords: "停, 停下, 停下来, 停一下, 快停, 快停下, 先停下, 别说了",
   back: "返回",
   openBot: "简介和设置",
   hello: "你好，我是 {{name}}",
@@ -381,6 +382,10 @@ export const chat: Translated = {
     thought: "思考",
     looksAgain: "还没有发送。{{name}} 正在补读之前没看过的内容。",
     risky: "{{name}} 读取了外部内容，其中有些文字可能试图对它下达指令。",
+  },
+  took: {
+    reply: "回复用时 {{duration}}",
+    withSteps: "回复用时 {{duration}}，其中各个步骤用了 {{steps}}。",
   },
   duration: {
     s: "{{count}} 秒",

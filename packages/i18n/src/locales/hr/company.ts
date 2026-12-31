@@ -1869,6 +1869,8 @@ export const company: Translated = {
       startsFrom: "počinje od drugog rezultata",
       skill: "vještina koju slijedi",
       check: "provjera prije pokretanja",
+      groupId: "grupa koja dobiva rezultate",
+      until: "posljednji dan",
       on: "uključena ili pauzirana",
     },
     cardsArchived_one: "{{name}} arhivira {{count}} dovršen zadatak",

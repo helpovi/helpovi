@@ -38,7 +38,8 @@ export const security: Translated = {
     save: "Ruaj fjalëkalimin",
     saving: "Po ruhet…",
     saved: "Fjalëkalimi u ruajt.",
-    changed: "Fjalëkalimi u ndryshua. Pajisjet e tua të tjera dolën nga llogaria.",
+    changed:
+      "Fjalëkalimi u ndryshua. Pajisjet e tua të tjera dolën nga llogaria dhe asistentët e IA-së u shkëputën.",
     cancel: "Anulo",
   },
   authenticator: {
@@ -91,7 +92,7 @@ export const security: Translated = {
     phoneApp: "Aplikacioni Helpovi për telefon",
     title: "Pajisjet",
     footer:
-      "Kur del nga llogaria në një pajisje, sesioni atje mbyllet. Mund të hysh përsëri prej saj.",
+      "Kur del nga llogaria në një pajisje, sesioni atje mbyllet. Mund të hysh përsëri prej saj. Kur del nga të gjitha pajisjet e tjera, shkëputen edhe asistentët e IA-së.",
     thisDevice: "Kjo pajisje",
     lastActive: "Përdorur së fundi: {{time}}",
     desktop: "Aplikacioni Helpovi për kompjuter",

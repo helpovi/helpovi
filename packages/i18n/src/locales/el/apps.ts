@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Η εφαρμογή δεν άνοιξε.",
   opening: "Άνοιγμα: {{app}}",
   about: "Πληροφορίες για {{app}}",
+  install: "Εγκατάσταση {{app}} ως ξεχωριστή εφαρμογή",
   pages: "Σελίδες: {{app}}",
   missing: {
     title: "Αυτή η εφαρμογή δεν είναι εδώ",

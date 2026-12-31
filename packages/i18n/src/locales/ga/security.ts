@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Sábháil an pasfhocal",
     saving: "Á shábháil…",
     saved: "Sábháladh an pasfhocal.",
-    changed: "Athraíodh an pasfhocal. Logáladh do chuid gléasanna eile amach.",
+    changed:
+      "Athraíodh an pasfhocal. Logáladh do chuid gléasanna eile amach agus dícheanglaíodh do chuid cúntóirí AI.",
     cancel: "Cealaigh",
   },
   authenticator: {
@@ -93,7 +94,7 @@ export const security: Translated = {
     phoneApp: "Aip ghutháin Helpovi",
     title: "Gléasanna",
     footer:
-      "Má logálann tú gléas amach, ní bheidh rochtain aige go dtí go logálfar isteach arís air.",
+      "Má logálann tú gléas amach, ní bheidh rochtain aige go dtí go logálfar isteach arís air. Má logálann tú gach gléas eile amach, dícheanglófar do chuid cúntóirí AI freisin.",
     thisDevice: "An gléas seo",
     lastActive: "Úsáid dheireanach: {{time}}",
     desktop: "Aip deisce Helpovi",

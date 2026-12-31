@@ -18,6 +18,7 @@ export const apps: Translated = {
   openFailed: "Níorbh fhéidir an aip a oscailt.",
   opening: "Á hoscailt: {{app}}",
   about: "Eolas: {{app}}",
+  install: "Suiteáil {{app}} mar aip ar leith",
   pages: "Leathanaigh: {{app}}",
   missing: {
     title: "Níl an aip seo anseo",

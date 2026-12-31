@@ -1735,6 +1735,8 @@ export const company: Translated = {
       startsFrom: "ከሌላ ውጤት መነሣት",
       skill: "የሚከተለው ክህሎት",
       check: "ከመሥራቱ በፊት ያለ ፍተሻ",
+      groupId: "ውጤቶቹን የሚቀበለው ግሩፕ",
+      until: "የመጨረሻ ቀን",
       on: "የበራ ወይም ባለበት የቆመ",
     },
     cardsArchived_one: "{{count}} የተጠናቀቀ ተግባር በ{{name}} በማህደር ተቀምጧል",

@@ -14,6 +14,7 @@ export const apps: Translated = {
   openFailed: "앱을 열지 못했어요.",
   opening: "{{app}} 여는 중",
   about: "{{app}} 정보",
+  install: "{{app}} 앱을 별도 앱으로 설치",
   pages: "{{app}} 페이지",
   missing: {
     title: "앱이 없어요",

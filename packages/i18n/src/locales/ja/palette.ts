@@ -262,6 +262,8 @@ export const palette: Translated = {
       close: "閉じる",
       send: "送信",
       newLine: "改行",
+      recall: "入力欄が空のとき: 以前のメッセージ",
+      answer: "質問に番号で回答",
       slash: "コマンド",
       find: "チャット内を検索",
       findPrevious: "前の結果",

@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "ዝጋ",
       send: "ላክ",
       newLine: "አዲስ መስመር",
+      recall: "ሳጥኑ ባዶ ሲሆን፦ የቀድሞ መልዕክቶችዎ",
+      answer: "ጥያቄን በቁጥር መልስ",
       slash: "ትዕዛዞች",
       find: "በውይይቱ ውስጥ ፈልግ",
       findPrevious: "የቀደመው ውጤት",

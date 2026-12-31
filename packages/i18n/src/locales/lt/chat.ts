@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Rašykite Botui {{name}}",
   send: "Siųsti",
   stop: "Sustabdyti",
+  stopWords: "stop, stok, sustok, liaukis, nustok, sustok prašau",
   back: "Atgal",
   openBot: "Informacija ir nustatymai",
   hello: "Sveiki, aš {{name}}",
@@ -421,6 +422,10 @@ export const chat: Translated = {
     looksAgain: "Dar neišsiųsta. {{name}} ieško to, ko dar neskaitė.",
     risky:
       "{{name}} perskaitė turinį iš išorės. Jame yra teksto, kuriuo galbūt bandoma duoti nurodymų.",
+  },
+  took: {
+    reply: "Atsakė per {{duration}}",
+    withSteps: "Atsakė per {{duration}}, iš jų {{steps}} truko žingsniai.",
   },
   duration: {
     s: "{{count}} s",

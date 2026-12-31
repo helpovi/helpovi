@@ -263,6 +263,8 @@ export const palette: Translated = {
       close: "Fermer",
       send: "Envoyer",
       newLine: "Aller à la ligne",
+      recall: "Dans un champ vide : vos messages précédents",
+      answer: "Répondre à une question par son numéro",
       slash: "Commandes",
       find: "Rechercher dans la discussion",
       findPrevious: "Résultat précédent",

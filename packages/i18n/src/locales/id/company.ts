@@ -1740,6 +1740,8 @@ export const company: Translated = {
       startsFrom: "mulai dari hasil lain",
       skill: "keahlian yang diikuti",
       check: "pemeriksaan sebelum jalan",
+      groupId: "grup yang menerima hasilnya",
+      until: "hari terakhir",
       on: "aktif atau dijeda",
     },
     cardsArchived_other: "{{name}} memasukkan {{count}} tugas selesai ke arsip",

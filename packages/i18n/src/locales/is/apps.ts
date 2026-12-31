@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Ekki tókst að opna forritið.",
   opening: "Opnar {{app}}",
   about: "Um forritið: {{app}}",
+  install: "Setja upp sem sérstakt forrit: {{app}}",
   pages: "Síður í forritinu „{{app}}“",
   missing: {
     title: "Þetta forrit er ekki hér",

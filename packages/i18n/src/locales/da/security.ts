@@ -36,7 +36,8 @@ export const security: Translated = {
     save: "Gem adgangskode",
     saving: "Gemmer…",
     saved: "Adgangskode gemt.",
-    changed: "Adgangskoden er skiftet. Du er logget ud på dine andre enheder.",
+    changed:
+      "Adgangskoden er skiftet. Du er logget ud på dine andre enheder, og forbindelsen til dine AI-assistenter er afbrudt.",
     cancel: "Annuller",
   },
   authenticator: {
@@ -88,7 +89,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Helpovi-telefonapp",
     title: "Enheder",
-    footer: "Når du logger en enhed ud, skal der logges ind på den igen, før den kan bruges.",
+    footer:
+      "Når du logger en enhed ud, skal der logges ind på den igen, før den kan bruges. Hvis du logger ud på alle andre enheder, afbrydes forbindelsen til dine AI-assistenter også.",
     thisDevice: "Denne enhed",
     lastActive: "Sidst aktiv: {{time}}",
     desktop: "Helpovis desktopapp",

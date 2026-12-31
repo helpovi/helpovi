@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "پیام به {{name}}",
   send: "ارسال",
   stop: "توقف",
+  stopWords: "توقف کن, متوقف شو, بس کن, دست نگه دار, ایست, همین حالا توقف کن",
   back: "بازگشت",
   openBot: "درباره و تنظیمات",
   hello: "سلام، من {{name}} هستم",
@@ -399,6 +400,10 @@ export const chat: Translated = {
     thought: "روند فکر کردن",
     looksAgain: "هنوز فرستاده نشده. {{name}} دارد چیزی را که نخوانده بود نگاه می‌کند.",
     risky: "{{name}} محتوایی از بیرون خواند. متنی در آن هست که شاید بخواهد به ربات دستور بدهد.",
+  },
+  took: {
+    reply: "پاسخ در {{duration}}",
+    withSteps: "پاسخ در {{duration}}. {{steps}} از آن صرف مرحله‌ها شد.",
   },
   duration: {
     s: "{{count}} ثانیه",

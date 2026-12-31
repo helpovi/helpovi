@@ -374,7 +374,7 @@ export const settings: Translated = {
         notABackup:
           "O Helpovi não conseguiu verificar este backup. Escolha outro que esteja completo.",
         otherVersion:
-          "Outra versão do Helpovi ou do Hermes fez este backup, então nada foi alterado. Restaure com a versão que o fez e atualize depois.",
+          "Uma versão mais nova do Helpovi ou do Hermes fez este backup, então nada foi alterado. Primeiro atualize o Helpovi aqui, depois restaure o backup.",
         otherAccess:
           "As contas ou permissões daqui mudaram desde este backup, ou ele é de outro espaço de trabalho, então nada foi alterado. Restaure em um Helpovi novo e vazio antes que alguém crie uma conta nele.",
         undoPoint:
@@ -995,6 +995,26 @@ export const settings: Translated = {
     done: "Entendi",
     open: "Abrir",
     notes: {
+      assistantsDoAll: {
+        title: "Seu próprio assistente de IA pode fazer tudo o que você pode",
+        body: "O ChatGPT, o Claude e outros que você conectar agora sabem como o trabalho é feito aqui e podem fazer o que você pode, inclusive com arquivos e configurações.",
+      },
+      loginsFile: {
+        title: "Adicione muitos logins de uma vez",
+        body: "Exporte suas senhas do navegador e escolha o arquivo na página Senhas de um Bot. Você decide quais logins o Bot recebe.",
+      },
+      fasterChat: {
+        title: "Mais rapidez na conversa",
+        body: "Responda à pergunta de um Bot pelo número, recupere suas mensagens anteriores com a seta para cima e escreva “pare” para encerrar uma resposta.",
+      },
+      lastDay: {
+        title: "As rotinas podem terminar sozinhas",
+        body: "Defina um último dia para uma rotina, e depois dele ela para.",
+      },
+      safeReturn: {
+        title: "Backups antigos funcionam, e voltar é mais seguro",
+        body: "O Helpovi agora restaura backups feitos por uma versão anterior, e voltar para a versão de antes também pode trazer de volta seus dados salvos.",
+      },
       updateReady: {
         title: "As atualizações são preparadas em segundo plano",
         body: "A partir da próxima atualização, o Helpovi baixa e verifica a nova versão antes de você instalar. Assim, você espera menos.",

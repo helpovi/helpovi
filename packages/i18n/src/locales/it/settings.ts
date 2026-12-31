@@ -378,7 +378,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi non è riuscito a verificare questo backup. Scegli un altro backup completo.",
         otherVersion:
-          "Questo backup è stato fatto da un’altra versione di Helpovi o di Hermes, quindi non è stato modificato nulla. Ripristinalo con la versione che l’ha fatto, poi aggiorna.",
+          "Questo backup è stato fatto da una versione più recente di Helpovi o di Hermes, quindi non è stato modificato nulla. Aggiorna prima Helpovi qui, poi ripristina il backup.",
         otherAccess:
           "Gli account o i permessi qui sono cambiati dal backup, oppure viene da un altro spazio di lavoro, quindi non è stato modificato nulla. Ripristinalo in un nuovo Helpovi vuoto, prima che qualcuno vi crei un account.",
         undoPoint:
@@ -1003,6 +1003,26 @@ export const settings: Translated = {
     done: "Ho capito",
     open: "Apri",
     notes: {
+      assistantsDoAll: {
+        title: "Il tuo assistente IA può fare tutto ciò che puoi fare tu",
+        body: "ChatGPT, Claude e gli altri che colleghi ora sanno come si lavora qui e possono fare ciò che puoi fare tu, anche con file e impostazioni.",
+      },
+      loginsFile: {
+        title: "Aggiungi tante credenziali in una volta",
+        body: "Esporta le password dal browser e scegli il file nella pagina Password di un Bot. Decidi tu quali credenziali riceve il Bot.",
+      },
+      fasterChat: {
+        title: "Più velocità nella chat",
+        body: "Rispondi alla domanda di un Bot con il numero, richiama i messaggi precedenti con la freccia su e scrivi “fermati” per interrompere una risposta.",
+      },
+      lastDay: {
+        title: "Le routine possono finire da sole",
+        body: "Dai a una routine un ultimo giorno: dopo non verrà più eseguita.",
+      },
+      safeReturn: {
+        title: "I vecchi backup funzionano e tornare indietro è più sicuro",
+        body: "Ora Helpovi ripristina i backup fatti da una versione precedente e, se torni alla versione di prima, può riportare anche i dati salvati.",
+      },
       updateReady: {
         title: "Gli aggiornamenti si preparano in background",
         body: "Dal prossimo aggiornamento, Helpovi scarica e controlla la nuova versione prima che tu la installi, così aspetti meno.",

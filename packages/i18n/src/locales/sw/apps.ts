@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Imeshindwa kufungua programu.",
   opening: "Inafungua {{app}}",
   about: "Kuhusu {{app}}",
+  install: "Sakinisha {{app}} kama programu yake yenyewe",
   pages: "Kurasa za {{app}}",
   missing: {
     title: "Programu hii haipo hapa",

@@ -368,7 +368,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi ei saanud selle varukoopia õigsust kontrollida. Vali mõni teine täielik varukoopia.",
         otherVersion:
-          "Selle varukoopia tegi teine Helpovi või Hermese versioon, seega midagi ei muudetud. Taasta see versiooniga, mis selle tegi, ja uuenda alles pärast seda.",
+          "Selle varukoopia tegi Helpovi või Hermese uuem versioon, seega midagi ei muudetud. Uuenda enne siinset Helpovit ja taasta siis varukoopia.",
         otherAccess:
           "Siinsed kontod või õigused on pärast seda varukoopiat muutunud või pärineb see teisest tööruumist, seega midagi ei muudetud. Taasta see uude tühja Helpovi, enne kui keegi seal konto loob.",
         undoPoint: "Praegust seisu ei õnnestunud enne varundada, seepärast ei taastatud midagi.",
@@ -972,6 +972,26 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      assistantsDoAll: {
+        title: "Sinu enda tehisaruassistent oskab kõike, mida sinagi",
+        body: "ChatGPT, Claude ja teised assistendid, kelle ühendad, teavad nüüd, kuidas siin tööd tehakse, ja saavad teha sedasama mis sina, ka failide ja seadetega.",
+      },
+      loginsFile: {
+        title: "Lisa palju sisselogimisandmeid korraga",
+        body: "Ekspordi oma paroolid brauserist ja vali fail Boti lehel „Paroolid“. Sina valid, millised sisselogimisandmed Bot saab.",
+      },
+      fasterChat: {
+        title: "Vestluses läheb kiiremini",
+        body: "Vasta Boti küsimusele numbriga, too varasemad sõnumid tagasi ülesnoolega ja kirjuta „stopp“, et vastus peatada.",
+      },
+      lastDay: {
+        title: "Rutiinid võivad ise lõppeda",
+        body: "Määra rutiinile viimane päev ja pärast seda see enam ei käivitu.",
+      },
+      safeReturn: {
+        title: "Vanemad varukoopiad töötavad ja tagasi minna on turvalisem",
+        body: "Helpovi taastab nüüd ka varasemate versioonide varukoopiaid. Eelmisele versioonile tagasi minnes saad tagasi tuua ka oma salvestatud andmed.",
+      },
       updateReady: {
         title: "Uuendused valmivad taustal",
         body: "Alates järgmisest uuendusest laadib Helpovi uue versiooni alla ja kontrollib seda juba enne, kui sa selle installid. Nii pead vähem ootama.",

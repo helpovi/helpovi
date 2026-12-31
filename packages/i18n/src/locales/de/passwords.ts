@@ -74,6 +74,50 @@ export const passwords: Translated = {
     saved: "Gespeichert für {{names}}",
     partlySaved: "Gespeichert für {{saved}}. Nicht gespeichert für {{failed}}.",
   },
+  file: {
+    open: "Mehrere aus einer Datei hinzufügen",
+    title: "Zugangsdaten aus einer Datei für {{name}}",
+    intro:
+      "Exportiere deine Passwörter als CSV-Datei aus deinem Browser oder Passwortmanager und wähle sie dann hier aus. Du entscheidest, welche Zugangsdaten {{name}} bekommt. Die Datei wird auf diesem Gerät gelesen, und nur die ausgewählten Zugangsdaten werden gesendet.",
+    choose: "Datei auswählen",
+    pick: "Welche darf {{name}} verwenden?",
+    pickAll: "Alle auswählen",
+    pickNone: "Keine auswählen",
+    pickNote:
+      "Wähle nur aus, was {{name}} für die Arbeit braucht. Du kannst später weitere hinzufügen.",
+    codeNote:
+      "Wo „mit Anmeldecodes“ steht, enthält die Datei auch den Authenticator-Schlüssel. {{name}} erzeugt die Codes dann selbst und meldet sich ohne dein Handy an.",
+    nothingNew: "Diese Datei enthält keine Zugangsdaten, die hinzugefügt werden können.",
+    leftOut_one: "{{count}} Zeile ausgelassen",
+    leftOut_other: "{{count}} Zeilen ausgelassen",
+    row: "Zeile {{row}}",
+    reason: {
+      site: "Keine Webadresse, die mit https beginnt.",
+      password: "Kein Passwort, zum Beispiel weil die Anmeldung mit einem Passkey erfolgt.",
+      identifier: "Kein Benutzername und keine E-Mail-Adresse.",
+      cells: "Mehr Zellen, als die Datei Spalten hat.",
+      long: "Einer der Werte ist zu lang.",
+      repeat: "Eine frühere Zeile hat dieselbe Website und denselben Benutzernamen.",
+      saved: "Schon gespeichert.",
+    },
+    save_one: "{{count}} Eintrag speichern",
+    save_other: "{{count}} Einträge speichern",
+    saving: "{{at}} von {{count}} wird gespeichert…",
+    saved_one: "{{count}} Eintrag für {{name}} gespeichert.",
+    saved_other: "{{count}} Einträge für {{name}} gespeichert.",
+    deleteFile:
+      "Lösche die Datei jetzt und leere den Papierkorb. Wer sie öffnet, kann alle Passwörter darin lesen.",
+    notSaved_one: "{{count}} nicht gespeichert",
+    notSaved_other: "{{count}} nicht gespeichert",
+    done: "Fertig",
+    problem: {
+      unreadable:
+        "Diese Datei lässt sich nicht als Tabelle lesen. Exportiere sie noch einmal als CSV.",
+      tooLarge: "Diese Datei ist größer als 5 MB. Exportiere nur die Zugangsdaten, als CSV.",
+      noLogins:
+        "Keine Zugangsdaten gefunden. Die Datei braucht Spalten für die Webadresse und das Passwort.",
+    },
+  },
   failure: {
     unavailable: "Dieses Hermes speichert keine Passwörter für Bots.",
     origin: "Gib eine Website ein, z. B. github.com.",

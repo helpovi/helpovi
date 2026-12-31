@@ -36,7 +36,8 @@ export const security: Translated = {
     save: "Fi ọ̀rọ̀ aṣínà pamọ́",
     saving: "Ń fi pamọ́…",
     saved: "Ọ̀rọ̀ aṣínà ti wọ ìpamọ́.",
-    changed: "Ọ̀rọ̀ aṣínà ti yí padà. Àwọn ẹ̀rọ rẹ yòókù ti jáde.",
+    changed:
+      "Ọ̀rọ̀ aṣínà ti yí padà. Àwọn ẹ̀rọ rẹ yòókù ti jáde, ìsopọ̀ àwọn olùrànlọ́wọ́ AI rẹ sì ti já.",
     cancel: "Fagilé",
   },
   authenticator: {
@@ -87,7 +88,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Áàpù fóònù Helpovi",
     title: "Ẹ̀rọ",
-    footer: "Tí o bá mú ẹ̀rọ kan jáde, ìwọlé rẹ̀ parí nìyẹn. Ó ṣì lè tún wọlé.",
+    footer:
+      "Tí o bá mú ẹ̀rọ kan jáde, ìwọlé rẹ̀ parí nìyẹn. Ó ṣì lè tún wọlé. Tí o bá mú gbogbo ẹ̀rọ yòókù jáde, ìsopọ̀ àwọn olùrànlọ́wọ́ AI rẹ náà máa já.",
     thisDevice: "Ẹ̀rọ yìí",
     lastActive: "Ó ṣiṣẹ́ kẹ́yìn {{time}}",
     desktop: "Áàpù kọ̀ǹpútà Helpovi",

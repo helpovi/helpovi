@@ -72,7 +72,8 @@ export const installer: Translated = {
       "Fi ẹ̀yà yìí sórí ẹ̀rọ kí o sì tún bẹ̀rẹ̀; ó máa kọ́kọ́ mú Hermes dójú ìwọ̀n tí ẹ̀yà yìí bá nílò rẹ̀, tàbí tí o bá lo --hermes",
     updateCheck:
       "Dán ìmúdójúìwọ̀n náà wò lórí ẹ̀dà dátà, kí o sì sọ ohun tó máa ṣe; ẹ̀yà tó ń ṣiṣẹ́ máa wà bó ṣe wà",
-    rollback: "Padà sí ẹ̀yà tó wà lórí ẹ̀rọ ṣáájú èyí",
+    rollback:
+      "Padà sí ẹ̀yà tó wà lórí ẹ̀rọ ṣáájú èyí; --data tún ń mú dátà tó wọ ìpamọ́ ṣáájú ìmúdójúìwọ̀n padà",
     connect: "Yí ọ̀nà tí èèyàn ń gbà wọ Helpovi padà",
     quick: "Ṣí àdírẹ́sì ìta gbangba fúngbà díẹ̀ láìsí àkáǹtì Cloudflare, títí o fi máa tẹ Ctrl+C",
     serve: "Jẹ́ kí sáfà ṣiṣẹ́ nínú terminal yìí (èyí ni ètò abẹ́lẹ̀ ń lò)",
@@ -559,7 +560,7 @@ export const installer: Translated = {
     wrongKey: "Kọ́kọ́rọ́ ìmúpadà yìí kò ṣí ẹ̀dà ìpamọ́ náà.",
     notABackup: "Fáìlì yìí kì í ṣe ẹ̀dà ìpamọ́ Helpovi, tàbí ó ti bàjẹ́.",
     otherVersion:
-      "Ẹ̀yà Helpovi tàbí Hermes mìíràn ló ṣe ẹ̀dà ìpamọ́ yìí, nítorí náà kò sí ohun tó yí padà. Fi ẹ̀yà tó ṣe é mú un padà, kí o tó mú un dójú ìwọ̀n.",
+      "Ẹ̀yà Helpovi tàbí Hermes tó tuntun ju èyí lọ ló ṣe ẹ̀dà ìpamọ́ yìí, nítorí náà kò sí ohun tó yí padà. Kọ́kọ́ mú Helpovi dójú ìwọ̀n níbí, kí o tó mú un padà.",
     otherAccess:
       "Helpovi yìí ti ní àkáǹtì, wọ́n sì yàtọ̀ sí àwọn tó wà nínú ẹ̀dà ìpamọ́ náà, nítorí náà kò sí ohun tó yí padà. Mú ẹ̀dà ìpamọ́ náà padà sínú Helpovi tuntun tó ṣófo kí ẹnikẹ́ni tó ṣẹ̀dá àkáǹtì níbẹ̀.",
     nextStart:
@@ -593,9 +594,22 @@ export const installer: Translated = {
     incompatible:
       "Ẹ̀yà yìí kò lè ka ID àwọn Bot ibi iṣẹ́. Mú ẹ̀yà tó ṣáájú padà pẹ̀lú ibùdó dátà àti fódà iṣẹ́ tirẹ̀.",
     newerData:
-      "Kò sí ohun tó yí padà. Ẹ̀yà tí ò ń lò báyìí ti yí ibùdó dátà padà, nítorí náà ẹ̀yà tó ṣáájú kò lè ṣí i.",
-    savedData:
-      "Ibùdó dátà bó ṣe wà ṣáájú ìmúdójúìwọ̀n náà wà ní {{saved}}. Láti padà sí i, lo àṣẹ helpovi stop, sún {{file}} àti àwọn fáìlì tó wà lẹ́gbẹ̀ẹ́ rẹ̀ tó parí sí -wal, -shm àti -journal lọ sí fódà mìíràn, ṣàdàkọ ibùdó dátà tó wà nípamọ́ sí {{file}}, kí o sì tún lo àṣẹ helpovi rollback. Ohun tó wọ àkọsílẹ̀ nínú Helpovi lẹ́yìn ìmúdójúìwọ̀n náà kò ní sí níbẹ̀ nígbà náà.",
+      "Kò sí ohun tó yí padà. Ẹ̀yà tí ò ń lò báyìí ti yí dátà padà, nítorí náà ẹ̀yà tó ṣáájú kò lè lò ó bó ṣe wà.",
+    askData:
+      "Ẹ̀yà yìí ti yí dátà padà, nítorí náà tí o bá padà sẹ́yìn, dátà náà máa padà sí bó ṣe wà ní àkókò yìí: {{at}}. Ohun tó wọ àkọsílẹ̀ ní Helpovi láti ìgbà náà kò ní sí mọ́. Ẹ̀dà ibùdó dátà òní máa wà ní ìpamọ́. Ṣé o fẹ́ padà?",
+    askMemory:
+      "Ẹ̀yà yìí ti yí ìrántí àwọn Bot padà, nítorí náà tí o bá padà sẹ́yìn, ìrántí náà máa padà sí bó ṣe wà ní àkókò yìí: {{at}}. Ohun tí àwọn Bot kọ́ láti ìgbà náà kò ní sí mọ́. Ṣé o fẹ́ padà?",
+    askBoth:
+      "Ẹ̀yà yìí ti yí dátà àti ìrántí àwọn Bot padà, nítorí náà tí o bá padà sẹ́yìn, méjèèjì máa padà sí bí wọ́n ṣe wà ní àkókò yìí: {{at}}. Ohun tó wọ àkọsílẹ̀ ní Helpovi àti ohun tí àwọn Bot kọ́ láti ìgbà náà kò ní sí mọ́. Ẹ̀dà ibùdó dátà òní máa wà ní ìpamọ́. Ṣé o fẹ́ padà?",
+    withData:
+      "Tí o bá ṣì fẹ́ padà, lo àṣẹ helpovi rollback --data. Dátà máa padà sí bó ṣe wà ní àkókò yìí: {{at}}. Ohun tó wọ àkọsílẹ̀ láti ìgbà náà kò ní sí mọ́; ohun tó wà ní ìlò lónìí máa wà ní ìpamọ́ lọ́tọ̀.",
+    stopFirst: "Kò sí ohun tó yí padà. Kọ́kọ́ dá Helpovi dúró, kí o sì tún lo àṣẹ yìí.",
+    dataBack: "Dátà tó wà ṣáájú ìmúdójúìwọ̀n ti padà. Ibùdó dátà tó wà ní ìlò tẹ́lẹ̀ wà ní {{kept}}",
+    dataFailed: "Dátà tó wà ṣáájú ìmúdójúìwọ̀n kò ṣeé mú padà, nítorí náà ẹ̀yà yìí ló máa wà.",
+    memory: "Ń mú ìrántí tó wà ṣáájú ìmúdójúìwọ̀n padà",
+    memoryBack: "Ìrántí ti padà sí bó ṣe wà ṣáájú ìmúdójúìwọ̀n",
+    memoryFailed:
+      "Ìrántí kò lè padà sí ẹ̀yà rẹ̀ tó ṣáájú. Àwọn Bot ń ṣiṣẹ́ láìsí i; dátà rẹ̀ láti ṣáájú ìmúdójúìwọ̀n wà ní {{file}}",
     none: "Kò sí ẹ̀yà àtijọ́ tó lè padà sí.",
     done: "Ó ti padà sí {{folder}}.",
   },

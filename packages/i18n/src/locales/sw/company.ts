@@ -1807,6 +1807,8 @@ export const company: Translated = {
       startsFrom: "kuanza na matokeo ya mwingine",
       skill: "ujuzi unaofuata",
       check: "ukaguzi kabla ya kuendeshwa",
+      groupId: "kikundi kinachopata matokeo",
+      until: "siku ya mwisho",
       on: "umewashwa au umesitishwa",
     },
     cardsArchived_one: "{{name}} aliweka kazi moja iliyokamilika kwenye nyaraka",

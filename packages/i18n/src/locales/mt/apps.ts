@@ -18,6 +18,7 @@ export const apps: Translated = {
   openFailed: "L-app ma nfetħitx.",
   opening: "Qed tinfetaħ {{app}}",
   about: "Dwar {{app}}",
+  install: "Installa {{app}} bħala app għaliha",
   pages: "Paġni ta’ {{app}}",
   missing: {
     title: "Din l-app mhix hawn",

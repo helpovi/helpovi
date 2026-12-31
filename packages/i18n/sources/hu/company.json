@@ -1374,6 +1374,8 @@
   "changes.routineFields.startsFrom": "6628b978",
   "changes.routineFields.skill": "c6e4b8b4",
   "changes.routineFields.check": "7ff081ed",
+  "changes.routineFields.groupId": "e43c6fa5",
+  "changes.routineFields.until": "8b4e1077",
   "changes.routineFields.on": "5f7d1696",
   "changes.cardsArchived": "ddb0de39",
   "changes.cardsArchivedUndo": "6f18a35b",

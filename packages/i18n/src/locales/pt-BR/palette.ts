@@ -261,6 +261,8 @@ export const palette: Translated = {
       close: "Fechar",
       send: "Enviar",
       newLine: "Nova linha",
+      recall: "Com a caixa vazia: suas mensagens anteriores",
+      answer: "Responder a uma pergunta pelo número",
       slash: "Comandos",
       find: "Buscar na conversa",
       findPrevious: "Resultado anterior",

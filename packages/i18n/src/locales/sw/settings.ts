@@ -372,7 +372,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi imeshindwa kuthibitisha nakala rudufu hii. Chagua nyingine iliyo kamili.",
         otherVersion:
-          "Nakala rudufu hii ilitengenezwa na toleo lingine la Helpovi au Hermes, kwa hiyo hakuna kilichobadilishwa. Irejeshe kwa toleo lililoitengeneza, kisha usasishe baada ya hapo.",
+          "Nakala rudufu hii ilitengenezwa na toleo jipya zaidi la Helpovi au Hermes, kwa hiyo hakuna kilichobadilishwa. Sasisha Helpovi hapa kwanza, kisha uirejeshe.",
         otherAccess:
           "Akaunti au ruhusa za hapa zimebadilika tangu nakala rudufu hii, au ni ya eneo lingine la kazi, kwa hiyo hakuna kilichobadilishwa. Irejeshe kwenye Helpovi mpya na tupu kabla mtu yeyote hajafungua akaunti humo.",
         undoPoint:
@@ -989,6 +989,26 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      assistantsDoAll: {
+        title: "Msaidizi wako wa akili bandia anaweza kufanya yote unayoweza",
+        body: "ChatGPT, Claude na wengine unaowaunganisha sasa wanajua jinsi kazi inavyofanywa hapa na wanaweza kufanya unachoweza kufanya, pamoja na faili na mipangilio.",
+      },
+      loginsFile: {
+        title: "Ongeza maelezo mengi ya kuingia kwa mara moja",
+        body: "Hamishia manenosiri yako nje kutoka kwenye kivinjari na uchague faili kwenye ukurasa wa Manenosiri wa Bot. Wewe ndiye unayechagua maelezo ya kuingia ambayo Bot atapata.",
+      },
+      fasterChat: {
+        title: "Haraka zaidi kwenye gumzo",
+        body: "Jibu swali la Bot kwa namba yake, rudisha jumbe zako za awali kwa mshale wa juu, na uandike “simama” ili kukatisha jibu.",
+      },
+      lastDay: {
+        title: "Taratibu zinaweza kuisha zenyewe",
+        body: "Upe utaratibu siku ya mwisho, nao utasimama baada ya siku hiyo.",
+      },
+      safeReturn: {
+        title: "Nakala rudufu za awali zinafanya kazi, na kurudi nyuma ni salama zaidi",
+        body: "Helpovi sasa hurejesha nakala rudufu zilizotengenezwa na toleo la awali, na kurudi kwenye toleo lililotangulia kunaweza kurejesha pia data yako iliyohifadhiwa.",
+      },
       updateReady: {
         title: "Masasisho huandaliwa chinichini",
         body: "Kuanzia sasisho lijalo, Helpovi itapakua na kukagua toleo jipya kabla hujalisakinisha, kwa hiyo utasubiri muda mfupi zaidi.",

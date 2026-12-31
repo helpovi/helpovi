@@ -346,7 +346,7 @@ export const settings: Translated = {
         wrongKey: "这个恢复密钥打不开该备份。",
         notABackup: "Helpovi 无法验证这个备份，请选择另一个完整的备份。",
         otherVersion:
-          "这个备份由另一个版本的 Helpovi 或 Hermes 生成，因此没有做任何改动。请用生成它的版本恢复，之后再更新。",
+          "这个备份由较新版本的 Helpovi 或 Hermes 生成，因此没有做任何改动。请先更新这里的 Helpovi，再恢复备份。",
         otherAccess:
           "这里的账号或权限在备份之后有变化，或备份来自其他工作区，因此没有做任何改动。请在任何人注册账号之前，恢复到全新的空 Helpovi 中。",
         undoPoint: "当前内容备份失败，因此没有恢复任何内容。",
@@ -897,6 +897,26 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      assistantsDoAll: {
+        title: "你能做的事，你的 AI 助手都能做",
+        body: "你连接的 ChatGPT、Claude 等助手现在了解这里的做事方式。你能做的它们都能做，包括处理文件和更改设置。",
+      },
+      loginsFile: {
+        title: "一次添加多个登录信息",
+        body: "从浏览器导出密码，然后在 Bot 的“密码”页面选择这个文件。哪些登录信息交给 Bot，由你来选。",
+      },
+      fasterChat: {
+        title: "聊天更快捷",
+        body: "用编号回答 Bot 的问题，按向上箭头调出之前发送的消息，输入“停”就能中止回复。",
+      },
+      lastDay: {
+        title: "定时任务可以自动结束",
+        body: "为定时任务设置最后一天，过了这天就不再运行。",
+      },
+      safeReturn: {
+        title: "旧备份可以恢复，回到上一个版本也更安全",
+        body: "Helpovi 现在可以恢复由更早版本生成的备份。回到上一个版本时，也可以一并恢复已保存的数据。",
+      },
       updateReady: {
         title: "更新会在后台准备好",
         body: "从下次更新起，Helpovi 会在你安装之前先下载并检查新版本，你等待的时间更短。",

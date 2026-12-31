@@ -261,6 +261,8 @@ export const palette: Translated = {
       close: "Закрыть",
       send: "Отправить",
       newLine: "Новая строка",
+      recall: "В пустом поле: ваши прежние сообщения",
+      answer: "Ответить на вопрос номером",
       slash: "Команды",
       find: "Найти в чате",
       findPrevious: "Предыдущее совпадение",

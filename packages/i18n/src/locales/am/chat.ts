@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "ለ{{name}} መልዕክት ይጻፉ",
   send: "ላክ",
   stop: "አቁም",
+  stopWords: "አሁን አቁም, በቃ አቁም, እባክህ አቁም, አቁመው, አቁሚ, አቁሙ, ቁም, ይቁም",
   back: "ተመለስ",
   openBot: "መረጃ እና ቅንብሮች",
   hello: "ሰላም፣ {{name}} ነኝ",
@@ -391,6 +392,10 @@ export const chat: Translated = {
     thought: "ሐሳብ",
     looksAgain: "ገና አልተላከም። {{name}} ያላነበበውን እየተመለከተ ነው።",
     risky: "{{name}} ከውጭ የመጣ ይዘት አንብቧል። በውስጡ ያለ ጽሑፍ ቦቱን ለማዘዝ እየሞከረ ሊሆን ይችላል።",
+  },
+  took: {
+    reply: "በ{{duration}} ውስጥ ምላሽ ሰጥቷል",
+    withSteps: "በ{{duration}} ውስጥ ምላሽ ሰጥቷል። ከዚህ ውስጥ እርምጃዎቹ የወሰዱት ጊዜ፦ {{steps}}።",
   },
   duration: {
     s: "{{count}} ሰከንድ",

@@ -262,6 +262,8 @@ export const palette: Translated = {
       close: "إغلاق",
       send: "إرسال",
       newLine: "سطر جديد",
+      recall: "في مربع فارغ: رسائلك السابقة",
+      answer: "الإجابة عن سؤال برقم",
       slash: "الأوامر",
       find: "بحث في المحادثة",
       findPrevious: "النتيجة السابقة",

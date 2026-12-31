@@ -299,6 +299,9 @@ export const accounts: Translated = {
     pick: "Veldu líkan til að byrja með",
     save: "Tengja {{name}}",
     saving: "Tengist…",
+    keep: "Nota það samt",
+    withoutTools:
+      "Netþjónninn er tengdur, en {{model}} svaraði án þess að nota verkfærið sem beðið var um. Bottar vinna með verkfærum: skrám, vefnum, rútínum. Veldu annað líkan eða notaðu þetta aðeins til að spjalla.",
     badAddress:
       "Þetta lítur ekki út eins og veffang. Prófaðu eitthvað á borð við 192.168.1.20:11434.",
     unreachable:

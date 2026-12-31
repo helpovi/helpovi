@@ -1930,6 +1930,8 @@ export const company: Translated = {
       startsFrom: "zaczyna od innego wyniku",
       skill: "umiejętność, której się trzyma",
       check: "sprawdzenie przed uruchomieniem",
+      groupId: "grupa, która dostaje wyniki",
+      until: "ostatni dzień",
       on: "włączona lub wstrzymana",
     },
     cardsArchived_one: "{{name}} przenosi jedno ukończone zadanie do archiwum",

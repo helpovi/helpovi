@@ -375,7 +375,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi kon deze back-up niet controleren. Kies een andere, volledige back-up.",
         otherVersion:
-          "Een andere versie van Helpovi of Hermes heeft deze back-up gemaakt, dus er is niets gewijzigd. Zet hem terug met de versie die hem maakte, en werk daarna bij.",
+          "Een nieuwere versie van Helpovi of Hermes heeft deze back-up gemaakt, dus er is niets gewijzigd. Werk eerst Helpovi hier bij en zet de back-up daarna terug.",
         otherAccess:
           "De accounts of rechten zijn sinds deze back-up gewijzigd, of hij komt uit een andere werkruimte, dus er is niets gewijzigd. Zet hem terug in een nieuwe, lege Helpovi voordat iemand er een account aanmaakt.",
         undoPoint:
@@ -993,6 +993,26 @@ export const settings: Translated = {
     done: "Begrepen",
     open: "Openen",
     notes: {
+      assistantsDoAll: {
+        title: "Je eigen AI-assistent kan alles wat jij kunt",
+        body: "ChatGPT, Claude en andere assistenten die je koppelt, weten nu hoe het werk hier gaat en kunnen doen wat jij kunt, ook met bestanden en instellingen.",
+      },
+      loginsFile: {
+        title: "Veel inloggegevens in één keer toevoegen",
+        body: "Exporteer je wachtwoorden uit je browser en kies het bestand op de pagina Wachtwoorden van een Bot. Jij bepaalt welke inloggegevens de Bot krijgt.",
+      },
+      fasterChat: {
+        title: "Sneller in de chat",
+        body: "Beantwoord de vraag van een Bot met het nummer, haal je eerdere berichten terug met pijl omhoog en typ “stop” om een antwoord te beëindigen.",
+      },
+      lastDay: {
+        title: "Routines kunnen vanzelf eindigen",
+        body: "Geef een routine een laatste dag en daarna stopt die.",
+      },
+      safeReturn: {
+        title: "Oudere back-ups werken en teruggaan is veiliger",
+        body: "Helpovi zet nu ook back-ups van een eerdere versie terug, en als je teruggaat naar de vorige versie kun je ook je bewaarde gegevens terugkrijgen.",
+      },
       updateReady: {
         title: "Updates worden op de achtergrond klaargezet",
         body: "Vanaf de volgende update downloadt en controleert Helpovi een nieuwe versie voordat je die installeert, zodat je minder lang hoeft te wachten.",

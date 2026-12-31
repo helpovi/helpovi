@@ -295,6 +295,9 @@ export const accounts: Translated = {
     pick: "Vælg en model at begynde med",
     save: "Forbind {{name}}",
     saving: "Opretter forbindelse…",
+    keep: "Brug den alligevel",
+    withoutTools:
+      "Serveren er forbundet, men {{model}} svarede uden at bruge det værktøj, den blev bedt om at bruge. Bots arbejder med værktøjer: filer, nettet, rutiner. Vælg en anden model, eller brug kun denne til at chatte med.",
     badAddress: "Det ligner ikke en adresse. Prøv noget i retning af 192.168.1.20:11434.",
     unreachable: "Hermes kunne ikke få forbindelse til adressen. Tjek den, og at serveren kører.",
     needsKey: "Serveren kræver en API-nøgle.",

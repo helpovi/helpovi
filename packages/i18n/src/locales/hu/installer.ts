@@ -80,7 +80,8 @@ export const installer: Translated = {
       "Telepíti ezt a verziót, és újraindít; előbb a Hermest frissíti, ha ez a verzió igényli, vagy a --hermes kapcsolóval",
     updateCheck:
       "Az adatok egy másolatán kipróbálja a frissítést, és megmutatja, mit tenne; a futó verzió nem változik",
-    rollback: "Visszatér az ez előtt telepített verzióra",
+    rollback:
+      "Visszatér az ez előtt telepített verzióra; a --data a frissítés előtt mentett adatokat is visszahozza",
     connect: "Módosítja, hogyan érhető el a Helpovi",
     quick: "Ideiglenes nyilvános címet nyit Cloudflare-fiók nélkül, a Ctrl+C lenyomásáig",
     serve: "Ebben a terminálban futtatja a szervert (a szolgáltatás is ezt futtatja)",
@@ -594,7 +595,7 @@ export const installer: Translated = {
     wrongKey: "Ez a helyreállítási kulcs nem nyitja a mentést.",
     notABackup: "Ez a fájl nem a Helpovi biztonsági mentése, vagy megsérült.",
     otherVersion:
-      "Ezt a mentést a Helpovi vagy a Hermes másik verziója készítette, ezért semmi sem változott. Állítsd vissza azzal a verzióval, amelyik készítette, és utána frissíts.",
+      "Ezt a mentést a Helpovi vagy a Hermes újabb verziója készítette, ezért semmi sem változott. Előbb frissítsd itt a Helpovit, majd állítsd vissza a mentést.",
     otherAccess:
       "Ebben a Helpoviban már vannak fiókok, és eltérnek a mentésben lévőktől, ezért semmi sem változott. A mentést egy új, üres Helpoviba állítsd vissza, mielőtt ott bárki fiókot hoz létre.",
     nextStart:
@@ -633,9 +634,23 @@ export const installer: Translated = {
     incompatible:
       "Ez a verzió nem tudja olvasni a munkaterület Bot-azonosítóit. A korábbi verziót a saját adatbázisával és munkamappáival együtt állítsd vissza.",
     newerData:
-      "Semmi sem változott. A most futó verzió módosította az adatbázist, ezért a korábbi verzió nem tudja megnyitni.",
-    savedData:
-      "A frissítés előtti adatbázis itt van: {{saved}}. A visszatéréshez futtasd a helpovi stop parancsot, helyezd át ezt a fájlt ({{file}}) és a mellette lévő, -wal, -shm és -journal végződésű fájlokat egy másik mappába, másold a mentett adatbázist ennek a helyére: {{file}}, majd futtasd újra a helpovi rollback parancsot. Ilyenkor a frissítés óta a Helpoviban rögzítettek hiányozni fognak.",
+      "Semmi sem változott. A most futó verzió módosította az adatokat, ezért a korábbi verzió így nem tudja használni őket.",
+    askData:
+      "Ez a verzió módosította az adatokat, ezért visszatéréskor az adatok is visszaállnak a korábbi állapotukra ({{at}}). Ami azóta a Helpoviba került, hiányozni fog. A mostani adatbázisról megmarad egy másolat. Visszatérsz?",
+    askMemory:
+      "Ez a verzió módosította a Botok memóriáját, ezért visszatéréskor a memória is visszaáll a korábbi állapotára ({{at}}). Amit a Botok azóta tanultak, hiányozni fog. Visszatérsz?",
+    askBoth:
+      "Ez a verzió módosította az adatokat és a Botok memóriáját, ezért visszatéréskor mindkettő visszaáll a korábbi állapotára ({{at}}). Ami azóta a Helpoviba került, és amit a Botok azóta tanultak, hiányozni fog. A mostani adatbázisról megmarad egy másolat. Visszatérsz?",
+    withData:
+      "Ha mégis visszatérnél, az adatok korábbi állapotával ({{at}}), futtasd ezt: helpovi rollback --data. Ami azóta bekerült, hiányozni fog; a most használt adatok külön megmaradnak.",
+    stopFirst: "Semmi sem változott. Előbb állítsd le a Helpovit, majd futtasd ezt újra.",
+    dataBack:
+      "Visszaálltak a frissítés előtti adatok. Az eddig használt adatbázis itt maradt meg: {{kept}}",
+    dataFailed: "Nem sikerült visszaállítani a frissítés előtti adatokat, ezért ez a verzió marad.",
+    memory: "A frissítés előtti memória visszaállítása",
+    memoryBack: "A memória olyan, amilyen a frissítés előtt volt",
+    memoryFailed:
+      "A memória nem tudott visszatérni a korábbi verziójára. A Botok nélküle is dolgoznak; a frissítés előtti adatai itt vannak: {{file}}",
     none: "Nincs korábbi verzió, amelyre vissza lehetne térni.",
     done: "Újra ez a verzió fut: {{folder}}.",
   },

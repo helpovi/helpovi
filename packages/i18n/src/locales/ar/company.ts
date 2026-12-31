@@ -2003,6 +2003,8 @@ export const company: Translated = {
       startsFrom: "البدء من نتيجة أخرى",
       skill: "المهارة المتّبعة",
       check: "الفحص قبل التشغيل",
+      groupId: "المجموعة التي تتلقى النتائج",
+      until: "اليوم الأخير",
       on: "التفعيل أو الإيقاف المؤقت",
     },
     cardsArchived_zero: "{{name}}: أرشفة المهام المكتملة",

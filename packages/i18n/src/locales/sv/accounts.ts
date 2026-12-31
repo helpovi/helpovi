@@ -297,6 +297,9 @@ export const accounts: Translated = {
     pick: "Välj en modell att börja med",
     save: "Anslut {{name}}",
     saving: "Ansluter…",
+    keep: "Använd den ändå",
+    withoutTools:
+      "Servern är ansluten, men {{model}} svarade utan att använda verktyget som efterfrågades. Botar jobbar med verktyg: filer, webben, rutiner. Välj en annan modell eller använd den här bara för att chatta.",
     badAddress: "Det ser inte ut som en adress. Prova något i stil med 192.168.1.20:11434.",
     unreachable:
       "Hermes kunde inte nå adressen. Kontrollera att den stämmer och att servern är igång.",

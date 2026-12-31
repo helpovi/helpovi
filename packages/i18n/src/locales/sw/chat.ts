@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Mwandikie {{name}}",
   send: "Tuma",
   stop: "Simamisha",
+  stopWords: "simama, simama hapo, simama sasa, acha sasa, simamisha sasa, simamisha jibu",
   back: "Rudi",
   openBot: "Kuhusu na mipangilio",
   hello: "Hujambo, mimi ni {{name}}",
@@ -412,6 +413,10 @@ export const chat: Translated = {
     looksAgain: "Bado halijatumwa. {{name}} anaangalia ambacho hakuwa amekisoma.",
     risky:
       "{{name}} amesoma maudhui kutoka nje yenye maandishi ambayo huenda yanajaribu kumpa amri.",
+  },
+  took: {
+    reply: "Amejibu ndani ya {{duration}}",
+    withSteps: "Amejibu ndani ya {{duration}}. Hatua zake zimechukua {{steps}} kati ya hizo.",
   },
   duration: {
     s: "sek {{count}}",

@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Aplikacioni nuk u hap.",
   opening: "Po hapet {{app}}",
   about: "Rreth aplikacionit {{app}}",
+  install: "Instalo {{app}} si aplikacion më vete",
   pages: "Faqet e aplikacionit {{app}}",
   missing: {
     title: "Ky aplikacion nuk është këtu",

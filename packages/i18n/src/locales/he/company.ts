@@ -1818,6 +1818,8 @@ export const company: Translated = {
       startsFrom: "מתחילה מתוצאה אחרת",
       skill: "המיומנות שלפיה פועלים",
       check: "בדיקה לפני ההרצה",
+      groupId: "הקבוצה שמקבלת את התוצאות",
+      until: "היום האחרון",
       on: "פעילה או מושהית",
     },
     cardsArchived_one: "{{name}}: העברת משימה אחת שהושלמה לארכיון",

@@ -1724,6 +1724,8 @@ export const company: Translated = {
       startsFrom: "別の結果をもとに開始",
       skill: "従うスキル",
       check: "実行前のチェック",
+      groupId: "結果を受け取るグループ",
+      until: "最終日",
       on: "オンまたは一時停止",
     },
     cardsArchived_other: "{{name}}が完了したタスク{{count}}件をアーカイブしました",

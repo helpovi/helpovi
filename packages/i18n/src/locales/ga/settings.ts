@@ -393,7 +393,7 @@ export const settings: Translated = {
         notABackup:
           "Níorbh fhéidir le Helpovi an cúltaca seo a fhíorú. Roghnaigh cúltaca iomlán eile.",
         otherVersion:
-          "Is le leagan eile de Helpovi nó de Hermes a rinneadh an cúltaca seo, mar sin níor athraíodh aon rud. Athchóirigh é leis an leagan a rinne é, agus nuashonraigh ina dhiaidh sin.",
+          "Is le leagan níos nuaí de Helpovi nó de Hermes a rinneadh an cúltaca seo, mar sin níor athraíodh aon rud. Nuashonraigh Helpovi anseo ar dtús, agus athchóirigh an cúltaca ina dhiaidh sin.",
         otherAccess:
           "Tá athrú ar na cuntais nó ar na ceadanna anseo ó rinneadh an cúltaca seo, nó is ó spás oibre eile é, mar sin níor athraíodh aon rud. Athchóirigh i Helpovi nua folamh é sula gcruthaíonn aon duine cuntas ann.",
         undoPoint:
@@ -1033,6 +1033,26 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      assistantsDoAll: {
+        title: "Tá do chúntóir AI féin in ann gach rud a dhéanann tusa a dhéanamh",
+        body: "Tá a fhios anois ag ChatGPT, Claude agus cúntóirí eile a cheanglaíonn tú conas a dhéantar obair anseo, agus tá siad in ann an rud céanna a dhéanamh leatsa, le comhaid agus socruithe san áireamh.",
+      },
+      loginsFile: {
+        title: "Cuir go leor sonraí logála isteach leis in éineacht",
+        body: "Easpórtáil do chuid pasfhocal ó do bhrabhsálaí agus roghnaigh an comhad ar an leathanach Pasfhocail de chuid Bot. Roghnaíonn tusa na sonraí logála isteach a gheobhaidh an Bot.",
+      },
+      fasterChat: {
+        title: "Níos tapúla sa chomhrá",
+        body: "Freagair ceist ó Bhot lena huimhir, tabhair do theachtaireachtaí níos luaithe ar ais leis an tsaighead suas, agus scríobh “stop” chun deireadh a chur le freagra.",
+      },
+      lastDay: {
+        title: "Is féidir le gnáthaimh críochnú uathu féin",
+        body: "Tabhair lá deireanach do ghnáthamh, agus stopfaidh sé ina dhiaidh sin.",
+      },
+      safeReturn: {
+        title: "Oibríonn cúltacaí níos sine, agus tá sé níos sábháilte filleadh",
+        body: "Athchóiríonn Helpovi anois cúltacaí a rinneadh le leagan níos luaithe, agus nuair a fhilleann tú ar an leagan roimhe, is féidir do shonraí sábháilte a thabhairt ar ais freisin.",
+      },
       updateReady: {
         title: "Ullmhaítear nuashonruithe sa chúlra",
         body: "Ón gcéad nuashonrú eile ar aghaidh, íoslódálfaidh agus seiceálfaidh Helpovi leagan nua sula suiteálann tú é, agus mar sin beidh níos lú fanachta ort.",

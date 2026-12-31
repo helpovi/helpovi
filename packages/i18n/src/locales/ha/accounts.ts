@@ -303,6 +303,9 @@ export const accounts: Translated = {
     pick: "Ku zaɓi model ɗin da za ku fara da shi",
     save: "Haɗa {{name}}",
     saving: "Ana haɗawa…",
+    keep: "Yi amfani da shi duk da haka",
+    withoutTools:
+      "An haɗa server ɗin, amma model {{model}} ya ba da amsa ba tare da amfani da kayan aikin da aka ce ya yi amfani da shi ba. Bots na aiki da kayan aiki: fayiloli, intanet, ayyukan kullum. Ku zaɓi wani model, ko ku yi amfani da wannan don hira kawai.",
     badAddress: "Wannan bai yi kama da adireshi ba. Ku gwada irin wannan: 192.168.1.20:11434.",
     unreachable:
       "Hermes ya kasa haɗuwa da wannan adireshin. Ku duba shi, ku kuma tabbatar server ɗin na aiki.",

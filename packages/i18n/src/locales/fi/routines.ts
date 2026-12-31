@@ -107,6 +107,7 @@ export const routines: Translated = {
     custom: "Mukautetun aikataulun mukaan",
     other: "Muualla määritetyn aikataulun mukaan",
     inZone: "{{schedule}} ({{zone}})",
+    until: "{{schedule}}, viimeinen päivä {{day}}",
     onBotClock: "{{schedule}} (Botin aikaa)",
   },
   moment: {
@@ -229,6 +230,10 @@ export const routines: Translated = {
     days: "Päivät",
     day: "Päivä",
     date: "Päivämäärä",
+    ends: "Päättyy",
+    endsNever: "Ei koskaan",
+    endsOn: "Tiettynä päivänä",
+    endsDay: "Viimeinen suorituspäivä",
     everyDay: "Joka päivä",
     weekdays: "Arkisin",
     weekends: "Viikonloppuisin",
@@ -279,6 +284,8 @@ export const routines: Translated = {
       line: "Tämä ei ole toimiva viisiosainen cron-lauseke.",
       start: "Täytä, mitä rutiini odottaa.",
       past: "Aika on jo mennyt. Valitse myöhempi.",
+      until:
+        "Rutiini ei ehtisi käynnistyä kertaakaan siihen päivään mennessä. Valitse myöhempi päivä.",
     },
   },
   created: "Rutiini lisätty. {{name}} hoitaa loput.",

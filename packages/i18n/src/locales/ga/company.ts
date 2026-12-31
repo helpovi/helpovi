@@ -2049,6 +2049,8 @@ export const company: Translated = {
       startsFrom: "tosú ó thoradh eile",
       skill: "an scil a leanann sé",
       check: "seiceáil roimh an rith",
+      groupId: "an grúpa a fhaigheann na torthaí",
+      until: "an lá deireanach",
       on: "ar siúl nó ar sos",
     },
     cardsArchived_one: "Chuir {{name}} tasc críochnaithe amháin sa chartlann",

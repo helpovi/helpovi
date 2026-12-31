@@ -1864,6 +1864,8 @@ export const company: Translated = {
       startsFrom: "sākas no cita rezultāta",
       skill: "prasme, ko tā izmanto",
       check: "pārbaude pirms izpildes",
+      groupId: "grupa, kas saņem rezultātus",
+      until: "pēdējā diena",
       on: "ieslēgta vai pauzēta",
     },
     cardsArchived_zero: "{{name}} arhivēja {{count}} pabeigtus uzdevumus",

@@ -2007,6 +2007,8 @@ export const company: Translated = {
       startsFrom: "tibda minn riżultat ieħor",
       skill: "il-ħila li ssegwi",
       check: "kontroll qabel it-tħaddima",
+      groupId: "grupp li jirċievi r-riżultati",
+      until: "l-aħħar jum",
       on: "mixgħula jew ippawżata",
     },
     cardsArchived_one: "{{name}}: kompitu lest arkivjat",

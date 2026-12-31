@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "Đóng",
       send: "Gửi",
       newLine: "Xuống dòng",
+      recall: "Khi ô nhập còn trống: các tin nhắn trước của bạn",
+      answer: "Trả lời câu hỏi bằng số",
       slash: "Lệnh",
       find: "Tìm trong đoạn chat",
       findPrevious: "Kết quả trước",

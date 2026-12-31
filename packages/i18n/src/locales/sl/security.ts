@@ -37,7 +37,8 @@ export const security: Translated = {
     save: "Shrani geslo",
     saving: "Shranjevanje…",
     saved: "Geslo je shranjeno.",
-    changed: "Geslo je spremenjeno. Vaše druge naprave so odjavljene.",
+    changed:
+      "Geslo je spremenjeno. Vaše druge naprave so odjavljene, povezave z vašimi asistenti UI pa prekinjene.",
     cancel: "Prekliči",
   },
   authenticator: {
@@ -89,7 +90,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Telefonska aplikacija Helpovi",
     title: "Naprave",
-    footer: "Odjava konča prijavo v tisti napravi. Pozneje se lahko v njej znova prijavite.",
+    footer:
+      "Odjava konča prijavo v tisti napravi. Pozneje se lahko v njej znova prijavite. Odjava vseh drugih naprav prekine tudi povezave z vašimi asistenti UI.",
     thisDevice: "Ta naprava",
     lastActive: "Nazadnje v uporabi: {{time}}",
     desktop: "Namizna aplikacija Helpovi",

@@ -376,7 +376,7 @@ export const settings: Translated = {
         wrongKey: "Esta clave de recuperación no abre la copia.",
         notABackup: "Helpovi no pudo verificar esta copia. Elige otra que esté completa.",
         otherVersion:
-          "Otra versión de Helpovi o de Hermes hizo esta copia, así que no se cambió nada. Restáurala con la versión que la hizo y actualiza después.",
+          "Una versión más reciente de Helpovi o de Hermes hizo esta copia, así que no se cambió nada. Actualiza primero Helpovi aquí y luego restaura la copia.",
         otherAccess:
           "Las cuentas o los permisos de aquí cambiaron desde esta copia, o es de otro espacio de trabajo, así que no se cambió nada. Restáurala en un Helpovi nuevo y vacío antes de que alguien cree una cuenta ahí.",
         undoPoint:
@@ -996,6 +996,26 @@ export const settings: Translated = {
     done: "Entendido",
     open: "Abrir",
     notes: {
+      assistantsDoAll: {
+        title: "Tu propio asistente de IA puede hacer todo lo que tú puedes",
+        body: "ChatGPT, Claude y los demás que conectes ahora saben cómo se trabaja aquí y pueden hacer lo mismo que tú, también con los archivos y los ajustes.",
+      },
+      loginsFile: {
+        title: "Agrega muchos inicios de sesión a la vez",
+        body: "Exporta tus contraseñas desde tu navegador y elige el archivo en la página Contraseñas de un Bot. Tú decides qué inicios de sesión recibe el Bot.",
+      },
+      fasterChat: {
+        title: "Más rapidez en el chat",
+        body: "Responde a la pregunta de un Bot con su número, recupera tus mensajes anteriores con la flecha arriba y escribe “detente” para terminar una respuesta.",
+      },
+      lastDay: {
+        title: "Las rutinas pueden terminar solas",
+        body: "Ponle un último día a una rutina y después dejará de ejecutarse.",
+      },
+      safeReturn: {
+        title: "Las copias antiguas funcionan y volver atrás es más seguro",
+        body: "Helpovi ahora restaura copias de seguridad hechas por una versión anterior, y al volver a la versión previa también puede recuperar tus datos guardados.",
+      },
       updateReady: {
         title: "Las actualizaciones se preparan en segundo plano",
         body: "A partir de la próxima actualización, Helpovi descarga y revisa la nueva versión antes de que la instales, así esperas menos.",

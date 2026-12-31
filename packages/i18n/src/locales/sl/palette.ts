@@ -261,6 +261,8 @@ export const palette: Translated = {
       close: "Zapri",
       send: "Pošlji",
       newLine: "Nova vrstica",
+      recall: "V praznem polju: vaša prejšnja sporočila",
+      answer: "Odgovori na vprašanje s številko odgovora",
       slash: "Ukazi",
       find: "Išči v klepetu",
       findPrevious: "Prejšnji zadetek",

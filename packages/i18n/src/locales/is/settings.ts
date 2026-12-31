@@ -367,7 +367,7 @@ export const settings: Translated = {
         wrongKey: "Þessi endurheimtarlykill opnar ekki afritið.",
         notABackup: "Helpovi gat ekki staðfest þetta afrit. Veldu annað heilt afrit.",
         otherVersion:
-          "Önnur útgáfa af Helpovi eða Hermes tók þetta afrit, svo engu var breytt. Endurheimtu það með útgáfunni sem tók það og uppfærðu svo.",
+          "Nýrri útgáfa af Helpovi eða Hermes tók þetta afrit, svo engu var breytt. Uppfærðu Helpovi hér fyrst og endurheimtu svo afritið.",
         otherAccess:
           "Reikningar eða heimildir hér hafa breyst frá þessu afriti eða það er úr öðru vinnusvæði, svo engu var breytt. Endurheimtu það inn í nýtt og tómt Helpovi áður en nokkur stofnar þar reikning.",
         undoPoint: "Ekki tókst að taka afrit af núverandi stöðu og því var ekkert endurheimt.",
@@ -968,6 +968,26 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      assistantsDoAll: {
+        title: "Þinn eigin gervigreindaraðstoðarmaður getur allt sem þú getur",
+        body: "ChatGPT, Claude og aðrir sem þú tengir vita nú hvernig unnið er hér og geta gert það sem þú getur gert, líka með skrár og stillingar.",
+      },
+      loginsFile: {
+        title: "Bættu mörgum innskráningum við í einu",
+        body: "Flyttu lykilorðin þín út úr vafranum og veldu skrána á síðunni Lykilorð hjá Botta. Þú velur hvaða innskráningar Bottinn fær.",
+      },
+      fasterChat: {
+        title: "Fljótlegra spjall",
+        body: "Svaraðu spurningu Botta með númeri, sæktu eldri skilaboðin þín með örinni upp og skrifaðu „hættu“ til að stöðva svar.",
+      },
+      lastDay: {
+        title: "Rútínum getur lokið af sjálfu sér",
+        body: "Gefðu rútínu síðasta dag og hún hættir að keyra eftir hann.",
+      },
+      safeReturn: {
+        title: "Eldri afrit virka og öruggara er að fara til baka",
+        body: "Helpovi endurheimtir nú afrit úr eldri útgáfum. Þegar þú ferð aftur í fyrri útgáfu geturðu líka fengið vistuðu gögnin þín til baka.",
+      },
       updateReady: {
         title: "Uppfærslur eru undirbúnar í bakgrunni",
         body: "Frá og með næstu uppfærslu sækir Helpovi nýja útgáfu og athugar hana áður en þú setur hana upp. Þá þarftu að bíða skemur.",

@@ -1797,6 +1797,8 @@ export const company: Translated = {
       startsFrom: "alustab teisest tulemusest",
       skill: "järgitav oskus",
       check: "kontroll enne käivitust",
+      groupId: "grupp, mis saab tulemused",
+      until: "viimane päev",
       on: "sees või pausil",
     },
     cardsArchived_one: "{{name}} pani ühe valmis ülesande arhiivi",

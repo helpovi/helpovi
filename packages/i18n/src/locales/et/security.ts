@@ -36,7 +36,8 @@ export const security: Translated = {
     save: "Salvesta parool",
     saving: "Salvestamine…",
     saved: "Parool salvestatud.",
-    changed: "Parool muudetud. Sinu teised seadmed logiti välja.",
+    changed:
+      "Parool muudetud. Sinu teised seadmed logiti välja ja tehisaruassistentide ühendus katkestati.",
     cancel: "Loobu",
   },
   authenticator: {
@@ -89,7 +90,7 @@ export const security: Translated = {
     phoneApp: "Helpovi telefonirakendus",
     title: "Seadmed",
     footer:
-      "Kui logid seadme välja, ei pääse sealt enam tööruumi enne, kui seal uuesti sisse logitakse.",
+      "Kui logid seadme välja, ei pääse sealt enam tööruumi enne, kui seal uuesti sisse logitakse. Kõigi teiste seadmete väljalogimine katkestab ka sinu tehisaruassistentide ühenduse.",
     thisDevice: "See seade",
     lastActive: "Viimati kasutusel: {{time}}",
     desktop: "Helpovi töölauarakendus",

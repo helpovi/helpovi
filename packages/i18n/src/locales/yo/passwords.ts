@@ -70,6 +70,43 @@ export const passwords: Translated = {
     saved: "Ó ti wọ ìpamọ́ fún {{names}}",
     partlySaved: "Ó ti wọ ìpamọ́ fún {{saved}}. Kò wọ ìpamọ́ fún {{failed}}.",
   },
+  file: {
+    open: "Fi púpọ̀ kún un láti inú fáìlì",
+    title: "Àlàyé ìwọlé láti inú fáìlì fún {{name}}",
+    intro:
+      "Kó ọ̀rọ̀ aṣínà rẹ jáde bíi fáìlì CSV láti inú aṣàwákiri tàbí áàpù ọ̀rọ̀ aṣínà rẹ, kí o sì yan fáìlì náà níbí. Ìwọ lo máa yan àlàyé ìwọlé tí {{name}} máa gbà. Orí ẹ̀rọ yìí ni a ti ń ka fáìlì náà, èyí tí o bá yàn nìkan ló sì ń lọ.",
+    choose: "Yan fáìlì náà",
+    pick: "Èwo ni {{name}} lè lò?",
+    pickAll: "Yan gbogbo rẹ̀",
+    pickNone: "Má yan ìkankan",
+    pickNote: "Yan ohun tí {{name}} nílò fún iṣẹ́ rẹ̀ nìkan. O lè fi òmíràn kún un tó bá yá.",
+    codeNote:
+      "Níbi tí a kọ “pẹ̀lú kóòdù ìwọlé” sí, fáìlì náà tún ní kọ́kọ́rọ́ authenticator. {{name}} á wá máa ṣẹ̀dá kóòdù náà fúnra rẹ̀, á sì máa wọlé láìlo fóònù rẹ.",
+    nothingNew: "Kò sí àlàyé ìwọlé tó ṣeé fi kún un nínú fáìlì yìí.",
+    leftOut_other: "A fo ìlà {{count}}",
+    row: "Ìlà {{row}}",
+    reason: {
+      site: "Kò ní àdírẹ́sì wẹ́ẹ̀bùsáìtì tó bẹ̀rẹ̀ pẹ̀lú https.",
+      password: "Kò ní ọ̀rọ̀ aṣínà, bóyá nítorí pé kọ́kọ́rọ́ ìwọlé ni a fi ń wọlé síbẹ̀.",
+      identifier: "Kò ní orúkọ ìwọlé tàbí ímeèlì.",
+      cells: "Àpótí rẹ̀ pọ̀ ju òpó inú fáìlì náà lọ.",
+      long: "Ọ̀kan nínú ohun tó wà nínú rẹ̀ ti gùn jù.",
+      repeat: "Ìlà kan tó ṣáájú ní wẹ́ẹ̀bùsáìtì àti orúkọ ìwọlé kan náà.",
+      saved: "Ó ti wà ní ìpamọ́ tẹ́lẹ̀.",
+    },
+    save_other: "Fi àlàyé ìwọlé {{count}} pamọ́",
+    saving: "Ń fi {{at}} nínú {{count}} pamọ́…",
+    saved_other: "Àlàyé ìwọlé {{count}} ti wọ ìpamọ́ fún {{name}}.",
+    deleteFile:
+      "Pa fáìlì náà rẹ́ báyìí, kí o sì kó ohun inú apẹ̀rẹ̀ ìdọ̀tí dànù. Ẹnikẹ́ni tó bá ṣí i lè ka gbogbo ọ̀rọ̀ aṣínà inú rẹ̀.",
+    notSaved_other: "{{count}} kò wọ ìpamọ́",
+    done: "Parí",
+    problem: {
+      unreadable: "Fáìlì yìí kò ṣeé kà bíi tábìlì. Tún kó o jáde bíi CSV.",
+      tooLarge: "Fáìlì yìí tóbi ju 5 MB lọ. Kó àlàyé ìwọlé nìkan jáde, bíi CSV.",
+      noLogins: "Kò sí àlàyé ìwọlé níbẹ̀. Fáìlì náà nílò òpó fún àdírẹ́sì wẹ́ẹ̀bùsáìtì àti ọ̀rọ̀ aṣínà.",
+    },
+  },
   failure: {
     unavailable: "Hermes yìí kì í tọ́jú ọ̀rọ̀ aṣínà fún Bot.",
     origin: "Kọ wẹ́ẹ̀bùsáìtì bíi github.com.",

@@ -1894,6 +1894,8 @@ export const company: Translated = {
       startsFrom: "pornește de la alt rezultat",
       skill: "competența urmată",
       check: "verificare înainte de rulare",
+      groupId: "grupul care primește rezultatele",
+      until: "ultima zi",
       on: "pornită sau pe pauză",
     },
     cardsArchived_one: "{{name}} a arhivat o sarcină terminată",

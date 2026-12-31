@@ -367,7 +367,7 @@ export const settings: Translated = {
         wrongKey: "Khóa khôi phục này không mở được bản sao lưu.",
         notABackup: "Helpovi không xác minh được bản sao lưu này. Hãy chọn một bản đầy đủ khác.",
         otherVersion:
-          "Bản sao lưu này do phiên bản Helpovi hoặc Hermes khác tạo nên không thay đổi gì. Khôi phục bằng phiên bản đã tạo bản sao lưu, rồi cập nhật sau.",
+          "Bản sao lưu này do một phiên bản Helpovi hoặc Hermes mới hơn tạo nên không thay đổi gì. Hãy cập nhật Helpovi ở đây trước, rồi khôi phục.",
         otherAccess:
           "Tài khoản hoặc quyền ở đây đã đổi từ khi sao lưu, hoặc bản sao lưu từ không gian làm việc khác, nên không thay đổi gì. Khôi phục vào Helpovi mới, trống trước khi có người tạo tài khoản ở đó.",
         undoPoint: "Không sao lưu trước được dữ liệu hiện tại nên chưa khôi phục gì.",
@@ -968,6 +968,26 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      assistantsDoAll: {
+        title: "Trợ lý AI của bạn làm được mọi việc bạn làm được",
+        body: "ChatGPT, Claude và các trợ lý khác mà bạn kết nối giờ đã biết cách làm việc ở đây và làm được những gì bạn làm được, kể cả với tệp và cài đặt.",
+      },
+      loginsFile: {
+        title: "Thêm nhiều thông tin đăng nhập cùng lúc",
+        body: "Xuất mật khẩu từ trình duyệt rồi chọn tệp đó trên trang Mật khẩu của Bot. Bạn chọn Bot được dùng thông tin đăng nhập nào.",
+      },
+      fasterChat: {
+        title: "Chat nhanh hơn",
+        body: "Trả lời câu hỏi của Bot bằng số, gọi lại các tin nhắn trước bằng phím mũi tên lên và nhắn “dừng” để kết thúc câu trả lời.",
+      },
+      lastDay: {
+        title: "Việc định kỳ có thể tự kết thúc",
+        body: "Đặt ngày cuối cùng cho một việc định kỳ, sau ngày đó việc sẽ không chạy nữa.",
+      },
+      safeReturn: {
+        title: "Dùng được bản sao lưu cũ, quay lại phiên bản trước an toàn hơn",
+        body: "Helpovi giờ khôi phục được cả bản sao lưu do phiên bản cũ hơn tạo. Khi quay lại phiên bản trước, dữ liệu đã lưu cũng có thể được đưa trở lại.",
+      },
       updateReady: {
         title: "Bản cập nhật được chuẩn bị sẵn trong nền",
         body: "Từ lần cập nhật tới, Helpovi tải xuống và kiểm tra phiên bản mới trước khi bạn cài đặt, nên bạn đỡ phải chờ.",

@@ -37,7 +37,7 @@ export const security: Translated = {
     save: "Zapisz hasło",
     saving: "Zapisywanie…",
     saved: "Zapisano hasło.",
-    changed: "Zmieniono hasło. Wylogowano pozostałe urządzenia.",
+    changed: "Zmieniono hasło. Wylogowano pozostałe urządzenia i odłączono twoich asystentów AI.",
     cancel: "Anuluj",
   },
   authenticator: {
@@ -89,7 +89,8 @@ export const security: Translated = {
   devices: {
     phoneApp: "Aplikacja Helpovi na telefon",
     title: "Urządzenia",
-    footer: "Wylogowanie urządzenia kończy na nim sesję. Można się na nim zalogować ponownie.",
+    footer:
+      "Wylogowanie urządzenia kończy na nim sesję. Można się na nim zalogować ponownie. Wylogowanie wszystkich innych urządzeń odłącza też twoich asystentów AI.",
     thisDevice: "To urządzenie",
     lastActive: "Ostatnia aktywność: {{time}}",
     desktop: "Aplikacja Helpovi na komputer",

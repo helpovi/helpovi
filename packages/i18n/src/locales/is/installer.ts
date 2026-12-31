@@ -75,7 +75,8 @@ export const installer: Translated = {
       "Setja þessa útgáfu upp og endurræsa; uppfærir Hermes fyrst ef útgáfan þarf það eða með --hermes",
     updateCheck:
       "Prófa uppfærsluna á afriti af gögnunum og segja hvað hún myndi gera; útgáfan í gangi helst óbreytt",
-    rollback: "Fara aftur í útgáfuna sem var uppsett á undan þessari",
+    rollback:
+      "Fara aftur í útgáfuna sem var uppsett á undan þessari; --data endurheimtir líka gögnin sem voru vistuð fyrir uppfærsluna",
     connect: "Breyta því hvernig fólk opnar Helpovi",
     quick: "Opna tímabundið, opinbert veffang án Cloudflare-reiknings, þar til ýtt er á Ctrl+C",
     serve: "Keyra netþjóninn í þessum skipanaglugga (þjónustan keyrir þetta)",
@@ -581,7 +582,7 @@ export const installer: Translated = {
     wrongKey: "Þessi endurheimtarlykill opnar ekki öryggisafritið.",
     notABackup: "Þessi skrá er ekki öryggisafrit úr Helpovi eða hún er skemmd.",
     otherVersion:
-      "Önnur útgáfa af Helpovi eða Hermes tók þetta afrit, svo engu var breytt. Endurheimtu það með útgáfunni sem tók það og uppfærðu svo.",
+      "Nýrri útgáfa af Helpovi eða Hermes tók þetta afrit, svo engu var breytt. Uppfærðu Helpovi hér fyrst og endurheimtu svo afritið.",
     otherAccess:
       "Þetta Helpovi er þegar með reikninga og þeir eru ólíkir þeim sem eru í afritinu, svo engu var breytt. Endurheimtu afritið inn í nýtt og tómt Helpovi áður en nokkur stofnar þar reikning.",
     nextStart:
@@ -618,9 +619,24 @@ export const installer: Translated = {
     incompatible:
       "Þessi útgáfa getur ekki lesið auðkenni Botta í vinnusvæðinu. Endurheimtu fyrri útgáfu með hennar eigin gagnagrunni og vinnumöppum.",
     newerData:
-      "Engu var breytt. Útgáfan sem keyrir núna hefur breytt gagnagrunninum, svo eldri útgáfan getur ekki opnað hann.",
-    savedData:
-      "Gagnagrunnurinn eins og hann var fyrir þá uppfærslu er á {{saved}}. Til að fara aftur í hann skaltu keyra helpovi stop, færa {{file}} og skrárnar við hliðina sem enda á -wal, -shm og -journal í aðra möppu, afrita vistaða gagnagrunninn á {{file}} og keyra helpovi rollback aftur. Það sem var skráð í Helpovi eftir uppfærsluna vantar þá.",
+      "Engu var breytt. Útgáfan sem keyrir núna hefur breytt gögnunum, svo eldri útgáfan getur ekki notað þau eins og þau eru.",
+    askData:
+      "Þessi útgáfa breytti gögnunum, svo ef þú ferð til baka fara gögnin líka í fyrra horf ({{at}}). Það sem hefur verið skráð í Helpovi síðan þá mun vanta. Afrit af gagnagrunninum eins og hann er í dag verður geymt. Viltu fara til baka?",
+    askMemory:
+      "Þessi útgáfa breytti minni Bottanna, svo ef þú ferð til baka fer minnið líka í fyrra horf ({{at}}). Það sem Bottarnir hafa lært síðan þá mun vanta. Viltu fara til baka?",
+    askBoth:
+      "Þessi útgáfa breytti gögnunum og minni Bottanna, svo ef þú ferð til baka fer hvort tveggja líka í fyrra horf ({{at}}). Það sem hefur verið skráð í Helpovi og það sem Bottarnir hafa lært síðan þá mun vanta. Afrit af gagnagrunninum eins og hann er í dag verður geymt. Viltu fara til baka?",
+    withData:
+      "Til að fara samt til baka með gögnin í fyrra horfi ({{at}}) skaltu keyra helpovi rollback --data. Þá mun vanta það sem hefur verið skráð síðan; það sem er í notkun í dag verður geymt til hliðar.",
+    stopFirst: "Engu var breytt. Stöðvaðu Helpovi fyrst og keyrðu þetta svo aftur.",
+    dataBack:
+      "Gögnin frá því fyrir uppfærsluna eru komin aftur. Gagnagrunnurinn sem var í notkun er geymdur hér: {{kept}}",
+    dataFailed:
+      "Ekki tókst að endurheimta gögnin frá því fyrir uppfærsluna, svo þessi útgáfa verður áfram.",
+    memory: "Endurheimtir minnið frá því fyrir uppfærsluna",
+    memoryBack: "Minnið er eins og það var fyrir uppfærsluna",
+    memoryFailed:
+      "Ekki tókst að færa minnið aftur í fyrri útgáfu. Bottar vinna án þess; gögn þess frá því fyrir uppfærsluna eru hér: {{file}}",
     none: "Engin fyrri útgáfa er til að fara aftur í.",
     done: "Helpovi er aftur í útgáfu {{folder}}.",
   },

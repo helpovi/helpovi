@@ -367,7 +367,7 @@ export const settings: Translated = {
         notABackup:
           "Helpovi nuk e verifikoi dot këtë kopje rezervë. Zgjidh një kopje tjetër të plotë.",
         otherVersion:
-          "Këtë kopje rezervë e bëri një version tjetër i Helpovi ose i Hermes, prandaj nuk u ndryshua asgjë. Restauroje me versionin që e bëri dhe përditëso më pas.",
+          "Këtë kopje rezervë e bëri një version më i ri i Helpovi ose i Hermes, prandaj nuk u ndryshua asgjë. Përditëso më parë Helpovi këtu, pastaj restauro kopjen.",
         otherAccess:
           "Llogaritë a lejet këtu kanë ndryshuar pas kësaj kopjeje rezervë, ose ajo është nga një hapësirë tjetër pune, prandaj nuk u ndryshua asgjë. Restauroje në një Helpovi të ri e bosh, para se dikush të krijojë llogari aty.",
         undoPoint: "Nuk u bë dot më parë kopja e gjendjes së tanishme, ndaj nuk u restaurua asgjë.",
@@ -971,6 +971,26 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      assistantsDoAll: {
+        title: "Asistenti yt i IA-së mund të bëjë gjithçka që bën ti",
+        body: "ChatGPT, Claude dhe të tjerët që lidh tani e dinë si punohet këtu dhe mund të bëjnë çdo gjë që mund të bësh ti, edhe me skedarët dhe cilësimet.",
+      },
+      loginsFile: {
+        title: "Shto shumë të dhëna hyrjeje njëherësh",
+        body: "Eksporto fjalëkalimet nga shfletuesi dhe zgjidh skedarin në faqen “Fjalëkalimet” të një Boti. Ti vendos cilat të dhëna hyrjeje merr Boti.",
+      },
+      fasterChat: {
+        title: "Më shpejt në bisedë",
+        body: "Përgjigju pyetjes së një Boti me numrin e saj, rikthe mesazhet e mëparshme me shigjetën lart dhe shkruaj “ndalo” për ta ndalur një përgjigje.",
+      },
+      lastDay: {
+        title: "Rutinat mund të mbarojnë vetë",
+        body: "Caktoji rutinës një ditë të fundit dhe pas saj nuk kryhet më.",
+      },
+      safeReturn: {
+        title: "Kopjet e vjetra punojnë dhe kthimi është më i sigurt",
+        body: "Helpovi tani restauron edhe kopjet rezervë të bëra nga versione të mëparshme, dhe kthimi te versioni i mëparshëm mund t’i rikthejë edhe të dhënat e ruajtura.",
+      },
       updateReady: {
         title: "Përditësimet përgatiten në sfond",
         body: "Nga përditësimi i ardhshëm, Helpovi e shkarkon dhe e kontrollon versionin e ri para se ta instalosh, kështu që pret më pak.",

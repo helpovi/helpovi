@@ -73,7 +73,8 @@ export const installer: Translated = {
       "Installib selle versiooni ja taaskäivitab serveri; valikuga --hermes või kui versioon seda vajab, uuendab enne Hermese",
     updateCheck:
       "Proovib uuendust andmete koopial ja ütleb, mida see teeks; töötav versioon jääb samaks",
-    rollback: "Läheb tagasi eelmisele installitud versioonile",
+    rollback:
+      "Läheb tagasi eelmisele installitud versioonile; --data toob tagasi ka enne uuendamist salvestatud andmed",
     connect: "Muudab seda, kuidas Helpovile juurde pääseb",
     quick: "Avab ilma Cloudflare’i kontota ajutise avaliku aadressi, mis kehtib kuni Ctrl+C",
     serve: "Käitab serverit selles terminalis (teenus käivitab sama käsu)",
@@ -575,7 +576,7 @@ export const installer: Translated = {
     wrongKey: "See taastevõti ei ava varukoopiat.",
     notABackup: "See fail pole Helpovi varukoopia või on rikutud.",
     otherVersion:
-      "Selle varukoopia tegi teine Helpovi või Hermese versioon, seega midagi ei muudetud. Taasta see versiooniga, mis selle tegi, ja uuenda alles pärast seda.",
+      "Selle varukoopia tegi Helpovi või Hermese uuem versioon, seega midagi ei muudetud. Uuenda enne siinset Helpovit ja taasta siis varukoopia.",
     otherAccess:
       "Selles Helpovis on juba kontod ja need erinevad varukoopias olevatest, seega midagi ei muudetud. Taasta varukoopia uude tühja Helpovi, enne kui keegi seal konto loob.",
     nextStart:
@@ -610,9 +611,24 @@ export const installer: Translated = {
     incompatible:
       "See versioon ei oska tööruumi Bottide ID-sid lugeda. Taasta varasem versioon koos selle enda andmebaasi ja tööruumi kaustadega.",
     newerData:
-      "Midagi ei muudetud. Praegu töötav versioon on andmebaasi muutnud, seega varasem versioon seda avada ei saa.",
-    savedData:
-      "Andmebaas, nagu see oli enne seda uuendust, on siin: {{saved}}. Selle juurde naasmiseks käivita helpovi stop, teisalda {{file}} ja selle kõrval olevad failid lõpuga -wal, -shm ja -journal teise kausta, kopeeri salvestatud andmebaas asukohta {{file}} ja käivita uuesti helpovi rollback. See, mis Helpovisse pärast uuendust kirja pandi, on siis puudu.",
+      "Midagi ei muudetud. Praegu töötav versioon on andmeid muutnud, seega varasem versioon ei saa neid sellisel kujul kasutada.",
+    askData:
+      "See versioon muutis andmeid, seega tagasi minnes taastatakse ka andmed varasemas seisus ({{at}}). Pärast seda Helpovisse salvestatu läheb kaotsi. Tänasest andmebaasist jääb koopia alles. Kas minna tagasi?",
+    askMemory:
+      "See versioon muutis Bottide mälu, seega tagasi minnes taastatakse ka mälu varasemas seisus ({{at}}). Pärast seda õpitu läheb Bottidel kaotsi. Kas minna tagasi?",
+    askBoth:
+      "See versioon muutis andmeid ja Bottide mälu, seega tagasi minnes taastatakse ka mõlemad varasemas seisus ({{at}}). Pärast seda Helpovisse salvestatu ja Bottide õpitu läheb kaotsi. Tänasest andmebaasist jääb koopia alles. Kas minna tagasi?",
+    withData:
+      "Kui tahad ikkagi tagasi minna, koos andmetega varasemas seisus ({{at}}), käivita helpovi rollback --data. Pärast seda salvestatu läheb siis kaotsi; praegu kasutusel olevad andmed pannakse eraldi tallele.",
+    stopFirst: "Midagi ei muudetud. Peata enne Helpovi ja käivita see siis uuesti.",
+    dataBack:
+      "Uuenduseelsed andmed on tagasi. Seni kasutusel olnud andmebaas on alles siin: {{kept}}",
+    dataFailed:
+      "Uuenduseelseid andmeid ei õnnestunud taastada, seega jääb see versioon kasutusele.",
+    memory: "Uuenduseelse mälu taastamine",
+    memoryBack: "Mälu on samasugune nagu enne uuendamist",
+    memoryFailed:
+      "Mälu ei õnnestunud varasemale versioonile tagasi viia. Botid töötavad ka ilma selleta; mälu uuenduseelsed andmed on siin: {{file}}",
     none: "Varasemat versiooni, mille juurde tagasi minna, pole.",
     done: "Tagasi versioonil {{folder}}.",
   },

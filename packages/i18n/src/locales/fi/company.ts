@@ -1814,6 +1814,8 @@ export const company: Translated = {
       startsFrom: "aloitus toisesta tuloksesta",
       skill: "noudatettava taito",
       check: "tarkistus ennen suoritusta",
+      groupId: "ryhmä, joka saa tulokset",
+      until: "viimeinen päivä",
       on: "käytössä tai keskeytetty",
     },
     cardsArchived_one: "{{name}} siirsi yhden valmiin tehtävän arkistoon",

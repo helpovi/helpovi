@@ -309,6 +309,9 @@ export const accounts: Translated = {
     pick: "Choisissez un modèle pour commencer",
     save: "Connecter {{name}}",
     saving: "Connexion…",
+    keep: "L’utiliser quand même",
+    withoutTools:
+      "Le serveur est connecté, mais {{model}} a répondu sans utiliser l’outil demandé. Les Bots travaillent avec des outils : fichiers, web, routines. Choisissez un autre modèle, ou gardez celui-ci uniquement pour discuter.",
     badAddress:
       "Cela ne ressemble pas à une adresse. Essayez quelque chose comme 192.168.1.20:11434.",
     unreachable:

@@ -17,6 +17,7 @@ export const apps: Translated = {
   openFailed: "Nepavyko atidaryti programėlės.",
   opening: "Atidaroma: {{app}}",
   about: "Apie programėlę „{{app}}“",
+  install: "Įdiegti „{{app}}“ kaip atskirą programėlę",
   pages: "Programėlės „{{app}}“ puslapiai",
   missing: {
     title: "Šios programėlės čia nėra",

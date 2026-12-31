@@ -304,6 +304,9 @@ export const accounts: Translated = {
     pick: "Válassz egy modellt a kezdéshez",
     save: "Csatlakoztatás: {{name}}",
     saving: "Csatlakozás…",
+    keep: "Használat mégis",
+    withoutTools:
+      "A szerver csatlakoztatva van, de {{model}} úgy válaszolt, hogy nem használta a kért eszközt. A Botok eszközökkel dolgoznak: fájlokkal, a webbel, rutinokkal. Válassz másik modellt, vagy ezt csak beszélgetésre használd.",
     badAddress: "Ez nem tűnik címnek. Próbálj valami ilyesmit: 192.168.1.20:11434.",
     unreachable:
       "A Hermes nem érte el ezt a címet. Ellenőrizd a címet, és azt is, hogy fut-e a szerver.",

@@ -379,7 +379,7 @@ export const settings: Translated = {
         wrongKey: "Ten klucz odzyskiwania nie otwiera tej kopii.",
         notABackup: "Helpovi nie mógł zweryfikować tej kopii. Wybierz inną, pełną kopię.",
         otherVersion:
-          "Tę kopię utworzyła inna wersja Helpovi lub Hermesa, więc nic nie zmieniono. Przywróć ją wersją, która ją utworzyła, a potem zaktualizuj.",
+          "Tę kopię utworzyła nowsza wersja Helpovi lub Hermesa, więc nic nie zmieniono. Najpierw zaktualizuj Helpovi tutaj, a potem przywróć kopię.",
         otherAccess:
           "Konta lub uprawnienia zmieniły się od czasu tej kopii albo pochodzi ona z innego obszaru roboczego, więc nic nie zmieniono. Przywróć ją w nowym, pustym Helpovi, zanim ktoś założy tam konto.",
         undoPoint:
@@ -1005,6 +1005,26 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otwórz",
     notes: {
+      assistantsDoAll: {
+        title: "Twój asystent AI potrafi tu wszystko to, co ty",
+        body: "ChatGPT, Claude i inni połączeni asystenci wiedzą teraz, jak się tu pracuje, i mogą robić to, co ty, także w plikach i ustawieniach.",
+      },
+      loginsFile: {
+        title: "Dodaj wiele danych logowania naraz",
+        body: "Wyeksportuj hasła z przeglądarki i wybierz plik na stronie „Hasła” danego Bota. To ty decydujesz, które dane logowania dostanie Bot.",
+      },
+      fasterChat: {
+        title: "Szybciej na czacie",
+        body: "Odpowiedz na pytanie Bota numerem wybranej odpowiedzi, przywołaj wcześniejsze wiadomości strzałką w górę i napisz „stop”, żeby przerwać odpowiedź.",
+      },
+      lastDay: {
+        title: "Rutyny mogą kończyć się same",
+        body: "Ustaw rutynie ostatni dzień, a potem już się nie uruchomi.",
+      },
+      safeReturn: {
+        title: "Starsze kopie działają, a powrót jest bezpieczniejszy",
+        body: "Helpovi przywraca teraz kopie zapasowe utworzone przez wcześniejszą wersję, a powrót do poprzedniej wersji może przywrócić także zapisane dane.",
+      },
       updateReady: {
         title: "Aktualizacje przygotowują się w tle",
         body: "Począwszy od następnej aktualizacji, Helpovi pobiera i sprawdza nową wersję, zanim ją zainstalujesz, więc czekasz krócej.",

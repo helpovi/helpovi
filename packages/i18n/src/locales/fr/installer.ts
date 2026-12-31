@@ -81,7 +81,8 @@ export const installer: Translated = {
       "Installer cette version et redémarrer ; met d’abord Hermes à jour si cette version l’exige, ou avec --hermes",
     updateCheck:
       "Essayer la mise à jour sur une copie des données et dire ce qu’elle ferait ; la version en service reste telle quelle",
-    rollback: "Revenir à la version installée avant celle-ci",
+    rollback:
+      "Revenir à la version installée avant celle-ci ; --data rétablit aussi les données enregistrées avant la mise à jour",
     connect: "Changer la façon d’accéder à Helpovi",
     quick: "Ouvrir une adresse publique temporaire sans compte Cloudflare, jusqu’à Ctrl+C",
     serve: "Lancer le serveur dans ce terminal (c’est ce que fait le service)",
@@ -617,7 +618,7 @@ export const installer: Translated = {
     wrongKey: "Cette clé de récupération n’ouvre pas la sauvegarde.",
     notABackup: "Ce fichier n’est pas une sauvegarde de Helpovi, ou il est endommagé.",
     otherVersion:
-      "Une autre version de Helpovi ou d’Hermes a fait cette sauvegarde, rien n’a donc été modifié. Restaurez-la avec la version qui l’a faite, puis mettez à jour.",
+      "Une version plus récente de Helpovi ou d’Hermes a fait cette sauvegarde, rien n’a donc été modifié. Mettez d’abord à jour cette installation de Helpovi, puis restaurez la sauvegarde.",
     otherAccess:
       "Cette installation de Helpovi a déjà des comptes, différents de ceux de la sauvegarde, rien n’a donc été modifié. Restaurez la sauvegarde dans une nouvelle installation de Helpovi vide, avant qu’un compte y soit créé.",
     nextStart:
@@ -653,9 +654,24 @@ export const installer: Translated = {
     incompatible:
       "Cette version ne sait pas lire les ID des Bots de l’espace de travail. Restaurez la version antérieure avec sa propre base de données et ses dossiers de travail.",
     newerData:
-      "Rien n’a été modifié. La version que vous utilisez maintenant a changé la base de données, la version précédente ne peut donc pas l’ouvrir.",
-    savedData:
-      "La base de données telle qu’elle était avant cette mise à jour se trouve à {{saved}}. Pour y revenir, exécutez helpovi stop, déplacez {{file}} et les fichiers à côté qui finissent par -wal, -shm et -journal dans un autre dossier, copiez la base enregistrée vers {{file}}, puis exécutez de nouveau helpovi rollback. Ce qui a été enregistré dans Helpovi depuis la mise à jour manquera alors.",
+      "Rien n’a été modifié. La version que vous utilisez maintenant a changé les données, la version précédente ne peut donc pas les utiliser telles quelles.",
+    askData:
+      "Cette version a changé les données. Revenir en arrière rétablit donc aussi les données dans leur état du {{at}}. Ce qui a été enregistré dans Helpovi depuis manquera. Une copie de la base de données actuelle est conservée. Revenir en arrière ?",
+    askMemory:
+      "Cette version a changé la mémoire des Bots. Revenir en arrière rétablit donc aussi la mémoire dans son état du {{at}}. Ce que les Bots ont appris depuis manquera. Revenir en arrière ?",
+    askBoth:
+      "Cette version a changé les données et la mémoire des Bots. Revenir en arrière rétablit donc aussi les deux dans leur état du {{at}}. Ce qui a été enregistré dans Helpovi et ce que les Bots ont appris depuis manquera. Une copie de la base de données actuelle est conservée. Revenir en arrière ?",
+    withData:
+      "Pour revenir quand même en arrière avec les données dans leur état du {{at}}, lancez helpovi rollback --data. Ce qui a été enregistré depuis manquera ; les données utilisées aujourd’hui sont conservées à part.",
+    stopFirst: "Rien n’a été modifié. Arrêtez d’abord Helpovi, puis relancez cette commande.",
+    dataBack:
+      "Les données d’avant la mise à jour sont rétablies. La base de données utilisée jusqu’ici est conservée ici : {{kept}}",
+    dataFailed:
+      "Impossible de rétablir les données d’avant la mise à jour, cette version reste donc en place.",
+    memory: "Rétablissement de la mémoire d’avant la mise à jour",
+    memoryBack: "La mémoire est revenue à son état d’avant la mise à jour",
+    memoryFailed:
+      "Impossible de ramener la mémoire à sa version précédente. Les Bots travaillent sans elle ; ses données d’avant la mise à jour sont ici : {{file}}",
     none: "Il n’y a pas de version antérieure à rétablir.",
     done: "Retour à la version {{folder}} terminé.",
   },

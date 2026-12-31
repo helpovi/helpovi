@@ -6,6 +6,8 @@ export const chat: Translated = {
   placeholder: "Viesti: {{name}}",
   send: "Lähetä",
   stop: "Pysäytä",
+  stopWords:
+    "lopeta, lopeta nyt, lopeta jo, lopeta heti, seis, stop nyt, pysähdy, pysäytä se, voisitko lopettaa",
   back: "Takaisin",
   openBot: "Tiedot ja asetukset",
   hello: "Hei, olen {{name}}",
@@ -409,6 +411,10 @@ export const chat: Translated = {
     thought: "Ajattelu",
     looksAgain: "Ei vielä lähetetty. {{name}} katsoo uudelleen sen, mitä ei ollut lukenut.",
     risky: "{{name}} luki ulkopuolista sisältöä. Sen teksti saattaa yrittää antaa Botille käskyjä.",
+  },
+  took: {
+    reply: "Vastausaika {{duration}}",
+    withSteps: "Vastausaika {{duration}}. Siitä vaiheisiin kului {{steps}}.",
   },
   duration: {
     s: "{{count}} s",

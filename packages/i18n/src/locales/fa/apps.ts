@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "اپ باز نشد.",
   opening: "در حال باز کردن {{app}}",
   about: "دربارهٔ {{app}}",
+  install: "نصب {{app}} به‌صورت اپ جداگانه",
   pages: "صفحه‌های {{app}}",
   missing: {
     title: "این اپ اینجا نیست",

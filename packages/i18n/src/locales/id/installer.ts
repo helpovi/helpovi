@@ -76,7 +76,8 @@ export const installer: Translated = {
       "Instal versi ini lalu mulai ulang; Hermes diperbarui dulu jika versi ini memerlukannya, atau dengan --hermes",
     updateCheck:
       "Coba pembaruan pada salinan data dan tampilkan apa yang akan terjadi; versi yang berjalan tidak diubah",
-    rollback: "Kembali ke versi yang terinstal sebelum ini",
+    rollback:
+      "Kembali ke versi yang terinstal sebelum ini; --data juga mengembalikan data yang disimpan sebelum pembaruan",
     connect: "Ubah cara orang membuka Helpovi",
     quick: "Buka alamat publik sementara tanpa akun Cloudflare, sampai Ctrl+C ditekan",
     serve: "Jalankan server di terminal ini (perintah yang dipakai layanan)",
@@ -576,7 +577,7 @@ export const installer: Translated = {
     wrongKey: "Kunci pemulihan ini tidak cocok dengan cadangannya.",
     notABackup: "File ini bukan cadangan Helpovi, atau filenya rusak.",
     otherVersion:
-      "Cadangan ini dibuat oleh versi Helpovi atau Hermes yang lain, jadi tidak ada yang diubah. Pulihkan dengan versi yang membuatnya, lalu perbarui setelah itu.",
+      "Cadangan ini dibuat oleh versi Helpovi atau Hermes yang lebih baru, jadi tidak ada yang diubah. Perbarui dulu Helpovi di sini, lalu pulihkan cadangannya.",
     otherAccess:
       "Helpovi ini sudah punya akun, dan berbeda dari yang ada di cadangan, jadi tidak ada yang diubah. Pulihkan cadangan ke Helpovi baru yang kosong sebelum ada yang membuat akun di sana.",
     nextStart:
@@ -612,9 +613,23 @@ export const installer: Translated = {
     incompatible:
       "Versi ini tidak bisa membaca ID Bot ruang kerja. Pulihkan versi sebelumnya beserta database dan folder ruang kerjanya sendiri.",
     newerData:
-      "Tidak ada yang diubah. Versi yang Anda jalankan sekarang sudah mengubah basis data, jadi versi lama tidak bisa membukanya.",
-    savedData:
-      "Basis data sebelum pembaruan itu ada di {{saved}}. Untuk kembali ke sana, jalankan helpovi stop, pindahkan {{file}} beserta file di sebelahnya yang berakhiran -wal, -shm, dan -journal ke folder lain, salin basis data yang tersimpan ke {{file}}, lalu jalankan lagi helpovi rollback. Yang tercatat di Helpovi sejak pembaruan itu akan hilang.",
+      "Tidak ada yang diubah. Versi yang Anda jalankan sekarang sudah mengubah data, jadi versi sebelumnya tidak bisa memakainya begitu saja.",
+    askData:
+      "Versi ini sudah mengubah data, jadi jika Anda kembali ke versi sebelumnya, data juga kembali seperti pada {{at}}. Yang tercatat di Helpovi sejak saat itu akan hilang. Salinan basis data hari ini tetap disimpan. Kembali ke versi sebelumnya?",
+    askMemory:
+      "Versi ini sudah mengubah memori Bot, jadi jika Anda kembali ke versi sebelumnya, memori juga kembali seperti pada {{at}}. Yang dipelajari Bot sejak saat itu akan hilang. Kembali ke versi sebelumnya?",
+    askBoth:
+      "Versi ini sudah mengubah data dan memori Bot, jadi jika Anda kembali ke versi sebelumnya, keduanya juga kembali seperti pada {{at}}. Yang tercatat di Helpovi dan yang dipelajari Bot sejak saat itu akan hilang. Salinan basis data hari ini tetap disimpan. Kembali ke versi sebelumnya?",
+    withData:
+      "Untuk tetap kembali dengan data seperti pada {{at}}, jalankan helpovi rollback --data. Yang tercatat sejak saat itu akan hilang; data yang dipakai hari ini disimpan terpisah.",
+    stopFirst: "Tidak ada yang diubah. Hentikan Helpovi dulu, lalu jalankan ini lagi.",
+    dataBack:
+      "Data dari sebelum pembaruan sudah kembali. Basis data yang tadi dipakai disimpan di {{kept}}",
+    dataFailed: "Data dari sebelum pembaruan gagal dikembalikan, jadi versi ini tetap dipakai.",
+    memory: "Mengembalikan memori dari sebelum pembaruan",
+    memoryBack: "Memori sudah kembali seperti sebelum pembaruan",
+    memoryFailed:
+      "Memori gagal kembali ke versi sebelumnya. Bot tetap bekerja tanpa memori; data memori dari sebelum pembaruan ada di {{file}}",
     none: "Tidak ada versi sebelumnya yang bisa dipulihkan.",
     done: "Sudah kembali ke {{folder}}.",
   },

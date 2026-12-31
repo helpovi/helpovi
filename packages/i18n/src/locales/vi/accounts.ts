@@ -296,6 +296,9 @@ export const accounts: Translated = {
     pick: "Chọn mô hình để bắt đầu",
     save: "Kết nối {{name}}",
     saving: "Đang kết nối…",
+    keep: "Vẫn dùng",
+    withoutTools:
+      "Đã kết nối máy chủ, nhưng {{model}} trả lời mà không dùng công cụ được yêu cầu. Bot làm việc bằng công cụ: tệp, web, việc định kỳ. Hãy chọn mô hình khác, hoặc chỉ dùng mô hình này để trò chuyện.",
     badAddress: "Có vẻ đây không phải là địa chỉ. Hãy thử dạng như 192.168.1.20:11434.",
     unreachable:
       "Hermes không kết nối được với địa chỉ này. Hãy kiểm tra địa chỉ và xem máy chủ có đang chạy không.",

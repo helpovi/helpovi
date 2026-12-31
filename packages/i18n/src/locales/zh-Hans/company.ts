@@ -1666,6 +1666,8 @@ export const company: Translated = {
       startsFrom: "从另一个结果开始",
       skill: "遵循的技能",
       check: "运行前检查",
+      groupId: "接收结果的群聊",
+      until: "最后一天",
       on: "开启或暂停",
     },
     cardsArchived_other: "{{name}} 将 {{count}} 个已完成任务归档",

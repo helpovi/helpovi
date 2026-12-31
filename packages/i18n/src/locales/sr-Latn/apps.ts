@@ -16,6 +16,7 @@ export const apps: Translated = {
   openFailed: "Aplikacija nije otvorena.",
   opening: "Otvara se {{app}}",
   about: "O aplikaciji {{app}}",
+  install: "Instaliraj {{app}} kao zasebnu aplikaciju",
   pages: "Stranice aplikacije {{app}}",
   missing: {
     title: "Ova aplikacija nije ovde",

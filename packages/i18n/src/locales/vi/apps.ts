@@ -15,6 +15,7 @@ export const apps: Translated = {
   openFailed: "Không mở được ứng dụng.",
   opening: "Đang mở {{app}}",
   about: "Giới thiệu {{app}}",
+  install: "Cài đặt {{app}} thành ứng dụng riêng",
   pages: "Các trang của {{app}}",
   missing: {
     title: "Ứng dụng này không có ở đây",

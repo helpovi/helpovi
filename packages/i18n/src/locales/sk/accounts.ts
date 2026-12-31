@@ -305,6 +305,9 @@ export const accounts: Translated = {
     pick: "Vyberte model na začiatok",
     save: "Pripojiť {{name}}",
     saving: "Pripája sa…",
+    keep: "Aj tak použiť",
+    withoutTools:
+      "Server je pripojený, ale {{model}} odpovedá bez použitia nástroja, ktorý mal použiť. Boty pracujú s nástrojmi: so súbormi, webom, rutinami. Vyberte iný model alebo tento používajte iba na rozhovor.",
     badAddress: "Toto nevyzerá ako adresa. Skúste niečo ako 192.168.1.20:11434.",
     unreachable:
       "Hermes sa s touto adresou nedokázal spojiť. Skontrolujte ju aj to, či server beží.",

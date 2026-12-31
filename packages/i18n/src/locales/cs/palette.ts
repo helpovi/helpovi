@@ -261,6 +261,8 @@ export const palette: Translated = {
       close: "Zavřít",
       send: "Odeslat",
       newLine: "Nový řádek",
+      recall: "V prázdném poli: vaše dřívější zprávy",
+      answer: "Odpovědět na otázku číslem možnosti",
       slash: "Příkazy",
       find: "Hledat v chatu",
       findPrevious: "Předchozí výsledek",

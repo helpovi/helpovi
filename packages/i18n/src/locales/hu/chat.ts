@@ -6,6 +6,7 @@ export const chat: Translated = {
   placeholder: "Írj {{name}} Botnak",
   send: "Küldés",
   stop: "Leállítás",
+  stopWords: "állj, állj le, állj már, hagyd abba, hagyd már abba, kérlek hagyd abba, állítsd le",
   back: "Vissza",
   openBot: "Névjegy és beállítások",
   hello: "Szia, {{name}} vagyok",
@@ -412,6 +413,10 @@ export const chat: Translated = {
     looksAgain: "Még nincs elküldve. {{name}} utánanéz annak, amit nem olvasott.",
     risky:
       "{{name}} külső tartalmat olvasott, és a benne lévő szöveg talán utasításokat próbál adni.",
+  },
+  took: {
+    reply: "Válaszidő: {{duration}}",
+    withSteps: "Válaszidő: {{duration}}. Ebből a lépések: {{steps}}.",
   },
   duration: {
     s: "{{count}} mp",

@@ -259,6 +259,8 @@ export const palette: Translated = {
       close: "Luk",
       send: "Send",
       newLine: "Ny linje",
+      recall: "I et tomt felt: dine tidligere beskeder",
+      answer: "Svar på et spørgsmål med dets nummer",
       slash: "Kommandoer",
       find: "Find i chatten",
       findPrevious: "Forrige resultat",
