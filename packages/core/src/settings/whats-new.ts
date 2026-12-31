@@ -20,6 +20,17 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.1.6",
+    notes: [
+      {
+        id: "remote-back",
+        title: "settings.whatsNew.notes.remoteBack.title",
+        body: "settings.whatsNew.notes.remoteBack.body",
+        page: null,
+      },
+    ],
+  },
+  {
     version: "0.1.5",
     notes: [
       {

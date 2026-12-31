@@ -955,6 +955,10 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      remoteBack: {
+        title: "Remote access comes back by itself",
+        body: "If the connection that opens Helpovi from elsewhere stops, it starts again by itself. Repair brings it back too.",
+      },
       assistantsDoAll: {
         title: "Your own AI assistant can do all you can",
         body: "ChatGPT, Claude and others you connect now know how work is done here and can do what you can do, files and settings included.",

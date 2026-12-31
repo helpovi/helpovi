@@ -959,6 +959,10 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      remoteBack: {
+        title: "Uzaktan erişim kendiliğinden geri geliyor",
+        body: "Helpovi’yi başka yerlerden açan bağlantı durursa kendiliğinden yeniden başlıyor. Onarım da onu geri getiriyor.",
+      },
       assistantsDoAll: {
         title: "Kendi yapay zekâ asistanın senin yaptığın her şeyi yapabiliyor",
         body: "Bağladığın ChatGPT, Claude ve diğerleri artık burada işlerin nasıl yürüdüğünü biliyor. Dosyalar ve ayarlar dahil, senin yapabildiklerini yapabiliyorlar.",
