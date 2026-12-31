@@ -119,25 +119,35 @@ export async function connectedAssistants(
  * assistant is refused, and it connects again only through the consent page. False when there was
  * no such grant.
  */
-export async function disconnectAssistant(
+export const disconnectAssistant = (
   db: Database,
   userId: string,
   clientId: string,
-): Promise<boolean> {
+): Promise<boolean> => endGrants(db, userId, clientId);
+
+/** Ends every grant of a person, as {@link disconnectAssistant} ends one. */
+export const disconnectAssistants = (db: Database, userId: string): Promise<boolean> =>
+  endGrants(db, userId);
+
+/** Ends the person's grant to `clientId`, or all of them without one. */
+function endGrants(db: Database, userId: string, clientId?: string): Promise<boolean> {
+  const of = (table: typeof oauthConsent | typeof oauthAccessToken | typeof oauthRefreshToken) =>
+    and(eq(table.userId, userId), clientId ? eq(table.clientId, clientId) : undefined);
   return db.transaction(async (tx) => {
     const ended = await tx
       .delete(oauthConsent)
-      .where(grantOf(userId, clientId))
+      .where(of(oauthConsent))
       .returning({ id: oauthConsent.id });
-    await tx
-      .delete(oauthAccessToken)
-      .where(and(eq(oauthAccessToken.userId, userId), eq(oauthAccessToken.clientId, clientId)));
-    await tx
-      .delete(oauthRefreshToken)
-      .where(and(eq(oauthRefreshToken.userId, userId), eq(oauthRefreshToken.clientId, clientId)));
+    await tx.delete(oauthAccessToken).where(of(oauthAccessToken));
+    await tx.delete(oauthRefreshToken).where(of(oauthRefreshToken));
     await tx
       .delete(assistantUse)
-      .where(and(eq(assistantUse.userId, userId), eq(assistantUse.clientId, clientId)));
+      .where(
+        and(
+          eq(assistantUse.userId, userId),
+          clientId ? eq(assistantUse.clientId, clientId) : undefined,
+        ),
+      );
     return ended.length > 0;
   });
 }

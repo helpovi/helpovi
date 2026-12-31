@@ -38,7 +38,8 @@ export const security: Catalog["security"] = {
     save: "Parolayı kaydet",
     saving: "Kaydediliyor…",
     saved: "Parola kaydedildi.",
-    changed: "Parola değişti. Diğer cihazlarının oturumu kapatıldı.",
+    changed:
+      "Parola değişti. Diğer cihazlarının oturumu kapatıldı, yapay zekâ asistanlarının bağlantısı kesildi.",
     cancel: "Vazgeç",
   },
   authenticator: {
@@ -90,7 +91,8 @@ export const security: Catalog["security"] = {
   devices: {
     phoneApp: "Helpovi telefon uygulaması",
     title: "Cihazlar",
-    footer: "Bir cihazdan çıkış yapınca oradaki giriş sona erer. O cihaz yeniden giriş yapabilir.",
+    footer:
+      "Bir cihazdan çıkış yapınca oradaki giriş sona erer. O cihaz yeniden giriş yapabilir. Diğer tüm cihazlardan çıkış yapmak yapay zekâ asistanlarının bağlantısını da keser.",
     thisDevice: "Bu cihaz",
     lastActive: "Son kullanım: {{time}}",
     desktop: "Helpovi masaüstü uygulaması",

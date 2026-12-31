@@ -25,6 +25,7 @@ import { passkeys } from "./passkeys";
 import { passwordFallback } from "./password";
 import { phonePairing } from "./phone";
 import { signInLimits } from "./rate-limit";
+import { signOutAssistants } from "./sign-out-assistants";
 import { authenticatorCodes, UNUSED_TWO_FACTOR_PATHS } from "./two-factor";
 
 export { trustedOriginsFor, type AuthConfig };
@@ -50,6 +51,7 @@ const UNUSED_PATHS = [
   "/refresh-token",
   "/request-password-reset",
   "/reset-password",
+  "/revoke-sessions",
   "/send-verification-email",
   "/sign-in/social",
   "/unlink-account",
@@ -111,6 +113,7 @@ export function createAuth(
       expo(),
       ...passkeys(database, admitted, env.HELPOVI_OWNER_CODE),
       passwordFallback(),
+      signOutAssistants(database),
       ...authenticatorCodes(),
       ...desktopSignIn(env.CORS_ORIGIN),
       phonePairing(phoneAddressesFor(env), {

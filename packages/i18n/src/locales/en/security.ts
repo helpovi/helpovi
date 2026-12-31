@@ -34,7 +34,8 @@ export const security = {
     save: "Save password",
     saving: "Saving…",
     saved: "Password saved.",
-    changed: "Password changed. Your other devices are signed out.",
+    changed:
+      "Password changed. Your other devices are signed out and your AI assistants disconnected.",
     cancel: "Cancel",
   },
   authenticator: {
@@ -86,7 +87,8 @@ export const security = {
   devices: {
     phoneApp: "Helpovi phone app",
     title: "Devices",
-    footer: "Signing a device out ends its sign-in there. It can sign in again.",
+    footer:
+      "Signing a device out ends its sign-in there. It can sign in again. Signing out of all others also disconnects your AI assistants.",
     thisDevice: "This device",
     lastActive: "Active {{time}}",
     desktop: "Helpovi desktop app",

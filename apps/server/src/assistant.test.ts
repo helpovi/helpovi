@@ -255,7 +255,8 @@ if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).jo
   assert.ok(metadata.registration_endpoint);
   assert.ok(metadata.scopes_supported?.includes("offline_access"));
 
-  const owner = await signUp("Test owner", { ownerCode });
+  const ownerPassword = randomBytes(20).toString("hex");
+  const owner = await signUp("Test owner", { ownerCode, password: ownerPassword });
   assert.equal(owner.status, 200);
   const ownerId = z.object({ user: z.object({ id: z.string() }) }).parse(owner.body).user.id;
   const ownersAssistant = new Assistant("Test assistant");
@@ -373,4 +374,28 @@ if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).jo
   assert.deepEqual(ended.body, { disconnected: true });
   assert.equal((await bare(token)).status, 401, "its token ends with the grant, not at its expiry");
   assert.equal((await bare(membersAssistant.held?.access_token)).status, 200);
+
+  // Signing out everywhere else ends a person's assistants, and nobody else's.
+  const second = new Assistant("Second assistant");
+  await connect(second, owner.cookie);
+  const again = second.held?.access_token;
+  assert.equal((await bare(again)).status, 200);
+  assert.equal(
+    (await fromApp("/api/auth/revoke-other-sessions", member.cookie)).status,
+    200,
+    "the member signs out everywhere else",
+  );
+  assert.equal((await bare(membersAssistant.held?.access_token)).status, 401);
+  assert.equal((await bare(again)).status, 200);
+  // So does a new password, once it took: a wrong current one ends nothing.
+  const newPassword = (currentPassword: string) =>
+    fromApp("/api/auth/change-password", owner.cookie, {
+      currentPassword,
+      newPassword: randomBytes(20).toString("hex"),
+      revokeOtherSessions: true,
+    });
+  assert.equal((await newPassword("not the password")).status, 400);
+  assert.equal((await bare(again)).status, 200);
+  assert.equal((await newPassword(ownerPassword)).status, 200);
+  assert.equal((await bare(again)).status, 401);
 });
