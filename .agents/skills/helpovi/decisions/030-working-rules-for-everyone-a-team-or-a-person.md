@@ -29,7 +29,6 @@ Hermes has no notion of a workspace's people or teams, so the records are Helpov
 - **Room.** The text told in every conversation is limited per scope (`RULE_CHARS`), as are the guides (`RULE_GUIDES_MAX`). A save past the limit is refused with the numbers. What still does not fit in Hermes's note is counted in the note, never dropped in silence.
 - **Tidying.** A rule without `readWhen` is told in every conversation, so its length is a running cost. The memory Bot's nightly review ([ADR-026](026-memory-on-honcho.md)) shortens rules, joins those on one subject and gives a long one its `readWhen`, with `memory_rules` and `memory_tidy_rule` ([rule-upkeep.ts](../../../../packages/api/src/company/rule-upkeep.ts)). The server takes only a shorter text or a move to a guide, at most five rules a review, for the same people, and never a binding rule, one a person has to answer for or a person's own. Each change is in the change log with its undo. Without memory turned on nothing tidies them. The operating policy keeps its fixed limit of 4,000 characters and is not reworded.
 - **Upkeep.** The review Bot's weekly and nightly reviews name rules that contradict each other or no longer fit, and rules several teams share. They propose and change nothing, and leave personal rules alone.
-
 - **A helper holds what its Bot holds.** A step handed to a helper (`delegate_task`) starts with the rules of the turn that briefed it.
 - **The server away.** A conversation keeps the rules it holds. A new one gets the copy the plugin kept from this Bot's last answered turn, with its date: the company's, the teams' and the Bot's rules in the text their overseer has seen. A person's own rules are never written to that file, because any turn reads it. A home the company manages stops its Bots instead while the policy cannot be verified.
 
@@ -50,8 +49,8 @@ A model follows a rule or does not. Nothing here enforces one, `binding` include
 
 - Records: [`work_rule`](../../../../packages/db/src/schema/rules.ts). Every read and write goes through [rules.ts](../../../../packages/api/src/company/rules.ts). Procedures: [routers/rules.ts](../../../../packages/api/src/routers/rules.ts), contracts in [schemas/rules.ts](../../../../packages/api/src/schemas/rules.ts).
 - The note: the plugin's [rules.py](../../../../hermes-plugin/rules.py) asks the loopback route `work_rules` before each turn. How a Bot writes a rule: [references/rules.md](../../../../hermes-plugin/skills/guide/references/rules.md).
-- The page: `/company/rules`. The record: [rule-change.tsx](../../../../apps/web/src/components/company/rule-change.tsx) in the decision and For you screens.
-- Missing: the page on iOS and Android, and the desktop app's own notification for a changed rule (Web Push carries it).
+- The pages, on every client: `/company/rules`, and `/bots/$botId/rules` for one Bot. The record: [rule-change.tsx](../../../../apps/web/src/components/company/rule-change.tsx) in the decision and For you screens.
+- Missing: the desktop app's own notification for a changed rule (Web Push carries it).
 - Not verified: how well a real model follows rules, and when it offers to keep one.
 
 ## Verification
