@@ -25,7 +25,7 @@ Properties of the finished ramp, checkable against any output in any notation:
 
 ## Use a color library
 
-Never compute these by hand or by eye. `culori`, `colorjs.io` and `chroma.js` all convert between notations, measure perceived lightness and interpolate perceptually. Read the brand color in whatever format it arrives, do the math in a perceptual space and emit the project's notation. None of these is in the Helpovi workspace catalog: run the computation in a scratch directory and commit only the resulting token values to ui-web globals. Adding one as a workspace dependency follows AGENTS.md "Buy before build, in this order".
+Never compute these by hand or by eye. `culori`, `colorjs.io` and `chroma.js` all convert between notations, measure perceived lightness and interpolate perceptually. Read the brand color in whatever format it arrives, do the math in a perceptual space and emit the project's notation. None of these is in the Helpovi workspace catalog: run the computation in a scratch directory and commit only the resulting token values to `packages/tokens/src/tokens.css`. Adding one as a workspace dependency follows AGENTS.md "Buy before build, in this order".
 
 ```js
 import { formatHex, interpolate, samples } from "culori";

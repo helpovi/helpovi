@@ -11,6 +11,8 @@ Target sizes, expanding hit areas without changing visual size, collision rules 
 | Apple HIG        | 44×44pt                  |
 | Material Design  | 48×48dp                  |
 
+Helpovi takes 44×44px under a finger and on native. Its compact sizes, for a mouse on a window from 900px, are smaller and meet 2.5.8. `Button`, `IconButton` and the `control-*` sizes follow the density themselves.
+
 Before reporting an undersized target, check the spacing, equivalent-control, inline, user-agent and essential exceptions.
 
 Under the spacing exception, an undersized target passes when a 24px circle centered on its bounding box intersects no other target and no other undersized target's circle. In the simple case, 20px targets need a 4px gap.

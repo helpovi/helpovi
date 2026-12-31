@@ -13,9 +13,7 @@ Units, a starting type scale, the heading mapping, line-height for wrapping text
 
 ## Type scale
 
-Pick an existing scale or define one. Tailwind's `text-xs` through `text-9xl`, each pairing a size with a line height, is a solid ready-made choice.
-
-A starting point for a product interface, named by role:
+In Helpovi's clients the scale is the design system's, and the `design-scale-bypass` validator refuses Tailwind's `text-xs` through `text-9xl`. The scale below is a generic starting point for a page outside them, named by role:
 
 ```css
 :root {

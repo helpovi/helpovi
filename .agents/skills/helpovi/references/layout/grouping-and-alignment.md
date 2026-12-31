@@ -44,10 +44,10 @@ Where a separator is genuinely needed, keep it a low-contrast hairline. Never pa
 
 ```html
 <!-- Bad: action looks exactly like the description text next to it -->
-<p class="text-zinc-600">Your trial ends soon. Upgrade now</p>
+<p class="text-ink-2">Your trial ends soon. Upgrade now</p>
 
 <!-- Good: the underline marks the action -->
-<p class="text-zinc-600">Your trial ends soon.</p>
+<p class="text-ink-2">Your trial ends soon.</p>
 <button class="font-medium underline underline-offset-2">Upgrade now</button>
 ```
 
@@ -111,14 +111,14 @@ Never bury the one number the user came for under rows of secondary detail. Move
 ```html
 <!-- Good: primary fact first, detail demoted -->
 <div>
-  <p class="text-2xl font-semibold">$4,320.00</p>
-  <p class="text-sm text-zinc-500">Available balance</p>
+  <p class="text-large font-medium tabular-nums">$4,320.00</p>
+  <p class="text-footnote text-ink-2">Available balance</p>
 </div>
 
 <!-- Bad: the key fact sits last, below the metadata -->
 <div>
-  <p class="text-sm">Account 4402 · Opened 2019 · Standard tier</p>
-  <p class="text-sm">Last statement: June 30</p>
-  <p class="text-sm">Balance: $4,320.00</p>
+  <p class="text-footnote">Account 4402 · Opened 2019 · Standard tier</p>
+  <p class="text-footnote">Last statement: June 30</p>
+  <p class="text-footnote">Balance: $4,320.00</p>
 </div>
 ```

@@ -2,6 +2,8 @@
 
 Naming is what makes a palette usable by anyone who did not build it. For which ramps exist and what each step does, see [palette-structure.md](palette-structure.md).
 
+The names below are generic, for a system built from nothing. Helpovi's grammar is set: a role token is `--ng-<role>`, its text roles are `ink`, `ink-2` and `ink-3`, its grounds `bg`, `elevated`, `sunken` and `fill-*`, its edges `line*`, and the Tailwind theme maps each to `--color-<role>`. A new Helpovi token follows that grammar and is never renamed to the one here.
+
 ## Two tiers
 
 **Primitives** name a value. They are the ramp, named by hue and step, as in `--blue-600` or `--neutral-200`. A primitive describes what the color _is_, so it never changes meaning between themes and is never applied directly in a component.

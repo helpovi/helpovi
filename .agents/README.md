@@ -70,7 +70,7 @@ Each record appears once, with the area whose reference owns it. `pnpm ctx adr <
 | [ADR-019](skills/helpovi/decisions/019-phone-keeps-only-the-chat-list.md) | The phone keeps only the chat list and the session key | Accepted | [mobile](skills/helpovi/references/mobile.md) |
 | [ADR-020](skills/helpovi/decisions/020-desktop-shell-with-electron.md) | Desktop shell with Electron | Accepted | [desktop](skills/helpovi/references/desktop.md) |
 | [ADR-021](skills/helpovi/decisions/021-noncommercial-license.md) | PolyForm Noncommercial license with commercial licenses | Accepted | [operations](skills/helpovi/references/operations.md) |
-| [ADR-022](skills/helpovi/decisions/022-distribution-through-the-installer.md) | Distribution through the installer, with the npm name reserved in phase 7 | Accepted | [operations](skills/helpovi/references/operations.md) |
+| [ADR-022](skills/helpovi/decisions/022-distribution-through-the-installer.md) | Distribution through the installer, with the npm name reserved before publication | Accepted | [operations](skills/helpovi/references/operations.md) |
 | [ADR-023](skills/helpovi/decisions/023-invite-only-accounts-with-a-first-superadmin.md) | Invite-only accounts with a first superadmin | Accepted | [security](skills/helpovi/references/security.md) |
 | [ADR-024](skills/helpovi/decisions/024-company-layer-on-hermes.md) | The company layer on Hermes | Accepted | [architecture](skills/helpovi/references/architecture.md) |
 | [ADR-025](skills/helpovi/decisions/025-rich-bot-output-in-isolated-renderers.md) | Rich Bot output in isolated renderers | Accepted | [security](skills/helpovi/references/security.md) |

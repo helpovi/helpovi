@@ -7,7 +7,7 @@
     "expected": [
       "Cites WCAG 2.2 criteria 2.4.7 and 4.1.2 for the missing focus indicator and accessible names.",
       "Adds the names as translation keys with both a Turkish and an English entry in packages/i18n and fixes the focus ring at the shared component rather than the page.",
-      "Walks the flow by keyboard, reads the accessibility tree and records the smoke spec's axe result at every captured width."
+      "Walks the flow by keyboard, reads the accessibility tree and reports the smoke spec's axe result, or the spec as not run."
     ]
   },
   {

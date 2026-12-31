@@ -24,14 +24,14 @@ Every candidate survives four questions, in order, and the answers go in the rep
 
 Sweep these seams, each a known class of genuine opportunity:
 
-- **Feedback gaps.** A pressable element with no `:active` state takes the rules' press scale of `0.97` over `90ms` with ease-out. A destructive action confirmed with a plain click, where a slip is costly, can take a hold-to-confirm fill: a `clip-path: inset(0 100% 0 0)` overlay, `2s` linear on press and `200ms` ease-out on release.
-- **Teleporting state.** Content that swaps, appears or vanishes instantly (conditional renders, route content, expanding sections) enters from `scale(0.95)` to `scale(0.97)` with `opacity: 0` and ease-out, never `scale(0)`, with `@starting-style` for entry without JavaScript. An accordion that snaps open takes a height and opacity transition. List items added or removed with no bridge, on a list that is not high-frequency, take enter and exit transitions that retarget on rapid triggers.
+- **Feedback gaps.** A pressable element with no `:active` state takes the rules' press scale of `0.97` over `90ms` with ease-out. A destructive action confirmed with a plain click, where a slip is costly, can take a hold-to-confirm fill: an overlay that grows from `scaleX(0)`, `2s` linear on press and `200ms` ease-out on release.
+- **Teleporting state.** Content that swaps, appears or vanishes instantly (conditional renders, route content, expanding sections) enters from `scale(0.95)` to `scale(0.97)` with `opacity: 0` and ease-out, never `scale(0)`, with `@starting-style` for entry without JavaScript. An accordion that snaps open fades its content in with a small `translateY`; its height is never animated. List items added or removed with no bridge, on a list that is not high-frequency, take enter and exit transitions that retarget on rapid triggers.
 - **Missing spatial story.** A panel, popover or menu with no connection to its trigger scales in from the trigger's `transform-origin`, the primitive's variable in Helpovi's shared overlays; modals stay centered. A dismissable surface that exits differently from how it entered takes a symmetric path with `translateY(100%)` percentages, not pixels.
 - **Group entrances.** A grid or list on a page users see occasionally that pops in at once takes a `30ms` to `80ms` stagger that never blocks interaction.
 - **Gesture seams.** A draggable or swipeable element that snaps with no physics takes a spring with `bounce: 0`, velocity-based dismissal above about `0.11` and rising resistance at boundaries.
 - **The delight budget.** Rare, high-emotion moments rendered flat: first run, empty states, success and completion. Only these earn a longer beat or a more generous stagger, still without bounce on surfaces.
 
-Useful sweeps: conditional renders with no transition (`{isOpen &&`, `display: none` toggles), `onClick` handlers on elements with no `:active` or transition styles, `details` and accordion markup, drag handlers, `.map(` renders of entering lists, and empty-state and success components. Check the shared owner in `packages/ui/web` first, since one change there reaches every surface.
+Useful sweeps: conditional renders with no transition (`{isOpen &&`, `display: none` toggles), `onClick` handlers on elements with no `:active` or transition styles, `details` and accordion markup, drag handlers, `.map(` renders of entering lists, and empty-state and success components. Check the shared owner in `packages/ui/src/components` first, since one change there reaches every surface.
 
 ## Sweep in this order
 
@@ -46,7 +46,7 @@ Useful sweeps: conditional renders with no transition (`{isOpen &&`, `display: n
 
 | # | Location | Today | Purpose | Frequency | Suggested motion |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter through `@starting-style` from `opacity: 0; translateY(100%)`, `transition: 400ms ease`, exit through the same edge |
+| 1 | `toast.tsx:41` | New toasts appear instantly | Preventing a jarring change | Occasional | Enter through `@starting-style` from `opacity: 0; translateY(100%)`, `transition: transform 280ms, opacity 280ms` on `--ease-out`, exit through the same edge |
 | 2 | `button.tsx:18` | No press feedback | Feedback | Tens a day | `:active` scale `0.97`, `transition: transform 90ms` on `--ease-out`, subtle enough for the frequency tier |
 
 Every suggested motion carries exact values: the curve as a Helpovi token, the duration and the properties. It animates `transform` and `opacity` only, includes reduced-motion handling and gates hover-driven motion behind `@media (hover: hover) and (pointer: fine)`.

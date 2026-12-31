@@ -11,12 +11,12 @@ Neighbours own the adjacent rules: [web-ui](web-ui.md) wires the page, [colors](
 ## Procedure
 
 1. Read [the rules](accessibility/rules.md) before writing or reviewing. A finding cites a WCAG 2.2 A or AA criterion by number, or a task an assistive-technology user cannot complete. AAA criteria, APG conventions and the 44 pixel touch target are recommendations, never `High`.
-2. Find the owner before fixing. Web controls start from the shadcn and Radix primitives in `packages/ui/src/components`, native controls from the React Native accessibility props, and the Bot face from `apps/web/src/components/bot-face.tsx` (`aria-hidden` beside a printed name, `role="img"` with "{name}, {state}" when it is the only name). Run `pnpm ctx consumers <Component>` before changing a shared owner and fix the gap there, not in the page that noticed it.
+2. Find the owner before fixing. Web controls start from the shared components in `packages/ui/src/components`, whose menus, popovers and selects are Base UI parts, web dialogs and sheets from native `<dialog>` through `apps/web/src/lib/use-modal.ts`, native controls from the React Native accessibility props, and the Bot face from `apps/web/src/components/bot-face.tsx` (`aria-hidden` beside a printed name, `role="img"` with "{name}, {state}" when it is the only name). Run `pnpm ctx consumers <Component>` before changing a shared owner and fix the gap there, not in the page that noticed it.
 3. Name every control from a translation key in `packages/i18n`, with both a Turkish and an English entry (AGENTS.md "No literal UI text").
-4. Walk the flow by keyboard alone: every task completes without a pointer, focus stays visible and is never hidden behind the glass bars or the composer, and Escape closes the top layer before it stops a reply. Then read the accessibility tree: every control exposes a name, a role and its state.
+4. Walk the flow by keyboard alone: every task completes without a pointer, focus stays visible and is never hidden behind a sticky bar, the tab bar or the composer, and Escape closes the top layer before it stops a reply. Then read the accessibility tree: every control exposes a name, a role and its state.
 5. Check motion and zoom. The global reduced-motion rule covers CSS only; a script-driven animation reads the preference itself. Content reflows at 320 CSS pixels and survives 200 percent zoom and the app's text-size setting.
 6. Run the detection table under "Before you finish" in the rules against every changed file.
-7. Produce runtime evidence through the page's `pnpm smoke` spec, which scans each captured width with axe against WCAG 2.2 AA. Keyboard, focus and screen-reader checks stay manual: report each as observed or unreached, and name the VoiceOver and TalkBack passes a native change still needs.
+7. Rendered evidence comes from the page's smoke spec, whose axe scan covers WCAG 2.2 AA, as [the review method](interface-review/review-method.md#verify-what-can-be-verified) describes. Keyboard, focus and screen-reader checks stay manual: report each as observed or unreached, and name the VoiceOver and TalkBack passes a native change still needs.
 8. Report in the rules' Reporting format. In a cross-domain review, hand the findings to [interface-review](interface-review.md) instead.
 
 ## References
@@ -39,7 +39,7 @@ Neighbours own the adjacent rules: [web-ui](web-ui.md) wires the page, [colors](
 
 ## Completion
 
-Every changed control exposes a name, a role and its state; every flow completes by keyboard with visible focus; reduced motion and 320 pixel reflow hold; the smoke spec passes its axe scan at every captured width, in both themes and both languages. Manual and native checks are reported as observed or named as unreached, because a passing automated scan covers only part of WCAG and never covers VoiceOver or TalkBack.
+Every changed control exposes a name, a role and its state; every flow completes by keyboard with visible focus; reduced motion and 320 pixel reflow hold; the page's smoke spec passes its axe scan in both themes in the request's one smoke run, or is reported as not run. Manual and native checks are reported as observed or named as unreached, because a passing automated scan covers only part of WCAG and never covers VoiceOver or TalkBack.
 
 ## Decisions
 

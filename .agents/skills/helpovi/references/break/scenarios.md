@@ -69,7 +69,7 @@ Breaks land in [layout](../layout.md).
 | Loading | Layout shift when content arrives, spinners with no accessible name |
 | Error | Messages that overflow, color as the only signal |
 | Disabled | Contrast collapse, focus behavior on disabled controls |
-| Bot state, where the component takes one | A face or ring that is unreadable without motion, a state word that overflows |
+| Bot state, where the component takes one | A face that is unreadable without motion, a state word that overflows |
 
 Focus and hover are the user's to try while they view the page. Invite them to tab through the instances in the report rather than simulating focus in the harness.
 

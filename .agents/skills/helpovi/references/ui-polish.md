@@ -6,7 +6,7 @@ Use when polishing or reviewing surfaces, icons and motion in a Helpovi interfac
 
 Inputs are the component, page or diff, every state it defines, the platform and the mode: a change, a read-only review, a motion review or a sweep for missing motion. Output is polish applied through Helpovi's tokens and shared components with its evidence, findings grouped by principle, motion findings grouped by impact with a `Block` or `Approve` verdict, or a gated list of motion opportunities with the rejected candidates.
 
-The values in the rules are exact, not ranges. The optical nudges and the concentric padding cutoff are starting points judged by eye. A deliberate Helpovi convention, such as hairlines and fills in place of shadows, is a preference and never a finding; the same detail done two ways is a finding. Where the [motion reference](web-ui/motion.md) or the [design system](web-ui/design-system.md) names a curve, duration, scale or radius, theirs wins over a recipe in these references.
+The values in the rules are exact, not ranges. The optical nudges and the concentric padding cutoff are starting points judged by eye. A deliberate Helpovi convention, such as its four shadows that each draw their own edge, is a preference and never a finding; the same detail done two ways is a finding. Where the [motion reference](web-ui/motion.md) or the [design system](web-ui/design-system.md) names a curve, duration, scale or radius, theirs wins over a recipe in these references.
 
 Text rendering and tabular numbers belong to [typography](typography.md), hit areas, keyboard support, ARIA and the reduced-motion requirement to [accessibility](accessibility.md), grouping, spacing and spatial right-to-left behavior to [layout](layout.md) except directional icon mirroring, and color tokens and contrast to [colors](colors.md). [web-ui](web-ui.md) owns token values and the Bot face's state animation.
 
@@ -14,11 +14,11 @@ Text rendering and tabular numbers belong to [typography](typography.md), hit ar
 
 1. Confirm the interaction is sound first: every state reachable, keyboard and focus working. Polish waits behind a broken interaction. For a motion review, also follow [motion review](ui-polish/motion-review.md); for a sweep, follow [motion opportunities](ui-polish/motion-opportunities.md) and change no code.
 2. Read [the rules](ui-polish/rules.md), the radius and surface sections of the design system and the motion reference.
-3. Fix at the shared owner. Press feedback belongs in `.pressable` and the shared `Button`, hairlines and glass in `packages/tokens`, image outlines in the shared image and attachment components, and a native press in its shared pressable. Run `pnpm ctx consumers <Component>` before changing one.
+3. Fix at the shared owner. Press feedback belongs in `.pressable` and the shared `Button`, shadows, hairlines and glass in `packages/tokens`, an image outline in the component that draws the image, and a native press in its shared pressable. Run `pnpm ctx consumers <Component>` before changing one.
 4. Give each motion its exact value and its token where one matches (`ease-out`, `ease-sheet`, `ease-spring`, `dur-press`, `dur-fast`, `dur-base`, `dur-enter`). Animate only `transform` and `opacity`, gate movement, scale and blur behind `prefers-reduced-motion: no-preference` with a fade of 150 ms or less as fallback, and leave a static cue for every animated state change. Bounce is `0` except the playful moments the motion reference names.
 5. Keep high-frequency interactions instant or under `dur-fast`; reserve staged entrances for rare moments (first launch, creating a Bot, the first message). Nothing moves for scrolling, the composer's text field, text already on screen or a keyboard shortcut.
-6. Run the detection table under "Before you finish" in the rules against every changed file. The `design-token-bypass` validator refuses raw colour literals in client code.
-7. Verify: walk each state, replay motion slowly in the browser's animation tools, and run the page's `pnpm smoke` spec for the captured widths and the quality scan. Check native motion in a simulator or device with reduce-motion on and off, or name it as unreached.
+6. Run the detection table under "Before you finish" in the rules against every changed file. The `design-token-bypass` validator refuses raw colour literals in client code, and `design-scale-bypass` a radius or shadow off the scales.
+7. Verify under [the review method](interface-review/review-method.md#verify-what-can-be-verified): read each state's durations and easings in the source, and replay motion slowly where a rendered page is at hand. Check native motion in a simulator or device with reduce-motion on and off, or name it as unreached.
 8. Report in the rules' Reporting format, or hand the findings to [interface-review](interface-review.md) in a cross-domain review.
 
 ## References
@@ -42,4 +42,4 @@ Text rendering and tabular numbers belong to [typography](typography.md), hit ar
 
 ## Completion
 
-Every changed surface, icon and motion uses the exact rule value or its matching token, respects reduced motion with a fallback, leaves a static cue for each animated change, animates `transform` and `opacity` only and passes the validator and the smoke quality scan. Each check is reported as observed or named as unverified.
+Every changed surface, icon and motion uses the exact rule value or its matching token, respects reduced motion with a fallback, leaves a static cue for each animated change, animates `transform` and `opacity` only and passes the validators. Each check is reported as observed or named as unverified.

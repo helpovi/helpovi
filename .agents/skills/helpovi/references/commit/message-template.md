@@ -9,6 +9,6 @@
 
 Notes:
 
-- Keep the summary imperative and specific ("Add", "Fix", "Remove", "Refactor").
+- Keep the summary imperative, specific and in lower case ("add", "fix", "remove"); commitlint refuses a summary that starts as a sentence.
 - Avoid implementation minutiae; focus on behavior and intent.
 - If breaking: use `!` in header and/or add `BREAKING CHANGE:` footer.

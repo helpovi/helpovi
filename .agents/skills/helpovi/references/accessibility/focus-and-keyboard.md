@@ -6,27 +6,22 @@ Focus rings, skip links, tabindex, focus trapping and the APG keyboard patterns.
 
 The browser shows `:focus-visible` for keyboard and assistive-tech focus. It suppresses it for mouse clicks on buttons and links but still shows it in text inputs. An `outline: none` or `focus:outline-none` with no visible replacement leaves sighted keyboard users with no way to see where they are.
 
-The browser's unmodified indicator adapts to platform and forced-color settings without the author predicting every background. Adding only `outline-offset` preserves it. A custom `outline: 2px solid` with no color renders `currentColor`, which may fail against the colors the outline crosses. The preference order:
+Helpovi's base layer in `packages/tokens/src/tokens.css` draws the ring for every focusable element, so a control adds none:
 
 ```css
-/* Best: keep the browser ring, just give it breathing room */
 :focus-visible {
-  outline-offset: 2px;
-}
-
-/* Custom ring when the design requires one: use the project's verified token */
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--ng-focus);
   outline-offset: 2px;
 }
 ```
+
+Where the ring would be cut, draw it inside:
 
 ```tsx
-// Tailwind: use the project's focus token or established focus-ring utility
-<button className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]">
-  Save
-</button>
+<button className="focus-visible:-outline-offset-2">…</button>
 ```
+
+A part whose own style removes the outline, such as a third-party component, sets it again with `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`. An `outline: 2px solid` with no color renders `currentColor`, which may fail against the colors the outline crosses.
 
 Check the whole perimeter of a custom indicator against every adjacent color it crosses. That means component fills, page surfaces, images, gradients and hover and selected states. A token, brand color or `currentColor` passes only when that rendered check does.
 
@@ -92,7 +87,7 @@ A combobox keeps DOM focus in its input instead. Point `aria-activedescendant` o
 
 ## Focus trapping and restoration
 
-Native `<dialog>` with `showModal()` makes everything behind it inert and closes on Escape:
+Native `<dialog>` with `showModal()` makes everything behind it inert and closes on Escape. In Helpovi the hooks in `apps/web/src/lib/use-modal.ts` do all three steps:
 
 ```tsx
 dialogRef.current.showModal(); // on open

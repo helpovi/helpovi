@@ -4,7 +4,7 @@ The principles, detection patterns and reporting format for color systems and co
 
 ## Tokens before any palette
 
-Helpovi's colour is fixed by AGENTS.md "Design comes from the tokens" and recorded in the colour section of the [design system](../web-ui/design-system.md): chroma-free neutrals (`bg`, `elevated`, `sunken`, `ink`, `ink-2`, `ink-3`, the `fill-*` and `line*` steps, `glass`, `scrim`), three status colours (`danger`, `success`, `warning`) an accent that is the ink (`accent`, `accent-soft`, `accent-ink`), the person's `bubble`, and the blue of keyboard focus and selection (`focus-ring`, `selection`). A Bot's hue colours only its face and its swatch, and the company's only its tile. The Helpovi mark keeps its own colours and appears at the head of the rail, in the header and on sign-in. A component never introduces a palette of its own, and the `design-token-bypass` validator refuses raw colour literals and palette utility classes in client code outside the token owners. Building or renaming ramps is a change to `packages/tokens/src/tokens.css` and `packages/tokens/src/index.ts`, made there with a dark value for every role token.
+Helpovi's colour is fixed by AGENTS.md "Design comes from the tokens" and recorded in the colour section of the [design system](../web-ui/design-system.md): near-grey neutrals (`bg`, `elevated`, `sunken`, `ink`, `ink-2`, `ink-3`, the `fill-*` and `line*` steps, `glass`, `scrim`), the lime `highlight` for the current place and what waits, four status colours (`danger`, `success`, `warning`, `info`), an accent that is the ink (`accent`, `accent-soft`, `accent-ink`), the person's `bubble`, and the blue of keyboard focus and selection (`focus-ring`, `selection`). The design system's table lists the rest: the frame, the panel, plates, fields, code and the data palette. A Bot's hue colours only its face and its swatch, and the company's only its tile. The Helpovi mark keeps its own colours and appears at the head of the rail, in the header and on sign-in. A component never introduces a palette of its own, and the `design-token-bypass` validator refuses raw colour literals and palette utility classes in client code outside the token owners. Building or renaming ramps is a change to `packages/tokens/src/tokens.css` and `packages/tokens/src/index.ts`, made there with a dark value for every role token.
 
 ## Match the project's color system
 
@@ -14,7 +14,7 @@ For a new system, `oklch()` is the best default, because its numbers behave the 
 
 ## A system is ramps, not colors
 
-One neutral ramp, one accent ramp and only the status ramps the product actually renders. A `warning` ramp nothing imports is maintenance for zero pixels. A second accent hue earns its place only when two things must be distinguishable at a glance. Helpovi's accent is the ink rather than a stored ramp, its focus blue is one step per theme, and its three status colours are single steps per theme. These counts are the app's own: the data palette (`--ng-data-1` to `--ng-data-8`, eight hues per theme) colours the content a Bot sends, such as a chart's slices or a widget's figures, which takes as many hues as its data has and is never held to the one accent.
+One neutral ramp, one accent ramp and only the status ramps the product actually renders. A `warning` ramp nothing imports is maintenance for zero pixels. A second accent hue earns its place only when two things must be distinguishable at a glance. Helpovi's accent is the ink rather than a stored ramp, its focus blue is one step per theme, and each status colour is a single step per theme, with a `-soft` ground for `danger`, `success` and `warning`. These counts are the app's own: the data palette (`--ng-data-1` to `--ng-data-8`, eight hues per theme) colours the content a Bot sends, such as a chart's slices or a widget's figures, which takes as many hues as its data has and is never held to the one accent.
 
 ## Every step has a job
 
@@ -22,7 +22,7 @@ A ramp is not a gradient to pick from by eye. Each step exists because a role ne
 
 ## Name primitives by hue, semantics by role
 
-Primitives name a value (`--blue-600`) and are never applied in a component. Semantic tokens name a job (`--color-text-secondary`), point at a primitive and are the only tier components reference. That seam is what lets a theme repoint colors without touching components ([token-naming.md](token-naming.md)).
+Primitives name a value (`--blue-600`) and are never applied in a component. Semantic tokens name a job (`--color-text-secondary`), point at a primitive and are the only tier components reference. That seam is what lets a theme repoint colors without touching components ([token-naming.md](token-naming.md)). Helpovi has the semantic tier only: `--ng-*` role tokens hold the values, and the Tailwind theme maps them to utilities (`--ng-ink-2` to `text-ink-2`). The `--blue-*` and `--color-*` names in this topic's examples are generic.
 
 ## Use a token only in its role
 
@@ -34,11 +34,11 @@ A ramp holds one hue end to end, peaks in vividness mid-ramp and steps more fine
 
 ## One color, one meaning
 
-Use a color for one purpose across the whole interface, treating anything within `15°` of OKLCH hue as the same color ([color-usage.md](color-usage.md)). Never let color be the only carrier of meaning. Pair it with an icon or a label, a requirement [accessibility](../accessibility.md) owns. Helpovi's status colours carry fixed meanings: `danger` for a failure or a destructive action, `warning` for something waiting on the person, `success` for a live or completed outcome. A Bot's colour carries identity only, and only in its face. The twelve Bot hues include values within `15°` of the status hues (15 and 40 beside danger, 65 beside warning, 140 and 165 beside success), so a face's colour never signals status: status keeps its own token and an icon or word.
+Use a color for one purpose across the whole interface, treating anything within `15°` of OKLCH hue as the same color ([color-usage.md](color-usage.md)). Never let color be the only carrier of meaning. Pair it with an icon or a label, a requirement [accessibility](../accessibility.md) owns. Helpovi's status colours carry fixed meanings: `danger` for a failure or a destructive action, `warning` for something waiting on the person, `success` for a live or completed outcome, `info` as the design system's table gives it. A Bot's colour carries identity only, and only in its face. The twelve Bot hues include values within `15°` of the status hues (15 and 40 beside danger, 65 beside warning, 140 and 165 beside success), so a face's colour never signals status: status keeps its own token and an icon or word.
 
 ## Fill exactly one action per view
 
-When filled color encodes primary emphasis, one primary action gets it and peers stay neutral. Put the color on the background, not the label. A filled button reads as primary across the room; accent-colored text on a neutral button reads as a link. In Helpovi the filled action is the shared `Button` default, which fills with the accent, the ink; the send button and the composer's one round action follow it.
+When filled color encodes primary emphasis, one primary action gets it and peers stay neutral. Put the color on the background, not the label. A filled button reads as primary across the room; accent-colored text on a neutral button reads as a link. In Helpovi the filled action is the shared `Button` with `variant="primary"`, which fills with the accent, the ink (the default variant is `secondary`); the send button and the composer's one round action follow it.
 
 Keep an established hierarchy that already signals emphasis another way. Several colored backgrounds are fine when they encode distinct states or categories rather than competing as peers.
 
@@ -80,9 +80,7 @@ Severity uses the [review scale](../review/review-dimensions.md#severity) withou
 
 Three symptoms are `High` on sight whatever the surface, matching [interface-review](../interface-review.md)'s escalation triggers. They are body or control text whose rendered pair fails its required ratio, state or meaning carried by color alone and a semantic color used against its meaning.
 
-**Verification.** Without a browser: token values, the gamut of every declared color, both theme blocks present and contrast computed from the declared token pair. With one: the background actually rendered behind the text, including opacity and any image beneath it, measured in both light and dark. Report every check you could not run as `Not verified`.
-
-On Helpovi, rendered evidence comes from the page's `pnpm smoke` spec, which starts its own isolated stack on the development Hermes, checks each state at 390 pixels in Turkish and runs the axe scan in light and dark; for a visual judgment, `pnpm smoke --evidence <spec>` adds stamped screenshots at 1280, 768 and 390 pixels in light and dark and in Turkish and English. Then walk the page by hand. Never start the maintainer's dev servers for evidence; a state or platform the spec cannot reach is a named gap with its `pnpm smoke <spec>` rerun command.
+**Verification.** Without a browser: token values, the gamut of every declared color, both theme blocks present and contrast computed from the declared token pair. With one: the background actually rendered behind the text, including opacity and any image beneath it, measured in both light and dark. Report every check you could not run as `Not verified`. What the smoke spec covers and when it runs is in the [review method](../interface-review/review-method.md#verify-what-can-be-verified).
 
 **Format.** Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:
 

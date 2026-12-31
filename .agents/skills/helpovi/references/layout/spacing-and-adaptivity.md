@@ -15,8 +15,8 @@ Nothing marks where one borderless target ends and the next begins, so the space
 ```html
 <!-- Good: bordered buttons at 12px -->
 <div class="flex gap-3">
-  <button class="rounded-lg border px-4 py-2">Cancel</button>
-  <button class="rounded-lg bg-blue-600 px-4 py-2 text-white">Save</button>
+  <Button>Cancel</Button>
+  <Button variant="primary">Save</Button>
 </div>
 
 <!-- Bad: three borderless icon buttons packed at 4px -->
@@ -57,7 +57,7 @@ The button can still span the full content width inside the margins.
 
 - **Peeking items.** A row of cards that ends exactly at the container edge looks complete, and nobody scrolls it.
 - **Disclosure controls.** A collapsed section gets a chevron or a "Show more" control naming what is hidden: "Show 12 more results", not "More".
-- **Truncated values.** Pair the clamp with an expand control, a link to a detail view or a tooltip that also opens on keyboard focus. A hover-only `title` attribute does not count, because keyboard and touch users never see it.
+- **Truncated values.** Pair the clamp with an expand control, a link to a detail view or a tooltip that also opens on keyboard focus. A `title` alone does not count. Helpovi draws one as a tooltip on mouse rest and on keyboard focus (`apps/web/src/components/tooltips.tsx`), so it reaches the keyboard only on a focusable element and never a finger.
 
 The item width sets the peek: width = `100%` + gap − peek, since `100%` is the container's content box. Scroll padding keeps snapped items on the content edge.
 

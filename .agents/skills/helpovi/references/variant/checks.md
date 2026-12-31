@@ -17,7 +17,7 @@ Say where the picker is running, which key flips it and which width you judged a
 
 | Mistake | Fix |
 | --- | --- |
-| Variants differ only in accent color or copy | Move one to a different position on the primary axis, or cut it |
+| Variants differ only in color or copy | Move one to a different position on the primary axis, or cut it |
 | Every axis varies at once | Vary one; let the rest follow from it |
 | Judged on a blank route | Host them on the page that will contain the piece |
 | Lorem ipsum, three rows, "Jane Doe" | Real copy and the item count the page will really carry |

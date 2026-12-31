@@ -18,7 +18,7 @@
     "reject": ["ux"],
     "expected": [
       "Uses the design system's one-thing-per-screen stance to rank content on the single page and implements it with the shared components.",
-      "Verifies the running page with a smoke spec at the required widths."
+      "Covers the flow with one smoke spec, a success and a failure for each behavior."
     ]
   },
   {

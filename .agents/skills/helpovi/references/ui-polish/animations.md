@@ -1,6 +1,6 @@
 # Animations
 
-Recipes for interruptible transitions, press feedback, first-render behavior, theme switches and the reduced-motion fallback. Staged entrances and exits live in [enter-exit.md](enter-exit.md), and icon swaps in [icon-transitions.md](icon-transitions.md).
+Recipes for interruptible transitions, press feedback, first-render behavior, theme switches and the reduced-motion fallback. Staged entrances and exits live in [enter-exit.md](enter-exit.md), and icon swaps in [icon-transitions.md](icon-transitions.md). The Motion snippets apply only where a motion library is installed, which `apps/web` has not, and custom property names other than `--ease-*` stand for the project's tokens.
 
 ## Interruptible animations
 
@@ -27,6 +27,8 @@ Recipes for interruptible transitions, press feedback, first-render behavior, th
 ```
 
 ## Scale on press
+
+In Helpovi the `pressable` utility holds this, and `Button` and `IconButton` carry it; use them rather than the classes below.
 
 ```css
 .button {
@@ -63,7 +65,7 @@ function Button({ static: isStatic, className, children, ...props }) {
   return (
     <button
       className={cn(
-        "transition-transform duration-150 ease-out",
+        "transition-transform duration-[90ms] ease-out",
         !isStatic && tapScale,
         className,
       )}
@@ -129,7 +131,7 @@ export function DisableThemeTransitions() {
 
 The new theme resolves while the override is still in the document, so no transition starts. The nested `requestAnimationFrame` removes the override only after that paint.
 
-That covers the OS-level change. An in-app toggle needs the same steps around its own flip: apply the override, change the theme, flush and remove. `next-themes` ships this as `disableTransitionOnChange`.
+That covers the OS-level change. An in-app toggle needs the same steps around its own flip: apply the override, change the theme, flush and remove. `next-themes` ships this as `disableTransitionOnChange`, which the web app's theme provider sets.
 
 ## High-frequency motion
 

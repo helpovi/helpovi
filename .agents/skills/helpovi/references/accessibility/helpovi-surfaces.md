@@ -14,14 +14,17 @@ How the criteria apply to the parts of Helpovi that have no counterpart in an or
 
 - Next to a printed name the face is `aria-hidden`. When it is the only name on screen it is `role="img"` named "{name}, {state}" with both parts from translation keys.
 - State is carried by the face's eyes and its colour, and by the state word where one is printed, so reduced motion (which holds the face in a calm pose) never hides it (1.4.1, 2.3.3). The presence dot of a waiting Bot is `warning`: pair it with the words, since amber alone fails 1.4.1.
-- Screens are a grey ground with white cards, one lime `highlight` marks the current place and the counts, and the focus ring is one blue (`--ng-focus`). Measure the ring against the grey ground, a white card and the frame's black in both themes, `highlight-ink` on the lime, and the send button's `accent-ink` on the accent (1.4.11, 1.4.3); verify rather than trust them after a change to the tokens.
+
+## Colours to measure
+
+- Measure the focus ring (`--ng-focus`) against the grey ground, a white card and the frame's black in both themes, `highlight-ink` on the lime, and the send button's `accent-ink` on the accent (1.4.11, 1.4.3); verify rather than trust them after a change to the tokens.
 
 ## Native (iOS and Android)
 
 - Map the web rules: `accessibilityLabel` for the name, `accessibilityRole` for the role, `accessibilityState` for selected, disabled and busy, `accessibilityHint` only for what the label cannot say. A pressable without a role is a finding.
-- Touch targets are 44 pt on iOS and 48 dp on Android; list rows are at least 52. Use `hitSlop` to extend a smaller glyph; never let two extended areas overlap.
+- Touch targets are at least 44 on both platforms, and 48 dp is Android's own guidance; list rows are at least 52. Use `hitSlop` to extend a smaller glyph; never let two extended areas overlap.
 - Dynamic Type and font scale: text sizes come from the type tokens and scale with the system setting. Test the largest accessibility size; truncation without a way back is a finding (1.4.4).
-- Reduced motion: read the platform setting (`AccessibilityInfo.isReduceMotionEnabled` or the Reanimated equivalent) and replace movement with a fade of 150 ms or less.
+- Reduced motion: read the platform setting with Reanimated's `useReducedMotion()` and replace movement with a fade of 150 ms or less.
 - Announce asynchronous outcomes with `AccessibilityInfo.announceForAccessibility`; move focus to a new screen's title with `setAccessibilityFocus` after navigation.
 - Evidence level: VoiceOver on a Mac-hosted iOS simulator or device, TalkBack on an emulator or device. Without them the native result is source review, and the report says so (AGENTS.md "Name the evidence level").
 

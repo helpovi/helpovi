@@ -36,4 +36,4 @@ It runs only on an explicit request, because an agent firing it after every comp
 
 ## Completion
 
-The harness renders the real, untouched component under every kept scenario, the dropped axes are named, each observed break is marked on the page and listed with its owner, and the hand-over says where the page runs and that neither it nor the regenerated route tree is to be committed. "Everything survived" with the scenario list is a complete report.
+The harness renders the real, untouched component under every kept scenario, the dropped axes are named, each observed break is marked on the page and listed with its owner, and the hand-over says where the page runs and that it is not to be committed. "Everything survived" with the scenario list is a complete report.

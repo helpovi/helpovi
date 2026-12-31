@@ -16,11 +16,11 @@ Use native `disabled` when a control is genuinely unavailable. Reach for `aria-d
 
 ## Visible focus rings
 
-Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse users usually don't. Prefer the browser's unmodified indicator.
+Helpovi draws one ring on every control: a 2px `--ng-focus` outline offset 2px on `:focus-visible`, from the base layer of `packages/tokens`. A control needs no focus style of its own. Where a clipping card or a scrolling strip would cut the ring, the control draws it inside with `focus-visible:-outline-offset-2`. Write `focus-visible:` or `has-focus-visible:`, never `:focus` or `has-[:focus-visible]:`, so the ring follows the keyboard (the accessibility section of the [design system](../web-ui/design-system.md)).
 
-A custom ring needs a project focus token or another explicit color. It must reach 3:1 against every adjacent color it crosses, `currentColor` included, under 1.4.11. A `2px` solid perimeter with a 3:1 change of contrast is the 2.4.13 AAA target. Never use `outline: none` without a verified replacement, and preserve system colors in forced-colors mode. Helpovi's focus ring is a 2px `--ng-focus` outline offset 2px on `:focus-visible` (see the design system's base rules), the same blue on every screen, so measure it against the page in both themes and against the frame's black. Forced-colors mode drops box-shadows, so confirm an indicator still draws there.
+Any other indicator must reach 3:1 against every adjacent color it crosses, `currentColor` included, under 1.4.11. A `2px` solid perimeter with a 3:1 change of contrast is the 2.4.13 AAA target. Never use `outline: none` without a verified replacement, as `field-surface` gives a field its edge. Measure the blue against the page in both themes and against the frame's black. Forced-colors mode drops box-shadows, so confirm an indicator still draws there.
 
-A focused element must never sit fully hidden behind a sticky header, footer or banner (2.4.11). Pad the scroller by the glass bar's or the composer's height, a fix [layout](../layout.md) owns. Recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
+A focused element must never sit fully hidden behind a sticky header, footer or banner (2.4.11). The web app's `scroll-padding` in `apps/web/src/index.css` clears the page's bar and the tab bar; another scroller pads by what covers it, a fix [layout](../layout.md) owns. Recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
 
 ## Full keyboard support
 
@@ -30,13 +30,13 @@ Use only `tabindex="0"` to join the natural tab order and `tabindex="-1"` for pr
 
 ## Trap and restore focus
 
-Prefer `<dialog>` opened with `showModal()`, which makes the background inert and handles Escape. A custom overlay sets `inert` on the background, `role="dialog"` and `aria-modal="true"` on itself. Either way, move focus inside on open and return it to the trigger on close. Sheets, dialogs and menus in `packages/ui/src/components` sit on Radix primitives, which already trap and restore focus; extend them rather than building an overlay. Esc closes the top layer before it stops a reply.
+Prefer `<dialog>` opened with `showModal()`, which makes the background inert and handles Escape. A custom overlay sets `inert` on the background, `role="dialog"` and `aria-modal="true"` on itself. Either way, move focus inside on open and return it to the trigger on close. Helpovi's menus, popovers and selects in `packages/ui/src/components` are Base UI parts, and its sheets and dialogs are native `<dialog>` elements opened by the hooks in `apps/web/src/lib/use-modal.ts`, which give focus back to the opener. Extend them rather than building an overlay. Esc closes the top layer before it stops a reply.
 
 Client-side route changes reset nothing. Update `document.title` and move focus to the new view's `<h1>` or `<main>`. Both recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
 
 ## Minimum hit area
 
-WCAG 2.5.8's Level AA baseline is a 24×24 CSS-pixel target, or one of its exceptions. Helpovi's design system sets 44×44px for every coarse pointer and on native, with list rows at least 52px. Extend with a pseudo-element when the visible element should stay smaller.
+WCAG 2.5.8's Level AA baseline is a 24×24 CSS-pixel target, or one of its exceptions. Helpovi's design system sets 44×44px for a finger and on native, with list rows at least 52px. With a mouse on a window from 900px, controls are 28 to 36px and rows 44px, and the `compact:` variant carries that. Extend with a pseudo-element when the visible element should stay smaller.
 
 Never let extended hit areas overlap. Give decorative layers `pointer-events: none`, so a glow never swallows the clicks meant for the control beneath it.
 
@@ -50,7 +50,7 @@ Add a valid `autocomplete` token and a descriptive `name` attribute, plus the `t
 
 ## Errors that announce
 
-Validate on submit, never by disabling submit until the form is valid. Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field. Submit behavior while the request runs is in [forms.md](forms.md). Field errors and their bindings belong to the shared input and label components in `packages/ui`, so a missing binding is fixed there.
+Validate on submit, never by disabling submit until the form is valid. Mark failing fields `aria-invalid="true"`, point `aria-describedby` at the inline error text and focus the first invalid field. Submit behavior while the request runs is in [forms.md](forms.md). Field errors and their bindings belong to `Field` in `packages/ui/src/components/field.tsx`, which hands its control the `id`, `describedBy` and `invalid` to set, so a missing binding is fixed there.
 
 ## Accessible names everywhere
 
@@ -58,7 +58,7 @@ Icon-only buttons need a descriptive `aria-label`. Visible label text must appea
 
 ## Pair color with a second cue
 
-Status needs a redundant cue: an icon, text or an underline alongside the color (1.4.1). In Helpovi a Bot state is never only motion or colour: the face's eyes and the state word beside it keep it readable, and `danger`, `success` and `warning` always travel with an icon or text. A number states its unit in text.
+Status needs a redundant cue: an icon, text or an underline alongside the color (1.4.1). In Helpovi a Bot state is never only motion or colour: the face's eyes and the state word beside it keep it readable, and `danger`, `success`, `warning` and `info` always travel with an icon or text. A number states its unit in text.
 
 This reference decides which contrast requirement applies:
 
@@ -72,7 +72,7 @@ Inactive controls and logos are exempt. Use [colors](../colors.md) to measure th
 
 ## Honor prefers-reduced-motion
 
-Wrap motion in `@media (prefers-reduced-motion: no-preference)` so it is opt-in. Under reduced motion, replace slides and scales with opacity cross-fades, and kill parallax and autoplay entirely. See [motion-and-zoom.md](motion-and-zoom.md). Helpovi's global styles shorten every CSS animation under `prefers-reduced-motion: reduce` as the [motion reference](../web-ui/motion.md) specifies, so state stays readable through eyes, colour and words. A JavaScript animation does not inherit that rule and reads the preference itself; native reads the platform's reduce-motion setting.
+Wrap motion in `@media (prefers-reduced-motion: no-preference)` so it is opt-in. Under reduced motion, replace slides and scales with opacity cross-fades, and kill parallax and autoplay entirely. See [motion-and-zoom.md](motion-and-zoom.md). Helpovi's global styles already shorten every CSS animation and transition under `prefers-reduced-motion: reduce` as the [motion reference](../web-ui/motion.md) specifies, so a CSS motion there needs no guard of its own and state stays readable through eyes, colour and words. A JavaScript animation does not inherit that rule and reads the preference itself; native reads the platform's reduce-motion setting.
 
 ## Nothing the user needs runs on a timer
 
@@ -100,7 +100,7 @@ Text must survive 200% resize (1.4.4), and the page must reflow at 320px width w
 
 | Pattern | Fix |
 | --- | --- |
-| `outline: none` or `outline-none` with no `focus-visible` replacement nearby | Restore the browser ring or add a verified custom one |
+| `outline: none` or `outline-none` with no `focus-visible` replacement nearby | Remove it, so the global ring draws |
 | `<div onClick` or `<span onClick` | Use `<button>`, or `<a href>` when it navigates |
 | `role="button"` or `role="tab"` with no `onKeyDown` | Use the native element, or implement the APG key map |
 | `tabIndex={1}` or any positive `tabindex` | Fix the DOM order and use `0` |
@@ -120,9 +120,7 @@ Severity uses the [review scale](../review/review-dimensions.md#severity) withou
 
 **Severity.** `High` prevents a task, hides content from assistive technology or creates a systemic failure. `Medium` makes an interaction meaningfully harder. `Low` is isolated polish. This domain's share of [interface-review](../interface-review.md)'s escalation triggers is `High` on sight. That is a missing accessible name, a missing focus indicator and a pointer path with no keyboard path. It is also motion ignoring reduced motion, loss at 320px or 200% and meaning carried by color alone.
 
-**Verification.** Without a browser: accessible names on every interactive element, keyboard handlers on non-native controls, focus styles, `prefers-reduced-motion` guards and form labels bound to their inputs. With one: tab the flow in order, read computed names and roles from the accessibility tree, confirm a visible focus indicator at every stop and run an automated audit. Report every check you could not run as `Not verified`.
-
-On Helpovi, rendered evidence comes from the page's `pnpm smoke` spec, which starts its own isolated stack on the development Hermes, checks each state at 390 pixels in Turkish and runs the axe scan in light and dark; for a visual judgment, `pnpm smoke --evidence <spec>` adds stamped screenshots at 1280, 768 and 390 pixels in light and dark and in Turkish and English. Then walk the page by hand. Never start the maintainer's dev servers for evidence; a state or platform the spec cannot reach is a named gap with its `pnpm smoke <spec>` rerun command.
+**Verification.** Without a browser: accessible names on every interactive element, keyboard handlers on non-native controls, focus styles, `prefers-reduced-motion` guards and form labels bound to their inputs. With one: tab the flow in order, read computed names and roles from the accessibility tree, confirm a visible focus indicator at every stop and run an automated audit. Report every check you could not run as `Not verified`. What the smoke spec covers and when it runs is in the [review method](../interface-review/review-method.md#verify-what-can-be-verified).
 
 **Format.** Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:
 

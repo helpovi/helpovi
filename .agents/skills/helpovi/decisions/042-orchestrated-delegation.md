@@ -7,7 +7,7 @@
 
 ## Context
 
-Every coding harness the maintainer uses (Claude Code, Codex, Cursor and comparable tools) can start worker agents from a session. Without a rule, an orchestrator's context fills with a worker's exploration, tool output and failed attempts until its own judgment degrades, and a worker that reads the same contract as the session agent behaves as if it owned scope: it delegates further, asks questions nobody answers, or widens the change. Helpovi is written entirely by agents, so no human reviews a worker's output unless the orchestrator makes the review happen.
+Coding harnesses (Claude Code, Codex, Cursor and comparable tools) can start worker agents from a session. Without a rule, an orchestrator's context fills with a worker's exploration, tool output and failed attempts until its own judgment degrades, and a worker that reads the same contract as the session agent behaves as if it owned scope: it delegates further, asks questions nobody answers, or widens the change. Helpovi is written entirely by agents, so no human reviews a worker's output unless the orchestrator makes the review happen.
 
 ## Decision
 

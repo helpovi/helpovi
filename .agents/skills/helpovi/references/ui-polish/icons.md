@@ -4,31 +4,16 @@ Icon stroke weight, sizing, state colors, variants and RTL mirroring.
 
 ## Match icon stroke to text weight
 
-Helpovi's web icons come from `lucide-react`, and native screens use one icon set through their own owner. Confirm a stroke prop reaches the glyph before relying on it, and prefer an icon the library already has to importing another library.
+Helpovi's icons come from `lucide-react` on the web and `lucide-react-native` on native. Prefer an icon the library already has to importing another library.
 
-| Adjacent text                                | Rendered stroke width |
-| -------------------------------------------- | --------------------- |
-| Regular (400), 14–16px                       | `1.5px`               |
-| Medium or semibold (500–600)                 | `2px`                 |
-| Bold (700), or an emphasized standalone icon | `2.5px`               |
-
-The widths are rendered pixels. A 24px-grid icon drawn at 16px scales its stroke by 16/24, so `stroke-width="2"` paints about `1.33px`. Use the library's absolute-stroke option, such as Lucide's `absoluteStrokeWidth`, or set `vector-effect: non-scaling-stroke` on the SVG's shapes.
+Helpovi sets Lucide's plain `strokeWidth`, on the icon's 24px grid: about `1.8` to `2` beside regular words, `2` to `2.25` beside medium ones and `2.5` and up for a small glyph that stands alone, such as a check in a filled disc. A new icon takes the stroke of the icons beside it. The painted line scales with the icon, so `strokeWidth={2}` at 16px paints about `1.33px`. Do not mix in `absoluteStrokeWidth`, which paints the given width at every size and looks heavier than its neighbours.
 
 ```tsx
-// Good: stroke tuned to the semibold label
-<button className="flex items-center gap-2 font-semibold">
-  <Plus size={16} strokeWidth={2} absoluteStrokeWidth />
-  New project
-</button>
-
-// Bad: 1.5px stroke against a bold label
-<button className="flex items-center gap-2 font-bold">
-  <Plus size={16} strokeWidth={1.5} absoluteStrokeWidth />
-  New project
-</button>
+// Good: the stroke follows the medium label
+<Button icon={<Plus strokeWidth={2.25} />}>New goal</Button>
 ```
 
-- **One library per surface.** Never mix icon libraries on one toolbar. Where the library has no stroke variants, keep its native stroke and use size or color for emphasis.
+- **One library.** Never mix icon libraries on a screen.
 - **Size inline icons at `1em`–`1.25em`** of the adjacent font size, so the pair scales together.
 
 ## One SVG, recolored per state
@@ -39,34 +24,15 @@ Draw every icon with `currentColor` and let CSS state drive the color. Strip har
 <svg fill="none" stroke="currentColor" stroke-width="2">…</svg>
 ```
 
-```css
-/* Use the project's color tokens */
-.icon-button {
-  color: var(--icon-muted);
-}
-.icon-button:hover {
-  color: var(--icon-strong);
-}
-.icon-button[aria-pressed="true"] {
-  color: var(--icon-active);
-}
-.icon-button:disabled {
-  opacity: 0.4;
-}
-```
+A button that holds one icon is `IconButton` in `packages/ui/src/components/button.tsx`, which sets these colours, the tooltip and the hit area. A glyph outside it takes the same tokens:
 
 ```html
-<!-- Tailwind, with the project's token names -->
-<button
-  class="text-icon-muted hover:text-icon-strong aria-pressed:text-icon-active disabled:opacity-40"
->
-  <BookmarkIcon />
-</button>
+<span class="text-ink-2 group-hover:text-ink group-aria-pressed:text-ink">…</span>
 ```
 
 ## Outline default, fill active
 
-Where an icon set offers outline and filled variants, use them as a state pair, never interchangeably:
+Use outline and filled forms as a state pair, never interchangeably. Lucide draws outlines only, so its filled form is the same icon with `fill="currentColor"`:
 
 | Variant | Use for                                                                               |
 | ------- | ------------------------------------------------------------------------------------- |
@@ -75,10 +41,10 @@ Where an icon set offers outline and filled variants, use them as a state pair, 
 
 ```tsx
 // Good: variant communicates state
-<TabIcon variant={isActive ? "solid" : "outline"} />
+<Star fill={on ? "currentColor" : "none"} />
 
-// Bad: filled everywhere, so the active tab has no state signal
-<TabIcon variant="solid" />
+// Bad: filled everywhere, so the marked one has no state signal
+<Star fill="currentColor" />
 ```
 
 Cross-fade the swap with the values in [icon-transitions.md](icon-transitions.md) only where the change is infrequent, such as a bookmark or a like. An active tab swaps instantly.

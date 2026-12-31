@@ -1,6 +1,6 @@
 # Surfaces
 
-Recipes for concentric radius, optical alignment, shadow rings and image outlines.
+Recipes for concentric radius, optical alignment, shadow rings and image outlines. Radius classes are on Helpovi's scale. The shadow and outline recipes are generic: their names and raw colours are values for a token in `packages/tokens`, never for a component.
 
 ## Concentric border radius
 
@@ -30,8 +30,8 @@ outerRadius = innerRadius + padding + borderWidth
 
 ```tsx
 // Good: outer radius accounts for padding
-<div className="rounded-2xl p-2">       {/* 16px radius, 8px padding */}
-  <div className="rounded-lg">          {/* 8px radius = 16 - 8 */}
+<div className="rounded-2xl p-2">       {/* 20px radius, 8px padding */}
+  <div className="rounded-lg">          {/* 12px radius = 20 - 8 */}
     ...
   </div>
 </div>
@@ -93,7 +93,7 @@ Stars, arrows and carets carry uneven visual weight. Fix the `viewBox` or path i
 
 ## Shadow recipes
 
-Helpovi prefers hairlines and fills to shadows and keeps only the `float` and `sheet` shadows, tinted from `--shadow-color` in `packages/tokens`, so these recipes apply when those tokens change there, not inside a component.
+Helpovi's shadows are the four tokens `--ng-shadow-card`, `-field`, `-float` and `-sheet` in `packages/tokens`, each with its own edge, so these recipes apply when those tokens change there, not inside a component.
 
 ### Light mode
 
@@ -153,14 +153,6 @@ The transparent border keeps the box the same size as the border it replaces.
 }
 ```
 
-```tsx
-<img
-  className="outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-  src={src}
-  alt={alt}
-/>
-```
-
-Never `outline-slate-*`, `outline-zinc-*`, `outline-neutral-*` or a palette near-black such as `#111827`.
+In Tailwind that is `outline-1 -outline-offset-1` with the colour token's own class. Never `outline-slate-*`, `outline-zinc-*`, `outline-neutral-*` or a palette near-black such as `#111827`.
 
 Use `outline` rather than `border` because it never changes the image's size. At `outline-offset: -1px` it sits just inside the edge and follows the corner radius.

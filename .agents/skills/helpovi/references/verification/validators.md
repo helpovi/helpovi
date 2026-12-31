@@ -15,8 +15,12 @@
 | `locale-parity` | Every catalog key exists in both Turkish and English, and every language keeps a text's variables. | It compares key sets, not the quality or meaning of the translation, and lets a language translated in batches lack keys (`pnpm i18n status` names them). |
 | `physical-direction` | Client classes name logical sides, not left and right. | It reads class names: an inline `left` style and geometry computed in code are not covered. |
 | `reader-clock-bypass` | Client code formats and splits times on the reader's clock, not the device's. | It does not read `toLocaleString`, options passed as a variable, or scripts held in strings. |
-| `design-token-bypass` | Client code outside the token owners uses no raw colour literal or palette utility class ("Design comes from the tokens"). | Spacing, radius and motion bypasses beyond its patterns remain judgment; inspect the rendered result for those. |
+| `design-token-bypass` | Client code outside the token owners uses no raw colour literal or palette utility class ("Design comes from the tokens"). | Spacing and motion remain judgment; inspect the rendered result for those. |
+| `design-scale-bypass` | Client classes take radius, text size, letter spacing and shadow from the token scales, and no scaffold colour name. | It does not judge whether the chosen step fits, and a nested card or a wrong role passes. |
+| `native-picker` | Web markup draws no browser `<select>`, `<datalist>` or date and time input. | A computed input `type` is not read. |
 | `banned-imports` | Refused packages and import paths stay out of the workspace. | It names imports, not behavior; a banned capability reimplemented locally passes. |
+
+The registry also holds `guide-length`, `import-conventions`, `naming-conventions`, `generated-protection`, `console-in-runtime`, `test-file-location`, `tsconfig-test-coverage` and `validator-registration`; the comment at the head of each check's file states what it refuses.
 
 5. Read the relevant fixture before changing a detector. Construct a minimal positive and negative case that preserves the intended protection when a false positive is confirmed.
 6. Explain whether the finding is a source defect, unsupported syntax, missing connection, or proof gap. Do not add suppressions, weaker schemas, or removal solely to obtain a green run. A read-only diagnostic request ends with findings and proposed checks.

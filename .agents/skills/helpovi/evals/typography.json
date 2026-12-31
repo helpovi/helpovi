@@ -7,7 +7,7 @@
     "expected": [
       "Adds tabular-nums to the changing times and gives every truncation a way back to the full value.",
       "Raises wrapping text to at least 1.4 line-height with unitless values.",
-      "Uses the token roles with no arbitrary text sizes and verifies through the smoke quality scan with Turkish and English strings."
+      "Uses the token roles with no arbitrary text sizes and checks long Turkish and English strings, by reading the source where no page is rendered."
     ]
   },
   {

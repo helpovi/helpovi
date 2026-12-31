@@ -1,6 +1,6 @@
 # Color usage
 
-Deploying color once the system exists: meaning, emphasis, gradients and appearance variants. For picking values see [palette-generation.md](palette-generation.md), for naming them [token-naming.md](token-naming.md), for checking pairs [contrast.md](contrast.md).
+Deploying color once the system exists: meaning, emphasis, gradients and appearance variants. For picking values see [palette-generation.md](palette-generation.md), for naming them [token-naming.md](token-naming.md), for checking pairs [contrast.md](contrast.md). Token and class names in the examples are generic; [the rules](rules.md) name Helpovi's.
 
 ## One color, one meaning
 
@@ -98,7 +98,7 @@ Where a color carries meaning in finance, status or alerts, verify the meaning h
 
 ## Light, dark and increased contrast
 
-When the product ships a dark appearance, every custom color needs a dark variant, derived per [palette-generation.md](palette-generation.md). Users who enable increased contrast expect visibly stronger differentiation in each appearance:
+When the product ships a dark appearance, every custom color needs a dark variant, derived per [palette-generation.md](palette-generation.md). Users who enable increased contrast expect visibly stronger differentiation in each appearance. Helpovi's tokens have no `prefers-contrast` values yet; adding them is a change to `packages/tokens`:
 
 ```css
 :root {

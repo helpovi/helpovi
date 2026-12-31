@@ -6,13 +6,13 @@ The principles, detection patterns and reporting format for surfaces, icons and 
 
 The values below are exact, not ranges to approximate. `cubic-bezier(0.2, 0.9, 0.25, 1)` is not `cubic-bezier(0.4, 0, 0.2, 1)`, and `0.97` is not `0.95`. The optical nudges and the concentric padding cutoff are the exceptions. They are starting points, judged by eye.
 
-Keep the project's component library, tokens and density, and match its motion language wherever no rule here gives a value. A deliberate and consistent project convention, such as a style with no shadows, is a preference and not a finding. The same detail done two ways within the project is a finding. Helpovi's conventions are in the surfaces, radius and shadow sections of the [design system](../web-ui/design-system.md) and in the [motion reference](../web-ui/motion.md), which wins over any value or recipe here: where they name a curve, duration or scale, use theirs. Helpovi's own refusals (colour outside the tokens, animation of anything but `transform` and `opacity`, a card inside a card, motion on keyboard shortcuts, scrolling and text already on screen) stay refused whatever a recipe here suggests. Where a value equals a token, use the token: `160ms` is `dur-fast`, `90ms` is `dur-press`.
+Keep the project's component library, tokens and density, and match its motion language wherever no rule here gives a value. A deliberate and consistent project convention, such as a style with no shadows, is a preference and not a finding. The same detail done two ways within the project is a finding. Helpovi's conventions are in the surfaces, radius and shadow sections of the [design system](../web-ui/design-system.md) and in the [motion reference](../web-ui/motion.md), which win over any value or recipe here: where they name a curve, duration or scale, use theirs. The recipes behind these rules are generic. Their `motion` components need a library the web app does not have, and their custom property names and raw colours are placeholders for Helpovi's tokens. Helpovi's own refusals (colour outside the tokens, animation of anything but `transform` and `opacity` except a blur under 12 px on a small element, a card inside a card, motion on keyboard shortcuts, scrolling and text already on screen) stay refused whatever a recipe here suggests. Where a value equals a token, use the token: `160ms` is `dur-fast`, `90ms` is `dur-press`.
 
 Text wrapping, font rendering, tabular numbers and text spacing belong to [typography](../typography.md). Hit areas, keyboard support, ARIA and the reduced-motion requirement belong to [accessibility](../accessibility.md). Grouping, section spacing, breakpoints and spatial RTL belong to [layout](../layout.md), except directional icon mirroring. Color tokens and contrast measurement belong to [colors](../colors.md).
 
 ## Outer radius equals inner radius plus padding
 
-Where nested surfaces share a visible, even inset, the outer radius is the inner radius plus the padding plus any border width. Past `24px` of padding, or where the padding is deliberately asymmetric, treat the layers as separate surfaces and keep each one's radius token. Recipes are in [surfaces.md](surfaces.md). Helpovi's radii are `sm` 6, `md` 10, `lg` 14, `xl` 20, `2xl` 24, `3xl` 28, `full` and `face`; the user bubble is `xl` with an `sm` corner at the bottom right, the composer `2xl`, a sheet `3xl`, and the Bot face the `face` squircle at 32 percent of its size. Pick the token the arithmetic lands nearest; the `design-scale-bypass` validator refuses an arbitrary radius.
+Where nested surfaces share a visible, even inset, the outer radius is the inner radius plus the padding plus any border width. Past `24px` of padding, or where the padding is deliberately asymmetric, treat the layers as separate surfaces and keep each one's radius token. Recipes are in [surfaces.md](surfaces.md). Helpovi's radii are `sm` 6, `md` 8, `lg` 12, `xl` 16, `2xl` 20, `3xl` 24, `full` and `face`; the radius section of the [design system](../web-ui/design-system.md) says which surface takes which. Pick the token the arithmetic lands nearest; the `design-scale-bypass` validator refuses an arbitrary radius.
 
 ## Align optically where geometry looks off
 
@@ -20,13 +20,13 @@ Where geometric centering looks off, nudge by eye. Give a button `2px` less padd
 
 ## Shadows for elevation, borders for structure
 
-Where a border exists only to create depth, replace it with layered transparent `box-shadow` values. Keep borders on dividers, separators, table cells and selected states. Keep them on form inputs too, whose boundary needs 3:1 non-text contrast under [accessibility](../accessibility.md). Focus rings belong to [accessibility](../accessibility.md) as well. Helpovi prefers hairlines and fills to shadows: hairlines are 0.5 px inset shadows in `line-strong` (`.hairline-t`, `.hairline-b`), grouped lists sit on `fill-1`, and only the `float` shadow (bars, composer) and the `sheet` shadow (sheets) exist, both tinted from `--shadow-color` and used sparingly. Apply the recipes below only when changing those shadow tokens in `packages/tokens`, never inside a component.
+Where a border exists only to create depth, replace it with layered transparent `box-shadow` values. Keep borders on dividers, separators, table cells and selected states. Keep them on form inputs too, whose boundary needs 3:1 non-text contrast under [accessibility](../accessibility.md). Focus rings belong to [accessibility](../accessibility.md) as well. Helpovi has four shadows, `card`, `field`, `float` and `sheet`, and each draws its own edge, so a shadowed surface takes no ring or border. A separator is a 1 px hairline in `line` (`hairline-t`, `hairline-b`), and `separator-t` between the rows of a list card. The `design-scale-bypass` validator refuses any other shadow. Apply the recipes below only when changing those tokens in `packages/tokens`, never inside a component.
 
-Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transparent` under a shadow ring so that mode still draws an edge. Recipes are in [surfaces.md](surfaces.md#shadow-recipes).
+Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transparent` under a shadow ring so that mode still draws an edge; Helpovi's `card` utility adds a border in that mode itself. Recipes are in [surfaces.md](surfaces.md#shadow-recipes).
 
 ## Outline images in pure black or white
 
-Give content images a `1px` outline inset by `1px`. Use `oklch(0 0 0 / 0.1)` in light mode and `oklch(1 0 0 / 0.1)` in dark. Never use a palette near-black, a tinted neutral or the accent color, because the tint shows as a colored fringe on the image edge. Skip transparent artwork such as logos and illustrations. The recipe is in [surfaces.md](surfaces.md#image-outlines). In Helpovi the outline belongs in the shared image and attachment components in `packages/ui/src/components`, never in one screen's markup, and its colour is a token in `packages/tokens` rather than a literal in a `.tsx` file (the `design-token-bypass` validator refuses literals).
+Give content images a `1px` outline inset by `1px`. Use `oklch(0 0 0 / 0.1)` in light mode and `oklch(1 0 0 / 0.1)` in dark. Never use a palette near-black, a tinted neutral or the accent color, because the tint shows as a colored fringe on the image edge. Skip transparent artwork such as logos and illustrations. The recipe is in [surfaces.md](surfaces.md#image-outlines). Helpovi has no outline token yet, and the `design-token-bypass` validator refuses `outline-black/10` and a literal alike. The first outline adds its light and dark colour to `packages/tokens` and sits in the component that draws the image, never in one screen's markup.
 
 ## Transitions, not keyframes, for interactive state
 
@@ -44,7 +44,7 @@ Every animated state change also leaves a static cue in the form of a color, ico
 
 ## Gate motion behind the reduced-motion preference
 
-[accessibility](../accessibility.md) owns the requirement, and no recipe here ships without it. Run movement, scale and blur only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade of 150 ms or less rather than removing the element instantly; the global rule in `packages/tokens` does this for `rise`, `pop` and `fade`, stops shimmer on plain `ink-2` and hides skeleton sweeps, and a Bot face still shows state changes through eyes and ring. Native reads the platform's reduce-motion setting. Recipes for CSS, Tailwind and Motion are in [animations.md](animations.md#reduced-motion-fallback).
+[accessibility](../accessibility.md) owns the requirement, and no recipe here ships without it. Run movement, scale and blur only under `prefers-reduced-motion: no-preference`. Under reduced motion, replace them with an opacity cross-fade of 150 ms or less rather than removing the element instantly; the global rule in `packages/tokens` does this for `rise`, `drawer`, `menu`, `panel`, `pop` and `fade` and stops shimmer on plain `ink-2`, and a Bot face still shows state changes through its eyes and colour. Native reads the platform's reduce-motion setting. Recipes for CSS, Tailwind and Motion are in [animations.md](animations.md#reduced-motion-fallback).
 
 ## Stagger infrequent entrances by 100ms
 
@@ -66,7 +66,7 @@ A tab's icon swap and the actions a row reveals on hover fall under **High-frequ
 
 ## Suppress transitions on theme switch
 
-Disable every transition for the theme swap, force a style flush and restore transitions after the next frame. Otherwise every color transition fires at once and the switch smears. See the [recipe](animations.md#suppress-transitions-on-theme-switch).
+Disable every transition for the theme swap, force a style flush and restore transitions after the next frame. Otherwise every color transition fires at once and the switch smears. The web app has this through `disableTransitionOnChange` on its theme provider (`apps/web/src/routes/__root.tsx`); for a switch outside it, see the [recipe](animations.md#suppress-transitions-on-theme-switch).
 
 ## Transition only what changes
 
@@ -86,26 +86,26 @@ Give scrollable dialogs, drawers, menus and side panels `overscroll-behavior: co
 
 ## Match icon stroke to text weight
 
-An icon's rendered stroke tracks the weight of the text beside it, from `1.5px` at 400 to `2.5px` at 700. Use one icon library per surface. The table, sizing and grid rules are in [icons.md](icons.md). Helpovi's web icons come from `lucide-react`; native uses one icon set through its own owner, and a screen never mixes libraries. Size a glyph to the control that holds it (the hit area, not the glyph, carries the 44 px target).
+An icon's stroke tracks the weight of the text beside it, heavier beside medium words than beside regular ones. Helpovi's icons come from `lucide-react` on the web and `lucide-react-native` on native, and a screen never mixes libraries. The stroke, sizing and grid rules are in [icons.md](icons.md). Size a glyph to the control that holds it (the hit area, not the glyph, carries the 44 px target).
 
 ## One SVG, recolored per state
 
-Icons use `currentColor` and take hover, selected and disabled states from CSS color and opacity, never from separate assets. Outline is the default variant, and fill marks the active state. Where a layout mirrors (Helpovi ships left-to-right languages today), mirror only icons whose meaning follows reading direction. See [icons.md](icons.md#icons-in-rtl). An icon takes `ink`, `ink-2` or `ink-3`, the current Bot's accent where the control belongs to the Bot (the send button, back chevron), or a status colour with a word beside it, always through a token (AGENTS.md "Design comes from the tokens").
+Icons use `currentColor` and take hover, selected and disabled states from CSS color and opacity, never from separate assets. Outline is the default variant, and fill marks the active state. Helpovi is also read in languages written from the right, so mirror the icons whose meaning follows reading direction, and only those. See [icons.md](icons.md#icons-in-rtl). An icon takes `ink`, `ink-2` or `ink-3`, `accent-ink` on the accent, `highlight-ink` on the lime, or a status colour with a word beside it, never a Bot's colour, always through a token (AGENTS.md "Design comes from the tokens").
 
 ## Before you finish
 
 | Detection | Fix |
 | --- | --- |
 | Padded parent and child with the same `rounded-*` or `border-radius` | Add the padding to the outer radius |
-| `box-shadow: 0 0 0 1px` ring with no `border` beside it | `border: 1px solid transparent` |
-| `outline-slate-*`, `outline-zinc-*` or a hex outline color on `img` | `outline-black/10` and `dark:outline-white/10` |
+| `box-shadow: 0 0 0 1px` ring with no `border` beside it | `card` or one of the four shadow tokens; in the token itself, a forced-colors border |
+| `outline-slate-*`, `outline-zinc-*` or a hex outline color on `img` | A pure black or white outline token, as under **Outline images** above |
 | `transition-all` or `transition: all` | Name the changing properties |
 | `animation:` set on `:hover`, `.open` or another toggled class | A transition on the same properties |
 | `active:scale-95`, `scale-90` or `whileTap` below `0.97` | `0.97` (`.pressable`) |
 | `:active` scale with no `:disabled` exclusion | `enabled:active:` or `:not(:disabled):active` |
 | `bounce:` above `0` outside a playful moment (a Bot face, a new Bot, a success), or above `0.25` anywhere | `bounce: 0`, or 0.15 to 0.25 for a named playful moment |
 | `opacity: 0` in a base rule that only an `animation` reveals | Hidden state in the `from` keyframe, `animation-fill-mode: both` |
-| `translate`, `scale`, `filter` or `motion.*` animation with no `prefers-reduced-motion`, `motion-safe:` or `MotionConfig` guard | Gate it and cross-fade opacity under reduced motion |
+| `translate`, `scale`, `filter` or `motion.*` animation with no `prefers-reduced-motion`, `motion-safe:` or `MotionConfig` guard | Gate it and cross-fade opacity under reduced motion. CSS motion in the web app is covered by the global rule in `packages/tokens`; a script-driven or native one is not |
 | Color transitions plus a theme toggle with no `disableTransitionOnChange` or override | The theme-switch suppression recipe |
 | `will-change: all`, or `will-change` on an element that never animates | Name the animated property or delete it |
 | `fill="#..."` or `stroke="#..."` inside an icon SVG | `currentColor` |
@@ -118,9 +118,7 @@ Severity uses the [review scale](../review/review-dimensions.md#severity) withou
 
 **Severity.** `High` breaks an interaction, as a keyframe toggle that cannot reverse or a hover state stuck on touch does. Two of [interface-review](../interface-review.md)'s escalation triggers land here and are `High` on sight. One is motion that ignores `prefers-reduced-motion`, and the other is a state change carried by motion alone. `Medium` is a visible inconsistency in surfaces, icons or motion. `Low` is isolated polish.
 
-**Verification.** Without a browser, read every state the component defines from the code, such as hover, pressed, selected, loading and empty, with its durations and easings. With one, walk each state and replay motion at 10% speed in the browser's Animations panel. Report every check you could not run as `Not verified`.
-
-On Helpovi, rendered evidence comes from the page's `pnpm smoke` spec, which starts its own isolated stack on the development Hermes, checks each state at 390 pixels in Turkish and runs the axe scan in light and dark; for a visual judgment, `pnpm smoke --evidence <spec>` adds stamped screenshots at 1280, 768 and 390 pixels in light and dark and in Turkish and English. Then walk the page by hand. Never start the maintainer's dev servers for evidence; a state or platform the spec cannot reach is a named gap with its `pnpm smoke <spec>` rerun command.
+**Verification.** Without a browser, read every state the component defines from the code, such as hover, pressed, selected, loading and empty, with its durations and easings. With one, walk each state and replay motion at 10% speed in the browser's Animations panel. Report every check you could not run as `Not verified`. What the smoke spec covers and when it runs is in the [review method](../interface-review/review-method.md#verify-what-can-be-verified).
 
 **Format.** Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:
 

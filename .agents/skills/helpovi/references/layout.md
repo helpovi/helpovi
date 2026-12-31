@@ -12,11 +12,11 @@ Which screen leads with what is decided by the drawn screens the [design system]
 
 1. Read [the rules](layout/rules.md) and the space, radius and layout sections of the design system before choosing a value.
 2. Compose the shared owners first: the primitives in `packages/ui/src/components` and the route layouts under `apps/web/src/routes/_auth`, and on native the screens in `apps/native/app` styled with Uniwind. Extend a shared owner rather than building a local layout.
-3. Design phone first at 375 to 430 px, then the 900 px sidebar layout. Group with space, align to shared edges, keep visual order equal to DOM order and give each view one primary action. Write every direction-dependent value with logical properties.
+3. Design phone first at 375 to 430 px, then the wide frame from 900 px. Group with space, align to shared edges, keep visual order equal to DOM order and give each view one primary action. Write every direction-dependent value with logical properties.
 4. Size text containers to grow: `max-width` and `min-height`, wrapping rows, `minmax(0, 1fr)` tracks and `min-width: 0` on flex children. Feed long Turkish and English strings as fixtures.
-5. Adapt by content, preferring container queries inside reusable components. Keep the glass bars and the composer clear of focused and anchored targets, use `100dvh` minus the on-screen keyboard and respect safe areas on web and native.
+5. Adapt by content, preferring container queries inside reusable components. Keep the page's bar, the tab bar and the composer clear of focused and anchored targets, use `100dvh` minus the on-screen keyboard and respect safe areas on web and native.
 6. Run the detection table under "Before you finish" in the rules against every changed file.
-7. Verify once through the page's `pnpm smoke` spec (AGENTS.md "Ship fast, verify once"); when the maintainer asks for screenshots, one `pnpm smoke --evidence` run shows the layout at 1280, 768 and 390 pixels. Check 320 pixels, 200 percent zoom and the largest text-size step by hand, and the right-to-left mirror when the request names it. No automated scan looks for spilling text, sideways page scroll or a nested card, so look for them by hand at each width. A native layout is checked in a simulator or device at a small phone and a tablet size, and named as unreached otherwise.
+7. Verify once, as [the review method](interface-review/review-method.md#verify-what-can-be-verified) describes: the page's smoke spec finds sideways page scroll at 390 pixels, and nothing automated looks for spilling text or a nested card. Check 320 pixels, 200 percent zoom and the largest text-size step by hand where a rendered page is at hand, and the right-to-left mirror when the request names it. A native layout is checked in a simulator or device at a small phone and a tablet size, and named as unreached otherwise.
 8. Report in the rules' Reporting format, or hand the findings to [interface-review](interface-review.md) in a cross-domain review.
 
 ## References
@@ -34,4 +34,4 @@ Which screen leads with what is decided by the drawn screens the [design system]
 
 ## Completion
 
-The layout holds at every captured width, at 320 pixels and at 200 percent zoom without clipping, overlap or sideways scroll, mirrors under `dir="rtl"` where checked, survives strings about 40 percent longer than English and crosses 900 px without remounting. Hidden and truncated content has a visible cue and a way to the full value. Each check is reported as observed or named as unverified.
+The layout holds on the phone and in the wide frame, at 320 pixels and at 200 percent zoom without clipping, overlap or sideways scroll, mirrors under `dir="rtl"` where checked, survives strings about 40 percent longer than English and crosses 900 px without remounting. Hidden and truncated content has a visible cue and a way to the full value. Each check is reported as observed or named as unverified.

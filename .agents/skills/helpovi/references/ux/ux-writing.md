@@ -1,6 +1,6 @@
 # Interface writing
 
-Read this when writing or reviewing any text a person sees in the product: labels, buttons, messages, empty states, notifications and the words a Bot's state carries. The copy lives in `packages/i18n/src/locales` (`en.ts` is the key source, `tr.ts` must have exactly the same keys); this file sets how it reads. Terms come from the [glossary](../../../../../docs/glossary.md) and the Words section of the [design system](../web-ui/design-system.md), so a thing has one name across screens. Helpovi ships Turkish and English together (AGENTS.md "No literal UI text"), so every string is written twice, and neither is a translation of an afterthought.
+Read this when writing or reviewing any text a person sees in the product: labels, buttons, messages, empty states, notifications and the words a Bot's state carries. The copy lives in `packages/i18n/src/locales` (`en/` is the key source, `tr/` must have exactly the same keys); this file sets how it reads. Terms come from the [glossary](../../../../../docs/glossary.md) and the Words section of the [design system](../web-ui/design-system.md), so a thing has one name across screens. Helpovi ships Turkish and English together (AGENTS.md "No literal UI text"), so every string is written twice, and neither is a translation of an afterthought.
 
 ## Voice
 
@@ -14,15 +14,15 @@ Read this when writing or reviewing any text a person sees in the product: label
 | Element | Rule | Example |
 | --- | --- | --- |
 | Button and action | Verb plus object; the label says what happens, and the same action has the same label everywhere. | "Create Bot", not "Submit" or "OK" |
-| Field label | A noun phrase above the field; the unit in the label when the value has one. A placeholder shows a format or an example, never the label. | "Daily budget (USD)"; chat placeholder "Message Ada" |
+| Field label | A noun phrase above the field; the unit in the label when the value has one. A placeholder shows a format or an example, never the label. | "Monthly budget (USD)"; chat placeholder "Message Ada" |
 | Error | What happened and what to do next. Keep the input. Never show a raw code or stack; an API error code maps to a translation key. | "Can’t reach Hermes. Make sure it’s running, then try again." |
 | Empty state | Why it is empty and the next action. Distinguish "nothing yet" from "nothing matches" from "you cannot see these". | "No Bots yet." with "Create Bot" |
 | Destructive action | Prefer undo to a confirmation dialog (AGENTS.md "Minimum verification is the product default"): act, say what happened, offer Undo. Where it is irreversible, name the object and the consequence, and the button repeats the verb. | "Bot archived. Undo" / "Delete Ada and her memory? This can’t be undone." / "Delete Ada" |
 | Asynchronous outcome | Say which state the work is in: sent, working, waiting for you, done. "Done" means done. | "Working: searching the web", then "Searched the web" |
 | Tool activity | Present tense while running, past tense when done. | "Web’de arıyor" then "Web’de aradı" |
-| Bot state | The state word is part of the interface and has a key (`botState.*`): Idle, Listening, Thinking, Working, Waiting for you, Done, Something’s wrong, Offline. | "Waiting for you" |
+| Bot state | The state word is part of the interface and has a key (`botState.*`): Idle, Reading along (while the person types), Listening, Thinking, Working, Waiting for you, Speaking, Done, Something’s wrong, Offline. | "Waiting for you" |
 | Time | Read like a messaging app: "now", "4 min", "Yesterday", "Tuesday", "12 Oct". Absolute time on hover or in the detail. An unavailable value says so, not "0". | "4 min", "Usage: unavailable" |
-| Notification | The title names the Bot and the change; the body starts with what the person must do, if anything. It reaches a lock screen, so it carries no secrets. | "Ada is waiting for you" / "Approve the supplier email draft" |
+| Notification | The title names the Bot and the change; the body starts with what the person must do, if anything. It reaches a lock screen, so it carries no secrets. | "Ada is waiting for you" / "Pick the supplier for the May order" |
 
 ## Write for translation
 
@@ -34,4 +34,4 @@ Read this when writing or reviewing any text a person sees in the product: label
 
 ## Review a string
 
-A string passes when a person can act on it without knowing the implementation, it uses the glossary term, it exists as one key in both `en.ts` and `tr.ts`, and its state (error, empty, pending, done) matches what the system actually did.
+A string passes when a person can act on it without knowing the implementation, it uses the glossary term, it exists as one key in both `en/` and `tr/`, and its state (error, empty, pending, done) matches what the system actually did.

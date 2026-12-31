@@ -73,9 +73,10 @@ WCAG 2's neutral crossover is near 56% OKLCH lightness. At `oklch(65% 0 0)`, bla
 
 The design system states targets, not results: secondary text at least 4.5:1 on `bg`, `accent-ink` on the accent (the ink) at least 7:1 in both themes, the focus blue at least 3:1 against the page and the frame's black. Measure them again after any token change, and never assume them for a new surface.
 
-- **The dark frame.** The rail, the list of Bots and the band draw the dark palette on black in both themes (`scheme-dark`); measure their text and icons there, not on the page.
+- **The dark frame.** The wide frame's rail and top band, and the ink plates (`bg-plate`), draw the dark palette in both themes (`scheme-dark`); measure their text and icons there, not on the page. The list of Bots is on the page's own grey.
 - **Alpha tokens.** `ink-2`, `ink-3`, the `fill-*` and `line*` steps and `accent-soft` are `ink` at a percentage. Measure the composited result on the surface it sits on (`bg`, `elevated`, `fill-1`), not the token's nominal value. `ink-3` is the weakest text token: placeholders, times and captions on `fill-1` are the pair to check first.
-- **Glass.** Bars and the composer are `glass` over scrolled content. Measure text over the worst content that can scroll beneath it, not over an empty page.
+- **Glass.** Small parts that float over content, such as the composer's suggestion list, are `glass`. Measure text over the worst content that can scroll beneath it, not over an empty page.
 - **The person's bubble.** Text on `bubble` in each theme.
-- **Status.** `danger`, `success` and `warning` as text on `bg` and `elevated`, and as the ring or icon against a non-text threshold of 3:1.
+- **The highlight.** `highlight-ink` on the lime in both themes.
+- **Status.** `danger`, `success`, `warning` and `info` as text on `bg` and `elevated`, and as the ring or icon against a non-text threshold of 3:1.
 - **Native.** The tokens are shared, but native text is measured on a device or simulator capture, because a platform may blend or tint system surfaces.

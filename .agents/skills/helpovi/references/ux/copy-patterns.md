@@ -42,7 +42,7 @@ Write one key per sentence in the group file under `packages/i18n/src/locales/en
 
 ## Locale formatting
 
-Never hand-build a number, date or list. Helpovi formats in the interface language (`tr` or `en`, from `packages/i18n`) through `Intl`, and relative times read like a messaging app ("now", "4 min", "Yesterday", "Tuesday", "12 Oct" in the design system). Pass the active locale:
+Never hand-build a number, date or list. Helpovi formats in the interface language, from `packages/i18n`, through `Intl`, dates and times through `dateFormat` in `packages/core/src/reader-clock.ts` (AGENTS.md "Times are on the reader's clock"), and relative times read like a messaging app ("now", "4 min", "Yesterday", "Tuesday", "12 Oct" in the design system). Pass the active locale:
 
 | Value | Call | `en-US` output |
 | --- | --- | --- |

@@ -28,7 +28,7 @@ Inputs are the correction, the mistake it names and the session or commit where 
 
 - If no level above a written rule can cover the class, because the mistake is a judgment call, write the rule in the owning reference and add an `agents:eval` or routing eval case that a model would fail without it. State in the report that nothing fails when an agent skips it.
 - If the new check refuses existing code, baseline the existing occurrences; do not weaken the check until it passes, and do not fix every occurrence in the same commit unless the fix is mechanical.
-- If the enforcer would need a reserved action, another contributor's uncommitted hunks or a product decision, deliver the levels you can, then create a task with `pnpm task:create` naming the class, its occurrences and the missing enforcer.
+- If the enforcer would need a reserved action, another contributor's uncommitted hunks or a product decision, deliver the levels you can, then report the class, its occurrences and the missing enforcer. Create a task for it only when the request is for work records (AGENTS.md "Records own stored scope").
 - If only one occurrence exists and no rule covered it, fix the instance and record a `feedback` or `trap` entry with `pnpm ctx remember`; the second occurrence escalates it.
 
 ## Completion

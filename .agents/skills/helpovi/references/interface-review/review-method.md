@@ -24,7 +24,7 @@ Everything below applies to a change review too. The cap and the verdict cover `
 
 ## Recon before judgment
 
-Helpovi's stack is fixed: React 19 with TanStack Router in `apps/web`, Tailwind 4 over the `--ng-*` tokens in `packages/tokens`, the shared components in `packages/ui`, Expo with Uniwind in `apps/native`, translations in `packages/i18n`, and the smoke harness in `tooling/e2e` for rendered evidence at 1280, 768 and 390 pixels in light and dark and in both languages. Write every fix in that idiom.
+Helpovi's stack is fixed: React 19 with TanStack Router in `apps/web`, Tailwind 4 over the `--ng-*` tokens in `packages/tokens`, the shared components in `packages/ui`, Expo with Uniwind in `apps/native`, translations in `packages/i18n`, and the smoke specs in `tooling/e2e` for rendered evidence. Overlays on the web are Base UI parts and native `<dialog>` elements, icons are `lucide-react` and `lucide-react-native`, and web motion is CSS with no motion library. Write every fix in that idiom.
 
 Its written interface conventions are AGENTS.md "Design comes from the tokens", "UI completion", "Done means every platform", "No literal UI text" and "Human words on main screens", the [design system](../web-ui/design-system.md), the [motion reference](../web-ui/motion.md), [ADR-050](../../decisions/050-accessibility-conformance-target.md) and [interface writing](../ux/ux-writing.md). Read the ones the scope touches and name them in the scope block.
 
@@ -52,7 +52,14 @@ When two references appear to cover one issue, assign it to the owner of the und
 
 ## Verify what can be verified
 
-Run the safe, relevant checks the project offers: the page's `pnpm smoke` spec, which starts its own isolated stack on the development Hermes and whose axe scan fails on a finding, the validators (`pnpm validate:staged` or the scoped run) for `design-token-bypass`, `hardcoded-user-text`, `translation-key-resolution` and `locale-parity`, and a keyboard walk. Report the exact command or interaction and its result. Never start the maintainer's dev servers and never create a worktree without the maintainer's approval (AGENTS.md "No isolated worktrees without approval"). A check you cannot run is **Not verified**, never a finding.
+Every interface reference takes its rendered evidence from here.
+
+- **The smoke spec.** The page's `pnpm smoke` spec starts its own isolated stack on the development Hermes and checks each state it reaches at 390 pixels in Turkish, in light and dark: the axe scan against WCAG 2.2 AA, and that the page does not scroll sideways. It takes no screenshot, and no automated scan looks for text sizes, line lengths, spilling text, a card inside a card or a target between 24 and 44 pixels; read the source for those. The specs of a request run once, after all of its units are finished, and a worker reports its specs as not run (AGENTS.md "Ship fast, verify once").
+- **Screenshots.** `pnpm smoke --evidence <spec>` captures every state at 1280, 768 and 390 pixels, in light and dark and in Turkish and English. It runs only when the maintainer asks for visual evidence (AGENTS.md "UI completion").
+- **Validators.** `pnpm validate:staged` or the scoped run covers `design-token-bypass`, `design-scale-bypass`, `physical-direction`, `hardcoded-user-text`, `translation-key-resolution` and `locale-parity`.
+- **By hand.** A keyboard walk, 320 pixels, 200 percent zoom and motion need a rendered page. Without one, read the source and name the rendered check.
+
+Report the exact command or interaction and its result. A check you cannot run is **Not verified**, never a finding, and a state or platform the spec cannot reach is a named gap with its `pnpm smoke <spec>` rerun command. Never start the maintainer's dev servers for evidence and never create a worktree without the maintainer's approval (AGENTS.md "No isolated worktrees without approval").
 
 ## Require evidence
 
@@ -83,7 +90,7 @@ Within a severity, rank by how many places the finding reaches and how much one 
 - Truncated content with no way to reach the full value.
 - Content or a control reachable only past a scroll edge or behind a disclosure that has no visible cue.
 - An error that names no way to recover from it.
-- A semantic color used against its meaning, such as the danger hue on a non-destructive action, or the Bot accent used as a status.
+- A semantic color used against its meaning, such as the danger hue on a non-destructive action, or a Bot's colour used as a status.
 - A state change carried by motion alone, with no color, icon or label left behind when the animation does not run.
 
 Triggers rank above every other finding. When more fire than the cap allows, list them first and say how many the cap excluded. A cap may shorten a report; it may never be why a blocker went unreported.

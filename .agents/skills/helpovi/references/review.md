@@ -30,4 +30,4 @@ Inputs are the revision range or diff, the request the change claims to deliver,
 
 ## Completion
 
-Every changed file is assigned to a concern and every touched concern was reviewed against its owner. Each reported finding has a failure scenario, a verification status and an owner; dropped candidates are not reported. The report names concerns reviewed without findings and the evidence the change still owes, such as an unrun smoke spec, a platform without screenshots or an unrun `pnpm hermes:contract`.
+Every changed file is assigned to a concern and every touched concern was reviewed against its owner. Each reported finding has a failure scenario, a verification status and an owner; dropped candidates are not reported. The report names concerns reviewed without findings and the evidence the change still owes, such as an unrun smoke spec, a platform nobody ran it on or an unrun `pnpm hermes:contract`.

@@ -34,4 +34,4 @@ Inputs are the actor, the job they are trying to finish, the surfaces involved (
 
 ## Completion
 
-The brief names the actor, trigger, result and every step as a decision, with each step's full state inventory, copy keys in both languages and recovery path. Every entry point and dependency maps to a real route, capability or named gap, and each platform is covered or named as a gap. The acceptance section lists the smoke-spec steps, widths and states that will prove the flow on the isolated stack.
+The brief names the actor, trigger, result and every step as a decision, with each step's full state inventory, copy keys in both languages and recovery path. Every entry point and dependency maps to a real route, capability or named gap, and each platform is covered or named as a gap. The acceptance section lists the smoke-spec steps that will prove the flow on the isolated stack, one success and one failure per behavior, and the states left to source review.

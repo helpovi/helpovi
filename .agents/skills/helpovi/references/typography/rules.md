@@ -10,7 +10,7 @@ Letter-spacing, pairing and scale ratios are heuristics. Report them only where 
 
 ## Fewer fonts, sizes and weights
 
-Rarely use more than three fonts; marketing pages can carry more than apps. Weight and size carry hierarchy, so each extra one dilutes it. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake. Helpovi sets one family, Inter Variable, for display and body (fallback `-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`), with a system monospace stack (`ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace`) for code and identifiers. Body text is antialiased with `cv11` and `ss01` and a tracking of -0.011em.
+Rarely use more than three fonts; marketing pages can carry more than apps. Weight and size carry hierarchy, so each extra one dilutes it. Pair for contrast. A serif headline over a sans body reads as deliberate, two near-identical sans-serifs read as a mistake. Helpovi sets Inter Variable for text, Roundo Variable (`font-heading`) for the headings the [design system](../web-ui/design-system.md) names, and a system monospace stack for code and identifiers, in two weights, 400 and 500. The stacks are in `packages/tokens/src/tokens.css`, whose root sets Inter's `cv11` and `ss01`.
 
 Below `18px`, use weight `400` or heavier. Weights `100`–`300` belong at `28px` and up, checked against the background even there. Categories, `Display` and `Text` cuts, formats and fallback stacks are in [choosing-fonts.md](choosing-fonts.md).
 
@@ -26,9 +26,9 @@ Leave `font-optical-sizing` at its default `auto`. Hard-code `"opsz"` only when 
 
 ## Use a type scale with semantic names
 
-Define a small set of sizes and deviate from it as little as possible. Pair each size with its line-height and weight, so a role is one decision instead of three. Helpovi's scale is six named roles in `packages/tokens`: `caption` 12/16, `footnote` 13/18, `subhead` 15/22, `body` 16/24, `title` 20/26 and `large` 28/34, used as `text-caption` through `text-large`. The typography section of the [design system](../web-ui/design-system.md) pairs each role with its use. A text-size setting scales the root font size (0.9, 1, 1.1, 1.2, 1.3), so every size is in `rem` and every layout survives the largest step.
+Define a small set of sizes and deviate from it as little as possible. Pair each size with its line-height and weight, so a role is one decision instead of three. Helpovi's scale is the named roles in `packages/tokens`, used as `text-caption` through `text-figure`. The typography section of the [design system](../web-ui/design-system.md) gives each role its use and its two sizes, one under a finger and one in the compact density. A text-size setting scales the root font size (0.9 to 1.3), so every size is in `rem` and every layout survives the largest step.
 
-Helpovi already names sizes by use (`caption`, `footnote`, `subhead`, `body`, `title`, `large`), so the rules survive other people. A [role-based starting scale](spacing-and-sizing.md#type-scale) is in the reference.
+A [role-based starting scale](spacing-and-sizing.md#type-scale) for a page outside Helpovi's tokens is in the reference.
 
 ## Heading sizes descend with level
 
@@ -42,7 +42,7 @@ Tight line-height is for short text. Anything that wraps to three or more lines 
 
 ## Letter-spacing by size
 
-Headings at `24px` and up take `-0.01em` to `-0.02em`. Uppercase labels at `14px` or smaller take `0.05em`. Body copy stays at `0`. Use `em` so tracking scales with the size. In Helpovi each type role carries its tracking (`-0.02em` for `title`, `-0.025em` for `large`, `-0.011em` for `body`, smaller steps for `subhead` and `footnote`), so a screen sets none; the `design-scale-bypass` validator refuses arbitrary tracking, and a code read letter by letter takes `tracking-code`. Headings are semibold and buttons medium; never go to `-0.05em` or below, `tracking-tighter` included.
+Headings at `24px` and up take `-0.01em` to `-0.02em`. Uppercase labels at `14px` or smaller take `0.05em`. Body copy stays at `0`. Use `em` so tracking scales with the size. In Helpovi each type role carries its leading and its tracking, which is `0` in scripts whose letters join or that are not set with tracking, so a screen sets neither; the `design-scale-bypass` validator refuses arbitrary tracking, and a code read letter by letter takes `tracking-code`. Headings and buttons are medium; never go to `-0.05em` or below, `tracking-tighter` included.
 
 Kerning is built into the font and on by default. `font-kerning: none` is never a fix.
 
@@ -57,7 +57,7 @@ Cap long-form text at 60–75 characters per line. Any unit works, as long as a 
 - `overflow-wrap: break-word` where a long word, link or ID could escape the container.
 - `white-space: nowrap` on labels and badges where a line break looks broken.
 
-Keep interface text at `text-align: start`. `justify` belongs only in specific editorial layouts, and Helpovi refuses justified text without `hyphens: auto` and the right `lang`.
+Keep interface text at `text-align: start`. `justify` belongs only in specific editorial layouts, with `hyphens: auto` and the right `lang`.
 
 ## Tabular numbers on changing values
 
@@ -83,18 +83,18 @@ Color is the only part of a real underline that animates reliably. Any other und
 
 ## Inputs at 16px on mobile
 
-iOS Safari zooms the whole page when an input's text is smaller than `16px`. Two fixes hold `16px` and look different, so ask which one the design wants. In Helpovi the `body` role is 16 px and inputs take it, so the first fix is the default; a new input smaller than 16 px on a coarse pointer lands in the shared field component in `packages/ui/src/components/field.tsx` (`Input`, `Textarea`, `fieldClass`), never in a page:
+iOS Safari zooms the whole page when an input's text is smaller than `16px`. Two fixes hold `16px` and look different, so ask which one the design wants. In Helpovi the inputs of `packages/ui/src/components/field.tsx` (`Input`, `Textarea`, `fieldClass`) take the `body` role, which is 16 px under a finger and 14 px in the compact density, so the first fix is built in. A field with another size of its own is a finding:
 
-- Size the input up on mobile (`text-base sm:text-sm`). Changes how it looks on small screens.
+- Size the input up on mobile. Changes how it looks on small screens.
 - Keep `font-size: 16px` and render the intended size with `transform: scale()`. Identical at every viewport, more code to maintain.
 
 Both recipes, plus placeholder and caret styling, are in [details-and-accessibility.md](details-and-accessibility.md#forms-and-editable-text).
 
 ## Size floors
 
-Start long-form body text at `16px`, the browser default. Move off it only for a reason you can name, such as a typeface that runs small, a narrow measure or a dense professional tool. Helpovi keeps 16 px for messages and inputs, and uses `subhead` (15 px) for row subtitles and buttons.
+Start long-form body text at `16px`, the browser default. Move off it only for a reason you can name, such as a typeface that runs small, a narrow measure or a dense professional tool. Helpovi's `body` is 16 px under a finger and 14 px in the compact density, that of a dense work tool.
 
-UI text can go smaller. Helpovi's smallest role is `caption` at 12 px for times, chips and footers; never go below it. Set `font-size` in [`rem`](spacing-and-sizing.md#units) so the reader's browser font size still applies. The smoke quality scan refuses body text under `12px` and functional text under `11px`, and the `design-scale-bypass` validator refuses a size outside the token scale.
+UI text can go smaller. Helpovi's floor is `caption`, 12 px under a finger and 11 px compact; only the phone's tab names (`tab`, 10 px) are smaller. Set `font-size` in [`rem`](spacing-and-sizing.md#units) so the reader's browser font size still applies. The `design-scale-bypass` validator refuses a size outside the token scale.
 
 ## Font smoothing on the root
 
@@ -102,7 +102,7 @@ Apply `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: graysc
 
 ## Language and bidi behavior
 
-Set `lang` so browsers and assistive technology pick the right quotes, hyphenation and pronunciation. Set `dir` on the document and wherever direction changes. Wrap a mixed-direction value in `<bdi>` and never reorder digits by hand. Helpovi takes `lang` from the interface language (`tr` or `en`); a Bot answers in the person's language, so a message in the other language gets its own `lang`. Turkish needs the locale: `toLocaleUpperCase("tr")` and `text-transform: uppercase` map `i` to `İ` and `ı` to `I` only under `lang="tr"`, so an uppercase label without it is wrong. How long paragraphs and numbers behave is in [wrapping-and-punctuation.md](wrapping-and-punctuation.md#internationalization).
+Set `lang` so browsers and assistive technology pick the right quotes, hyphenation and pronunciation. Set `dir` on the document and wherever direction changes. Wrap a mixed-direction value in `<bdi>` and never reorder digits by hand. Helpovi takes `lang` and `dir` from the interface language; text known to be in another language gets its own `lang`. Turkish needs the locale: `toLocaleUpperCase("tr")` and `text-transform: uppercase` map `i` to `İ` and `ı` to `I` only under `lang="tr"`, so an uppercase label without it is wrong. How long paragraphs and numbers behave is in [wrapping-and-punctuation.md](wrapping-and-punctuation.md#internationalization).
 
 ## Trim text boxes in tight containers
 
@@ -114,9 +114,9 @@ Build drop caps, gradient text, outlines and text shadows in CSS so the text sta
 
 ## Keep useful text selectable
 
-Keep text selectable by default. `::selection` can carry brand into the reading experience, as long as the selected combination stays legible. [Styling other ranges](details-and-accessibility.md#selection) such as search matches is in the reference.
+The web app behaves as an app: its own words are not selectable, and `apps/web/src/index.css` sets that once. What a person may want to copy (a message, a document, a code, an address, an error's detail) carries `select-text`, and a text of that kind without it is a finding. `::selection` can carry brand into the reading experience, as long as the selected combination stays legible. [Styling other ranges](details-and-accessibility.md#selection) such as search matches is in the reference.
 
-`user-select: none` belongs on a draggable or gesture-driven surface where accidental selection interferes. Never across the interface and never because a button label can be highlighted.
+A component adds `select-none` only inside selectable text, on a part that is dragged or that would spoil the copy.
 
 ## Before you finish
 
@@ -137,10 +137,10 @@ Keep text selectable by default. `::selection` can carry brand into the reading 
 | A timer, counter, time or numeric column without `tabular-nums` | `font-variant-numeric: tabular-nums` |
 | `...`, `--` or a hyphenated numeric range in rendered strings | `…`, a period or comma for the aside, an en dash for the range |
 | `text-decoration-skip-ink: none` | Remove it; set `text-underline-offset` or `from-font` instead |
-| `<input>` with `text-sm` or `14px` and no mobile override | One of the **Inputs at 16px on mobile** fixes |
+| `<input>` under 16 px on a coarse pointer | One of the **Inputs at 16px on mobile** fixes |
 | `-webkit-font-smoothing` or `antialiased` inside a component | Move it to the root |
 | Mixed-direction value such as a name, number or URL without `<bdi>` or `dir` | Wrap it in `<bdi>` |
-| `user-select: none` or `select-none` on a layout root or text container | Remove it; keep it only on a drag or gesture surface |
+| Text a person copies (a message, a code, an address) without `select-text` | Add `select-text` to its container |
 
 ## Reporting
 
@@ -148,9 +148,7 @@ Severity uses the [review scale](../review/review-dimensions.md#severity) withou
 
 **Severity.** `High` makes text unreadable, truncates content with no way back to it or clips text at 320px width or 200% zoom. The last two are [interface-review](../interface-review.md) escalation triggers, so they stay `High` however minor the surface. `Medium` breaks the type system or the visual heading hierarchy. `Low` is isolated polish.
 
-**Verification.** Without a browser, check declared size and weight per heading level, descending within each semantic section. Check declared line-height, units and measure. Check truncation rules against realistic string lengths. With one, compare computed values, then resize the viewport with real content to catch wrapping, lone last-line words and truncation. Report every check you could not run as `Not verified`.
-
-On Helpovi, rendered evidence comes from the page's `pnpm smoke` spec, which starts its own isolated stack on the development Hermes, checks each state at 390 pixels in Turkish and runs the axe scan in light and dark; for a visual judgment, `pnpm smoke --evidence <spec>` adds stamped screenshots at 1280, 768 and 390 pixels in light and dark and in Turkish and English. Then walk the page by hand. Never start the maintainer's dev servers for evidence; a state or platform the spec cannot reach is a named gap with its `pnpm smoke <spec>` rerun command.
+**Verification.** Without a browser, check declared size and weight per heading level, descending within each semantic section. Check declared line-height, units and measure. Check truncation rules against realistic string lengths. With one, compare computed values, then resize the viewport with real content to catch wrapping, lone last-line words and truncation. Report every check you could not run as `Not verified`. What the smoke spec covers and when it runs is in the [review method](../interface-review/review-method.md#verify-what-can-be-verified).
 
 **Format.** Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:
 

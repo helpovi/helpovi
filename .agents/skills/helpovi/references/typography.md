@@ -13,13 +13,13 @@ Token values belong to [web-ui](web-ui.md), the words to [ux](ux.md), semantic h
 ## Procedure
 
 1. Read [the rules](typography/rules.md) and the type section of the design system before choosing a size, weight, leading or tracking.
-2. Take the role from the token scale (`caption`, `footnote`, `subhead`, `body`, `title`, `large`). Add a role to `packages/tokens` and the design system rather than a one-off size, and never an arbitrary `text-[…]` size.
+2. Take the role from the token scale (`caption`, `footnote`, `subhead`, `body`, `title`, `headline`, `large`, `figure`, and `tab` for the phone's tab names). Add a role to `packages/tokens` and the design system rather than a one-off size, and never an arbitrary `text-[…]` size.
 3. Check every changing figure for `tabular-nums` (times, counters), every identifier and command preview for the mono stack, and every narrow figure for container-relative sizing.
 4. Wrap and truncate deliberately: `text-wrap: balance` on headings, `pretty` on paragraphs, `overflow-wrap` where a long word, URL or identifier can escape, and a way back to the full value for every truncation.
 5. Check punctuation against the substitution table (typographic quotes, the ellipsis character, no em dash), set `lang` per language so Turkish case mapping and hyphenation are right, and wrap mixed-direction values in `<bdi>`.
 6. Check scaling: everything in `rem` so the text-size setting (0.9 to 1.3) and browser zoom apply, and on native the platform's dynamic type up to its largest accessibility step.
 7. Run the detection table under "Before you finish" in the rules against every changed file.
-8. Verify through the page's `pnpm smoke` spec. Its quality scan refuses text under the size floors, leading under 1.3, lines over about 80 characters, tight tracking and spilling text. Then resize with real Turkish and English content by hand.
+8. Verify under [the review method](interface-review/review-method.md#verify-what-can-be-verified). No scan measures size, leading, line length or spilling text: read them from the classes, and resize with real Turkish and English content where a rendered page is at hand.
 9. Report in the rules' Reporting format, or hand the findings to [interface-review](interface-review.md) in a cross-domain review.
 
 ## References
@@ -41,4 +41,4 @@ Token values belong to [web-ui](web-ui.md), the words to [ux](ux.md), semantic h
 
 ## Completion
 
-Every changed text uses a token role, keeps unitless leading and `rem` sizes, passes the size floors and the quality scan at every captured width, and wraps or truncates with a way back under realistic Turkish and English strings, at the largest text-size step. Each check is reported as observed or named as unverified.
+Every changed text uses a token role, keeps unitless leading and `rem` sizes, stays on or above the size floors, and wraps or truncates with a way back under realistic Turkish and English strings, at the largest text-size step. Each check is reported as observed or named as unverified.

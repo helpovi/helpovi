@@ -231,7 +231,7 @@ export const type = {
   },
 } as const;
 
-/** Radii in px. A field is `lg`, a menu and a dialog `xl`, the composer `2xl`, a card and a sheet `3xl`. */
+/** Radii in px. A field and a menu are `lg`, a dialog `xl`, the composer `2xl`, a card and a sheet `3xl`. */
 export const radius = {
   sm: 6,
   md: 8,

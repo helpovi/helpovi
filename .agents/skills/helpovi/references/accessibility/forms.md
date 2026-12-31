@@ -15,6 +15,8 @@ Every control needs a programmatic label: `<label for>` pointing at the input's 
 <label> <input type="checkbox" /> Send me updates </label>
 ```
 
+In Helpovi `Field` in `packages/ui/src/components/field.tsx` sets the label, the hint and the error line and their ids; a form uses it rather than its own markup.
+
 Clicking "Send me updates" toggles the checkbox, with no dead zone between them. Mark required fields with native `required` plus a visible indicator explained once per form ("* required").
 
 ## Error messaging

@@ -4,7 +4,7 @@ Cross-fade recipes for an icon that swaps on a state change, with and without a 
 
 ## Which library
 
-Check the project's `package.json`. Import from `"motion/react"` when `motion` is installed, or `"framer-motion"` when that is. Where both exist, follow the imports the component or its nearest peers already use. Where neither is present, use the CSS cross-fade and never add a dependency just for icon transitions.
+The web app has no motion library, so use the CSS cross-fade below, and never add a dependency just for icon transitions. Native uses Reanimated. The Motion recipe applies only if `motion` is adopted in `apps/web/package.json`.
 
 ## Motion
 
@@ -38,8 +38,7 @@ Both icons stay mounted in one grid cell, so enter and exit both animate and the
 
 ```tsx
 const layer = cn(
-  "transition-[opacity,filter,scale] duration-300 [grid-area:1/1]",
-  "ease-[cubic-bezier(0.2,0,0,1)]",
+  "transition-[opacity,filter,scale] duration-[280ms] ease-out [grid-area:1/1]",
   "motion-reduce:scale-100 motion-reduce:blur-[0px]",
 );
 const shown = "scale-100 opacity-100 blur-[0px]";

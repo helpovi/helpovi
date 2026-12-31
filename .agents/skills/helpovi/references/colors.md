@@ -18,7 +18,7 @@ The palette is fixed by AGENTS.md "Design comes from the tokens" and recorded in
 4. Measure every rendered pair against the background it actually sits on, in light and dark, including alpha, glass and the frame's dark scheme ([contrast](colors/contrast.md) lists the Helpovi pairs). Report a failing pair with its measured value and the threshold it misses, and change colors only when asked; remeasure after.
 5. Check meaning: one color per purpose, a Bot's colour for identity only and only in its face, every status paired with an icon or a word, `danger` only on destructive or failed states, and one filled primary action per view.
 6. Run the detection table under "Before you finish" in the rules against every changed file. The `design-token-bypass` validator refuses new raw colour literals and palette classes.
-7. Verify through the page's `pnpm smoke` spec, whose axe scan flags failing contrast at every captured width in both themes, and measure by hand where the scan cannot see (hues, glass, native).
+7. Verify under [the review method](interface-review/review-method.md#verify-what-can-be-verified): the page's smoke spec flags failing text contrast in both themes. Measure by hand where the scan cannot see (hues, icons, glass, native).
 8. Report in the rules' Reporting format, or hand the findings to [interface-review](interface-review.md) in a cross-domain review.
 
 ## References

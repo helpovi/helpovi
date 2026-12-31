@@ -1,6 +1,6 @@
 # Enter and exit animations
 
-Recipes for staged entrances and the exits that follow them. For interactive state feedback see [animations.md](animations.md), and for icon swaps see [icon-transitions.md](icon-transitions.md).
+Recipes for staged entrances and the exits that follow them. For interactive state feedback see [animations.md](animations.md), and for icon swaps see [icon-transitions.md](icon-transitions.md). In Helpovi use `animate-rise`, `animate-pop` and `animate-fade` first, which carry the reduced-motion fade, with an `animation-delay` for a stagger. The Motion snippets apply only where a motion library is installed, which `apps/web` has not.
 
 ## Enter animations
 

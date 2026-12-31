@@ -16,7 +16,7 @@ Every animation in scope is measured against these. A violation is a finding.
 2. **Frequency-appropriate.** Keyboard-initiated and 100-plus-a-day actions get no animation, tens a day get reduced motion, occasional ones get standard motion and rare or first-time moments can carry delight.
 3. **Responsive easing.** Entering and exiting elements ease out with a strong curve. `ease-in` on UI is a block, because it delays the moment the user watches most.
 4. **Sub-300ms UI.** UI motion stays under `300ms`, and anything slower on a UI element needs a stated reason. Per-element budgets are under **Duration** below.
-5. **Origin and physical correctness.** Popovers, dropdowns and tooltips scale from their trigger, not their center. Nothing animates from `scale(0)`; start from `scale(0.9)` to `scale(0.97)` with opacity. Modals stay centered.
+5. **Origin and physical correctness.** Popovers, dropdowns and tooltips scale from their trigger, not their center. Nothing animates from `scale(0)`; start from `scale(0.95)` to `scale(0.97)` with opacity. Modals stay centered.
 6. **Interruptibility.** Rapidly triggered or gesture-driven motion (toasts, toggles, drags) retargets from its current state through a transition or a spring, never a keyframe that restarts from zero.
 7. **Compositor-only properties.** Animate `transform` and `opacity`. Animating `width`, `height`, `margin`, `padding`, `top` or `left`, or `motion` shorthands under load, is a performance finding.
 8. **Accessibility.** `prefers-reduced-motion` is honored, and hover-triggered motion is gated behind `@media (hover: hover) and (pointer: fine)`.
@@ -91,8 +91,8 @@ UI motion stays under `300ms`; a `180ms` dropdown feels more responsive than a `
 
 ## Physicality
 
-- Never `scale(0)`. Start from `scale(0.9)` to `scale(0.97)` with `opacity: 0`; nothing in the real world appears from nothing.
-- Popovers and menus scale from their trigger. Helpovi's shared overlays read the origin their primitive exposes, such as `origin-(--radix-popover-content-transform-origin)` or `--radix-dropdown-menu-content-transform-origin`. Sheets rise from the bottom edge and the user's own message pops from the bottom right; centred dialogs are exempt and stay centered.
+- Never `scale(0)`. Start from `scale(0.95)` to `scale(0.97)` with `opacity: 0`; nothing in the real world appears from nothing.
+- Popovers and menus scale from their trigger. Helpovi's shared overlays (`Popover`, `DropdownMenu`, `Select`) read the origin Base UI exposes, `origin-(--transform-origin)`. Sheets rise from the bottom edge and the user's own message pops from the bottom right; centred dialogs are exempt and stay centered.
 - Press feedback scales the pressable element on `:active`. The rules fix the value at `0.97` over `90ms` with ease-out, inside the `0.95` to `0.98` range that reads as subtle.
 
 ## Springs
@@ -207,7 +207,7 @@ Slow where the user is deciding, fast where the system responds:
 
 ## Masking imperfect crossfades
 
-When a crossfade still shows two overlapping states after tuning easing and duration, add `filter: blur(2px)` during the transition so the two read as one transformation. Keep blur under `20px`, since heavy blur is expensive, especially in Safari.
+When a crossfade still shows two overlapping states after tuning easing and duration, add `filter: blur(2px)` during the transition so the two read as one transformation. Keep blur under `12px` and on small elements, as the motion reference sets, since heavy blur is expensive, especially in Safari.
 
 ## Stagger
 
@@ -215,12 +215,7 @@ A group of repeated items, such as list rows or tiles entering together, stagger
 
 ## Accessibility
 
-Hover-triggered motion is gated behind `@media (hover: hover) and (pointer: fine)`, because touch fires false hovers on tap; Tailwind 4's `hover:` variant covers only the `hover` half. Reduced motion means fewer and gentler animations, not none: keep transitions that aid comprehension and drop movement and position changes. In Helpovi, the global rule in `packages/tokens` shortens every CSS animation and transition to 1 ms under `prefers-reduced-motion: reduce` and turns `rise`, `pop` and `fade` into a 150 ms fade, so a CSS fallback renders nearly instantly; a script-driven animation reads the preference itself (`useReducedMotion()` in Motion, `AccessibilityInfo.isReduceMotionEnabled` or Reanimated's reduced-motion handling on native):
-
-```jsx
-const reduce = useReducedMotion();
-const closedX = reduce ? 0 : "-100%";
-```
+Hover-triggered motion is gated behind `@media (hover: hover) and (pointer: fine)`, because touch fires false hovers on tap; Tailwind 4's `hover:` variant covers only the `hover` half. Reduced motion means fewer and gentler animations, not none: keep transitions that aid comprehension and drop movement and position changes. In Helpovi, the global rule in `packages/tokens` shortens every CSS animation and transition to 1 ms under `prefers-reduced-motion: reduce` and turns `rise`, `drawer`, `menu`, `panel`, `pop` and `fade` into a 150 ms fade, so a CSS fallback renders nearly instantly; a script-driven animation reads the preference itself: `window.matchMedia("(prefers-reduced-motion: reduce)")` on the web and Reanimated's `useReducedMotion()` on native.
 
 ## Checking feel
 

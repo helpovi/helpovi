@@ -6,7 +6,7 @@ The principles, detection patterns and reporting format for writing and reviewin
 
 Before writing or reviewing, find where the copy lives and read the copy around the change:
 
-1. Search for the translation call (`t(` from `useTranslation` in `@helpovi/i18n`) and the catalogs in `packages/i18n/src/locales`: `en.ts` is the key source and `tr.ts` is typed to have exactly its keys. Copy may also come from the API as an error code, which the client maps to a key.
+1. Search for the translation call (`t(` from `useTranslation` in `@helpovi/i18n`) and the catalogs in `packages/i18n/src/locales`, one file per group of keys: `en/` is the key source and `tr/` must have exactly its keys. Copy may also come from the API as an error code, which the client maps to a key.
 2. Check terms against the [glossary](../../../../../docs/glossary.md), then list the noun used for each object and the verb used for each action, as in "project" or "workspace" and "Delete" or "Remove".
 3. Note the case used per element type and any voice or content style guide.
 
@@ -98,7 +98,7 @@ An empty state says what this place is and how to fill it, and offers one clear 
 
 <!-- Good: orientation plus a next step -->
 <p class="font-medium">No projects yet</p>
-<p class="text-muted-foreground text-sm">Projects keep your tasks and files together.</p>
+<p class="text-subhead text-ink-2">Projects keep your tasks and files together.</p>
 <button class="mt-4">Create a project</button>
 ```
 
@@ -123,7 +123,7 @@ A placeholder shows a realistic example in the format the field accepts, `name@e
 | `Please` in a routine instruction | Cut it |
 | A toggle label starting `Don't`, `Disable` or `Hide` | Describe the ON state |
 | `aria-label="Trash"`, `"Close icon"` or `"X"` | Name the action: "Delete project", "Close dialog" |
-| `toLocaleDateString()` with no locale, or a date built from `getMonth()` | `DateTime` or `formatDate` from the value display owners |
+| `toLocaleDateString()` with no locale, or a date built from `getMonth()` | `dateFormat` from `packages/core/src/reader-clock.ts`, which formats in the reader's zone |
 | `Save Changes` beside `Discard changes` | One case per element type |
 
 ## Reporting
@@ -132,9 +132,7 @@ Severity uses the [review scale](../review/review-dimensions.md#severity) withou
 
 **Severity.** `High` misleads the user or hides how to recover from an error. An error that names no way to recover is always `High`, as is a destructive action with neither confirmation nor undo. `Medium` breaks voice, terminology or capitalization consistency. `Low` is isolated wording polish.
 
-**Verification.** Check every label against the action it invokes, every error for a stated fix and every term against the inventory. Read locale files as well as components. Report strings supplied by the server or a CMS that you could not see as `Not verified`.
-
-On Helpovi, rendered evidence comes from the page's `pnpm smoke` spec, which starts its own isolated stack on the development Hermes, checks each state at 390 pixels in Turkish and runs the axe scan in light and dark; for a visual judgment, `pnpm smoke --evidence <spec>` adds stamped screenshots at 1280, 768 and 390 pixels in light and dark and in Turkish and English. Then walk the page by hand. Never start the maintainer's dev servers for evidence; a state or platform the spec cannot reach is a named gap with its `pnpm smoke <spec>` rerun command.
+**Verification.** Check every label against the action it invokes, every error for a stated fix and every term against the inventory. Read locale files as well as components. Report strings supplied by the server or a CMS that you could not see as `Not verified`. What the smoke spec covers and when it runs is in the [review method](../interface-review/review-method.md#verify-what-can-be-verified).
 
 **Format.** Group findings under the principle each violates, ordered by severity, one row per root cause listing every location it appears in:
 

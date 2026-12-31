@@ -27,12 +27,12 @@ Or tune manually:
 a {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: var(--color-gray-1000);
-  transition: text-decoration-color 200ms ease-out;
+  text-decoration-color: var(--ng-ink-3);
+  transition: text-decoration-color 160ms ease-out;
 }
 
 a:hover {
-  text-decoration-color: var(--color-gray-1200);
+  text-decoration-color: var(--ng-ink);
 }
 ```
 
@@ -48,17 +48,13 @@ a:hover {
 
 ### iOS input zoom
 
-**Size up on mobile.** The input renders at `16px` on small screens and drops to the design size from the `sm` breakpoint up. Nothing to compensate, but the mobile input no longer matches the desktop one. Helpovi's `body` role is already 16 px and inputs use it, so this fix is the default and the scale recipe below is never needed for a new Helpovi input.
+**Size up on mobile.** The input renders at `16px` on small screens and drops to the design size from the `sm` breakpoint up. Nothing to compensate, but the mobile input no longer matches the desktop one. Helpovi's fields do this through the `body` role, 16 px under a finger and 14 px compact, so a Helpovi input never needs the scale recipe below.
 
-```tsx
-<input className="text-base sm:text-sm" type="email" />
-```
-
-**Scale the text down.** Keep `font-size` at `16px` so Safari never zooms, then render at the intended size with a transform. Widen the element by the inverse of the scale so it still fills its container once shrunk. Divide `line-height` by the same factor so the intended leading survives. `origin-left` pins the text to the start edge, `origin-right` under RTL. Above the breakpoint, drop the transform and set the real size.
+**Scale the text down.** A generic recipe, with Tailwind's own sizes. Keep `font-size` at `16px` so Safari never zooms, then render at the intended size with a transform. Widen the element by the inverse of the scale so it still fills its container once shrunk. Divide `line-height` by the same factor so the intended leading survives. `origin-left` pins the text to the start edge, `origin-right` under RTL. Above the breakpoint, drop the transform and set the real size.
 
 ```tsx
 // 13px rendered from a 16px font-size: 13 / 16 = 0.8125
-<div className="flex h-10 items-center overflow-hidden rounded-[10px] bg-fill-2 px-2.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-bot">
+<div className="flex h-10 items-center overflow-hidden rounded-[10px] bg-fill-2 px-2.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus-ring">
   <input
     className="h-full w-[calc(100%/0.8125)] shrink-0 origin-left scale-[0.8125] bg-transparent text-base leading-[calc(1.125/0.8125)] outline-none sm:w-full sm:scale-100 sm:text-[13px] rtl:origin-right"
     type="email"

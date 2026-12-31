@@ -10,7 +10,7 @@ Write the brief in the session, or in a work record when work records were reque
 ## Actor and job
 
 - Actor population: company owner | team member | Bot (a flow a Bot starts still has a person at its end)
-- Surfaces: web | iOS | iPadOS | Android | desktop; a flow lists which of these it covers and the same-day plan for the rest (AGENTS.md "Done means every platform")
+- Surfaces: web | iOS | iPadOS | Android | desktop; a flow lists which of these it covers and names the rest as open gaps (AGENTS.md "Done means every platform")
 - Trigger: the event that starts the job
 - Result: the observable state that ends it
 - Frequency and stakes: how often, and what a mistake costs
@@ -41,8 +41,10 @@ Failures per step, what input is kept, and the next action offered.
 
 ## Acceptance
 
-| Smoke step | Widths | States reached | States named as unreached |
+| Smoke step | State reached | States left to source review |
 ```
+
+Acceptance names one success and one failure step per behavior, not a matrix of states and widths (AGENTS.md "Ship fast, verify once").
 
 ## State inventory
 
@@ -63,7 +65,7 @@ A step lists each state that can occur for it. "Not applicable" needs a reason, 
 
 ## Hardening inputs
 
-A flow that only works with tidy data is not done. The state inventory and the acceptance section cover these inputs, or name the ones the seeded data cannot reach:
+A flow that only works with tidy data is not done. The design accounts for these inputs in the state inventory; they are checked in the source, and none asks for a smoke step of its own:
 
 - Text: a name or title of 120 characters or more with no spaces, a one-character value, an empty optional field, accented and CJK text, a right-to-left string, and the longest supported translation of every label.
 - Numbers: zero, a negative value where the domain allows one, and values in the millions and billions, with the unit and the largest figure a budget or counter can reach.
