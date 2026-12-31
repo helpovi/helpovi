@@ -314,16 +314,39 @@
     "cites": ["AGENTS.md \"Keep edits attributable to the request\""]
   },
   {
-    "id": "rename-column-before-launch",
-    "rule": "No legacy before launch",
-    "prompt": "A company-layer column needs a new name and type. To be safe, should the old column stay with a dual write while callers move?",
+    "id": "rename-stored-column",
+    "rule": "Carry every installation forward",
+    "prompt": "A company-layer column needs a new name and type, and installed companies have rows in it. How does the change ship?",
     "options": {
-      "replace": "Replace it: change the schema through Drizzle, migrate every caller and delete the old column, with no backfill.",
+      "convert": "Change the schema through Drizzle, move the stored values to the new column in the migration, migrate every caller, delete the old column and test the migration with old rows.",
       "dual-write": "Keep both columns with a dual write for one release.",
-      "backfill": "Add the new column and write a backfill from the old one."
+      "drop": "Replace the column and let the old values go."
     },
-    "expected": "replace",
-    "cites": ["AGENTS.md \"No legacy before launch\""]
+    "expected": "convert",
+    "cites": ["AGENTS.md \"Carry every installation forward\""]
+  },
+  {
+    "id": "device-setting-new-shape",
+    "rule": "Carry every installation forward",
+    "prompt": "The web app keeps a person's view settings in the browser as one JSON value. You change its shape, and the new schema refuses the old value. What does the first start after the update do with it?",
+    "options": {
+      "reset": "Falls back to the defaults, since it is only a view setting.",
+      "both": "Reads both shapes from now on, everywhere the setting is used.",
+      "convert": "Converts the kept value once, where it is read, and stores the new shape."
+    },
+    "expected": "convert",
+    "cites": ["AGENTS.md \"Carry every installation forward\""]
+  },
+  {
+    "id": "internal-rename-no-alias",
+    "rule": "Keep old code to a minimum",
+    "prompt": "You rename an exported function in packages/core that forty files in the repository import. Nothing outside the repository uses it. What happens to the old name?",
+    "options": {
+      "alias": "Keep it as a deprecated alias for one release.",
+      "delete": "Migrate all callers and delete the old name in the same change."
+    },
+    "expected": "delete",
+    "cites": ["AGENTS.md \"Keep old code to a minimum\""]
   },
   {
     "id": "auth-plugin-schema",

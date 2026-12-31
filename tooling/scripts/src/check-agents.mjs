@@ -79,6 +79,10 @@ function* walk(directory, accept) {
 const citationFile = (name) =>
   citationExtensions.has(extname(name)) && !/\.test\.[cm]?[jt]s$/.test(name);
 
+// A done or cancelled work record is history the work engine no longer edits, so it keeps the rule titles of its time.
+const isClosedRecord = (path, text) =>
+  path.startsWith("docs/work/") && /^---\n[\s\S]*?^status: (?:done|cancelled)$/m.test(text);
+
 function checkCitations(root, titles, errors) {
   let count = 0;
   for (const base of citationRoots) {
@@ -86,6 +90,7 @@ function checkCitations(root, titles, errors) {
     if (!existsSync(directory) || !statSync(directory).isDirectory()) continue;
     for (const file of walk(directory, citationFile)) {
       const text = readFileSync(file, "utf8");
+      if (isClosedRecord(relative(root, file), text)) continue;
       for (const [index, line] of text.split("\n").entries())
         for (const match of line.matchAll(citationPattern)) {
           count += 1;

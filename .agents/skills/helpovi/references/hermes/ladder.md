@@ -16,7 +16,7 @@ Check the rungs in order and use the first one that works ([ADR-006](../../decis
 - Read before deciding: the installed version's docs and source are the authority, not memory of an older Hermes.
 - Name the rung in the commit message with its evidence, for example `Rung: Hermes API (session.transcript, served at the installed version)`.
 - A catalog plugin is installed only into the development home during development. Installing one into a company's Hermes is installer work ([operations](../operations.md)).
-- When Hermes later ships what Helpovi wrote, delete Helpovi's copy with its callers, routes, translations and documentation (AGENTS.md "No legacy before launch"). Look for this at every Hermes update ([development and updates](development-and-updates.md)).
+- When Hermes later ships what Helpovi wrote, delete Helpovi's copy with its callers, routes, translations and documentation (AGENTS.md "Keep old code to a minimum"). Look for this at every Hermes update ([development and updates](development-and-updates.md)).
 - A Hermes option that changes a capability's meaning is covered in the interface or declared unsupported there; it is never silently ignored (AGENTS.md "Build for every installation").
 
 ## Helpovi's Hermes plugin

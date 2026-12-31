@@ -35,6 +35,14 @@ describe("generated-protection", () => {
     ).toEqual([]);
   });
 
+  it("allows a custom migration with its snapshot, and refuses its SQL alone", () => {
+    const sql = "packages/db/src/migrations/20270101000000_carry/migration.sql";
+    const staged = (runFiles: string[]) =>
+      runCheck(generatedProtection, { relativePath: sql, mode: "staged", runFiles });
+    expect(staged([sql, sql.replace("migration.sql", "snapshot.json")])).toEqual([]);
+    expect(staged([sql])).toHaveLength(1);
+  });
+
   it("refuses output staged without its input, and a force-added ignored artifact", () => {
     expect(
       messages(

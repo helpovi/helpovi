@@ -182,6 +182,18 @@ test("rejects a relative link whose target is missing", (t) => {
   assert.ok(report.errors.some((error) => error.includes("docs/absent.md")));
 });
 
+test("a closed work record keeps the rule titles of its time, an open one does not", (t) => {
+  const record = (status) => `---\nstatus: ${status}\n---\n\nFollow AGENTS.md "Gone rule".\n`;
+  const { report } = run(t, contract(), {
+    "docs/work/tasks/closed.md": record("done"),
+    "docs/work/tasks/open.md": record("ready"),
+  });
+  assert.deepEqual(
+    report.errors.filter((error) => error.includes("Gone rule")),
+    ['docs/work/tasks/open.md:5: cites unknown rule "Gone rule"'],
+  );
+});
+
 test("resolves citations in skills, tooling and docs against current titles", (t) => {
   const known = title("Execute within scope", 1);
   const { status, report } = run(t, contract(), {

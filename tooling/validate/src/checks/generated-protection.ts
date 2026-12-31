@@ -55,6 +55,8 @@ const ARTIFACTS: Artifact[] = [
     tool: "`pnpm db:generate`",
     inputs: (path) =>
       path.startsWith("packages/db/src/schema/") ||
+      // `db:generate --custom` writes both files with no schema change; a hand edit touches one.
+      /^packages\/db\/src\/migrations\/[^/]+\/(migration\.sql|snapshot\.json)$/.test(path) ||
       path === "packages/db/drizzle.config.ts" ||
       isDependencyChange(path),
   },

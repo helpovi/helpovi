@@ -104,6 +104,31 @@ describe("varlock environment modules", () => {
   });
 });
 
+describe("migration SQL", () => {
+  it("takes data statements while it is new, and is closed once committed", () => {
+    const root = fixture();
+    const git = (...args) =>
+      strictEqual(
+        spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], {
+          cwd: root,
+        }).status,
+        0,
+      );
+    const folder = "packages/db/src/migrations/20270101000000_carry";
+    git("init", "-q");
+    git("commit", "-q", "--allow-empty", "-m", "start");
+    strictEqual(classifyPath(`${folder}/migration.sql`, root).blocked, true, "no such file");
+    mkdirSync(join(root, folder), { recursive: true });
+    for (const name of ["migration.sql", "snapshot.json"])
+      writeFileSync(join(root, folder, name), "");
+    strictEqual(classifyPath(`${folder}/migration.sql`, root).blocked, false);
+    strictEqual(classifyPath(`${folder}/snapshot.json`, root).blocked, true);
+    git("add", folder);
+    git("commit", "-q", "-m", "carry");
+    strictEqual(classifyPath(`${folder}/migration.sql`, root).blocked, true);
+  });
+});
+
 describe("classifyToolInput", () => {
   it("normalises a cwd-relative path to repository-relative", () => {
     const root = fixture();

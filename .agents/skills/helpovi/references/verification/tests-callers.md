@@ -14,7 +14,7 @@
 Each of these produced a green or red result that meant the opposite.
 
 - A literal future timestamp in a fixture expires when the clock passes it and then fails as a regression in whatever changed last. Derive the date from `Date.now()` with an offset whenever a default, check or query compares against the current time.
-- A development database created from an older schema keeps its old shape (AGENTS.md "No legacy before launch": the database is recreated from the schema). A failure that appears only against it is fixture drift until a fresh database shows the same failure.
+- A development database created from an older schema keeps its old shape (it may be recreated from the schema, AGENTS.md "Carry every installation forward"). A failure that appears only against it is fixture drift until a fresh database, or one an earlier release made and the committed migrations brought forward, shows the same failure.
 - A guard whose failure mode is destructive (deleting a Hermes profile or session, truncating a table, removing files) is tested by calling its validator directly or against a stubbed executor. Never remove such a guard to watch its test fail against the development Hermes home or database: the suite then performs the destruction the guard exists to stop.
 - `tsc` output piped to `grep -c 'error TS'` counts zero when colour codes split the words; pass `--pretty false`. In zsh an unquoted `$PKGS` is not word-split, so `for p in $PKGS` runs once and a sweep reports a false all-clean; loop over an array or `${=PKGS}` and assert a counter against the expected package count.
 

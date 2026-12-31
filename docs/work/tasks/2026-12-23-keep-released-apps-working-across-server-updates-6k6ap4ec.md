@@ -19,6 +19,12 @@ history:
     from: draft
     to: draft
     reason: null
+  - at: 2026-12-31T18:18:40.708Z
+    actor: claude-c148f2ab-0499-4d07-9d7b-14f4a13c8ca3
+    action: edit
+    from: draft
+    to: draft
+    reason: null
 ---
 
 # Keep released apps working across server updates
@@ -29,7 +35,7 @@ A person whose store app is one release behind or ahead of the company's server 
 
 ## Scope
 
-Define how long an API change stays readable by released apps, how a removal is announced through the minimum version, and a check that compares the API with the last released app. Amend AGENTS.md "No legacy before launch" and ADR-010 for the period after the first store release.
+Define how long an API change stays readable by released apps, how a removal is announced through the minimum version, and a check that compares the API with the last released app. Extend AGENTS.md "Carry every installation forward" and ADR-010 with the app and server releases that work together.
 
 ## Acceptance criteria
 

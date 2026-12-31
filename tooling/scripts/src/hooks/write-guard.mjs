@@ -5,6 +5,7 @@
  * or state (secrets, lockfile, migrations) that the repository cannot verify.
  * It also refuses project knowledge written to a host's own memory directory.
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { block, isEntryPoint, pass, readPayload, repositoryRoot } from "./hook-io.mjs";
@@ -18,7 +19,7 @@ const RULES = [
   },
   {
     test: (path) => path.startsWith("packages/db/src/migrations/"),
-    reason: `a generated migration; change the schema under \`packages/db/src/schema\` and run \`pnpm db:generate\`, then review the SQL (${GENERATE})`,
+    reason: `a generated migration; change the schema under \`packages/db/src/schema\` and run \`pnpm db:generate\` (\`--custom\` for SQL that only moves data), then review the SQL. Only a new \`migration.sql\` that is not committed takes statements of yours; installed databases record a committed one (${GENERATE})`,
   },
   {
     test: (path) => path === "packages/db/src/schema/auth.ts",
@@ -78,10 +79,25 @@ export const isVarlockOutput = (path, root) => {
   }
 };
 
-/** `path` is repository-relative with forward slashes; `root` enables the varlock lookup. */
+/**
+ * Whether `path` is the SQL of a migration drizzle-kit wrote and no commit holds yet: it takes the
+ * statements that carry data from an earlier release. Outside a readable repository it is refused.
+ */
+export const isNewMigrationSql = (path, root) => {
+  if (!/^packages\/db\/src\/migrations\/[^/]+\/migration\.sql$/.test(path)) return false;
+  if (!existsSync(join(root, path))) return false;
+  const committed = spawnSync("git", ["ls-tree", "--name-only", "HEAD", "--", path], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  return committed.status === 0 && committed.stdout.trim() === "";
+};
+
+/** `path` is repository-relative with forward slashes; `root` enables the git and varlock lookups. */
 export const classifyPath = (path, root) => {
   if (typeof path !== "string" || !path) return { blocked: false };
   const normalized = path.replace(/\\/g, "/").replace(/^\.\//, "");
+  if (root && isNewMigrationSql(normalized, root)) return { blocked: false };
   for (const { test, reason } of RULES)
     if (test(normalized)) return { blocked: true, reason: `Blocked: ${normalized} is ${reason}.` };
   if (root && isVarlockOutput(normalized, root))

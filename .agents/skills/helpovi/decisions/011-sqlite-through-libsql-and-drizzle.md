@@ -15,6 +15,7 @@ One Helpovi server can run several workspaces on the same computer ([ADR-005](00
 
 - Each workspace has a separate SQLite file and a dedicated libSQL client and Drizzle instance in `packages/db`. Never attach a second workspace to a connection. Adopting an installation registers the existing file in place, without rewriting rows or changing IDs. The server applies the same generated migrations to each database before serving its workspace.
 - The schema is TypeScript in `packages/db/src/schema/`; relations are declared with Drizzle's relations API; migrations are generated into `packages/db/src/migrations/` by drizzle-kit.
+- A migration carries the rows earlier releases wrote as well as the schema. Statements that move data stand in the generated migration before it is committed, or in one of their own (`--custom`). A committed migration never changes, because installed databases record it by name ([upgrades](../references/data/upgrades.md)).
 - better-auth stores its tables in the same database through its Drizzle adapter, and its schema file is generated, never edited.
 - Data that Hermes owns is not stored here.
 - An installation made as Novogent 0.1.0 moves to Helpovi's folders and names once, with [move-from-novogent.mjs](../../../../deploy/move-from-novogent.mjs), run by hand while the server is stopped. It renames the folder in place, because a Bot binding names its folder's inode and birth time, keeps a copy of every file and database it changes, and takes the whole move back with `--undo`. No other code knows the earlier name.
