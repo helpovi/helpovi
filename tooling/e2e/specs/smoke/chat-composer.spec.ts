@@ -278,6 +278,18 @@ test("a long reply takes a message at its next step from the send menu, and the 
   await expect(live).toHaveCount(0, { timeout: 30_000 });
 });
 
+test("the word stop, typed alone, stops the reply and is not sent", async ({ page }) => {
+  await settleChat(page, fixtures.bora);
+  await say(page, "Write it all down [[scenario: long]]");
+  const live = log(page).locator('article[aria-busy="true"]');
+  await expect(live).toContainText("A long reply", { timeout: 60_000 });
+  await composer(page).fill("Stop!");
+  await composer(page).press("Enter");
+  await expect(live).toHaveCount(0, { timeout: 30_000 });
+  await expectWritten(composer(page), "");
+  await expect(log(page).getByText("Stop!", { exact: true })).toHaveCount(0);
+});
+
 test("a message sent while the Bot works reaches the reply it is writing, and shows once", async ({
   page,
 }) => {

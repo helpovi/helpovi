@@ -18,6 +18,23 @@ export function parseSlash(text: string): { name: string; arg: string } | null {
   return { name: match[1].toLowerCase(), arg: (match[2] ?? "").trim() };
 }
 
+/** A message as it is compared with the words that stop a reply: without case, marks or doubled spaces. */
+const bare = (text: string, language: string) =>
+  text
+    .normalize("NFKC")
+    .toLocaleLowerCase(language)
+    .replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, "")
+    .replace(/\s+/g, " ");
+
+/**
+ * Whether a message says only to stop, in the person's `language` or in English: "Stop!" does,
+ * "stop the ads" is a message. `words` are the language's own, separated by commas.
+ */
+export function saysStop(text: string, words: string, language: string): boolean {
+  const said = bare(text, language);
+  return said !== "" && ["stop", ...words.split(",")].some((word) => bare(word, language) === said);
+}
+
 /** The palette's query while a command name is being typed ("/go" is "go"), else null. */
 export function paletteQuery(text: string): string | null {
   const match = /^\/([a-z0-9_-]*)$/i.exec(text);

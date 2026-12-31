@@ -4,6 +4,8 @@ export const chat = {
   placeholder: "Message {{name}}",
   send: "Send",
   stop: "Stop",
+  /** What a person may type alone to stop a reply, besides the button's word; commas between. */
+  stopWords: "stop now, stop it, please stop",
   back: "Back",
   openBot: "About and settings",
   hello: "Hi, I’m {{name}}",

@@ -10,7 +10,7 @@ import {
   type DraftAccount,
   type DraftContent,
 } from "./drafts.ts";
-import { paletteItems, paletteQuery, parseSlash } from "./slash.ts";
+import { paletteItems, paletteQuery, parseSlash, saysStop } from "./slash.ts";
 
 test("a slash command needs a name; a path is a message", () => {
   assert.deepEqual(parseSlash("/goal Ship the report"), { name: "goal", arg: "Ship the report" });
@@ -20,6 +20,13 @@ test("a slash command needs a name; a path is a message", () => {
   assert.equal(parseSlash("hello /goal"), null);
   assert.equal(paletteQuery("/go"), "go");
   assert.equal(paletteQuery("/goal now"), null);
+});
+
+test("only a message that is nothing but a stop word stops a reply", () => {
+  for (const said of ["stop", " STOP!! ", "Dur.", "dur  artık", "¡Stop!"])
+    assert.ok(saysStop(said, "Durdur, dur, dur artık", "tr"), said);
+  for (const said of ["", "...", "stop the ads", "durum ne?", "/stop now"])
+    assert.ok(!saysStop(said, "Durdur, dur, dur artık", "tr"), said);
 });
 
 test("the palette lists the chat's own commands first, then matches by name", () => {

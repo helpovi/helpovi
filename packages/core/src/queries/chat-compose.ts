@@ -8,6 +8,7 @@ import {
   checkAttachments,
   isImageType,
   parseSlash,
+  saysStop,
   withQuotes,
   type BotChat,
   type DraftQuote,
@@ -74,7 +75,7 @@ export function useChatCompose({
   /** Given while a stop holds the Bot: keeps a message until it may work, false as for `onLater`. */
   onHold?: (text: string, files: StagedFile[]) => Promise<boolean>;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { tell } = useApi();
   const { text, setText, quotes, setQuotes } = draft;
   /** A stored message (`rowId`) or a queued one (`queued`, its pending id) being edited. */
@@ -281,6 +282,17 @@ export function useChatCompose({
     }
     if (slash && UNAVAILABLE_COMMANDS.has(slash.name)) {
       tell({ text: t("chat.commands.unavailable", { name: slash.name }) });
+      return;
+    }
+    // Someone who types it instead of pressing the button means the button, not a message to queue.
+    if (
+      chat.turn &&
+      files.length === 0 &&
+      quotes.length === 0 &&
+      saysStop(words, `${t("chat.stop")},${t("chat.stopWords")}`, i18n.language)
+    ) {
+      setText("");
+      void chat.stop();
       return;
     }
     if (onHold) {

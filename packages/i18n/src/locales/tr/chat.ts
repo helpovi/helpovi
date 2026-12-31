@@ -6,6 +6,7 @@ export const chat: Catalog["chat"] = {
   placeholder: "{{name}} için mesaj yaz",
   send: "Gönder",
   stop: "Durdur",
+  stopWords: "dur, dur artık, dur lütfen, lütfen dur, kes",
   back: "Geri",
   openBot: "Hakkında ve ayarlar",
   hello: "Merhaba, ben {{name}}",
