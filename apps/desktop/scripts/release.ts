@@ -76,6 +76,14 @@ const commit = execFileSync(
 const show = (path: string) =>
   execFileSync("git", ["-C", repository, "show", `${commit}:${path}`], { encoding: "utf8" });
 
+function unpackCommit(folder: string): void {
+  const archive = spawnSync("git", ["-C", repository, "archive", "--format=tar", commit], {
+    maxBuffer: 1 << 30,
+  });
+  if (archive.status !== 0) throw new Error(`git archive: ${String(archive.stderr)}`);
+  execFileSync("tar", ["-x", "-C", folder], { input: archive.stdout });
+}
+
 // The gate a push needs (AGENTS.md "Push a green main only") holds for a release too.
 const marker = join(repository, ".cache", "ci", `${commit}.json`);
 const green =
@@ -169,15 +177,18 @@ try {
   let output: string;
   if (publishDir) {
     console.log(`desktop:release: publishing files from ${publishDir}`);
-    requireTranslations(repository);
+    // The checkout may be past the commit, with texts the release does not hold.
+    const source = mkdtempSync(join(tmpdir(), "helpovi-release-texts-"));
+    try {
+      unpackCommit(source);
+      requireTranslations(source);
+    } finally {
+      rmSync(source, { recursive: true, force: true });
+    }
     output = publishDir;
   } else {
     console.log(`desktop:release: building in ${build}`);
-    const archive = spawnSync("git", ["-C", repository, "archive", "--format=tar", commit], {
-      maxBuffer: 1 << 30,
-    });
-    if (archive.status !== 0) throw new Error(`git archive: ${String(archive.stderr)}`);
-    execFileSync("tar", ["-x", "-C", build!], { input: archive.stdout });
+    unpackCommit(build!);
     requireTranslations(build!);
     const inherit: ExecFileSyncOptions = { cwd: build!, stdio: "inherit" };
     execFileSync("pnpm", ["install", "--frozen-lockfile"], inherit);

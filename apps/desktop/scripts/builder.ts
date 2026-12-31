@@ -15,7 +15,7 @@ if (process.platform === "darwin") {
     encoding: "utf8",
   });
   const signature = macSignatureArgs({ env: process.env, identities: found.stdout ?? "" });
-  if (signature.length > 0)
+  if (signature.includes("--config.mac.identity=-"))
     console.log("builder: no certificate to sign with, so the macOS app is signed ad hoc");
   args.push(...signature);
 }
