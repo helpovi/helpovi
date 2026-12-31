@@ -23,17 +23,21 @@ export const inOwnLayer = (event: KeyboardEvent<HTMLElement>) =>
 
 /**
  * Shows the dialog modally while the component that holds it is mounted, then gives focus back to
- * what opened it: taking a modal dialog out of the page does not, as closing it does.
+ * what opened it: taking a modal dialog out of the page does not, as closing it does. `returnTo` is
+ * where focus goes when that is not what had it, as for a dialog that took another's place.
  */
-export function useModalWhileMounted(ref: RefObject<HTMLDialogElement | null>) {
+export function useModalWhileMounted(
+  ref: RefObject<HTMLDialogElement | null>,
+  returnTo?: RefObject<HTMLElement | null>,
+) {
   useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    const opener = openerOf(document.activeElement);
+    const opener = returnTo?.current ?? openerOf(document.activeElement);
     dialog.showModal();
     return () => {
       dialog.close();
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, [ref]);
+  }, [ref, returnTo]);
 }

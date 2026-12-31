@@ -6,6 +6,7 @@ What Helpovi does today, area by area. The [feature status](feature-status.md) s
 
 - **A roster like a contact list.** A Bot's face shows whether it is working, waiting for you or idle, next to what it is doing now and what it spent this month.
 - **One chat per Bot, with topics beside it.** Attach files, stop a reply with its button or by writing only "stop", edit and send again. A message sent while the Bot works can change its course now, join at its next step or wait for the reply. A reply that a usage limit stops goes on by itself once the limit ends, and one that a restart cuts off goes on once Hermes is back. A Bot that only says what it does next and stops is sent on by itself, twice at most, and a routine's run that does so gets one further run.
+- **Every picture large.** A picture in a chat opens over the app. The arrow keys or two buttons go on to the ones before and after it, and you can comment on a spot of it. The iPhone and Android apps open one picture at a time.
 - **Start afresh.** Write `/new` when a chat has grown long. The Bot begins with an empty chat and keeps its memory, rules and skills, and the earlier messages stay above a line for you to read and search.
 - **Show your Bot what you see.** The desktop app takes a part of the screen or one window over any program. Mark what matters, blur what is private, and send it with your message.
 - **See the work.** The plan, each step and command, the files a Bot changed with a way to restore them, and a record of every tool it used.

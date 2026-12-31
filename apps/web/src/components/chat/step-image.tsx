@@ -10,6 +10,7 @@ import { Lightbox, LightboxDownload } from "@/components/lightbox";
 import { useFileMarks, type MarkableFile } from "@/components/marks/marking";
 import { usePictureMarks } from "@/components/marks/picture";
 import { pictureOnComputer } from "@/lib/desktop";
+import { usePictureSteps } from "@/lib/picture-steps";
 import { useBlobUrl } from "@/lib/use-blob-url";
 import { queryClient } from "@/utils/orpc";
 
@@ -135,14 +136,15 @@ export function Picture({
   mark?: MarkableFile | null;
   onError?: () => void;
 }) {
-  const [full, setFull] = useState(false);
+  const { thumbnail, full, open, close, steps } = usePictureSteps();
   const marks = usePictureMarks(useFileMarks(mark), name);
   return (
     <>
       <button
+        ref={thumbnail}
         type="button"
         data-picture={name}
-        onClick={() => setFull(true)}
+        onClick={open}
         className="pressable block card overflow-hidden"
       >
         <img
@@ -155,7 +157,8 @@ export function Picture({
       </button>
       <Lightbox
         open={full}
-        onClose={() => setFull(false)}
+        onClose={close}
+        steps={steps}
         title={name}
         actions={
           <>

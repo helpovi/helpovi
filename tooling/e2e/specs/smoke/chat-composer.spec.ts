@@ -635,6 +635,33 @@ test("files go with a message: a picture and a document, picked or dropped", asy
   await expect(lightbox.locator("img[data-lightbox-image]")).toBeVisible({ timeout: 60_000 });
   await page.keyboard.press("Escape");
   await expect(lightbox).toHaveCount(0);
+
+  // With a second picture in the chat, the arrow keys go between the two and end at the last, and
+  // focus goes back to the one that was open.
+  await page
+    .locator('form:has(#composer) input[type="file"]')
+    .setInputFiles([{ name: "second.png", mimeType: "image/png", buffer: picture }]);
+  await expect(page.locator('form:has(#composer) [role="status"]')).toHaveCount(0, {
+    timeout: 30_000,
+  });
+  const more = `And this one ${tag()}`;
+  await say(page, more);
+  await expect(log(page).locator('article[aria-busy="true"]')).toHaveCount(0, { timeout: 60_000 });
+  await page.reload();
+  const last = log(page).locator('[data-role="user"]').filter({ hasText: more }).last();
+  const second = last.locator("[data-picture]");
+  await expect(second.locator("img")).toBeVisible({ timeout: 60_000 });
+  await expect(stored.locator("[data-picture] img")).toBeVisible({ timeout: 30_000 });
+  await stored.locator("[data-picture]").click();
+  await page.keyboard.press("ArrowRight");
+  await expect(lightbox.locator("h2")).toHaveText(
+    (await second.getAttribute("data-picture")) ?? "",
+  );
+  await expect(lightbox.locator("[data-lightbox-next]")).toBeDisabled();
+  const barriers = await scanAccessibility(page);
+  expect(barriers, describeViolations(barriers)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(second).toBeFocused();
 });
 
 test("a draft stays on the device per Bot, a link can bring one, and the last message can be edited and sent again", async ({
