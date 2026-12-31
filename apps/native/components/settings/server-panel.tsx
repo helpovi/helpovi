@@ -71,6 +71,17 @@ export function ServerPanel({ onConnected }: { onConnected: (name: string) => vo
           </ListGroup>
         </View>
       ) : null}
+      {form.withoutTools ? (
+        <Text
+          testID="server-without-tools"
+          size="footnote"
+          tone="warning"
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
+          {t("accounts.server.withoutTools", { model: prettyModel(form.model) })}
+        </Text>
+      ) : null}
       {form.saveProblem ? (
         <Text
           size="footnote"

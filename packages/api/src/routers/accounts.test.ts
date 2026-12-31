@@ -792,6 +792,55 @@ test("local model jobs carry a plain reason and no stale speed", () => {
   assert.equal(jobErrorOf(null), null);
 });
 
+test("an installation's first model server becomes every Bot's model only with a model that uses tools, or once confirmed", async () => {
+  const { hub: base } = accountsHub({ model: "", provider: "", providers: [] });
+  const baseUrl = "http://192.168.1.20:11434/v1";
+  let calls = true;
+  /** What was asked of Hermes: a save, a save as the main model, or the model's trial. */
+  const steps: string[] = [];
+  const answer = (path: string) => {
+    if (path === "/api/providers/validate")
+      return { ok: true, reachable: true, models: ["small"], resolved_base_url: baseUrl };
+    if (path === "/api/providers/custom-endpoints") return {};
+    const ready = { id: "c", type: "function", function: { name: "ready", arguments: "{}" } };
+    const message = calls ? { tool_calls: [ready] } : { content: "Hello" };
+    const choices = [{ index: 0, message: { role: "assistant", ...message } }];
+    return { completion: { id: "x", model: "small", created: 1, choices }, usage: { cost_usd: 0 } };
+  };
+  const hub = {
+    ...base,
+    listBots: () => Promise.resolve([]),
+    api: {
+      request: (
+        method: string,
+        path: string,
+        request: {
+          body?: { make_default?: boolean };
+          schema: { parse: (value: unknown) => unknown };
+        },
+      ) => {
+        if (method !== "POST") return base.api.request(method, path, request as never);
+        if (path.endsWith("/custom-endpoints"))
+          steps.push(request.body?.make_default ? "main" : "save");
+        if (path.endsWith("/chat")) steps.push("trial");
+        return Promise.resolve(request.schema.parse(answer(path)));
+      },
+    },
+  } as unknown as HermesHub;
+  await asOwner(hub, async (asIt) => {
+    const save = async (confirmed: boolean) => {
+      steps.length = 0;
+      const input = { home: "primary", baseUrl, model: "small", confirmed };
+      const { tools } = await call(appRouter.accounts.saveServer, input, asIt);
+      return [tools, ...steps];
+    };
+    assert.deepEqual(await save(false), [true, "save", "trial", "main"]);
+    calls = false;
+    assert.deepEqual(await save(false), [false, "save", "trial"]);
+    assert.deepEqual(await save(true), [null, "save", "main"]);
+  });
+});
+
 test("the local catalog keeps Hermes's estimate and the build for this machine", () => {
   const overview = toLocalOverview(
     {

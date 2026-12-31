@@ -4,6 +4,7 @@ import { ORPCError } from "@orpc/client";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { useAccountsRefresh } from "./accounts.ts";
 import { useApi } from "./api.ts";
 
 const PROBLEMS = {
@@ -23,7 +24,8 @@ const isKeyProblem = (code: string) =>
 
 /**
  * Connecting a model server on the company's network or online: the address, a key when it needs
- * one, then the model to start with. Hermes does the looking, from its side of the network. The
+ * one, then the model to start with, which is asked to use a tool once: when it does not, the person
+ * picks another or keeps it. Hermes does the looking, from its side of the network. The
  * key stays out of the mutation cache.
  */
 export function useModelServer(home: string, onConnected: (name: string) => void) {
@@ -33,6 +35,9 @@ export function useModelServer(home: string, onConnected: (name: string) => void
   const [apiKey, setApiKey] = useState("");
   const [found, setFound] = useState<ServerFound | null>(null);
   const [model, setModel] = useState("");
+  /** The model that answered without using the tool it was asked to use. */
+  const [without, setWithout] = useState<string | null>(null);
+  const refresh = useAccountsRefresh(home);
   const probe = useMutation(
     orpc.accounts.probeServer.mutationOptions({
       gcTime: 0,
@@ -45,8 +50,12 @@ export function useModelServer(home: string, onConnected: (name: string) => void
   const save = useMutation(
     orpc.accounts.saveServer.mutationOptions({
       gcTime: 0,
-      onSuccess: () => {
-        if (found) onConnected(found.name);
+      onSuccess: ({ tools }) => {
+        if (tools === false) {
+          setWithout(model);
+          // The server itself is connected, whatever the person does next.
+          void refresh();
+        } else if (found) onConnected(found.name);
       },
     }),
   );
@@ -55,9 +64,11 @@ export function useModelServer(home: string, onConnected: (name: string) => void
   const typed = (set: (value: string) => void) => (value: string) => {
     set(value);
     setFound(null);
+    setWithout(null);
     probe.reset();
   };
   const key = apiKey.trim() || undefined;
+  const confirmed = found !== null && without === model;
   return {
     address,
     setAddress: typed(setAddress),
@@ -68,18 +79,23 @@ export function useModelServer(home: string, onConnected: (name: string) => void
     found,
     model,
     setModel,
+    /** The chosen model was found not to use tools. */
+    withoutTools: confirmed && !save.isPending,
     saveProblem: save.error ? t("accounts.failed") : null,
     canSubmit: found !== null || address.trim() !== "",
     busy: probe.isPending || save.isPending,
     /** Looks for the server, or connects it with the chosen model once it was found. */
     submit: () => {
-      if (found && model) save.mutate({ home, baseUrl: found.baseUrl, model, apiKey: key });
+      if (found && model)
+        save.mutate({ home, baseUrl: found.baseUrl, model, apiKey: key, confirmed });
       else if (address.trim()) probe.mutate({ home, address: address.trim(), apiKey: key });
     },
     action: found
       ? save.isPending
         ? t("accounts.server.saving")
-        : t("accounts.server.save", { name: found.name })
+        : confirmed
+          ? t("accounts.server.keep")
+          : t("accounts.server.save", { name: found.name })
       : probe.isPending
         ? t("accounts.server.finding")
         : t("accounts.server.find"),

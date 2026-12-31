@@ -322,6 +322,14 @@ export const saveServerInputSchema = z.object({
   baseUrl: z.url({ protocol: /^https?$/ }).max(2048),
   model: z.string().min(1).max(256),
   apiKey: secret(z.string().trim().max(4096)).optional(),
+  /** Start with this model though it was found not to use tools. */
+  confirmed: confirmedSchema,
+});
+
+export const serverSavedSchema = z.object({
+  ok: z.boolean(),
+  /** Whether the model used a tool when asked to; null when nobody could say or nobody asked. */
+  tools: z.boolean().nullable(),
 });
 
 export const setDefaultInputSchema = modelChoiceSchema.extend({ confirmed: confirmedSchema });

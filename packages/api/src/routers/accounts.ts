@@ -248,7 +248,9 @@ export const accountsRouter = {
 
   /**
    * Saves a model server in Hermes; its models become a service every Bot can think with. Whoever
-   * runs that server reads what the Bots send it, so an owner names it on their own device.
+   * runs that server reads what the Bots send it, so an owner names it on their own device. `tools`
+   * says whether the model used a tool when asked to; one that did not becomes nobody's model by
+   * itself until the owner sends it again with `confirmed`.
    */
   saveServer: superadminProcedure
     .use(

@@ -381,6 +381,51 @@ test("the models screen lists the services; the default model, a backup, a disco
   );
 });
 
+test("a model server is tried with a tool, and a model that uses none is taken only when the owner keeps it", async ({
+  page,
+  stack,
+  owner,
+}) => {
+  const { cookies } = await owner.session();
+  const services = async () =>
+    (
+      (await rpc(stack, "accounts/overview", { home: "primary" }, cookies)) as {
+        services: { id: string; host: string | null }[];
+      }
+    ).services;
+  const before = await services();
+  const port = before.find((each) => each.id === "helpovi-fake")?.host?.split(":")[1];
+  expect(port, "the fake model's address is known").toBeTruthy();
+
+  await openModels(page);
+  await page.locator("#add-service").click();
+  await dialog(page).locator('button[aria-controls="way-server"]').click();
+  // The fake model under another name for this computer is a second server; it calls no tool here.
+  const form = dialog(page)
+    .locator("form")
+    .filter({ has: page.locator('input[inputmode="url"]') });
+  await form.locator('input[inputmode="url"]').fill(`http://localhost:${port}/v1`);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('input[name="server-model"]').first()).toBeAttached({
+    timeout: 60_000,
+  });
+  if (!(await form.locator('input[name="server-model"]:checked').count()))
+    await form
+      .locator("label", { has: page.locator('input[name="server-model"]') })
+      .first()
+      .click();
+  await form.locator('button[type="submit"]').click();
+  try {
+    await expect(form.locator("[data-without-tools]")).toBeVisible({ timeout: 100_000 });
+    await form.locator('button[type="submit"]').click();
+    await expect(form, "kept, the server is connected").toHaveCount(0, { timeout: 60_000 });
+  } finally {
+    for (const each of await services())
+      if (!before.some((old) => old.id === each.id))
+        await rpc(stack, "accounts/disconnect", { home: "primary", service: each.id }, cookies);
+  }
+});
+
 /**
  * The fake model's service answers as a plan with a session and a week. The development Hermes
  * holds no subscription; the mapping from Hermes's answer is tested in packages/api.

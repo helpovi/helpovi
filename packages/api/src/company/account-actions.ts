@@ -1,5 +1,12 @@
 import { randomUUID } from "node:crypto";
-import { accounts, HermesApiError, plansOnly, signInEnds, type HermesHub } from "@helpovi/hermes";
+import {
+  accounts,
+  HermesApiError,
+  memoryModel,
+  plansOnly,
+  signInEnds,
+  type HermesHub,
+} from "@helpovi/hermes";
 import { z } from "zod";
 
 import { modelCommand, ModelRefusal } from "./model-command";
@@ -13,6 +20,7 @@ import {
   probeServerInputSchema,
   saveServerInputSchema,
   serverFoundSchema,
+  serverSavedSchema,
   serviceDetailSchema,
   helperModelSchema,
   setBackupsInputSchema,
@@ -767,30 +775,43 @@ export const accountActions = {
     },
   ),
 
-  saveServer: modelCommand("saveServer", saveServerInputSchema, okSchema, async (hub, input) => {
-    const probe = await accounts.probeServer(hub, input.baseUrl, input.apiKey || undefined);
-    if (!probe.ok) throw new ModelRefusal("SERVER_UNREACHABLE");
-    if (!probe.models.includes(input.model)) throw new ModelRefusal("SERVER_NO_MODELS");
-    const found = await accounts.readAccounts(hub);
-    const saved = found.endpoints.find((e) => e.base_url === probe.baseUrl);
-    await accounts.saveEndpoint(hub, {
-      id:
+  saveServer: modelCommand(
+    "saveServer",
+    saveServerInputSchema,
+    serverSavedSchema,
+    async (hub, input) => {
+      const probe = await accounts.probeServer(hub, input.baseUrl, input.apiKey || undefined);
+      if (!probe.ok) throw new ModelRefusal("SERVER_UNREACHABLE");
+      if (!probe.models.includes(input.model)) throw new ModelRefusal("SERVER_NO_MODELS");
+      const found = await accounts.readAccounts(hub);
+      const saved = found.endpoints.find((e) => e.base_url === probe.baseUrl);
+      const id =
         saved?.id ??
         accounts.endpointId(
           probe.baseUrl,
           found.endpoints.map((e) => e.id),
-        ),
-      name: saved?.name ?? accounts.serverName(probe.baseUrl),
-      baseUrl: probe.baseUrl,
-      model: input.model,
-      models: probe.models,
-      apiKey: input.apiKey || undefined,
-      makeDefault: defaultModelOf(found.options) === null,
-    });
-    if (input.apiKey) await accounts.reloadKeys(hub);
-    await plansOnly.refreshPlansOnly(hub);
-    return { ok: true };
-  }),
+        );
+      const server = {
+        id,
+        name: saved?.name ?? accounts.serverName(probe.baseUrl),
+        baseUrl: probe.baseUrl,
+        model: input.model,
+        models: probe.models,
+        apiKey: input.apiKey || undefined,
+      };
+      await accounts.saveEndpoint(hub, { ...server, makeDefault: false });
+      if (input.apiKey) await accounts.reloadKeys(hub);
+      await plansOnly.refreshPlansOnly(hub);
+      // Hermes calls only a server it holds, so the model is tried once the server is saved.
+      const tools = input.confirmed
+        ? null
+        : await memoryModel.usesTools(hub.api, { service: `custom:${id}`, model: input.model });
+      // The first model of an installation is what every Bot thinks with: never one that cannot work.
+      if (tools !== false && defaultModelOf(found.options) === null)
+        await accounts.saveEndpoint(hub, { ...server, makeDefault: true });
+      return { ok: true, tools };
+    },
+  ),
 
   setPictures: modelCommand(
     "setPictures",

@@ -76,7 +76,7 @@ export function useConnectWays(home: string, open = true) {
 }
 
 /** Reads the accounts of a computer again, and the Bots that think with them. */
-function useAccountsRefresh(home: string) {
+export function useAccountsRefresh(home: string) {
   const { orpc } = useApi();
   const queryClient = useQueryClient();
   return async () => {

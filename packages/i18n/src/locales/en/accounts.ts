@@ -292,6 +292,9 @@ export const accounts = {
     pick: "Pick a model to start with",
     save: "Connect {{name}}",
     saving: "Connecting…",
+    keep: "Use it anyway",
+    withoutTools:
+      "The server is connected, but {{model}} answered without using the tool it was asked to use. Bots work with tools: files, the web, routines. Pick another model, or use this one only to talk.",
     badAddress: "That doesn’t look like an address. Try something like 192.168.1.20:11434.",
     unreachable: "Hermes couldn’t reach that address. Check it, and that the server is running.",
     needsKey: "This server needs an API key.",

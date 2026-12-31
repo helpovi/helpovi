@@ -94,6 +94,11 @@ export function ServerPanel({ onConnected }: { onConnected: (name: string) => vo
         </fieldset>
       ) : null}
 
+      {form.withoutTools ? (
+        <p role="alert" data-without-tools className="px-1 text-footnote text-pretty text-warning">
+          {t("accounts.server.withoutTools", { model: prettyModel(form.model) })}
+        </p>
+      ) : null}
       {form.saveProblem ? (
         <p role="alert" className="px-1 text-footnote text-danger">
           {form.saveProblem}

@@ -293,6 +293,9 @@ export const accounts: Catalog["accounts"] = {
     pick: "Başlamak için bir model seç",
     save: "{{name}} sunucusunu bağla",
     saving: "Bağlanıyor…",
+    keep: "Yine de kullan",
+    withoutTools:
+      "Sunucu bağlandı ama {{model}}, kullanması istenen aracı kullanmadan yanıt verdi. Bot’lar dosya, web, rutin gibi işlerini araçlarla yapar. Başka bir model seç ya da bunu yalnız konuşmak için kullan.",
     badAddress: "Bu bir adrese benzemiyor. 192.168.1.20:11434 gibi bir şey dene.",
     unreachable: "Hermes bu adrese ulaşamadı. Adresi ve sunucunun çalıştığını denetle.",
     needsKey: "Bu sunucu bir API anahtarı istiyor.",

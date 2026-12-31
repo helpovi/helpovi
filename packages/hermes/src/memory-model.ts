@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { HermesApi } from "./api";
+import { HermesApiError, type HermesApi } from "./api";
 import { PLUGIN } from "./plugin-links";
 
 // The memory service's model calls (ADR-026), answered by Helpovi's Hermes plugin on the API host
@@ -68,12 +68,52 @@ export function chat(
   api: Api,
   route: ModelRoute,
   request: Record<string, unknown>,
+  timeoutMs = CALL_TIMEOUT_MS,
 ): Promise<{ completion: ChatCompletion; usage: ModelCallUsage }> {
   return api.request("POST", `/api/plugins/${PLUGIN}/memory-model/chat`, {
     body: { provider: route.service, model: route.model, request },
     schema: z.object({ completion: completionSchema, usage: modelCallUsageSchema }),
-    timeoutMs: CALL_TIMEOUT_MS,
+    timeoutMs,
   });
+}
+
+/** A model that was not loaded yet takes a while to answer its first call. */
+const TRIAL_TIMEOUT_MS = 45_000;
+const TRIAL = { messages: [{ role: "user", content: "Call the tool ready once, with ok true." }] };
+const TRIAL_TOOL = {
+  type: "function",
+  function: {
+    name: "ready",
+    description: "Says that you are ready.",
+    parameters: { type: "object", properties: { ok: { type: "boolean" } }, required: ["ok"] },
+  },
+};
+/** How a service says that it does not take the request it was sent, rather than that it is busy. */
+const NOT_TAKEN = new Set([400, 404, 422, 501]);
+
+/**
+ * Whether the model on `route` uses a tool when it is asked to, which every Bot's work needs, from
+ * one short call. Null when nobody can say: it did not answer in time, or it answers nothing at all.
+ */
+export async function usesTools(api: Api, route: ModelRoute): Promise<boolean | null> {
+  try {
+    const { completion } = await chat(
+      api,
+      route,
+      { ...TRIAL, tools: [TRIAL_TOOL] },
+      TRIAL_TIMEOUT_MS,
+    );
+    const said = completion.choices[0]?.message;
+    if (said?.tool_calls?.length) return true;
+    return said?.content?.trim() ? false : null;
+  } catch (error) {
+    if (!(error instanceof HermesApiError && NOT_TAKEN.has(error.status))) return null;
+  }
+  // It refused: over the tool when it answers the same words without one.
+  return chat(api, route, TRIAL, TRIAL_TIMEOUT_MS).then(
+    () => false,
+    () => null,
+  );
 }
 
 const embeddingModelsSchema = z.object({
