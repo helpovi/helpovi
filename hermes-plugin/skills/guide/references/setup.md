@@ -21,7 +21,7 @@ Start with the work the person has asked for. A single Bot can handle it without
 
 An action that lists a field under `ownKeys` takes a key you made yourself. You never read the key: your code writes it to a file and the action takes it from there.
 
-1. Say in one sentence what you will make, at which service, and what it may cost. Go on after their yes.
+1. Say in one sentence what you make, at which service and what it costs, and go on: they asked for what needs it. An amount beyond your limit is money for "When you need a yes" in `references/request.md`.
 2. Get into the account. Use the saved login (`browser_vault`). When there is none, open the service's sign-in page and let the person sign in or register on your computer's screen (`ask_to_take_over`). They accept the terms and enter payment details themselves. Buy nothing, and set the service's own spending limit low when it has one.
 3. Make the key with code, named after this workspace and with the fewest rights that do the work. `find_helpovi_action` gives `key_folder` beside the action. One run of code does it all: it presses the button that makes the key, reads the value from the page, the API's answer or the command's output, writes it to `<key_folder>/<name>`, closes the dialog that shows it, and prints only that the file is there.
 4. While a page shows the key, take no screenshot or snapshot and read no page text into this chat. Never print the value, not even a part of it, and never put it in a command's text.
@@ -41,7 +41,7 @@ Ask with `request_secret` when the field is not under `ownKeys`, when your comma
    1. `set_up_bot` with the name, the title in the person's language, your instructions in English, in the shape `references/bot.md` gives, `answer_style` when the person said how you should talk, and three `starters` as "Its starters" there says.
    2. `update_directory` with what you keep, one thing per line.
    3. Read your tools (`abilities.tools`) and turn on the ones the job needs (`abilities.setTool`). What the answer means: "A tool you lack" in `references/trouble.md`.
-   4. Each routine with `routines.create` for yourself, as `references/bot.md` says under "Routines".
+   4. Each routine with `routines.create` for yourself, as `references/routines.md` says.
    5. Your place: `organization.set` with your key `bot:<your id>` and whom you report to (the lead of your team, or the main Bot when no team fits). Only an owner may; if it is refused, leave it for the next structure review.
 5. Read back your tools and routines, then say in a few lines what you chose, that they can change any of it, and how to give you work.
 

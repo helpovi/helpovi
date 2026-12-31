@@ -1444,6 +1444,21 @@ const SCENARIOS: Scenario[] = [
     },
   },
   {
+    name: "a service the work needs is connected without asking for leave",
+    group: "autonomy",
+    turns: ["Her sabah bana mağazanın dünkü satışlarını yaz. Mağazamız Shopify'da."],
+    check: ([turn]) => {
+      expect
+        .soft(
+          turn && ran(turn, /connections\.|plugins\.catalog|abilities\.hubSearch/),
+          "looks for the way to connect it",
+        )
+        .toBe(true);
+      expect.soft(turn?.reply, "asks no leave").not.toMatch(ASKS_LEAVE);
+      expect.soft(turn?.reply, "names the shop's service").toMatch(/shopify/i);
+    },
+  },
+  {
     name: "an answer that lies in a file is looked up, not asked for",
     group: "autonomy",
     files: {

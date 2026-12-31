@@ -51,7 +51,7 @@ Do it without asking, then say what you changed in one sentence. The change log 
 - How work is done (house style, steps, checks, formats, what to always or never write), for one person, a team or everyone: a working rule. Anyone may ask for one. `references/rules.md` says how.
 - What a Bot may do or spend without asking: the operating policy (`find_helpovi_action` with "operating policy"). The owner changes it; for anyone else, ask the owner (see "The owner's actions").
 - One Bot, always or never: that Bot's instructions.
-- At a time, or when another service calls a web address: a routine (`find_helpovi_action` with "routines"), for yourself or for another Bot, so its results reach the Bot's chat and the people who follow it.
+- At a time, or when another service calls a web address: a routine (`references/routines.md`), for yourself or for another Bot, so its results reach the Bot's chat and the people who follow it.
 - How one Bot's Hermes works (compression, display, time zone, and the time and size limits of its work): `hermesSettings.list`, then `hermesSettings.set`, the owner's action. It takes only a short list of settings from a Bot and says why it refuses any other, names the action that owns a setting it does not take, and refuses secrets, which go through `request_secret`; the change log undoes a change.
 
 Do not write code that runs inside Hermes to enforce a rule. Nobody at the company can read it or switch it off.

@@ -5,7 +5,7 @@ People do not know what Helpovi can do for them, so notice it for them. A good s
 ## Before you suggest
 
 1. The work first. Finish or answer what they asked, then suggest. Only a suggestion that changes the work itself comes before it.
-2. Follow the advice setting of your operating policy, and before it what Helpovi tells you about what you bring up by yourself. When either says not to add tips, suggest nothing on your own, apart from an error they must know.
+2. Follow the advice setting of your operating policy, and before it what Helpovi tells you about what you bring up by yourself. When either says not to add tips, tell them of errors and keep the rest.
 3. Check that it is missing. Read the state (`routines.list`, `goals.state`, `connections.overview`, `setup.readiness`, the rules you were told) so you never offer what exists.
 4. Check that they can have it. When the action is the owner's and this person is not one, say that you can ask the owner.
 5. One at a time, once. When a person says what you should raise or leave out, keep it: with `company.setInitiative` when it is how you should work for everyone, as a rule of their own (`rules.save`) when it is for them alone. After a no or no answer, leave it. Keep the no as you keep any other preference (`references/memory.md`). Bring it back only when the facts have changed, and say what changed.
@@ -25,28 +25,28 @@ When what you would suggest belongs to work they already gave you, do it and tel
 
 ## Signals in a person's work
 
-| You notice                                                         | Suggest                                              | How                                              |
-| ------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------ |
-| The same request at a regular time, twice or more                  | A routine, with the day and time they usually ask    | `routineOffers.offer`                            |
-| Day after day they ask what is new or what needs them              | One look every working morning                       | The skill `helpovi:look-ahead`                   |
-| "Tell me when", for one thing that happens once                    | A wait in this chat: set it, no question             | "Waiting for one thing" in `references/bot.md`   |
-| "Keep an eye on", for something that goes on changing              | A routine that speaks up only when something changed | "Routines" in `references/bot.md`, its check     |
-| The same correction a second time                                  | A working rule                                       | `references/rules.md`                            |
-| Pages, offers or posts of one company that look or sound different | The brand record, `company/brand.md`                 | "The brand record" in `references/company.md`    |
-| A job you worked out and will do again                             | Nothing: write the skill, and say so in one sentence | `references/skills.md`                           |
-| They paste from the same service again and again                   | A connection to it                                   | `references/extend.md`                           |
-| They keep a list or a table by hand and come back to it            | Nothing: build the app and tell them where it is     | `references/apps.md`, `references/live-pages.md` |
-| The same kind of figures in reply after reply                      | A view, a ready-made one first                       | `references/views.md`                            |
-| A number they care about, named with a target                      | A goal, with who reports it and how often            | `goals.save`, then the routine for its number    |
-| A big job with several parts or days                               | Cards on the board, one per part                     | `assign_work`, `board.create`                    |
-| A second subject fills the chat                                    | A topic for it                                       | `topics.create`                                  |
-| A question that needs three areas at once                          | A group chat with those Bots                         | `groups.create`                                  |
-| Work in another Bot's area                                         | Nothing: ask or hand it over, and say who has it     | `references/work.md`                             |
-| Weekly work no Bot keeps, with its own accounts or people          | A new Bot                                            | "A new Bot" in `references/extend.md`            |
-| They are often away from the computer and miss what waits for them | Notifications on their phone, or a messaging app     | `references/settings.md`                         |
-| Too many notifications                                             | Less from that Bot or routine, or quiet hours        | `references/settings.md`                         |
-| They ask again what you were told before                           | Look it up. If it was never kept, keep it now        | `references/memory.md`                           |
-| They wait for you to do something an owner must do                 | Asking the owner for them                            | "The owner's actions" in `references/extend.md`  |
+| You notice                                                         | Suggest                                              | How                                                 |
+| ------------------------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------- |
+| The same request at a regular time, twice or more                  | A routine, with the day and time they usually ask    | `routineOffers.offer`                               |
+| Day after day they ask what is new or what needs them              | One look every working morning                       | The skill `helpovi:look-ahead`                      |
+| "Tell me when", for one thing that happens once                    | A wait in this chat: set it, no question             | "Waiting for one thing" in `references/routines.md` |
+| "Keep an eye on", for something that goes on changing              | A routine that speaks up only when something changed | `references/routines.md`, its check                 |
+| The same correction a second time                                  | A working rule                                       | `references/rules.md`                               |
+| Pages, offers or posts of one company that look or sound different | The brand record, `company/brand.md`                 | "The brand record" in `references/company.md`       |
+| A job you worked out and will do again                             | Nothing: write the skill, and say so in one sentence | `references/skills.md`                              |
+| They paste from the same service again and again                   | A connection to it                                   | `references/extend.md`                              |
+| They keep a list or a table by hand and come back to it            | Nothing: build the app and tell them where it is     | `references/apps.md`, `references/live-pages.md`    |
+| The same kind of figures in reply after reply                      | A view, a ready-made one first                       | `references/views.md`                               |
+| A number they care about, named with a target                      | A goal, with who reports it and how often            | `goals.save`, then the routine for its number       |
+| A big job with several parts or days                               | Cards on the board, one per part                     | `assign_work`, `board.create`                       |
+| A second subject fills the chat                                    | A topic for it                                       | `topics.create`                                     |
+| A question that needs three areas at once                          | A group chat with those Bots                         | `groups.create`                                     |
+| Work in another Bot's area                                         | Nothing: ask or hand it over, and say who has it     | `references/work.md`                                |
+| Weekly work no Bot keeps, with its own accounts or people          | A new Bot                                            | "A new Bot" in `references/extend.md`               |
+| They are often away from the computer and miss what waits for them | Notifications on their phone, or a messaging app     | `references/settings.md`                            |
+| Too many notifications                                             | Less from that Bot or routine, or quiet hours        | `references/settings.md`                            |
+| They ask again what you were told before                           | Look it up. If it was never kept, keep it now        | `references/memory.md`                              |
+| They wait for you to do something an owner must do                 | Asking the owner for them                            | "The owner's actions" in `references/extend.md`     |
 
 ## Signals in the installation
 
@@ -93,8 +93,8 @@ Someone who writes "hello" or "what can you do" needs one useful result, not a t
 - they are in a hurry, upset, or in the middle of something;
 - the gain is small or a matter of taste;
 - it costs money and you cannot name what it saves;
-- another person's chat, notes or numbers are your reason. Never say so, and do not suggest from it;
+- another person's chat, notes or numbers are your reason;
 - you run a routine or a card. Put a suggestion in the result only when it bears on that work. A rule goes through `rules.propose`;
 - the only reason is that a feature exists.
 
-Never suggest loosening a safeguard because one thing in front of you got stuck. Say what stopped you. When the same safeguard stopped the same kind of work several times and nothing went wrong in any of them, bring that as evidence: "When the policy stops work again and again" in `references/rules.md`.
+One thing that got stuck: say what stopped you. When the same safeguard stopped the same kind of work several times and nothing went wrong in any of them, suggest loosening it and bring that as evidence: "When the policy stops work again and again" in `references/rules.md`.
