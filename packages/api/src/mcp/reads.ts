@@ -214,6 +214,7 @@ export const ASSISTANT_READS: ReadonlySet<string> = new Set([
   "putOff.list",
   "reminders.list",
   "remoteAccess.status",
+  "repairs.fullDisk",
   "repairs.list",
   "repairs.openBrowsers",
   "reports.report",

@@ -2,6 +2,7 @@ import type { DecisionView } from "@helpovi/api/schemas/company";
 import type { BlockedCard } from "@helpovi/api/schemas/hub";
 import {
   limitStanding,
+  fullDiskStanding,
   openBrowserStanding,
   pleaStanding,
   repairStanding,
@@ -72,6 +73,7 @@ import { AskLink } from "@/components/colleagues/ask-link";
 
 import { BringBack, ItemLater, PutOffList } from "./put-off";
 import { MailNotices } from "./mail-notices";
+import { FullDiskCard, FullDiskTitle } from "./full-disk";
 import { OpenBrowsers, OpenBrowserTitle } from "./open-browsers";
 import { DueReminders, RemindersAhead } from "./reminders";
 import { LimitTitle, ReachedLimits } from "./reached-limits";
@@ -125,6 +127,7 @@ export function ForYouScreen({ open }: { open?: string }) {
     limits,
     pleas,
     browsers,
+    disks,
     goals,
     missed,
     repeats,
@@ -223,6 +226,9 @@ export function ForYouScreen({ open }: { open?: string }) {
       <div id="for-you" aria-busy={loading} className="flex flex-col gap-4">
         <SecurityUpdateNotice />
         <SettledWaits />
+        {disks.map((disk) => (
+          <FullDiskCard key={disk.since} disk={disk} />
+        ))}
         <Repairs repairs={repairs} />
         <WorkPleas pleas={pleas} />
         <ReachedLimits limits={limits} />
@@ -338,6 +344,9 @@ function PutOffItems({
         ),
         ...removed.browsers.map(({ item, until }) =>
           card(openBrowserStanding(item), until, <OpenBrowserTitle open={item} />),
+        ),
+        ...removed.disks.map(({ item, until }) =>
+          card(fullDiskStanding(item), until, <FullDiskTitle disk={item} />),
         ),
         ...removed.goals.map(({ item, until }) =>
           card(stalledGoalStanding(item), until, <StalledGoalTitle goal={item} />),

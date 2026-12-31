@@ -87,6 +87,17 @@ export const repairSchema = z.object({
 });
 export type Repair = z.infer<typeof repairSchema>;
 
+/** The server's disk while it is nearly full, by Hermes's own reading of it. */
+export const fullDiskSchema = z.object({
+  /** When it began, or got from low to almost full. */
+  since: z.number(),
+  /** `elevated`: room runs low; `critical`: what Bots write may soon be lost. */
+  level: z.enum(["elevated", "critical"]),
+  freeMb: z.number().nonnegative(),
+  totalMb: z.number().nonnegative(),
+});
+export type FullDisk = z.infer<typeof fullDiskSchema>;
+
 /**
  * A Bot whose commands run apart from the server while code its browser runs does not, which people
  * who are no owners may write to or give work, by name. Nothing is wrong or waits: owners are told.

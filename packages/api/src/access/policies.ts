@@ -448,7 +448,7 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     setUp: filtered(BY_BOT),
     decline: filtered(BY_BOT),
   },
-  repairs: { list: owner, checkAgain: owner, dismiss: owner, openBrowsers: owner },
+  repairs: { list: owner, checkAgain: owner, dismiss: owner, openBrowsers: owner, fullDisk: owner },
   lookout: {
     current: chat,
     open: filtered(OWN_RECORD),

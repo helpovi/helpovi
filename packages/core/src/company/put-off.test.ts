@@ -6,6 +6,7 @@ import { putOffItemSchema } from "@helpovi/api/schemas/put-off";
 import {
   cardStanding,
   decisionStanding,
+  fullDiskStanding,
   openBrowserStanding,
   putOffsOf,
   repairStanding,
@@ -41,6 +42,14 @@ test("an open browser taken off the list is back only once it began anew", () =>
     splitPutOff([each], openBrowserStanding, off, NOW).here.length;
   assert.equal(here(open), 0);
   assert.equal(here({ ...open, since: 9 }), 1);
+});
+
+test("a full disk taken off the list is back once it got worse", () => {
+  const { key: item, mark } = fullDiskStanding({ since: 5 });
+  assert.ok(putOffItemSchema.safeParse(item).success);
+  const off = putOffsOf([{ item, until: 8.64e15, mark, since: NOW }]);
+  const here = (since: number) => splitPutOff([{ since }], fullDiskStanding, off, NOW).here.length;
+  assert.deepEqual([here(5), here(9)], [0, 1]);
 });
 
 test("a goal without a next step taken off the list is back once its search stopped again", () => {

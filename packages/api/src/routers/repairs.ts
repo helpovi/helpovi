@@ -1,8 +1,10 @@
 import { z } from "zod";
 
+import { fullDiskDesk } from "../company/full-disk";
 import { openBrowserDesk } from "../company/open-browsers";
 import { superadminProcedure } from "../index";
 import {
+  fullDiskSchema,
   openBrowserSchema,
   repairCheckSchema,
   repairIdSchema,
@@ -54,4 +56,9 @@ export const repairsRouter = {
   openBrowsers: superadminProcedure
     .output(z.array(openBrowserSchema))
     .handler(({ context }) => openBrowserDesk(context).list()),
+
+  /** The server's disk while it is nearly full; null while there is room. */
+  fullDisk: superadminProcedure
+    .output(fullDiskSchema.nullable())
+    .handler(({ context }) => fullDiskDesk(context).current()),
 };

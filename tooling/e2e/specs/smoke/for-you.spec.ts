@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 
 import type { Page } from "@playwright/test";
 
+import { describeViolations, scanAccessibility } from "../../src/accessibility.ts";
 import { rpc } from "../../src/account.ts";
 import { unreached } from "../../src/capture.ts";
 import { useDevelopmentBots, expect, test } from "../../src/test.ts";
@@ -136,6 +137,24 @@ test("For you shows its cards together, so none moves away under a finger", asyn
   slow.resolve();
   await expect(list).toHaveAttribute("aria-busy", "false", { timeout: 60_000 });
   await expect(list.locator("[data-mail-notice]")).toHaveCount(1);
+});
+
+test("a server's disk nearly full is told, with a message that asks the main Bot to look", async ({
+  page,
+}) => {
+  await page.route(/\/rpc\/repairs\/fullDisk/, (route) =>
+    route.fulfill({
+      json: { json: { since: 1, level: "critical", freeMb: 200, totalMb: 40_000 } },
+    }),
+  );
+  await page.goto("/waiting");
+  const card = page.locator('[data-full-disk="critical"]');
+  await expect(card).toBeVisible({ timeout: 60_000 });
+  const found = await scanAccessibility(page);
+  expect(found, describeViolations(found)).toEqual([]);
+  await card.locator('[data-action="ask-disk"]').click();
+  await expect(page).toHaveURL(/\/bots\//);
+  await expect(page.locator("#composer")).toContainText(/\d/, { timeout: 60_000 });
 });
 
 test("a refused key and a lost sign-in are one card each, and what failed is offered once it works", async ({

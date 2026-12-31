@@ -767,6 +767,7 @@ export const ACTION_LINES: {
       dismiss: "Take away the offer to run what failed over something that works again.",
       openBrowsers:
         "List the Bots in a container whose browser runs code on the server while people who are no owners use them.",
+      fullDisk: "Read whether the server's disk is nearly full, and how much is free.",
     },
   },
   lookout: {

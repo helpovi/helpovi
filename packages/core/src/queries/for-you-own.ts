@@ -1,4 +1,5 @@
 import {
+  fullDiskStanding,
   limitStanding,
   openBrowserStanding,
   pleaStanding,
@@ -8,6 +9,7 @@ import {
 import { useAskedOfMe } from "./colleagues.ts";
 import { useDecideAlone } from "./decide-alone.ts";
 import { useForYouUnread } from "./for-you.ts";
+import { useFullDisk } from "./full-disk.ts";
 import { useStalledGoals } from "./goal-looks.ts";
 import { useLaterMessages } from "./later.ts";
 import { useMailNotices } from "./mail.ts";
@@ -36,6 +38,7 @@ export function useWithOwn<T extends { count: number }>(waiting: T) {
   const { here: limits, away: limitsAway } = split(useReachedLimits(), limitStanding);
   const { here: pleas, away: pleasAway } = split(useWorkPleas(), pleaStanding);
   const { here: browsers, away: browsersAway } = split(useOpenBrowsers(), openBrowserStanding);
+  const { here: disks, away: disksAway } = split(useFullDisk(), fullDiskStanding);
   const { here: goals, away: goalsAway } = split(useStalledGoals(), stalledGoalStanding);
   const missed = useMissedRoutines();
   const repeats = useRepeats();
@@ -52,6 +55,7 @@ export function useWithOwn<T extends { count: number }>(waiting: T) {
     limits.length +
     pleas.length +
     browsers.length +
+    disks.length +
     goals.length +
     missed.length +
     repeats.length +
@@ -75,6 +79,7 @@ export function useWithOwn<T extends { count: number }>(waiting: T) {
     limits,
     pleas,
     browsers,
+    disks,
     goals,
     missed,
     repeats,
@@ -91,6 +96,7 @@ export function useWithOwn<T extends { count: number }>(waiting: T) {
       limits: limitsAway,
       pleas: pleasAway,
       browsers: browsersAway,
+      disks: disksAway,
       goals: goalsAway,
     },
     count: waiting.count + own,

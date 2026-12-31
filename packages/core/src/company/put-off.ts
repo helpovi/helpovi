@@ -5,7 +5,7 @@ import type { BlockedCard } from "@helpovi/api/schemas/hub";
 import type { AccessRequest } from "@helpovi/api/schemas/messaging";
 import type { WorkPlea } from "@helpovi/api/schemas/pleas";
 import { awayUntil, type PutOff } from "@helpovi/api/schemas/put-off";
-import type { OpenBrowser, Repair } from "@helpovi/api/schemas/repairs";
+import type { FullDisk, OpenBrowser, Repair } from "@helpovi/api/schemas/repairs";
 
 import { waitingCards, type RosterRow } from "../roster.ts";
 
@@ -79,6 +79,13 @@ export const openBrowserStanding = ({
   since,
 }: Pick<OpenBrowser, "botId" | "since">): Standing => ({
   key: `browser:${botId}`,
+  mark: String(since),
+  deadline: null,
+});
+
+/** Once there was room and it filled again, or it got worse, it is a new card. */
+export const fullDiskStanding = ({ since }: Pick<FullDisk, "since">): Standing => ({
+  key: "disk:server",
   mark: String(since),
   deadline: null,
 });

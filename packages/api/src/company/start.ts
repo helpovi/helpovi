@@ -24,6 +24,7 @@ import { followData } from "./data";
 import { goalDesk } from "./goals";
 import { neverFile, readNeverRules } from "./never-file";
 import { followFinished } from "./finished-cards";
+import { fullDiskDesk } from "./full-disk";
 import { followOverdue } from "./overdue";
 import { followPlans } from "./work-plans";
 import { followTrash } from "./trash";
@@ -188,6 +189,7 @@ export function startCompany(
       const lookAtLastDays = followLastDays(options, options.log);
       const waiting = repairDesk(options);
       const openBrowsers = openBrowserDesk(options);
+      const fullDisk = fullDiskDesk(options);
       const hermesTrial = hermesTrialDesk(options);
       const lookAtData = followData(options, options.log);
       const lookAtCeilings = followCeilings(options, options.log);
@@ -345,6 +347,9 @@ export function startCompany(
           // It asks each Bot's Hermes, which may be slow to answer, so nothing below waits for it.
           void openBrowsers.look().catch((error: unknown) => {
             options.log(`company: Bots' browsers were not looked at (${String(error)})`);
+          });
+          void fullDisk.look().catch((error: unknown) => {
+            options.log(`company: the server's disk was not looked at (${String(error)})`);
           });
           // Starting a try waits for Hermes, which may be slow, too.
           void hermesTrial.look().catch((error: unknown) => {

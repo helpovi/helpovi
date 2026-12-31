@@ -3,6 +3,7 @@ import type { BlockedCard } from "@helpovi/api/schemas/hub";
 import {
   type Away,
   limitStanding,
+  fullDiskStanding,
   openBrowserStanding,
   pleaStanding,
   repairStanding,
@@ -77,6 +78,7 @@ import { useSession } from "@/lib/session";
 import { DecideAloneOffers } from "./decide-alone";
 import { SettledWaits } from "./kept-answers";
 import { MailNotices } from "./mail-notices";
+import { FullDiskCard, FullDiskTitle } from "./full-disk";
 import { OpenBrowsers, OpenBrowserTitle } from "./open-browsers";
 import { BringBack, ItemLater, PutOffList } from "./put-off";
 import { LimitTitle, ReachedLimits } from "./reached-limits";
@@ -231,6 +233,9 @@ export function ForYouScreen({ open, onOpen }: { open?: string; onOpen: Open }) 
     >
       <SecurityUpdateNotice />
       <SettledWaits />
+      {waiting.disks.map((disk) => (
+        <FullDiskCard key={disk.since} disk={disk} />
+      ))}
       <Repairs repairs={waiting.repairs} />
       <WorkPleas pleas={waiting.pleas} />
       <ReachedLimits limits={waiting.limits} />
@@ -330,6 +335,9 @@ function PutOffItems({
         ),
         ...removed.browsers.map(({ item, until }) =>
           card(openBrowserStanding(item), until, <OpenBrowserTitle open={item} />),
+        ),
+        ...removed.disks.map(({ item, until }) =>
+          card(fullDiskStanding(item), until, <FullDiskTitle disk={item} />),
         ),
         ...removed.goals.map(({ item, until }) =>
           card(stalledGoalStanding(item), until, <StalledGoalTitle goal={item} />),

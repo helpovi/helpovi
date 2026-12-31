@@ -14,6 +14,14 @@ export const shell: Catalog["shell"] = {
   },
   forYou: {
     title: "Sende",
+    disk: {
+      elevated: "Sunucunun diski doluyor",
+      critical: "Sunucunun diski neredeyse dolu",
+      text: "{{total}} alanın {{free}} kadarı boş. Dolduğunda Bot’lar durur, yeni işler kaybolur. Yedekler, indirilen dosyalar ve kayıtlar kalan yeri kısa sürede doldurabilir.",
+      ask: "Yer kaplayanları {{name}} bulsun",
+      draft:
+        "Sunucunun diski dolmak üzere: {{total}} alanın {{free}} kadarı boş. En çok yer kaplayanları bul ve nelerin silinebileceğini söyle. Ben onaylamadan hiçbir şey silme.",
+    },
     suggestions_one: "{{count}} öneri",
     suggestions_other: "{{count}} öneri",
     emptyTitle: "Senden bekleyen bir şey yok",

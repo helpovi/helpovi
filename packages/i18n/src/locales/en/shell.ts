@@ -12,6 +12,14 @@ export const shell = {
   },
   forYou: {
     title: "For you",
+    disk: {
+      elevated: "The server’s disk is getting full",
+      critical: "The server’s disk is almost full",
+      text: "{{free}} of {{total}} is free. Once it is full, Bots stop and new work is lost. Backups, downloads and recordings can use up what is left in a short time.",
+      ask: "Ask {{name}} to find what takes the room",
+      draft:
+        "The server’s disk is nearly full: {{free}} of {{total}} is free. Find what takes the most room and tell me what can go. Delete nothing before I say yes.",
+    },
     suggestions_one: "{{count}} suggestion",
     suggestions_other: "{{count}} suggestions",
     emptyTitle: "Nothing is waiting for you",
