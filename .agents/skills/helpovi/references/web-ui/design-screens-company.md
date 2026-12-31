@@ -22,7 +22,7 @@ Detailed specs live in the work records (`docs/work/`).
 
 ### 7.6 Search and commands
 
-- **Opens from anywhere:** ⌘K on Apple devices, Ctrl+K elsewhere, and the ⌘ mark on the rail (wide) or the home's bar (phones). The roster's own search field stays the roster's filter.
+- **Opens from anywhere:** ⌘K on Apple devices, Ctrl+K elsewhere, and the ⌘ mark on the rail (wide) or the home's bar (phones). The search on All Bots stays a filter of that page.
 - **Phones:** a full-screen sheet on `bg`: the field (`fill-1`, 40 px, 16 px text) with Cancel in the accent. **Wide:** a 640 px `elevated` dialog 12 % from the top, `xl` radius, `shadow-float`, a 56 px field without a well, Esc caps on the right, and a footer of key hints under a hairline. It fades in (220 ms; opened by a shortcut it does not move).
 - **Rows** (44 px, 52 px on touch): a 28 px Bot face or a 28 px icon chip (`fill-2`, or `accent-soft`), the title in subhead medium with the matched letters semibold, one footnote line in `ink-2`; a topic is its title over its Bot's name ("ada · Arşivde / ada · Archived" when it is archived) with its last movement at the end; a passage names its chat after the Bot in `ink-2` regular and takes two lines with the searched words in `ink` semibold. A tick marks the choice in use; key caps show a command's shortcut on a fine pointer. The highlighted row is `fill-2`.
 - **Sections** under footnote headers (caption from 900 px): Recent or the first Bots, and Suggested, before anything is typed; then Bots, Topics, Pages, Settings, Commands, Routines and Messages. A page of Settings says so on its second line, and a single setting names its page there. A section still loading shows a quiet row with its words; one that failed shows a row that retries.

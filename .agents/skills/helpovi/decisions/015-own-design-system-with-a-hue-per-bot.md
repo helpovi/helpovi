@@ -31,7 +31,7 @@ The product is Bot-centred: the home screen is a roster of Bots, each with its o
 
 ## Implementation and evidence
 
-[tokens.css](../../../../packages/tokens/src/tokens.css) and [index.ts](../../../../packages/tokens/src/index.ts) define the tokens, the two densities, the hue functions and the states, tested in `index.test.ts`; [globals.css](../../../../packages/ui/src/styles/globals.css) maps the shared primitives onto them; [bot-face.tsx](../../../../apps/web/src/components/bot-face.tsx) draws the face; [shell.tsx](../../../../apps/web/src/components/shell/shell.tsx) draws the black frame; the desktop shell paints its title bar in the frame's black. The native app does not use the tokens yet and `packages/ui-native` does not exist.
+[tokens.css](../../../../packages/tokens/src/tokens.css) and [index.ts](../../../../packages/tokens/src/index.ts) define the tokens, the two densities, the hue functions and the states, tested in `index.test.ts`; [globals.css](../../../../packages/ui/src/styles/globals.css) maps the shared primitives onto them; [bot-face.tsx](../../../../apps/web/src/components/bot-face.tsx) draws the face; [shell.tsx](../../../../apps/web/src/components/shell/shell.tsx) draws the black frame; the desktop shell paints its title bar in the frame's black. The phone app takes the same class names from [native.css](../../../../packages/tokens/src/native.css), which `pnpm --filter @helpovi/tokens native` writes from `tokens.css`, and its shared controls are in `packages/ui-native`.
 
 ## Verification
 

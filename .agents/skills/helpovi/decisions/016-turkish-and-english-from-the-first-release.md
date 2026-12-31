@@ -20,7 +20,7 @@ Helpovi's first companies work in Turkish and English, and the same strings appe
 - No literal user-facing text in code. The `hardcoded-user-text`, `translation-key-resolution` and `locale-parity` validators enforce it.
 - Dates, numbers, money and plurals are formatted per language.
 - Text sent to Bots (system prompts, tool descriptions) stays English; a Bot answers the person in the person's language.
-- iOS and Android system texts are generated from the same catalog (planned).
+- iOS and Android system texts are generated from the same catalog.
 
 ## Alternatives and consequences
 
@@ -33,7 +33,7 @@ Helpovi's first companies work in Turkish and English, and the same strings appe
 
 ## Implementation and evidence
 
-[packages/i18n](../../../../packages/i18n/src/index.ts) exports the languages, `pickLanguage`, `createI18n` and the catalogs; the group files under [en/](../../../../packages/i18n/src/locales/en/index.ts) and [tr/](../../../../packages/i18n/src/locales/tr/index.ts) and [i18next.d.ts](../../../../packages/i18n/src/i18next.d.ts) implement the typed keys. The web roster and chat use it. [i18n.mjs](../../../../tooling/scripts/src/i18n.mjs) finds, checks and stores the translated texts ([procedure](../references/web-ui/translation.md)). Forty-seven languages are translated. Not yet: the native app and generated system texts. S2 is not marked as answered in the plan; i18next is the library the code uses for both web and React Native.
+[packages/i18n](../../../../packages/i18n/src/index.ts) exports the languages, `pickLanguage`, `createI18n` and the catalogs; the group files under [en/](../../../../packages/i18n/src/locales/en/index.ts) and [tr/](../../../../packages/i18n/src/locales/tr/index.ts) and [i18next.d.ts](../../../../packages/i18n/src/i18next.d.ts) implement the typed keys. The web and native apps use it. [i18n.mjs](../../../../tooling/scripts/src/i18n.mjs) finds, checks and stores the translated texts ([procedure](../references/web-ui/translation.md)). `languages.ts` lists the translated languages. [app.config.ts](../../../../apps/native/app.config.ts) writes the iOS permission prompts from `phonePermissions` of the catalog, in Turkish and English; the other languages show the English ones.
 
 ## Verification
 

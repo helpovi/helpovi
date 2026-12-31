@@ -9,13 +9,13 @@
 
 Helpovi is the interface people use to run a company with Bots: they read a Bot's replies, answer what a Bot is waiting for and make decisions from a phone, a browser or a desktop window. Some of those people rely on assistive technology, and the interface is written entirely by agents, so without a named standard each agent would choose its own bar and nothing would check it. AGENTS.md "UI completion" already requires WCAG 2.2 AA accessible interactions and "Done means every platform" requires dynamic type and reduced motion, but neither records what conformance covers or how it is proven.
 
-Scope: `apps/web`, the shared web components in `packages/ui`, the native app in `apps/native` and the desktop shell in `apps/desktop`. Generated documents and email follow the same target where their format allows.
+Scope: `apps/web`, the shared web components in `packages/ui`, the native app in `apps/native` with its components in `packages/ui-native`, and the desktop shell in `apps/desktop`. Generated documents and email follow the same target where their format allows.
 
 ## Decision
 
 Every Helpovi user interface conforms to WCAG 2.2 level AA. [accessibility](../references/accessibility.md) owns the target; [web-ui](../references/web-ui.md) applies it to web pages and [mobile](../references/mobile.md) to native screens.
 
-- Fix accessibility at the shared owner. A control, sheet, menu or field in `packages/ui` carries its role, name, state, keyboard behavior and focus management, so every page inherits it. Build new interactive components on the Radix primitives the package already uses rather than on bare `div` handlers.
+- Fix accessibility at the shared owner. A control, sheet, menu or field in `packages/ui` carries its role, name, state, keyboard behavior and focus management, so every page inherits it. Build new interactive components on the Base UI parts the package already uses rather than on bare `div` handlers.
 - A page supplies what only it knows: accessible names for icon-only actions, headings in order, labels and descriptions through translation keys with both a Turkish and an English entry, text alternatives for images, and the live-region message for an asynchronous outcome.
 - Colour never carries meaning alone. A Bot's state keeps eyes and words; status colours (`danger`, `success`, `warning`) travel with an icon or text.
 - Motion honors `prefers-reduced-motion` and the native reduce-motion setting. Pointer-only gestures such as swipe-back or drag have a single-pointer or keyboard alternative (WCAG 2.5.7), and targets are at least 24 by 24 CSS pixels (2.5.8); the design system's 44 px touch target is the stricter product rule.
@@ -39,7 +39,7 @@ The selected target turns every unmeasured violation on a page that gains a smok
 ## Implementation and evidence
 
 - The design system already specifies the accessibility baseline this decision enforces: 44 px targets, a 2 px `:focus-visible` ring, a sr-only `<h1>` per screen, `role="log"` for the thread, `aria-live="polite"` for the live work line and `role="alert"` for errors ([design system](../references/web-ui/design-system.md)). Source review of `apps/web/src/components/bot-face.tsx` and `packages/tokens/src/tokens.css` found the tokens and the face that these rules describe; whether every shared component in `packages/ui/src/components` meets its criteria is not audited by this record.
-- The axe scan belongs to the smoke harness in `tooling/e2e` (the `@axe-core/playwright` dependency is declared in its manifest). This record does not inspect the harness implementation and does not claim a spec has run the scan against a page.
+- `scanAccessibility` in `tooling/e2e/src/accessibility.ts` runs axe with the WCAG 2.2 A and AA rule tags, and `tooling/e2e/src/capture.ts` calls it for each state a smoke spec captures.
 - Native screens have no automated scan; React Native accessibility props with VoiceOver and TalkBack checks are the route, and no such check has been run for this record.
 
 ## Verification

@@ -1,6 +1,6 @@
 # Helpovi motion
 
-Motion says what is happening; it never decorates. Tokens live in `packages/tokens`.
+Motion says what is happening; it never decorates. The curves and animations are utilities in `packages/tokens/src/tokens.css` (`ease-sheet`, `animate-rise`); the durations are `motion.duration` in its `index.ts` and have no CSS variable.
 
 ## Laws
 
@@ -33,22 +33,28 @@ Motion says what is happening; it never decorates. Tokens live in `packages/toke
 | --- | --- | --- | --- |
 | `rise` | opacity 0 → 1, y 8 → 0 | 400 ms ease-out | a new reply, empty-state lines |
 | `drawer` | y 100 % → 0 | 300 ms ease-sheet | the chat's panel drawer and the avatar drawer on a phone |
-| `panel` | x 100 % → 0 | 300 ms ease-sheet | the avatar drawer from 900 px, from the end edge |
-| `pop` | opacity 0 → 1, y 10 → 0, scale .95 | 340 ms ease-out | the user's own message (bottom right origin) |
-| `fade` | opacity 0 → 1 | 220 ms ease-out | swaps, notices |
+| `menu` | x 100 % → 0 from the start edge | 300 ms ease-sheet | the phone's menu |
+| `panel` | x 100 % → 0 from the end edge | 300 ms ease-sheet | the avatar drawer from 900 px |
+| `pop` | opacity 0 → 1, y 8 → 0, scale .97 | 340 ms ease-out | the user's own message (bottom right origin) |
+| `fade` | opacity 0 → 1 | 220 ms ease-out | swaps, notices, loading placeholders |
 | `shimmer` | ink-3 / ink / ink-3 sweep | 2.2 s linear | live activity words |
-| `skeleton` | light band sweep | 1.8 s ease-sheet | loading placeholders |
+
+`menu` and `panel` follow the reading direction. A `Skeleton` is a still `fill-2` bar; its group fades in after 120 ms, so a fast load shows none.
 
 ## Moments
 
-- **Page push (phones):** the new page slides in from the right over 300 ms on `ease-sheet`; the old one drifts left 25 % and dims slightly. Back is 260 ms. Wide screens crossfade the pane instead.
-- **The face travels:** a Bot's face moves from its roster row to the chat header and back as one object (View Transitions with one shared name).
 - **Send:** the message pops from the bottom right; the composer clears without motion; the thread scrolls to the end.
 - **A reaction lands:** a new mark under a message pops in once (`pop`); a count that changes does not move.
-- **Streaming:** each new word fades in and lifts 2 px over 140 ms; a breathing accent dot sits at the end of the text.
+- **Streaming:** the newest block of a reply fades in over 140 ms; a pulsing accent dot sits at the end of the text.
 - **Live work line:** each new step rolls in from below (y 12, 260 ms).
+- **Working composer:** a light travels around the composer's rim (`chat-rim`, 3.6 s linear) while the Bot works.
+
+Designed, and not built on the web, where a page replaces the one before without a transition:
+
+- **Page push (phones):** the new page slides in from the right over 300 ms on `ease-sheet`; the old one drifts left 25 % and dims slightly. Back is 260 ms. Wide screens crossfade the pane instead. Reduced motion crossfades over 150 ms.
+- **The face travels:** a Bot's face moves from its roster row to the chat header and back as one object (View Transitions with one shared name).
 - **Creating a Bot:** the new row springs into the roster with a one-time accent halo, then its chat opens.
 
 ## Reduced motion
 
-Every animation runs once in 1 ms, except: `rise`, `drawer`, `panel`, `pop` and `fade` become a 150 ms fade; spinners keep turning; shimmer stops on plain `ink-2`; skeleton sweeps are hidden; page transitions crossfade over 150 ms. A Bot's face holds still, but its eyes and colour still change, so the state is still visible.
+`tokens.css` runs every animation once in 1 ms, spinners included, except: `rise`, `drawer`, `menu`, `panel`, `pop`, `fade` and the work line's roll become a 150 ms fade; shimmer stops on plain `ink-2`; the composer's rim holds still. A spinner therefore needs words beside it. A Bot's face holds still, but its eyes and colour still change, so the state is still visible.
