@@ -69,6 +69,8 @@ export interface UpdateSource {
   home: string | undefined;
   /** Whether some Bot of any workspace here is in the middle of a turn. */
   working: () => Promise<boolean>;
+  /** Whether somebody uses Helpovi right now, in any workspace here. */
+  attended: () => boolean;
   /** Whether Hermes's own update runs, which this one waits for. */
   hermesUpdating: () => boolean;
   /** Tells every owner; null when nobody could be told yet. */
@@ -234,7 +236,8 @@ export class UpdateDesk {
       if (!home || plan.from === null || now < plan.from || this.source.hermesUpdating()) return;
       const before = endedRun(home)?.end;
       if (before?.problem === "busy" && now - Date.parse(before.at) < BUSY_AGAIN_MS) return;
-      if (!isDue(plan, await this.source.working(), now)) return;
+      const around = { working: await this.source.working(), attended: this.source.attended() };
+      if (!isDue(plan, around, now)) return;
       this.source.log(`Helpovi update: installing ${release.version}`);
       await this.parts.start(home, release, null);
     });
@@ -316,6 +319,8 @@ export class UpdateDesk {
     const { version, notes, minHermes } = release;
     const build = buildOf(release);
     const security = plan.urgency !== "ordinary";
+    // One that installs itself at a quiet moment is no news before; What's new follows it.
+    if (plan.hold === null && !security) return state;
     if (plan.hold === null && plan.from !== null && plan.latest !== null)
       return this.tellOnce(state, `will:${build}`, {
         kind: "will",
@@ -324,7 +329,7 @@ export class UpdateDesk {
         latest: plan.latest,
         notes,
       });
-    if (plan.hold === "ordinary")
+    if (plan.hold === "off" && !security)
       return this.tellOnce(state, `new:${build}`, { kind: "new", version, notes });
     // The owner who switched it off after being told, went back, or read of a failure knows.
     if (plan.hold === "takenBack" || plan.hold === "failed") return state;
@@ -378,6 +383,9 @@ export class UpdateDesk {
         next = this.write({ ...state, failed: [...state.failed, run.end.at] });
       const plan = release && current ? await this.plan(next, release) : null;
       const again = plan?.hold === null;
+      // Nobody asked for it or was told of it, and it goes on trying.
+      if (again && plan.urgency === "ordinary" && !run.by)
+        return this.write({ ...next, settledRun: run.id });
       // The first failure said that it tries again; that it stopped is news of its own, and an open
       // card with the same title would swallow it.
       const key = `${again ? "failed" : "stopped"}:${build}`;
@@ -385,8 +393,11 @@ export class UpdateDesk {
       next = await this.tellOnce(next, key, { kind: "failed", ...versions, again });
       if (!next.told[key]) return next;
     } else {
-      next = await this.tellOnce(next, `done:${build}`, { kind: "done", ...versions });
-      if (!next.told[`done:${build}`]) return next;
+      // After an ordinary one each person's What's new opens, which says more than a card.
+      if (state.securityAt) {
+        next = await this.tellOnce(next, `done:${build}`, { kind: "done", ...versions });
+        if (!next.told[`done:${build}`]) return next;
+      }
       await this.takeBack(next, build, ["will", "new", "needs", "failed", "stopped"]);
       next = { ...next, securityAt: null, urgentAt: null, postponedUntil: null, failed: [] };
     }
@@ -430,7 +441,7 @@ export class UpdateDesk {
     });
   }
 
-  /** Turns the automatic installation of security updates on or off. */
+  /** Turns the automatic installation of updates on or off. */
   setAutomatic(actor: Actor, on: boolean): Promise<HelpoviUpdates> {
     return this.serial(async () => {
       this.ours();
@@ -444,7 +455,7 @@ export class UpdateDesk {
     });
   }
 
-  /** Puts the waiting security update off by a day, as far as its bound allows. */
+  /** Puts the waiting update off by a day, as far as its bound allows. */
   postpone(actor: Actor): Promise<HelpoviUpdates> {
     return this.serial(async () => {
       this.ours();

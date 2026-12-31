@@ -926,6 +926,13 @@ export class Notifier {
     });
   }
 
+  /** Whether anybody uses a page right now, or talks with a Bot in one. */
+  attended(): boolean {
+    return [...this.presence.people()].some(
+      (userId) => this.presence.isActive(userId) || this.presence.isOnCall(userId),
+    );
+  }
+
   /** Presence cannot outlive a session or follow a browser to a different registration. */
   private async refreshPresence(userId: string) {
     const tabs = this.presence.live(userId);

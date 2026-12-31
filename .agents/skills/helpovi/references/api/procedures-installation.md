@@ -69,8 +69,8 @@ Every `accounts` and `localModels` input includes `home` plus the fields listed 
 | `settings.keepAwake` | superadmin | none | `mode` (`off`, `working`, `always`), `applies` (false in a container), `holding` (the server holds the computer awake now) | `isWorking` |
 | `settings.setKeepAwake` | superadmin | `mode` | the same, after the server's hold follows the new choice at once | none |
 | `updates.state` | superadmin | none | `HelpoviUpdates`: the version that runs, whether a release key is built in (`setUp`), the `way` this server gets new versions, the last check, the release that waits with its notes, its `hold` and when it installs, the update running now and how the last one ended | `UpdateDesk` (database, `<home>/releases/`) |
-| `updates.check` / `.postpone` / `.install` | superadmin | none | the same, after asking the release channel / putting the waiting security update off by a day / starting the waiting release; `CONFLICT` when there is nothing to do it to | `UpdateDesk`, `startRelease` (installer) |
-| `updates.setAutomatic` | superadmin, on their own device | `on` | the same, after turning the automatic installation of security updates on or off | `UpdateDesk` |
+| `updates.check` / `.postpone` / `.install` | superadmin | none | the same, after asking the release channel / putting the waiting update off by a day / starting the waiting release; `CONFLICT` when there is nothing to do it to | `UpdateDesk`, `startRelease` (installer) |
+| `updates.setAutomatic` | superadmin, on their own device | `on` | the same, after turning the automatic installation of updates on or off | `UpdateDesk` |
 | `passwords.overview` / `.summary` | `manage` | `botId` | items without secrets and password managers / a count | `vault.listVault`, `vaultSources` |
 | `passwords.add` | `manage`, on each Bot of `alsoFor` too | `botId`, `alsoFor`, a login, card or address | `{ saved, failed }` per Bot; nothing of the secret | `vault.addVaultItem` |
 | `passwords.remove`; `.setSource`, `.unlock`, `.lock` | a person with `manage`; superadmin | `botId`, `id` or `source` (`enabled`, `password`) | `{ ok }` or `{ ok: false, reason }` | `vault.*` |

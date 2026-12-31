@@ -5,6 +5,7 @@ import { cardDesk } from "../company/cards";
 import type { CompanySource } from "../company/installations";
 import type { Context } from "../context";
 import { hermesUpdating } from "../hermes-update";
+import { notifierFor } from "../push/notifier";
 import { UpdateDesk } from "./desk";
 import { tellOwners } from "./tell";
 
@@ -31,6 +32,16 @@ async function working(): Promise<boolean> {
   return busy.includes(true);
 }
 
+/** Whether somebody uses a page of some workspace; before a workspace knows of its pages, nobody. */
+const attended = (): boolean =>
+  [...workspaces].some(({ db }) => {
+    try {
+      return notifierFor(db).attended();
+    } catch {
+      return false;
+    }
+  });
+
 /** The desk of Helpovi's own updates for this server, made on first use. */
 export function updateDesk(context: Source, log = logError): UpdateDesk {
   let desk = desks.get(context.db);
@@ -41,6 +52,7 @@ export function updateDesk(context: Source, log = logError): UpdateDesk {
       db,
       home: installation,
       working,
+      attended,
       hermesUpdating,
       tell: (news, language) => tellOwners(source, news, language),
       withdraw: (cards) => cardDesk(source).withdraw(cards),

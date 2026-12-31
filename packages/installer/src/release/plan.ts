@@ -10,11 +10,12 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 /**
- * The times of a security update. `notice` is how long people know of it before it installs,
- * `latest` how long it waits for the Bots to be between turns, `postpone` how far an owner can put
- * it off, both from when the installation first saw it, and `retry` the wait after a failure.
+ * The times of an update. `notice` is how long it is known before it installs, `latest` how long it
+ * waits for a quiet moment, `postpone` how far an owner can put it off, both from when the
+ * installation first saw it, and `retry` the wait after a failure.
  */
 const TIMES = {
+  ordinary: { notice: HOUR, latest: 7 * DAY, postpone: 14 * DAY, retry: DAY },
   security: { notice: HOUR, latest: 3 * DAY, postpone: 7 * DAY, retry: DAY },
   urgent: { notice: 15 * MINUTE, latest: DAY, postpone: DAY, retry: 6 * HOUR },
 };
@@ -36,19 +37,19 @@ export type UpdateWay = "here" | "container" | "development" | "noService";
  * Why a waiting release does not install itself. `takenBack` is a release that ran here until a
  * person went back to the version before it, which an automatic update does not undo.
  */
-export type Hold = "ordinary" | "way" | "hermes" | "shared" | "off" | "takenBack" | "failed";
+export type Hold = "way" | "hermes" | "shared" | "off" | "takenBack" | "failed";
 
 export interface Plan {
   urgency: "urgent" | "security" | "ordinary";
   hold: Hold | null;
-  /** From when it installs once the Bots are between turns, and by when it installs anyway. */
+  /** From when it installs at the next quiet moment, and by when it installs anyway. */
   from: number | null;
   latest: number | null;
   /** How far one more postponement puts it off; null when it cannot be put off any more. */
   postponeTo: number | null;
 }
 
-/** Notes a release the channel gave; the times of a security update run from when it was first seen. */
+/** Notes a release the channel gave; the times of an update run from when it was first seen. */
 export function noteRelease(
   state: ReleaseState,
   envelope: string,
@@ -66,8 +67,12 @@ export function noteRelease(
     seenAt: sameBuild ? (state.seenAt ?? at) : at,
     securityAt: waits === "ordinary" ? null : (state.securityAt ?? at),
     urgentAt: waits === "urgent" ? (state.urgentAt ?? at) : null,
-    // A delay was given for what was known then; an urgent fix asks again.
-    postponedUntil: waits === "ordinary" || becameUrgent ? null : state.postponedUntil,
+    // A delay was given for what was known then: a new release, a first security fix and an urgent
+    // one ask again.
+    postponedUntil:
+      !becameUrgent && (sameBuild || (waits !== "ordinary" && state.securityAt !== null))
+        ? state.postponedUntil
+        : null,
     failed: sameBuild ? state.failed : [],
   };
 }
@@ -97,25 +102,24 @@ export function planRelease(
       ? "way"
       : needsHermes
         ? "hermes"
-        : urgency === "ordinary"
-          ? "ordinary"
-          : here.hermesShared
-            ? "shared"
-            : !state.automatic
-              ? "off"
-              : here.takenBack
-                ? "takenBack"
-                : state.failed.length >= MAX_FAILURES
-                  ? "failed"
-                  : null;
-  if (hold || urgency === "ordinary")
-    return { urgency, hold: hold ?? "ordinary", from: null, latest: null, postponeTo: null };
+        : here.hermesShared
+          ? "shared"
+          : !state.automatic
+            ? "off"
+            : here.takenBack
+              ? "takenBack"
+              : state.failed.length >= MAX_FAILURES
+                ? "failed"
+                : null;
+  if (hold) return { urgency, hold, from: null, latest: null, postponeTo: null };
 
   const times = TIMES[urgency];
   const since = (at: string | null) => (at === null ? now : Date.parse(at));
-  const first = since(urgency === "urgent" ? state.urgentAt : state.securityAt);
+  const first = since(
+    { urgent: state.urgentAt, security: state.securityAt, ordinary: state.seenAt }[urgency],
+  );
   const end = first + times.postpone;
-  // Bounded again here, so a hand-changed record cannot put a security update off for ever.
+  // Bounded again here, so a hand-changed record cannot put an update off for ever.
   const postponed = state.postponedUntil
     ? Math.min(Date.parse(state.postponedUntil), end)
     : Number.NEGATIVE_INFINITY;
@@ -134,10 +138,18 @@ export function planRelease(
   return { urgency, hold, from, latest, postponeTo: next > Math.max(now, from) ? next : null };
 }
 
-/** Whether a plan installs now, given whether some Bot is in the middle of a turn. */
-export const isDue = (plan: Plan, working: boolean, now: number): boolean =>
+/** What an update would interrupt. */
+export interface Around {
+  /** Some Bot is in the middle of a turn. */
+  working: boolean;
+  /** Somebody uses Helpovi right now. */
+  attended: boolean;
+}
+
+/** Whether a plan installs now. Only an ordinary update also waits until nobody uses Helpovi. */
+export const isDue = (plan: Plan, { working, attended }: Around, now: number): boolean =>
   plan.hold === null &&
   plan.from !== null &&
   plan.latest !== null &&
   now >= plan.from &&
-  (!working || now >= plan.latest);
+  (now >= plan.latest || !(working || (attended && plan.urgency === "ordinary")));

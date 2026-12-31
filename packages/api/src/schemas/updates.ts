@@ -4,8 +4,6 @@ import { z } from "zod";
 // last one went. The installer's release module owns the facts; every client reads them here.
 
 export const updateHoldSchema = z.enum([
-  /** Not a security update: it installs when an owner says so. */
-  "ordinary",
   /** This server is updated another way; `way` says which. */
   "way",
   /** It needs a newer Hermes, whose update cannot be taken back. */
@@ -34,7 +32,7 @@ export const helpoviUpdatesSchema = z.object({
   setUp: z.boolean(),
   way: updateWaySchema,
   version: z.string(),
-  /** Security updates install themselves. */
+  /** Updates install themselves. */
   automatic: z.boolean(),
   checkedAt: z.number().nullable(),
   /** Why the last check gave nothing. */
@@ -48,7 +46,7 @@ export const helpoviUpdatesSchema = z.object({
       notes: z.object({ en: z.string(), tr: z.string() }),
       minHermes: z.string(),
       hold: updateHoldSchema.nullable(),
-      /** From when it installs once the Bots are between turns, and by when at the latest. */
+      /** From when it installs at the next quiet moment, and by when at the latest. */
       from: z.number().nullable(),
       latest: z.number().nullable(),
       postponed: z.boolean(),

@@ -67,14 +67,18 @@ test("the one click restarts into a downloaded version, else updates this comput
   let local: { from: string; to: string } | null = null;
   const told: UpdateStatus[] = [];
   const prepared = Promise.withResolvers<void>();
+  let automatic = false;
+  let away = false;
   const updates = new AppUpdates(updater, {
     version: "0.0.1",
     installed: () => true,
     local: () => local,
     prepare: () => prepared.promise,
+    automatic: () => automatic,
+    away: () => away,
     changed: (status) => void told.push(status),
   });
-  assert.equal(updater.autoInstallOnAppQuit, false, "nothing installs without the click");
+  assert.equal(updater.autoInstallOnAppQuit, false, "the owner turned it off");
   assert.deepEqual(updates.action(true), { app: false, local: false });
 
   local = { from: "0.0.1", to: "0.0.2" };
@@ -92,6 +96,14 @@ test("the one click restarts into a downloaded version, else updates this comput
   assert.equal(updates.read().phase, "ready", "the app updates also when the server could not");
   assert.deepEqual(updates.action(true), { app: true, local: true });
   assert.deepEqual(updates.action(false), { app: true, local: false }, "only the app");
+  away = true;
+  assert.equal(updates.due(), false, "nothing installs without the click");
+  automatic = true;
+  assert.equal(updates.due(), true);
+  emitter.emit("checking-for-update");
+  assert.equal(updater.autoInstallOnAppQuit, true);
+  away = false;
+  assert.equal(updates.due(), false, "the person is at the computer");
   updates.quitAndInstall();
   assert.deepEqual(installs, [[true, true]]);
   assert.equal(told.at(-1)?.next, "0.0.3");
@@ -101,6 +113,8 @@ test("the one click restarts into a downloaded version, else updates this comput
     installed: () => false,
     local: () => null,
     prepare: () => Promise.resolve(),
+    automatic: () => true,
+    away: () => true,
     changed: () => undefined,
   });
   assert.equal(development.read().supported, false);

@@ -233,6 +233,7 @@ const here: Here = {
 };
 const security = testRelease("0.0.9", { securityVersion: "0.0.8" });
 const urgent = testRelease("0.0.9", { securityVersion: "0.0.8", urgentVersion: "0.0.8" });
+const quiet = { working: false, attended: false };
 const seen = (release: ReleaseManifest) =>
   noteRelease(newReleaseState(), "", release, false, installed, NOW);
 
@@ -252,12 +253,32 @@ test("a security update waits for the Bots, but not for ever; an urgent one a da
     const plan = planRelease(release, seen(release), here, NOW);
     assert.ok(plan?.from && plan.latest);
     assert.equal(plan.hold, null);
-    assert.equal(isDue(plan, false, NOW), false, "people know of it first");
-    assert.equal(isDue(plan, false, plan.from), true);
-    assert.equal(isDue(plan, true, plan.from), false);
+    assert.equal(isDue(plan, quiet, NOW), false, "people know of it first");
+    assert.equal(isDue(plan, { ...quiet, attended: true }, plan.from), true);
+    assert.equal(isDue(plan, { ...quiet, working: true }, plan.from), false);
     assert.equal(plan.latest, NOW + most);
-    assert.equal(isDue(plan, true, plan.latest), true);
+    assert.equal(isDue(plan, { ...quiet, working: true }, plan.latest), true);
   }
+});
+
+test("an ordinary update also waits until nobody uses Helpovi, for a week at most", () => {
+  const release = testRelease("0.0.9");
+  const plan = planRelease(release, seen(release), here, NOW);
+  assert.ok(plan?.from && plan.latest);
+  assert.equal(isDue(plan, quiet, plan.from), true);
+  assert.equal(isDue(plan, { ...quiet, attended: true }, plan.from), false);
+  assert.equal(isDue(plan, { working: true, attended: true }, NOW + 7 * DAY), true);
+
+  const postponedUntil = new Date(NOW + DAY).toISOString();
+  const put = { ...seen(release), postponedUntil };
+  const again = (next: ReleaseManifest, same: boolean) =>
+    noteRelease(put, "", next, same, installed, NOW).postponedUntil;
+  assert.equal(
+    again(release, true),
+    postponedUntil,
+    "the next look at the channel keeps the delay",
+  );
+  assert.equal(again(security, false), null, "a security fix asks again");
 });
 
 test("postponing is bounded, whatever the record says", () => {
@@ -283,7 +304,8 @@ test("postponing is bounded, whatever the record says", () => {
 test("what needs a person does not install itself", () => {
   const holdOf = (release: ReleaseManifest, change: Partial<Here> = {}, state = seen(release)) =>
     planRelease(release, state, { ...here, ...change }, NOW)?.hold;
-  assert.equal(holdOf(testRelease("0.0.9")), "ordinary");
+  assert.equal(holdOf(testRelease("0.0.9")), null);
+  assert.equal(holdOf(testRelease("0.0.9"), {}, { ...newReleaseState(), automatic: false }), "off");
   assert.equal(holdOf({ ...security, minHermes: "1.0.6" }), "hermes");
   assert.equal(holdOf(security, { hermes: null }), "hermes");
   assert.equal(holdOf(security, { hermesShared: true }), "shared");

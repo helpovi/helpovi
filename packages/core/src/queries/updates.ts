@@ -84,10 +84,13 @@ export function useWaitingWords(waiting: WaitingUpdate, way: HelpoviUpdates["way
         : hold
           ? t(`settings.updates.hold.${hold}`, { hermes: waiting.minHermes })
           : from !== null && latest !== null
-            ? t(`settings.updates.${waiting.postponed ? "postponed" : "when"}`, {
-                from: moment(from),
-                latest: moment(latest),
-              })
+            ? t(
+                `settings.updates.${waiting.postponed ? "postponed" : waiting.urgency === "ordinary" ? "whenQuiet" : "when"}`,
+                {
+                  from: moment(from),
+                  latest: moment(latest),
+                },
+              )
             : null,
   };
 }
@@ -153,7 +156,7 @@ export function useHelpoviUpdate() {
 function needOf({ waiting, running, way }: HelpoviUpdates) {
   if (!waiting || running || waiting.urgency === "ordinary") return null;
   // Whoever went back from a release chose that.
-  if (!waiting.hold || waiting.hold === "ordinary" || waiting.hold === "takenBack") return null;
+  if (!waiting.hold || waiting.hold === "takenBack") return null;
   if (waiting.hold !== "way") return waiting.hold;
   return way === "container" || way === "noService" ? way : null;
 }

@@ -1802,8 +1802,8 @@ export const company: Catalog["company"] = {
     ownComputerOn: "{{name}}, Bot’ların yalnızca kendi bilgisayarında çalışmasını istedi",
     ownComputerOff: "{{name}}, Bot’ların başka bilgisayarlarda da çalışmasına yeniden izin verdi",
     helpoviUpdate: {
-      automaticOn: "{{name}}, Helpovi’nin otomatik güvenlik güncellemelerini açtı",
-      automaticOff: "{{name}}, Helpovi’nin otomatik güvenlik güncellemelerini kapattı",
+      automaticOn: "{{name}}, Helpovi’nin otomatik güncellemelerini açtı",
+      automaticOff: "{{name}}, Helpovi’nin otomatik güncellemelerini kapattı",
       postponed: "{{name}}, Helpovi {{version}} güncellemesini erteledi",
       asked: "{{name}}, Helpovi {{version}} kurulumunu başlattı",
       installed: "Helpovi {{version}}, {{from}} sürümünün yerine kuruldu",

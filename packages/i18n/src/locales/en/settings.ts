@@ -791,10 +791,11 @@ export const settings = {
       ordinary: "New version",
     },
     when: "Installs by itself after {{from}}, once your Bots finish what they are doing, and by {{latest}} at the latest.",
+    whenQuiet:
+      "Installs by itself after {{from}}, once nobody is using Helpovi and your Bots finish what they are doing, and by {{latest}} at the latest.",
     postponed:
       "Put off until {{from}}. It installs by itself after that, by {{latest}} at the latest.",
     hold: {
-      ordinary: "It installs when you choose to.",
       hermes:
         "It needs Hermes {{hermes}} or newer. Update Hermes below first. A Hermes update can’t be undone, so Helpovi does not do it by itself.",
       shared:
@@ -834,9 +835,9 @@ export const settings = {
       update: "The earlier version still runs.",
       interrupted: "It was cut off, and the earlier version still runs.",
     },
-    automatic: "Install security updates automatically",
+    automatic: "Install updates automatically",
     automaticHint:
-      "You get a message before and after each one. Other updates wait until you install them.",
+      "Helpovi gets new versions ready in the background and switches while nobody is using it. You get a message before and after a security update.",
     automaticFailed: "Couldn’t change this. Try again.",
     tell: {
       willTitle: "Helpovi {{version}} fixes a security problem",

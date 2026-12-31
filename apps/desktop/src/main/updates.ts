@@ -2,8 +2,8 @@
  * The app's own updates from the release channel (the GitHub releases `build.publish` names in
  * package.json, through electron-updater): it asks at start and every few hours, downloads a newer
  * version in the background, checked against the channel's checksum, has this computer's Helpovi get
- * the same version ready beside the running one, and installs only when the person asks. The same
- * status tells the pages when this computer's Helpovi runs an older build than the one the app
+ * the same version ready beside the running one, and restarts into it when the person asks, when
+ * they quit the app or while they are away. The same status tells the pages when this computer's Helpovi runs an older build than the one the app
  * carries.
  */
 import type { AppUpdater } from "electron-updater";
@@ -67,6 +67,10 @@ interface AppUpdatesOptions {
   local(): { from: string; to: string } | null;
   /** Gets this computer's Helpovi ready for the version; ends also when it could not. */
   prepare(): Promise<void>;
+  /** Whether a downloaded version installs without a click, as the person quits or is away. */
+  automatic(): boolean;
+  /** Whether the app may restart now: the person is away and nothing of theirs goes on in it. */
+  away(): boolean;
   changed(status: UpdateStatus): void;
 }
 
@@ -96,12 +100,15 @@ export class AppUpdates {
       installing: false,
     };
     if (!updater) return;
-    // Downloads in the background, checked against the channel's checksum; installs only on the
-    // person's click, so an app and its server never change versions while nobody watches.
+    // Downloads in the background, checked against the channel's checksum.
     updater.autoDownload = true;
-    updater.autoInstallOnAppQuit = false;
+    updater.autoInstallOnAppQuit = options.automatic();
     updater.allowPrerelease = false;
-    updater.on("checking-for-update", () => this.apply({ type: "checking" }));
+    updater.on("checking-for-update", () => {
+      // The owner may have changed the choice; electron-updater reads this as a download ends.
+      updater.autoInstallOnAppQuit = options.automatic();
+      this.apply({ type: "checking" });
+    });
     updater.on("update-available", (info) =>
       this.apply({ type: "available", version: info.version }),
     );
@@ -158,6 +165,12 @@ export class AppUpdates {
   /** Tells the pages that the person's click is being carried out, or no longer is. */
   setInstalling(installing: boolean): void {
     this.set({ ...this.status, installing });
+  }
+
+  /** Whether to restart into the downloaded version now, without a click. */
+  due(): boolean {
+    const { phase, installing } = this.status;
+    return phase === "ready" && !installing && this.options.automatic() && this.options.away();
   }
 
   /** Quits, installs the downloaded version and starts it again. */

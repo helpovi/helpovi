@@ -795,9 +795,10 @@ export const settings: Catalog["settings"] = {
       ordinary: "Yeni sürüm",
     },
     when: "Şu zamandan sonra, Bot’ların işlerini bitirince kendiliğinden kurulur: {{from}}. En geç: {{latest}}.",
+    whenQuiet:
+      "Şu zamandan sonra, kimse Helpovi’yi kullanmıyorken ve Bot’ların işlerini bitirince kendiliğinden kurulur: {{from}}. En geç: {{latest}}.",
     postponed: "Ertelendi: {{from}}. Sonra kendiliğinden kurulur. En geç: {{latest}}.",
     hold: {
-      ordinary: "Sen istediğinde kurulur.",
       hermes:
         "Hermes {{hermes}} veya daha yenisi gerekiyor. Önce aşağıdan Hermes’i güncelle. Hermes güncellemesi geri alınamadığı için Helpovi bunu kendiliğinden yapmaz.",
       shared:
@@ -837,9 +838,9 @@ export const settings: Catalog["settings"] = {
       update: "Önceki sürüm çalışmaya devam ediyor.",
       interrupted: "Yarıda kesildi, önceki sürüm çalışmaya devam ediyor.",
     },
-    automatic: "Güvenlik güncellemelerini otomatik kur",
+    automatic: "Güncellemeleri otomatik kur",
     automaticHint:
-      "Her birinden önce ve sonra bir mesaj alırsın. Diğer güncellemeler sen kurana kadar bekler.",
+      "Helpovi yeni sürümleri arka planda hazırlar ve kimse kullanmıyorken geçiş yapar. Güvenlik güncellemelerinden önce ve sonra bir mesaj alırsın.",
     automaticFailed: "Değiştirilemedi. Tekrar dene.",
     tell: {
       willTitle: "Helpovi {{version}} bir güvenlik sorununu gideriyor",

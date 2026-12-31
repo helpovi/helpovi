@@ -39,6 +39,7 @@ let withdrawn: string[];
 let reachable: boolean;
 let channel: string;
 let working: boolean;
+let attended: boolean;
 let started: number;
 let prepared: string[];
 let key: { privateKey: KeyObject; publicKey: KeyObject };
@@ -70,6 +71,7 @@ const desk = (parts: Partial<UpdateParts> = {}) =>
       db: store.db,
       home,
       working: async () => working,
+      attended: () => attended,
       hermesUpdating: () => false,
       tell: async (news) => {
         if (!reachable) return null;
@@ -144,6 +146,7 @@ beforeEach(() => {
   withdrawn = [];
   reachable = true;
   working = false;
+  attended = false;
   started = 0;
   prepared = [];
   key = generateKeyPairSync("ed25519");
@@ -194,6 +197,41 @@ test("a security update is announced once, installs between turns and is reporte
     { by: "system", kind: "installed", version: "0.0.8", from: "0.0.7" },
   ]);
   assert.equal((await desk().view()).waiting, null);
+});
+
+test("an ordinary update installs while nobody uses Helpovi, without a word", async () => {
+  channel = seal("0.0.8", { securityVersion: null });
+  await desk().tick();
+  now += 2 * HOUR;
+  attended = true;
+  await desk().tick();
+  assert.equal(started, 0, "somebody uses it");
+  attended = false;
+  await desk().tick();
+  assert.equal(started, 1);
+  ended("update");
+  await desk().tick();
+  assert.deepEqual(kinds(), [], "it tries again by itself");
+  now += 2 * DAY;
+  await desk().tick();
+  assert.equal(started, 2);
+  runNow({ version: "0.0.8", builtAt: "2026-12-10T00:00:00.000Z" });
+  ended(null);
+  await desk().tick();
+  assert.deepEqual(kinds(), []);
+  assert.deepEqual(
+    (await records()).map(({ kind }) => kind),
+    ["failed", "installed"],
+  );
+});
+
+test("with automatic installation off, an ordinary update is announced and waits", async () => {
+  channel = seal("0.0.8", { securityVersion: null });
+  await desk().setAutomatic(OWNER, false);
+  await desk().tick();
+  now += 30 * DAY;
+  await desk().tick();
+  assert.deepEqual([kinds(), started], [["new"], 0]);
 });
 
 test("an update cut off by a crash is told as failed and tried again later", async () => {

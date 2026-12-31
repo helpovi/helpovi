@@ -65,9 +65,9 @@ Until Helpovi is installed, `--undo` puts everything back and starts Novogent ag
 
 The script refuses an installation whose memory runs in Docker (Honcho), one with a companion Hermes, a container and Windows, and changes nothing there.
 
-### Security updates
+### Updates
 
-The server looks for a new release every six hours and trusts it only by its signature. An installation that runs as a service installs a security update by itself: an hour after it is first seen, once no Bot is working, and after three days at the latest. An urgent one goes sooner. The owners read about it from the main Bot, and in **Settings > Server** they can put it off or turn automatic installation off. A container and a checkout are never updated this way: the owner sees a notice with what to do.
+The server looks for a new release every six hours and trusts it only by its signature. An installation that runs as a service gets it ready in the background and installs it by itself: an hour after it is first seen, once no Bot is working and nobody is using Helpovi, and after seven days at the latest. A security update does not wait for people to leave and installs after three days at the latest, an urgent one sooner, and the owners read about both from the main Bot. In **Settings > Server** they can put an update off or turn automatic installation off. A container and a checkout are never updated this way: the owner sees a notice with what to do.
 
 ### Connect another Hermes
 

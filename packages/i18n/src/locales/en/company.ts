@@ -1787,8 +1787,8 @@ export const company = {
     ownComputerOn: "{{name}} set Bots to work only on their own computer",
     ownComputerOff: "{{name}} let Bots work on other computers again",
     helpoviUpdate: {
-      automaticOn: "{{name}} turned on automatic security updates of Helpovi",
-      automaticOff: "{{name}} turned off automatic security updates of Helpovi",
+      automaticOn: "{{name}} turned on automatic updates of Helpovi",
+      automaticOff: "{{name}} turned off automatic updates of Helpovi",
       postponed: "{{name}} put off Helpovi {{version}}",
       asked: "{{name}} started installing Helpovi {{version}}",
       installed: "Helpovi {{version}} was installed in place of {{from}}",

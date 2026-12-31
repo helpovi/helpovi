@@ -107,13 +107,16 @@ const companiesSchema = z
  * What the shell keeps between launches, in `desktop.json` in the app's data folder: every
  * company's Helpovi the person added, the one last in front, and that company's language for the
  * menus at the next start, whether the app restarts into an update that this computer's Helpovi
- * still has to follow, and when the app locks. No message content is stored. A field that no longer reads is dropped alone.
+ * still has to follow or that began with no window in sight, and when the app locks. No message
+ * content is stored. A field that no longer reads is dropped alone.
  */
 export const desktopSettingsSchema = z.object({
   companies: companiesSchema,
   front: companyIdSchema.optional().catch(undefined),
   language: z.enum(languages).optional().catch(undefined),
   updateLocal: z.literal(true).optional().catch(undefined),
+  /** The app restarted by itself while no window was in sight, so it opens none. */
+  startHidden: z.literal(true).optional().catch(undefined),
   /** In minutes, as `LOCK_AFTER` offers them; absent while the app does not lock. */
   lockAfter: z.literal([0, 5, 15, 60]).optional().catch(undefined),
   /** A Mac asked for the screen once, after the app said what for. */

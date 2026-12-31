@@ -84,7 +84,7 @@ A Bot's reply can carry more than text:
 - **AI assistants you use elsewhere.** ChatGPT, Claude and other assistants that connect over MCP can work in Helpovi for you, once you agree on Helpovi's own page. They can do everything you can do, your own account and files included, and work by the same guide and skills as your Bots, the change log names the assistant beside you, and Settings disconnects one at once.
 - **Reach it from anywhere.** Local network, Cloudflare Tunnel, Tailscale or your own domain.
 - **Updates.** Helpovi downloads and tries a new version in the background, so an update is one press and a restart. If the new version does not start, the earlier one and its data come back by themselves.
-- **Security updates.** Helpovi installs its own signed security updates and tells the owner, who can delay them or switch this off. In a container it shows what to do instead.
+- **Automatic updates.** Helpovi gets signed new versions ready in the background and switches while nobody uses it and no Bot works. The owner can delay an update or switch this off, and hears of security updates before and after. In a container it shows what to do instead.
 - **Checked after an update.** When Hermes changes its version, Helpovi tries one short message and one routine that sends nothing, and Settings says whether both work. If one does not, you see why, and the work it stops waits instead of failing.
 - **Backups.** Each participating Hermes encrypts its recovery data for the owner. Settings lists any missing parts. Keep copies in a folder or on S3.
 - **Deleted.** A deleted Bot or topic can be brought back for 30 days, with its chats, memory and skills. Then, or when you say so, it is deleted for good.

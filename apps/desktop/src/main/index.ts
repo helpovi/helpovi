@@ -53,7 +53,12 @@ import {
   type InstallState,
 } from "@helpovi/installer";
 import { trustSystemCertificates } from "@helpovi/installer/certificates";
-import { startPreparing, switchToPrepared, untilPrepared } from "@helpovi/installer/release";
+import {
+  readReleaseState,
+  startPreparing,
+  switchToPrepared,
+  untilPrepared,
+} from "@helpovi/installer/release";
 
 import { autoUpdater, type AppUpdater } from "electron-updater";
 
@@ -72,7 +77,12 @@ import {
   type UpdateStatus,
   type Wake,
 } from "../shared/channels.ts";
-import { isInstallFlow, type AnswerResult, type InstallFlow } from "../shared/install.ts";
+import {
+  isInstallFlow,
+  type AnswerResult,
+  type InstallEvent,
+  type InstallFlow,
+} from "../shared/install.ts";
 import { Press } from "../shared/press.ts";
 import type { ConnectResult, SetupMode, SetupState } from "../shared/setup.ts";
 import { Asides, type Aside } from "./asides.ts";
@@ -194,8 +204,10 @@ const SHOW_SCREEN = showScreenShortcut(app.isPackaged);
 const DEFAULT_SIZE = { width: 1200, height: 800 };
 /** A chat window stays under the 900 px from which the page draws its wide frame. */
 const ASIDE_SIZE = { width: 440, height: 680, minWidth: 360, minHeight: 420, maxWidth: 880 };
-/** How often the lock looks at how long the computer has rested. */
+/** How often the lock and a waiting update look at how long the computer has rested. */
 const IDLE_CHECK_MS = 15_000;
+/** Untouched this long, the computer counts as left, and the app may restart into an update. */
+const AWAY_S = 10 * 60;
 /**
  * A window hidden this long gives up its page, whose company the main process then follows itself.
  * A development run may name another time.
@@ -1226,9 +1238,24 @@ const bundledPackage = (): string =>
  */
 async function startInstall(slot: Slot, flow: InstallFlow): Promise<void> {
   const running = installs.get(slot.id);
-  if (running?.running) return running.replay();
-  const session = new InstallSession(await createTranslate(strings.language, "app"), (event) => {
+  if (running?.running || (running && unseen.delete(running))) return running.replay();
+  await carryOutFlow(slot, flow, (event) => {
     if (live(slot)) slot.window.webContents.send(CHANNELS.installEvent, event);
+  });
+}
+
+/** Runs that ended without a page to show them, which the installer page shows once. */
+const unseen = new WeakSet<InstallSession>();
+
+async function carryOutFlow(
+  slot: Slot,
+  flow: InstallFlow,
+  send: (event: InstallEvent) => void,
+): Promise<boolean> {
+  let ok = false;
+  const session = new InstallSession(await createTranslate(strings.language, "app"), (event) => {
+    if (event.kind === "end") ok = event.ok;
+    send(event);
   });
   installs.set(slot.id, session);
   // A page that loads again while the flow runs asks for it again and is shown what it missed.
@@ -1245,6 +1272,40 @@ async function startInstall(slot: Slot, flow: InstallFlow): Promise<void> {
   followLocalInstall();
   updates.refreshLocal();
   showMenus();
+  return ok;
+}
+
+/**
+ * Updates this computer's Helpovi from the package the app carries, with nothing on screen but what
+ * the pages say while `installing`. The installer page opens only for a question the update asks or
+ * once it failed, with everything it did so far.
+ */
+async function updateLocalQuietly(): Promise<void> {
+  const { slot, mode } = computerSlot();
+  if (installs.get(slot.id)?.running) return showSetup(slot, mode, "", true, "update");
+  updates.setInstalling(true);
+  let shown = false;
+  const show = () => {
+    shown = true;
+    showSetup(slot, mode, "", true, "update");
+  };
+  const ok = await carryOutFlow(slot, "update", (event) => {
+    if (shown) {
+      if (live(slot)) slot.window.webContents.send(CHANNELS.installEvent, event);
+    } else if (event.kind === "question") show();
+  });
+  updates.setInstalling(false);
+  if (shown) return;
+  if (ok) return reloadLocal();
+  const session = installs.get(slot.id);
+  if (session) unseen.add(session);
+  show();
+}
+
+/** The pages this computer's Helpovi serves load again, from the version that runs now. */
+function reloadLocal(): void {
+  for (const slot of slots.values())
+    if (live(slot) && onThisComputer(slot.id)) slot.window.webContents.reload();
 }
 
 /**
@@ -1252,6 +1313,11 @@ async function startInstall(slot: Slot, flow: InstallFlow): Promise<void> {
  * company that is this computer's Helpovi, else of the address page for a new company.
  */
 function runOnComputer(flow: InstallFlow): void {
+  const { slot, mode } = computerSlot();
+  showSetup(slot, mode, "", true, flow);
+}
+
+function computerSlot(): { slot: Slot; mode: SetupMode } {
   const state = localInstall();
   const here = state ? localAddress(state) : null;
   const company = here
@@ -1263,8 +1329,7 @@ function runOnComputer(flow: InstallFlow): void {
       ? open
       : openCompany(company, false)
     : (addingSlot() ?? createSlot(randomUUID(), false));
-  const mode: SetupMode = company ? "change" : companies().length === 0 ? "first" : "add";
-  showSetup(slot, mode, "", true, flow);
+  return { slot, mode: company ? "change" : companies().length === 0 ? "first" : "add" };
 }
 
 /** The company of the app that is this computer's Helpovi, or null while the app has none. */
@@ -1382,9 +1447,9 @@ async function switchLocal(): Promise<"switched" | "failed" | "unready"> {
 /**
  * The person's one click. This computer's Helpovi switches first, to the version it has ready, and
  * then a downloaded version of the app restarts into itself. A Helpovi that had none ready, as one
- * that needs a newer Hermes, updates on its window's installer page, from the package the app
- * carries. `from` is the page that asks, null for the menu: a company elsewhere restarts the app
- * and nothing more.
+ * that needs a newer Hermes, updates from the package the app carries (`updateLocalQuietly`).
+ * `from` is the page that asks, null for the menu: a company elsewhere restarts the app and nothing
+ * more.
  */
 function installUpdate(from: Slot | null): boolean {
   const action = updates.action(from === null || onThisComputer(from.id));
@@ -1406,9 +1471,45 @@ async function carryOutUpdate(action: { app: boolean; local: boolean }): Promise
   }
   updates.setInstalling(false);
   updates.refreshLocal();
-  if (end !== "switched") return runOnComputer("update");
-  for (const slot of slots.values())
-    if (live(slot) && onThisComputer(slot.id)) slot.window.webContents.reload();
+  if (end !== "switched") return updateLocalQuietly();
+  reloadLocal();
+}
+
+/**
+ * Whether a downloaded version of the app installs without a click. A deb asks for the computer's
+ * password, so it waits for one; so does the app of a Helpovi here whose owner turned automatic
+ * updates off.
+ */
+function updatesItself(): boolean {
+  if (process.platform === "linux" && !process.env.APPIMAGE) return false;
+  return localInstall() === null || readReleaseState(localHome(app.isPackaged)).automatic;
+}
+
+/** Whether the person has left the computer and nothing of theirs goes on in the app. */
+function leftAlone(): boolean {
+  if (powerMonitor.getSystemIdleTime() < AWAY_S || screens.running) return false;
+  if ([...installs.values()].some((install) => install.running)) return false;
+  if (asides.list().some((aside) => aside.window.isVisible())) return false;
+  return [...slots.values()].every((slot) => {
+    if (!live(slot)) return true;
+    const company = companyOf(slot.id);
+    if (!company || slot.managementOrigin || slot.children > 0) return false;
+    const contents = slot.window.webContents;
+    // The page that says a company does not answer holds nothing.
+    if (pageOriginOf(contents) !== company.server) return slot.setup.mode === "offline";
+    return slot.rest !== null && !slot.rest.busy && !contents.isCurrentlyAudible();
+  });
+}
+
+/**
+ * Restarts into the downloaded version while the person is away, with no window where none was in
+ * sight. This computer's Helpovi follows by itself, once its Bots are between turns.
+ */
+function restartIfLeft(): void {
+  if (!updates.due()) return;
+  if (![...slots.values()].some((slot) => live(slot) && slot.window.isVisible()))
+    settings.update({ startHidden: true });
+  void carryOutUpdate({ app: true, local: false });
 }
 
 /** What Helpovi this is, and the way back to normal drawing while the slower one is on. */
@@ -2619,6 +2720,8 @@ async function start(): Promise<void> {
     installed: () => localInstall() !== null,
     local: () => pendingUpdate(localHome(app.isPackaged), bundledPackage()),
     prepare: prepareLocal,
+    automatic: updatesItself,
+    away: leftAlone,
     changed: (status) => {
       tellUpdate();
       if (menuUpdateOf(status) !== menuUpdate) showMenus();
@@ -2640,7 +2743,8 @@ async function start(): Promise<void> {
   // and the notes of every company arrive from the start; one whose page never said what that needs
   // loads hidden until it has.
   const front = frontCompany(stored);
-  if (front) openCompany(front, true);
+  if (front) openCompany(front, !stored.startHidden);
+  if (stored.startHidden) settings.update({ startHidden: undefined });
   for (const company of stored.companies) {
     if (company.id === front?.id) continue;
     if (company.follow) followCompany(company);
@@ -2664,7 +2768,10 @@ async function start(): Promise<void> {
   });
   powerMonitor.on("lock-screen", () => lock.lock());
   powerMonitor.on("suspend", () => lock.lock());
-  setInterval(() => lock.tick(powerMonitor.getSystemIdleTime()), IDLE_CHECK_MS);
+  setInterval(() => {
+    lock.tick(powerMonitor.getSystemIdleTime());
+    restartIfLeft();
+  }, IDLE_CHECK_MS);
 
   const link = pendingLink ?? linkInArguments(process.argv);
   pendingLink = null;
@@ -2674,7 +2781,7 @@ async function start(): Promise<void> {
   // ready to switch to before: it follows now.
   if (stored.updateLocal) {
     settings.update({ updateLocal: undefined });
-    if (updates.read().local) runOnComputer("update");
+    if (updates.read().local) void updateLocalQuietly();
   }
   updates.start();
   if (lock.locked) void lock.unlock();

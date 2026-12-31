@@ -44,7 +44,7 @@ export type CheckProblem = z.infer<typeof checkProblemSchema>;
 
 export const releaseStateSchema = z.object({
   schema: z.literal(1),
-  /** Security updates install themselves; an owner turns it off in Settings. */
+  /** Updates install themselves; an owner turns it off in Settings. */
   automatic: z.boolean(),
   /** The last time the channel was asked, and why it gave nothing; null before the first time. */
   checked: z.object({ at: moment, problem: checkProblemSchema.nullable() }).nullable(),
@@ -57,7 +57,7 @@ export const releaseStateSchema = z.object({
   /** Since when a security update, and an urgent one, waits here; null while none does. */
   securityAt: moment.nullable(),
   urgentAt: moment.nullable(),
-  /** The owner's own delay of the waiting security update. */
+  /** The owner's own delay of the waiting update. */
   postponedUntil: moment.nullable(),
   /** Updates to the waiting release that failed. */
   failed: z.array(moment),
