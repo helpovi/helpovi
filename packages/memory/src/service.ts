@@ -961,6 +961,11 @@ export class MemoryService {
     });
   }
 
+  /** Whom a fact saved to a memory is about: the person of a Bot's private turn, else the memory itself. */
+  observedOf(ref: MemoryRef, session?: CallSession): string {
+    return (ref.kind === "bot" && session && privateTo(session)?.peer) || peerOf(ref);
+  }
+
   /**
    * Saves a fact to a memory as the memory's own. What a Bot saves for itself in a person's
    * conversation is kept about that person, so only their turns are given it.
@@ -975,7 +980,7 @@ export class MemoryService {
     if (text.length > FACT_MAX)
       throw new MemoryRefusal(`A fact is at most ${FACT_MAX} characters.`);
     const peer = peerOf(ref);
-    const observed = (ref.kind === "bot" && session && privateTo(session)?.peer) || peer;
+    const observed = this.observedOf(ref, session);
     const honcho = this.honchoOf(ref);
     const [created] = await available(async () => {
       await honcho.ensurePeer(peer);

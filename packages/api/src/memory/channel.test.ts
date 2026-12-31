@@ -26,6 +26,7 @@ import type { BotCaller, ServerContext } from "../context";
 import { appRouter } from "../routers";
 import { runMemoryOp, runMemoryTool, type TurnBehind } from "./channel";
 import { readEnds } from "./ends";
+import { sameInWords } from "./removed";
 import { isMemoryReview, REVIEW_PROMPT } from "./review";
 import { refuseReviewForget } from "./review-limit";
 import { recordMemoryWrite } from "./writes";
@@ -125,7 +126,10 @@ const save = (
   runMemoryTool(
     server(),
     ada,
-    { name: "memory_save", args: { memory, fact: "Ships on Fridays.", guessed: false } },
+    {
+      name: "memory_save",
+      args: { memory, fact: "Ships on Fridays.", guessed: false, asked_again: false },
+    },
     { id, title },
     behind,
   );
@@ -351,7 +355,13 @@ test("a Bot gives a fact its last day, and none that has passed", async (t) => {
       ada,
       {
         name: "memory_save",
-        args: { memory: "own", fact: "Mert is allergic to nuts.", until, guessed: true },
+        args: {
+          memory: "own",
+          fact: "Mert is allergic to nuts.",
+          until,
+          guessed: true,
+          asked_again: false,
+        },
       },
       { id: "s1", title: null },
       behind,
@@ -390,6 +400,55 @@ test("a person reads and takes back what a Bot kept about them, in a memory they
   const after = await call(appRouter.memory.replyNotes, input, as);
   assert.ok(after.notes[0]?.kind === "wrote" && after.notes[0].state === "undone");
   assert.equal(after.notes[0].text, null);
+});
+
+test("what a person removed is not written back, unless they ask for it again", async (t) => {
+  const stored = keepsFacts(t);
+  await testPerson(store.db, "olga", { owner: true });
+  const mert = await testPerson(store.db, "mert", { on: [ada] });
+  const fact = "Mert drinks his coffee without any sugar.";
+  const person = turn({ person: mert.user });
+  const again = (text: string, asked_again = false, behind = person) =>
+    runMemoryTool(
+      server(),
+      ada,
+      { name: "memory_save", args: { memory: "own", fact: text, guessed: false, asked_again } },
+      { id: "s1", title: null },
+      behind,
+    );
+  await again(fact);
+  const [kept] = stored;
+  assert.ok(kept);
+  await recordMemoryWrite(
+    store.db,
+    { kind: "person", id: "mert" },
+    {
+      memory: `bot:${ada}`,
+      before: {
+        id: String(kept.id),
+        text: fact,
+        observer: String(kept.observer_id),
+        observed: String(kept.observed_id),
+      },
+      after: null,
+    },
+  );
+  await assert.rejects(again("mert drinks his coffee without sugar"), /A person removed this fact/);
+  await again("Mert parks behind the warehouse.");
+  await again(fact, true);
+  assert.equal(stored.length, 3);
+  const ayse = turn({
+    person: await testPerson(store.db, "ayse", { on: [ada] }).then((p) => p.user),
+  });
+  await again(fact, false, ayse);
+  assert.equal(stored.length, 4, "nobody else learns that it was removed");
+});
+
+test("a sentence with another number is another fact", () => {
+  const sentence = "The rent of the shop in the old town is 500 EUR a month";
+  assert.ok(sameInWords(sentence, `${sentence}.`));
+  assert.ok(!sameInWords(sentence, sentence.replace("500", "600")));
+  assert.ok(!sameInWords("", ""));
 });
 
 test("a review forgets at most a fifth of a memory, and nothing about health", async () => {

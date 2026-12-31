@@ -144,6 +144,13 @@ def _tools(memory_bot: bool) -> list[dict[str, Any]]:
                     },
                     "memory": _memory(which, reading=False, memory_bot=memory_bot),
                     **_LAST_DAY,
+                    "asked_again": {
+                        "type": "boolean",
+                        "description": (
+                            "True only after this tool said that a person removed this fact, and the "
+                            "person writing now asks you to remember it all the same."
+                        ),
+                    },
                 },
                 "required": ["fact", "memory"],
                 "additionalProperties": False,

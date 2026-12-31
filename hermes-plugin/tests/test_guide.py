@@ -73,7 +73,7 @@ class GuideTest(unittest.TestCase):
         memory = {f"memory_{verb}" for verb in ("ask", "forget", "save", "search", "share", "update")}
         inputs = {
             "for_owner", "main_bot_said", "from_now_on", "file_path", "answer_style", "enter_code", "key_files", "hand_over",
-            "done_when", "checked_by",
+            "done_when", "checked_by", "asked_again",
         }
         # What skill_view and find_helpovi_action return, Hermes's own function an app's server part
         # reads a key with, and the kind of a card blocked for a person.

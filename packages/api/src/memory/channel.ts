@@ -30,6 +30,7 @@ import type { BotCaller } from "../context";
 import { companyDay, type FactEnd } from "./ends";
 import { rulesForUpkeep, tidyRule, tidyRuleArgs } from "../company/rule-upkeep";
 import { isMemoryReview } from "./review";
+import { refuseRemovedFact } from "./removed";
 import { refuseReviewForget } from "./review-limit";
 import { accessOf, currentPerson } from "../access/access";
 import { readNote } from "../lookout/mark";
@@ -131,6 +132,8 @@ export const memoryToolCalls = [
       memory: memoryName,
       until: untilSchema.optional(),
       guessed: z.boolean().default(false),
+      /** The person writing asked to have a fact back that a person removed. */
+      asked_again: z.boolean().default(false),
     }),
   }),
   z.object({ name: z.literal("memory_share"), args: memoryShareArgs }),
@@ -321,6 +324,12 @@ export async function runMemoryTool(
       case "memory_save": {
         const end = await endByBot(options, call.args);
         const ref = await memory.writeTarget(botId, session, call.args.memory);
+        if (!(call.args.asked_again && behind.kind === "person"))
+          await refuseRemovedFact(options.db, {
+            memory: memoryKey(ref),
+            observed: memory.observedOf(ref, session),
+            fact: call.args.fact,
+          });
         const write = await memory.save(ref, call.args.fact, session);
         traced(await recordMemoryWrite(options.db, actor, write, { end }));
         return { saved: true, id: write.id, memory: write.memory };

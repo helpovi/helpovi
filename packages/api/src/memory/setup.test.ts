@@ -352,7 +352,10 @@ test("session sync and review separate equal local IDs and map the teammate auth
       runMemoryTool(
         context,
         keeper,
-        { name: "memory_save", args: { memory, fact: "Forbidden", guessed: false } },
+        {
+          name: "memory_save",
+          args: { memory, fact: "Forbidden", guessed: false, asked_again: false },
+        },
         { id: null },
         nobody(keeper),
       ),
