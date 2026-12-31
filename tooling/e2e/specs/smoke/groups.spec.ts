@@ -185,7 +185,7 @@ test("naming nobody asks all three, each as itself; @ asks one, and its steps st
   await composer(page).press("ArrowUp");
   await expectWritten(composer(page), /^@\S+ tidy the notes/);
   await composer(page).press("ArrowDown");
-  await expect(composer(page)).toHaveText("");
+  await expectWritten(composer(page), "");
   const steps = adaSection.locator("button[aria-expanded]").last();
   await expect(steps).toBeVisible({ timeout: 30_000 });
   // The stored reply replaces the live one once it is saved, and with it the button in focus.

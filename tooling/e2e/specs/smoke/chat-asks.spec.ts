@@ -1,7 +1,7 @@
 import type { Page, Route } from "@playwright/test";
 
 import { createBot, policyNow, restorePolicy, rpc } from "../../src/account.ts";
-import { settleChat } from "../../src/chat.ts";
+import { expectWritten, settleChat } from "../../src/chat.ts";
 import { useDevelopmentBots, expect, test } from "../../src/test.ts";
 
 const fixtures = useDevelopmentBots();
@@ -133,7 +133,7 @@ test("the number a choice carries, sent as a message, answers the question; Up b
   await composer(page).press("ArrowUp");
   await expect(composer(page)).toContainText(asked);
   await composer(page).press("ArrowDown");
-  await expect(composer(page)).toHaveText("");
+  await expectWritten(composer(page), "");
 });
 
 test("several questions arrive one after another, multiple choice and free text included", async ({
