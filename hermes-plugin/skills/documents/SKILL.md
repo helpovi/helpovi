@@ -34,6 +34,8 @@ This page is about what goes in and how it is checked. The skills `microsoft-off
 
 **Slides.** One point for each slide, and the title says it in a sentence. A chart answers one question. What is only read goes into the notes. A deck people read without you needs more words than one you show.
 
+**A brief of one page.** For a talk that has to become work. The problem first: who has it, when, and what it costs them. Then what was decided, or that nothing was, with the choices still open. Then what belongs to it and what does not. Last the open questions, each with who can answer it. Mark what you concluded yourself, and link the talk it came from.
+
 **A change to an existing file.** Change what was asked, in the file itself, and leave the rest as it is, tracked changes and formulas included.
 
 ## Before you hand it over
