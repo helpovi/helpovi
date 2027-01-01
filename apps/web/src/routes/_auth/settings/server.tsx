@@ -1,9 +1,11 @@
 import { type ServerHome, useAccessStatus, useDiagnosis } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { buttonVariants } from "@helpovi/ui/components/button";
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Activity, Blocks, Database, HardDrive, MemoryStick, MessageCircle } from "lucide-react";
 
+import { AskBot } from "@/components/ask-bot";
 import { OwnComputerNotice } from "@/components/company/work-place";
 import { HomeChoice } from "@/components/roster/home-choice";
 import { HermesMachines } from "@/components/settings/hermes-machines";
@@ -17,7 +19,7 @@ import { AccessUnread } from "@/components/settings/owner-only";
 import { ServerHealth, useServerHome } from "@/components/settings/server-health";
 import { SettingsPage } from "@/components/settings/settings-page";
 import { Workspaces } from "@/components/settings/workspaces";
-import { EmptyState, ListSkeleton, LoadError } from "@/components/states";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@/components/states";
 
 export const Route = createFileRoute("/_auth/settings/server")({
   validateSearch: modelSearch,
@@ -100,9 +102,21 @@ function Diagnostics({ selection, owner }: { selection: ServerHome; owner: boole
   const {
     primary,
     bots,
+    defaultBot,
     choice: { home },
   } = selection;
   const { status, capabilities, failed, offline, retry, mainName, room } = useDiagnosis(selection);
+  const ask = (what: "background" | "plugin") =>
+    owner && defaultBot ? (
+      <AskBot
+        id={`server-ask-${what}`}
+        botId={defaultBot.id}
+        text={t(`readiness.server.${what}`)}
+        className={buttonVariants({ size: "sm" })}
+      >
+        {t("readiness.server.ask", { name: mainName })}
+      </AskBot>
+    ) : null;
 
   if (failed || status.isError)
     return offline ? (
@@ -212,14 +226,14 @@ function Diagnostics({ selection, owner }: { selection: ServerHome; owner: boole
         />
       </ListGroup>
       {!status.data.background.running ? (
-        <p role="status" className="-mt-6 px-1 text-footnote text-pretty text-ink-2">
+        <Notice role="status" action={ask("background")}>
           {t("settings.server.backgroundStopped", { name: mainName })}
-        </p>
+        </Notice>
       ) : null}
       {capabilities.isSuccess && !capabilities.data.plugin ? (
-        <p role="status" className="-mt-6 px-1 text-footnote text-pretty text-ink-2">
+        <Notice role="status" action={ask("plugin")}>
           {t("settings.server.pluginStopped", { name: mainName })}
-        </p>
+        </Notice>
       ) : null}
 
       <ListGroup>

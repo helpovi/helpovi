@@ -8,6 +8,11 @@ export const readiness: Catalog["readiness"] = {
   ask: "Kurulumu {{main}} bitirsin",
   draft:
     "Helpovi’nin kurulumunu bitir: kurulumun ne kadar hazır olduğuna bak, yapabildiklerini kur ve yalnızca benim yapabileceklerimi söyle.",
+  server: {
+    ask: "{{name}} ile konuş",
+    background: "Hermes’te mesajlaşma ve rutinler durmuş. Yeniden başlat ve neden durduğunu söyle.",
+    plugin: "Hermes’teki helpovi eklentisi kapalı. Eklentiyi aç ve çalışınca haber ver.",
+  },
   failed: "Kurulumun ne kadar hazır olduğu şu an okunamıyor.",
   allSet: "Kurulması gereken her şey kurulu.",
   todo_one: "{{count}} yapılacak",

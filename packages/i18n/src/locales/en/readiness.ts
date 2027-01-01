@@ -6,6 +6,12 @@ export const readiness = {
   ask: "Ask {{main}} to finish setup",
   draft:
     "Finish setting up Helpovi: check how ready the installation is, set up what you can, and tell me what only I can do.",
+  server: {
+    ask: "Ask {{name}}",
+    background:
+      "Messaging and Routines stopped running in Hermes. Start them again and tell me why they stopped.",
+    plugin: "The helpovi plugin is off in Hermes. Turn it on and tell me when it works.",
+  },
   failed: "Can’t read how ready the installation is right now.",
   allSet: "Everything that needs setting up is set up.",
   todo_one: "{{count}} to do",

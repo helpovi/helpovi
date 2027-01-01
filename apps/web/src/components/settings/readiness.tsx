@@ -3,7 +3,6 @@ import { READINESS_GROUPS, firstInput, readinessPlace, type ReadinessGroup } fro
 import { useReadiness } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { mainActionClass, MainActionIcon } from "@helpovi/ui/components/button";
-import { Link } from "@tanstack/react-router";
 import {
   Archive,
   Bell,
@@ -21,6 +20,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { AskBot } from "@/components/ask-bot";
 import { StatusDot } from "@/components/settings/frame";
 import { LinkRow, ListGroup, Row, Tile } from "@/components/settings/list";
 import { SettingsPage } from "@/components/settings/settings-page";
@@ -59,18 +59,17 @@ export function ReadinessScreen() {
   const { readiness, owner, main, mainName, groups } = useReadiness();
   const ask =
     owner && main && groups && groups.todo.length > 0 ? (
-      <Link
+      <AskBot
         id="readiness-ask"
-        to="/bots/$botId"
-        params={{ botId: main.id }}
-        search={{ text: t("readiness.draft") }}
+        botId={main.id}
+        text={t("readiness.draft")}
         className={mainActionClass}
       >
         {t("readiness.ask", { main: main.name })}
         <MainActionIcon>
           <Send />
         </MainActionIcon>
-      </Link>
+      </AskBot>
     ) : null;
 
   return (

@@ -1,8 +1,9 @@
 import type { ServerStatus } from "@helpovi/api/schemas/settings";
 import { type ServerHome, useAccessStatus, useDiagnosis } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
-import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
+import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
 import { Text } from "@helpovi/ui-native/components/text";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
@@ -10,6 +11,7 @@ import {
   Blocks,
   Database,
   HardDrive,
+  Info,
   type LucideIcon,
   MemoryStick,
   MessageCircle,
@@ -29,6 +31,7 @@ import { ServerHealth, useServerHome } from "@/components/settings/server-health
 import { NoteRow, ToolText } from "@/components/settings/server-parts";
 import { SettingsPage } from "@/components/settings/settings-page";
 import { Workspaces } from "@/components/settings/workspaces";
+import { go } from "@/lib/go";
 
 /** How the server and each computer's Hermes are doing, with its updates and its repair. */
 export default function ServerScreen() {
@@ -66,20 +69,27 @@ export default function ServerScreen() {
   );
 }
 
-const Said = ({ children }: { children: string }) => (
-  <Text size="footnote" tone="ink-2" accessibilityLiveRegion="polite" className="px-1">
-    {children}
-  </Text>
-);
-
 function Diagnostics({ selection, owner }: { selection: ServerHome; owner: boolean }) {
   const { t } = useTranslation();
   const {
     primary,
     bots,
+    defaultBot,
     choice: { home },
   } = selection;
   const { status, capabilities, failed, offline, retry, mainName, room } = useDiagnosis(selection);
+  const ask = (what: "background" | "plugin") =>
+    owner && defaultBot ? (
+      <Button
+        testID={`server-ask-${what}`}
+        size="sm"
+        onPress={() =>
+          go(`/bots/${defaultBot.id}?text=${encodeURIComponent(t(`readiness.server.${what}`))}`)
+        }
+      >
+        {t("readiness.server.ask", { name: mainName })}
+      </Button>
+    ) : null;
   const pressure = (
     icon: LucideIcon,
     kind: "memory" | "disk",
@@ -168,10 +178,14 @@ function Diagnostics({ selection, owner }: { selection: ServerHome; owner: boole
         ) : null}
       </ListGroup>
       {data && !data.background.running ? (
-        <Said>{t("settings.server.backgroundStopped", { name: mainName })}</Said>
+        <Notice icon={Info} action={ask("background")}>
+          {t("settings.server.backgroundStopped", { name: mainName })}
+        </Notice>
       ) : null}
       {data && capabilities.isSuccess && !plugin ? (
-        <Said>{t("settings.server.pluginStopped", { name: mainName })}</Said>
+        <Notice icon={Info} action={ask("plugin")}>
+          {t("settings.server.pluginStopped", { name: mainName })}
+        </Notice>
       ) : null}
       {data ? (
         <>
