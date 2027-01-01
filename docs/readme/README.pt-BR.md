@@ -27,7 +27,7 @@ Cada Bot tem uma função, um orçamento e um responsável. Eles passam trabalho
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-O vídeo acompanha uma loja de café on-line de exemplo com onze Bots em um dia movimentado, em 92 segundos e com narração em inglês. As imagens mostram a mesma loja. As conversas e o histórico dela são conteúdo de exemplo, exibido no aplicativo real. Cada imagem segue o seu tema claro ou escuro.
+O vídeo acompanha uma loja de café on-line de exemplo com onze Bots em um dia movimentado, em 93 segundos e com narração em inglês. As imagens mostram a mesma loja. As conversas e o histórico dela são conteúdo de exemplo, exibido no aplicativo real. Cada imagem segue o seu tema claro ou escuro.
 
 ## O que dá para fazer
 
