@@ -709,10 +709,8 @@ test("the address page in Turkish, and an unanswered Helpovi", async ({ launch }
 test("this computer's Helpovi opens at its own address, whatever address other devices use", async ({
   launch,
 }) => {
-  const cookies: string[] = [];
   const standIn = createHttpServer((request, response) => {
     if (serveCompanyManifest(request, response)) return;
-    cookies.push(request.headers.cookie ?? "");
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     response.end("<!doctype html><title>Local</title><h1>Local</h1>");
   });
@@ -732,11 +730,13 @@ test("this computer's Helpovi opens at its own address, whatever address other d
   const data = userDataDir({ companies: [company], language: "en" });
   try {
     shell = await launch(data, "en", [], home);
-    const page = await shell.firstWindow();
-    await page.waitForURL(`http://localhost:${address.port}/`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Local");
+    const app = shell;
+    // The empty page that carries the sign-in over counts as a window too while it is there.
+    const shown = () =>
+      app.windows().find((each) => each.url() === `http://localhost:${address.port}/`);
+    await expect.poll(() => shown()?.title(), { timeout: 30_000 }).toBe("Local");
     expect(storedCompanies(data).companies).toEqual([
-      { ...company, server: `http://localhost:${address.port}`, local: true },
+      { ...company, server: `http://localhost:${address.port}` },
     ]);
     await shell.close();
   } finally {

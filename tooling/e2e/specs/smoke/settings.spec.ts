@@ -832,7 +832,9 @@ test("the server and about screens read Hermes's status, and members see models 
   const openAbout = async (each: Page) => {
     await each.goto("/settings/about");
     await expect(each.locator("main svg").first(), "Helpovi's mark").toBeVisible();
-    await expect(each.locator("main li span.bg-success")).toBeVisible({ timeout: 60_000 });
+    await expect(each.locator("main li:not(nav li) span.bg-success")).toBeVisible({
+      timeout: 60_000,
+    });
   };
   await openAbout(page);
   await capture("about", openAbout);

@@ -52,6 +52,8 @@ test("turning backups on shows the key once and makes the first backup, which do
   const confirm = page.locator("#backup-key-confirm");
   await expect(confirm).toBeDisabled();
   await capture("backups-key", async (each) => void (await showKey(each)));
+  // The capture made a key of its own, and only the newest one counts.
+  await showKey(page);
   await page.locator('#backup-recovery-key [role="switch"]').click(ACT);
   await confirm.click(ACT);
 

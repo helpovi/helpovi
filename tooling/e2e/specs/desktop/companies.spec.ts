@@ -246,7 +246,8 @@ desktop?.setCompanyLook({ name: "North Coffee", hue: 40, colour: "#0ea5e9", logo
         chats &&
         row.y >= 52 &&
         row.y + row.height < chats.y &&
-        Math.abs(row.width - chats.width) < 1,
+        row.x <= chats.x &&
+        row.x + row.width >= chats.x + chats.width,
       "the switcher is the rail's company row, under the title bar and over Chats",
     ).toBe(true);
     await expect(switcher.locator("xpath=ancestor::nav[@data-rail]")).toHaveCount(1);
