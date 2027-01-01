@@ -25,7 +25,7 @@
   <img src="../screenshots/chat-light.webp" alt="스토어를 운영하는 봇 Olive가 오늘 매출, 얼마 남지 않은 재고, 주인이 할 일을 알려 줘요.">
 </picture>
 
-https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
+https://github.com/user-attachments/assets/3d06ec7d-85a0-4bbf-b1af-760a840981c8
 
 영상은 봇 11개를 둔 예시 온라인 커피 스토어의 바쁜 하루를 보여 줘요. 영어 내레이션이 있어요. 그림도 같은 스토어의 모습이에요. 대화와 지난 기록은 예시 콘텐츠이고, 실제 앱에서 재생했어요. 그림은 밝은 테마와 어두운 테마를 따라가요.
 

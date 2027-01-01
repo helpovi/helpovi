@@ -25,7 +25,7 @@
   <img src="../screenshots/chat-light.webp" alt="管理网店的 Bot Olive 回复店主：今天的销售额、快要卖完的库存，以及需要店主处理的事。">
 </picture>
 
-https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
+https://github.com/user-attachments/assets/3d06ec7d-85a0-4bbf-b1af-760a840981c8
 
 影片记录了一家拥有十一个 Bot 的示例咖啡网店忙碌的一天，配有英文旁白。图片展示的是同一家网店。它的对话和历史记录都是示例内容，在真实的应用中播放。每张图片会跟随你的浅色或深色主题。
 

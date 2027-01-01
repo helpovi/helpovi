@@ -25,7 +25,7 @@
   <img src="../screenshots/chat-light.webp" alt="ストアを取りしきるボットのOliveが、今日の売上、残り少ない在庫、オーナーの判断が必要なことを伝えています。">
 </picture>
 
-https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
+https://github.com/user-attachments/assets/3d06ec7d-85a0-4bbf-b1af-760a840981c8
 
 映像は、11体のボットがいる架空のコーヒーのオンラインストアの忙しい1日を追います。英語のナレーション付きです。画像も同じストアのものです。会話とこれまでの記録はサンプルで、実際のアプリで再生しています。画像はライトとダークのテーマに合わせて切り替わります。
 

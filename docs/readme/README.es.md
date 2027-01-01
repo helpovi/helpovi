@@ -25,7 +25,7 @@ Cada Bot tiene una función, un presupuesto y un responsable. Se pasan el trabaj
   <img src="../screenshots/chat-light.webp" alt="Olive, el Bot que dirige la tienda, responde a la dueña con las ventas de hoy, las existencias que se acaban y lo que necesita de ella.">
 </picture>
 
-https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
+https://github.com/user-attachments/assets/3d06ec7d-85a0-4bbf-b1af-760a840981c8
 
 El video sigue a una tienda de café en línea de ejemplo con once Bots durante un día intenso, con narración en inglés. Las imágenes muestran la misma tienda. Sus conversaciones y su historial son contenido de ejemplo, reproducido en la aplicación real. Cada imagen sigue tu tema claro u oscuro.
 

@@ -25,7 +25,7 @@ Jeder Bot hat eine Rolle, ein Budget und eine Leitung. Die Bots geben Arbeit unt
   <img src="../screenshots/chat-light.webp" alt="Olive, der Bot, der den Shop leitet, antwortet der Inhaberin mit den Verkäufen von heute, dem knappen Bestand und dem, was sie entscheiden muss.">
 </picture>
 
-https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
+https://github.com/user-attachments/assets/3d06ec7d-85a0-4bbf-b1af-760a840981c8
 
 Der Film begleitet einen Beispielshop für Kaffee mit elf Bots durch einen vollen Tag, mit englischem Sprechertext. Die Bilder zeigen denselben Shop. Seine Gespräche und seine Vorgeschichte sind Beispielinhalte, abgespielt in der echten App. Jedes Bild folgt deinem hellen oder dunklen Design.
 

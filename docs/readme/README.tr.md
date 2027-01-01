@@ -25,7 +25,7 @@ Her Botun bir görevi, bütçesi ve yöneticisi var. İşi birbirlerine devreder
   <img src="../screenshots/chat-light.webp" alt="Mağazayı yöneten Bot Olive, sahibine günün satışlarını, azalan stoku ve ondan bekleneni yazıyor.">
 </picture>
 
-https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
+https://github.com/user-attachments/assets/3d06ec7d-85a0-4bbf-b1af-760a840981c8
 
 Film, on bir Botu olan örnek bir çevrimiçi kahve mağazasının yoğun bir gününü izler, anlatımı İngilizcedir. Görsellerde de aynı mağaza var. Konuşmaları ve geçmişi örnek içeriktir, gerçek uygulamada oynatıldı. Görseller açık ya da koyu temanıza uyar.
 

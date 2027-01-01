@@ -25,7 +25,7 @@ Chaque Bot a un rôle, un budget et un responsable. Les Bots se confient du trav
   <img src="../screenshots/chat-light.webp" alt="Olive, le Bot qui dirige la boutique, répond à la propriétaire avec les ventes du jour, le stock qui baisse et ce qui l’attend.">
 </picture>
 
-https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
+https://github.com/user-attachments/assets/3d06ec7d-85a0-4bbf-b1af-760a840981c8
 
 Le film suit une boutique de café en ligne d’exemple et ses onze Bots pendant une journée chargée, avec une narration en anglais. Les images montrent la même boutique. Ses conversations et son historique sont des contenus d’exemple, joués dans la vraie application. Chaque image suit votre thème clair ou sombre.
 

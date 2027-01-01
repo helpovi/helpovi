@@ -23,7 +23,7 @@ Every Bot has a role, a budget and a manager. They hand work to each other, keep
   <img src="docs/screenshots/chat-light.webp" alt="Olive, the Bot that runs the store, answers the owner with today's sales, the stock that runs low and what needs the owner.">
 </picture>
 
-https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
+https://github.com/user-attachments/assets/3d06ec7d-85a0-4bbf-b1af-760a840981c8
 
 The film follows a sample online coffee store with eleven Bots through a busy day, with English narration. The pictures show the same store. Its conversations and its history are sample content, played in the real app. Each picture follows your light or dark theme.
 
