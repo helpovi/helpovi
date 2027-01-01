@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "مساحة العمل والبوتات",
-    access: "الوصول والأمان",
     services_zero: "لا خدمات",
     services_one: "خدمة واحدة",
     services_two: "خدمتان",
@@ -91,14 +89,8 @@ export const settings: Translated = {
     bots: "البوتات",
     people: "الأشخاص",
     transfer: "النقل والتسليم",
-    server: "الخادم",
-    remoteAccess: "الوصول عن بُعد",
-    backups: "النسخ الاحتياطي",
     backupsOn: "مفعّل",
     backupsOff: "غير مفعّل",
-    security: "تسجيل الدخول والأمان",
-    changes: "سجل التغييرات",
-    about: "حول التطبيق",
   },
   chat: {
     title: "المحادثة",
@@ -815,7 +807,6 @@ export const settings: Translated = {
     when: "يُثبَّت تلقائيًا عندما تنهي بوتاتك عملها الجاري. أقرب موعد: {{from}}. أقصى موعد: {{latest}}.",
     postponed: "تم تأجيله إلى {{from}}، ثم يُثبَّت تلقائيًا. أقصى موعد: {{latest}}.",
     hold: {
-      ordinary: "يُثبَّت عندما تختار ذلك.",
       hermes:
         "يتطلب Hermes {{hermes}} أو أحدث. حدّث Hermes أولًا من القسم أدناه. لا يمكن التراجع عن تحديث Hermes، لذلك لا يجريه Helpovi تلقائيًا.",
       shared:
@@ -1274,7 +1265,7 @@ export const settings: Translated = {
     chats: "مكان محادثاتك",
     chatsLine: "في Hermes على هذا الخادم.",
     license: "الترخيص",
-    licenseLine: "PolyForm Noncommercial 1.0.0. يتطلب الاستخدام التجاري ترخيصًا تجاريًا من Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi مجاني ومفتوح المصدر، للشركات أيضًا.",
     diagnostics: "تنزيل ملف التشخيص",
     diagnosticsPreparing: "جارٍ التجهيز…",
     diagnosticsFooter:

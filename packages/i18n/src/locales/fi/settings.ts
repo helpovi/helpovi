@@ -44,8 +44,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Työtila ja Botit",
-    access: "Pääsy ja tietoturva",
     services_one: "{{count}} palvelu",
     services_other: "{{count}} palvelua",
     quiet: "Hiljaista {{start}}–{{end}}",
@@ -85,14 +83,8 @@ export const settings: Translated = {
     bots: "Botit",
     people: "Ihmiset",
     transfer: "Siirto ja luovutus",
-    server: "Palvelin",
-    remoteAccess: "Etäkäyttö",
-    backups: "Varmuuskopiointi",
     backupsOn: "Käytössä",
     backupsOff: "Pois käytöstä",
-    security: "Kirjautuminen ja tietoturva",
-    changes: "Muutoshistoria",
-    about: "Tietoja",
   },
   chat: {
     title: "Keskustelu",
@@ -821,7 +813,6 @@ export const settings: Translated = {
     postponed:
       "Lykätty. Asentuu myöhemmin itsestään. Aikaisintaan: {{from}}. Viimeistään: {{latest}}.",
     hold: {
-      ordinary: "Voit asentaa sen, kun sinulle sopii.",
       hermes:
         "Tarvitaan Hermeksen versio {{hermes}} tai uudempi. Päivitä ensin Hermes alempana. Hermeksen päivitystä ei voi kumota, joten Helpovi ei tee sitä itsestään.",
       shared:
@@ -1287,7 +1278,7 @@ export const settings: Translated = {
     chatsLine: "Hermeksessä tällä palvelimella.",
     license: "Lisenssi",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Kaupalliseen käyttöön tarvitaan Helpovin kaupallinen lisenssi.",
+      "Apache License 2.0. Helpovi on maksuton ja avointa lähdekoodia, myös yrityksille.",
     diagnostics: "Lataa diagnostiikkatiedosto",
     diagnosticsPreparing: "Valmistellaan…",
     diagnosticsFooter:

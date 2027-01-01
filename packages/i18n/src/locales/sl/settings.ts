@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Delovni prostor in Boti",
-    access: "Dostop in varnost",
     services_one: "{{count}} storitev",
     services_two: "{{count}} storitvi",
     services_few: "{{count}} storitve",
@@ -87,14 +85,8 @@ export const settings: Translated = {
     bots: "Boti",
     people: "Ljudje",
     transfer: "Selitev in predaja",
-    server: "Strežnik",
-    remoteAccess: "Oddaljeni dostop",
-    backups: "Varnostne kopije",
     backupsOn: "Vklopljene",
     backupsOff: "Izklopljene",
-    security: "Prijava in varnost",
-    changes: "Zgodovina sprememb",
-    about: "O aplikaciji",
   },
   chat: {
     title: "Klepet",
@@ -828,7 +820,6 @@ export const settings: Translated = {
     when: "Namesti se sama, ko vaši Boti končajo začeto delo. Najhitreje: {{from}}. Najpozneje: {{latest}}.",
     postponed: "Preloženo do: {{from}}. Nato se namesti sama. Najpozneje: {{latest}}.",
     hold: {
-      ordinary: "Namesti se, ko se za to odločite.",
       hermes:
         "Potreben je Hermes {{hermes}} ali novejši. Najprej spodaj posodobite Hermes. Posodobitve Hermesa ni mogoče razveljaviti, zato je Helpovi ne začne sam.",
       shared:
@@ -1294,8 +1285,7 @@ export const settings: Translated = {
     chats: "Kje so vaši klepeti",
     chatsLine: "V Hermesu na tem strežniku.",
     license: "Licenca",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Za komercialno uporabo potrebujete komercialno licenco Helpovija.",
+    licenseLine: "Apache License 2.0. Helpovi je brezplačen in odprtokoden, tudi za podjetja.",
     diagnostics: "Prenesi diagnostično datoteko",
     diagnosticsPreparing: "Pripravljanje…",
     diagnosticsFooter:

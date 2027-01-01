@@ -43,8 +43,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "ورک اسپیس اور بوٹس",
-    access: "رسائی اور سیکیورٹی",
     services_one: "{{count}} سروس",
     services_other: "{{count}} سروسز",
     quiet: "خاموش: {{start}} سے {{end}} تک",
@@ -84,14 +82,8 @@ export const settings: Translated = {
     bots: "بوٹس",
     people: "لوگ",
     transfer: "منتقل کریں اور سونپیں",
-    server: "سرور",
-    remoteAccess: "ریموٹ رسائی",
-    backups: "بیک اپ",
     backupsOn: "آن",
     backupsOff: "آف",
-    security: "سائن ان اور سیکیورٹی",
-    changes: "تبدیلیوں کا ریکارڈ",
-    about: "تعارف",
   },
   chat: {
     title: "چیٹ",
@@ -809,7 +801,6 @@ export const settings: Translated = {
     postponed:
       "{{from}} تک ملتوی ہے۔ اس کے بعد خود بخود انسٹال ہو گا، اور ہر حال میں {{latest}} تک ہو جائے گا۔",
     hold: {
-      ordinary: "یہ تب انسٹال ہو گا جب آپ چاہیں گے۔",
       hermes:
         "اسے Hermes {{hermes}} یا اس سے نیا چاہیے۔ پہلے نیچے Hermes کو اپ ڈیٹ کریں۔ Hermes کی اپ ڈیٹ واپس نہیں ہو سکتی، اس لیے Helpovi یہ کام خود نہیں کرتا۔",
       shared:
@@ -1270,8 +1261,7 @@ export const settings: Translated = {
     chats: "آپ کی چیٹس کہاں رہتی ہیں",
     chatsLine: "اسی سرور پر Hermes میں۔",
     license: "لائسنس",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0۔ تجارتی استعمال کے لیے Helpovi سے تجارتی لائسنس لینا ضروری ہے۔",
+    licenseLine: "Apache License 2.0۔ Helpovi مفت اور اوپن سورس ہے، کمپنیوں کے لیے بھی۔",
     diagnostics: "تشخیصی فائل ڈاؤن لوڈ کریں",
     diagnosticsPreparing: "تیار ہو رہی ہے…",
     diagnosticsFooter:

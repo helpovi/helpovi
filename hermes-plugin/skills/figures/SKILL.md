@@ -3,7 +3,7 @@ name: figures
 description: "Explains, checks and reports numbers: sales, cost, stock, ads, goals. Use it when a figure changed, two figures differ, or a report, a forecast or a table has to be right."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

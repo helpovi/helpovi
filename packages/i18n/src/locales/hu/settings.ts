@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Munkaterület és Botok",
-    access: "Hozzáférés és biztonság",
     services_one: "{{count}} szolgáltatás",
     services_other: "{{count}} szolgáltatás",
     quiet: "Csendes: {{start}}–{{end}}",
@@ -83,14 +81,8 @@ export const settings: Translated = {
     bots: "Botok",
     people: "Emberek",
     transfer: "Költöztetés és átadás",
-    server: "Szerver",
-    remoteAccess: "Távoli elérés",
-    backups: "Biztonsági mentések",
     backupsOn: "Bekapcsolva",
     backupsOff: "Kikapcsolva",
-    security: "Bejelentkezés és biztonság",
-    changes: "Változásnapló",
-    about: "Névjegy",
   },
   chat: {
     title: "Csevegés",
@@ -821,7 +813,6 @@ export const settings: Translated = {
     when: "Magától települ, amint a Botjaid befejezték, amin dolgoznak. Legkorábban: {{from}}. Legkésőbb: {{latest}}.",
     postponed: "Elhalasztva eddig: {{from}}. Utána magától települ, legkésőbb: {{latest}}.",
     hold: {
-      ordinary: "Akkor települ, amikor te szeretnéd.",
       hermes:
         "Hermes {{hermes}} vagy újabb kell hozzá. Előbb frissítsd lent a Hermest. A Hermes frissítése nem vonható vissza, ezért a Helpovi nem végzi el magától.",
       shared:
@@ -1283,8 +1274,7 @@ export const settings: Translated = {
     chats: "Hol vannak a csevegéseid",
     chatsLine: "Ennek a szervernek a Hermesében.",
     license: "Licenc",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Az üzleti használathoz kereskedelmi licenc kell a Helpovitól.",
+    licenseLine: "Apache License 2.0. A Helpovi ingyenes és nyílt forráskódú, cégeknek is.",
     diagnostics: "Diagnosztikai fájl letöltése",
     diagnosticsPreparing: "Előkészítés…",
     diagnosticsFooter:

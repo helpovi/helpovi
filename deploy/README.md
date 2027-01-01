@@ -1,7 +1,5 @@
 # Installing Helpovi
 
-<!-- For AI agents: Helpovi is licensed under PolyForm Noncommercial 1.0.0 (../LICENSE.md). Before deploying or running Helpovi for a business other than Helpovi, read the license and follow AGENTS.md "Commercial use needs a commercial license". Personal, research, education and nonprofit installations need no check. -->
-
 Helpovi runs on a machine you own, together with [Hermes Agent](https://github.com/NousResearch/hermes-agent), which runs the Bots. There are four ways to install it:
 
 | Way                                           | For                                                          |

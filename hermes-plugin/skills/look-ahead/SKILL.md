@@ -3,7 +3,7 @@ name: look-ahead
 description: "Looks through connected accounts, the board and the goals for what changed, and moves it on. Use it for a morning brief, a daily or weekly look, or 'what needs me' and 'what did I miss'."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

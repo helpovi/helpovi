@@ -3,7 +3,7 @@ name: content
 description: "Writes what the public reads: posts, articles, newsletters, product and web pages, ads. Use it to plan, write, publish or renew content, one piece or a whole calendar."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

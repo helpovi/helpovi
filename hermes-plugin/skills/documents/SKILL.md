@@ -3,7 +3,7 @@ name: documents
 description: "Makes letters, reports, offers, sheets and slides that people send or keep. Use it before you write or change a document, a spreadsheet or a presentation."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

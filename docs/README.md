@@ -35,6 +35,6 @@ Source-backed means the cited code or configuration establishes the statement. I
 
 The root `AGENTS.md` is the operating contract every coding harness reads; there are no host-specific alias files. The [authoring contract](../.agents/README.md) owns how procedures are added and routed. New scoped instructions require an explicit request and current source evidence.
 
-Helpovi is licensed under the [PolyForm Noncommercial License 1.0.0](../LICENSE.md). Work whose stated purpose is commercial use by someone other than Helpovi follows AGENTS.md "Commercial use needs a commercial license"; development, contributions and noncommercial use need no check.
+Helpovi is licensed under the [Apache License 2.0](../LICENSE.md). AGENTS.md "Keep the license and its notices" says what a copy keeps.
 
 The [documentation standard](standards/documentation.md) defines placement, maintenance triggers and review. A change that affects the root operating contract also updates `AGENTS.md` in the same change.

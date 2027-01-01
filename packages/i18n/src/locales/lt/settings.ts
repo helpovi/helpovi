@@ -44,8 +44,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Darbo erdvė ir Botai",
-    access: "Prieiga ir sauga",
     services_one: "{{count}} paslauga",
     services_few: "{{count}} paslaugos",
     services_many: "{{count}} paslaugos",
@@ -89,14 +87,8 @@ export const settings: Translated = {
     bots: "Botai",
     people: "Žmonės",
     transfer: "Perkėlimas ir perdavimas",
-    server: "Serveris",
-    remoteAccess: "Nuotolinė prieiga",
-    backups: "Atsarginės kopijos",
     backupsOn: "Įjungta",
     backupsOff: "Išjungta",
-    security: "Prisijungimas ir sauga",
-    changes: "Pakeitimų istorija",
-    about: "Apie",
   },
   chat: {
     title: "Pokalbis",
@@ -832,7 +824,6 @@ export const settings: Translated = {
     postponed:
       "Atidėta iki: {{from}}. Tada naujinys bus įdiegtas automatiškai. Vėliausiai: {{latest}}.",
     hold: {
-      ordinary: "Naujinys bus įdiegtas, kai norėsite.",
       hermes:
         "Reikia „Hermes“ {{hermes}} arba naujesnio. Pirmiausia žemiau atnaujinkite „Hermes“. Jo atnaujinimo anuliuoti negalima, todėl „Helpovi“ pats to nedaro.",
       shared:
@@ -1299,7 +1290,7 @@ export const settings: Translated = {
     chatsLine: "„Hermes“ šiame serveryje.",
     license: "Licencija",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Komerciniam naudojimui reikia komercinės „Helpovi“ licencijos.",
+      "Apache License 2.0. „Helpovi“ yra nemokama ir atvirojo kodo, taip pat ir įmonėms.",
     diagnostics: "Atsisiųsti diagnostikos failą",
     diagnosticsPreparing: "Ruošiama…",
     diagnosticsFooter:

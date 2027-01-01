@@ -3,7 +3,7 @@ name: messages
 description: "Reads, answers and sends mail and messages, also to customers in a shop or marketplace inbox. Use it for an inbox, a reply, a reminder, an outreach or a message in somebody's name."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

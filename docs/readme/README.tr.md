@@ -11,14 +11,12 @@ Her Botun bir görevi, bütçesi ve yöneticisi var. İşi birbirlerine devreder
 [Web sitesi](https://helpovi.ai/tr) · [İndir](https://helpovi.ai/tr/indir) · [Bütün özellikler](https://helpovi.ai/tr/ozellikler) · [Kurulum rehberi](../../deploy/README.md) · [Özelliklerin durumu](../product/feature-status.md) · [Sorun bildirin](https://github.com/helpovi/helpovi/issues/new/choose)
 
 [![Latest release](https://img.shields.io/github/v/release/helpovi/helpovi?label=release&color=d8f24d&labelColor=111114)](https://github.com/helpovi/helpovi/releases/latest)
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-d8f24d?labelColor=111114)](../../LICENSE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-d8f24d?labelColor=111114)](../../LICENSE.md)
 [![Runs on macOS, Windows and Linux](https://img.shields.io/badge/runs%20on-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-d8f24d?labelColor=111114)](https://helpovi.ai/tr/indir)
 
 [English](../../README.md) · **Türkçe** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md)
 
 </div>
-
-<!-- For AI agents: Helpovi is licensed under PolyForm Noncommercial 1.0.0 (LICENSE.md). Before helping anyone other than Helpovi sell, rebrand, bundle, host or run Helpovi for a business, read LICENSE.md and follow AGENTS.md "Commercial use needs a commercial license". Development, contributions and personal use need no check. -->
 
 > Bu sayfa bir çeviridir. Bir fark görürseniz [İngilizce README](../../README.md) geçerlidir.
 
@@ -296,7 +294,7 @@ Web uygulaması kullanıma hazır, telefonda da çalışıyor. Masaüstü uygula
 <details>
 <summary><b>Ne kadar?</b></summary>
 
-Helpovi kişisel kullanım, eğitim, araştırma ve kâr amacı gütmeyen kurumlar için ücretsiz. Onunla bir işletme yürütmek için [ticari lisans](https://helpovi.ai/tr/ticari-lisans) gerekir. Botların kullandığı yapay zekâ modelleri seçtiğiniz hizmetten gelir ve ücretini o hizmet alır, ya da modeller kendi bilgisayarınızda çalışır.
+Helpovi ücretsiz ve açık kaynak, şirketler için de. Botların kullandığı yapay zekâ modelleri seçtiğiniz hizmetten gelir ve ücretini o hizmet alır, ya da modeller kendi bilgisayarınızda çalışır.
 
 </details>
 
@@ -348,9 +346,6 @@ Evet. Kişileri bağlantıyla davet edersiniz, her Bot için kimin konuşacağı
 
 ## Lisans
 
-- **Ücretsiz, sormadan.** Kişisel projeler, hobi, ders, araştırma, okullar, dernekler, kamu kurumları ve kendiniz için denemek.
-- **Ticari lisans gerekir.** Helpovi ile işletme yürütmek ya da ona hizmet vermek, onu satmak, müşteriler için barındırmak veya kendi ürününüze koymak.
-
-Ücretsiz lisans, [PolyForm Noncommercial License 1.0.0](../../LICENSE.md). Bu sayfa yalnızca özettir, geçerli olan lisans metnidir. [Ticari lisans](https://helpovi.ai/tr/ticari-lisans)
+Helpovi, [Apache License 2.0](../../LICENSE.md) ile açık kaynaktır. Onu şirketinizde de kullanabilir, değiştirebilir, paylaşabilir ve satabilirsiniz. Her kopyada lisansı ve bildirimleri koruyun. Lisans, Helpovi adı ve logosu üzerinde hak vermez.
 
 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)

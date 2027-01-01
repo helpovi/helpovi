@@ -25,7 +25,7 @@ A person or team installs Helpovi on their own computer or server for personal w
 - Telemetry is off by default or requires explicit consent; crash reports are sent only with permission. A new outbound flow of user data needs the maintainer's authorization.
 - One request leaves by itself for the everyday apps Hermes connects through its maker. While at least one such account is known to work, the server asks Nous Research, through Hermes's own account list, how the accounts of that computer stand. It asks about once an hour and in the five minutes before a routine that uses one, or while a routine that such an app starts is refused there for its sign-in, at most once in 15 minutes, and one answer serves every Bot there. The request carries that computer's own Nous Research sign-in and nothing from a mail, a calendar or a message. Helpovi keeps the account's id, its app and whether its sign-in works, never its address. Without a working account no request leaves, and a service that does not answer counts as no lost sign-in.
 - The core is general: nothing specific to one company is written into Helpovi. What a company of one kind needs arrives as a template its main Bot adapts ([ADR-027](027-templates-as-files-adapted-by-the-main-bot.md)).
-- A cloud is not required. Whether there will be a hosted edition is not decided; the license reserves that right to the licensor ([ADR-021](021-noncommercial-license.md)).
+- A cloud is not required. Whether there will be a hosted edition is not decided.
 
 ## Alternatives and consequences
 

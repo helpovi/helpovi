@@ -3,7 +3,7 @@ name: meetings
 description: "Finds times, books, moves and cancels meetings, prepares them and keeps a calendar in order. Use it for a calendar, an appointment, an invitation or somebody's availability."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

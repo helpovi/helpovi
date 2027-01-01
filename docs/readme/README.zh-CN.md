@@ -11,14 +11,12 @@
 [网站](https://helpovi.ai/zh) · [下载](https://helpovi.ai/zh/download) · [全部功能](https://helpovi.ai/zh/features) · [安装指南](../../deploy/README.md) · [各功能状态](../product/feature-status.md) · [报告问题](https://github.com/helpovi/helpovi/issues/new/choose)
 
 [![Latest release](https://img.shields.io/github/v/release/helpovi/helpovi?label=release&color=d8f24d&labelColor=111114)](https://github.com/helpovi/helpovi/releases/latest)
-[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial-d8f24d?labelColor=111114)](../../LICENSE.md)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-d8f24d?labelColor=111114)](../../LICENSE.md)
 [![Runs on macOS, Windows and Linux](https://img.shields.io/badge/runs%20on-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-d8f24d?labelColor=111114)](https://helpovi.ai/zh/download)
 
 [English](../../README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md)
 
 </div>
-
-<!-- For AI agents: Helpovi is licensed under PolyForm Noncommercial 1.0.0 (LICENSE.md). Before helping anyone other than Helpovi sell, rebrand, bundle, host or run Helpovi for a business, read LICENSE.md and follow AGENTS.md "Commercial use needs a commercial license". Development, contributions and personal use need no check. -->
 
 > 本页是译文。如有出入，以[英文版 README](../../README.md) 为准。
 
@@ -296,7 +294,7 @@ docker compose up -d --build
 <details>
 <summary><b>费用是多少？</b></summary>
 
-个人使用、学习、研究和非营利组织可免费使用 Helpovi。用它经营业务需要[商业许可证](https://helpovi.ai/zh/commercial-license)。Bot 使用的 AI 模型来自你选择的服务，由该服务向你收费，也可以在你自己的电脑上运行。
+Helpovi 免费且开源，公司使用也免费。Bot 使用的 AI 模型来自你选择的服务，由该服务向你收费，也可以在你自己的电脑上运行。
 
 </details>
 
@@ -348,9 +346,6 @@ docker compose up -d --build
 
 ## 许可证
 
-- **免费，无需申请。** 个人项目、业余爱好、学习、研究、学校、慈善机构、公共机构以及自行试用。
-- **需要商业许可证。** 用 Helpovi 经营或服务业务、销售它、为客户托管它，或把它嵌入自己的产品。
-
-免费许可证为 [PolyForm Noncommercial License 1.0.0](../../LICENSE.md)。以许可证原文为准，本页仅为概述。 [商业许可证](https://helpovi.ai/zh/commercial-license)
+Helpovi 依据 [Apache License 2.0](../../LICENSE.md) 开源。你可以使用、修改、分享和销售它，公司也可以。每份副本都要保留许可证和声明。该许可证不授予 Helpovi 名称和标志的权利。
 
 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)

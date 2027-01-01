@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Spațiu de lucru și Boți",
-    access: "Acces și securitate",
     services_one: "{{count}} serviciu",
     services_few: "{{count}} servicii",
     services_other: "{{count}} de servicii",
@@ -85,14 +83,8 @@ export const settings: Translated = {
     bots: "Boți",
     people: "Persoane",
     transfer: "Mutare și predare",
-    server: "Server",
-    remoteAccess: "Acces la distanță",
-    backups: "Backupuri",
     backupsOn: "Activate",
     backupsOff: "Dezactivate",
-    security: "Conectare și securitate",
-    changes: "Istoricul modificărilor",
-    about: "Despre",
   },
   chat: {
     title: "Conversații",
@@ -827,7 +819,6 @@ export const settings: Translated = {
     postponed:
       "Instalarea este amânată până {{from}}. Apoi pornește automat. Cel mai târziu: {{latest}}.",
     hold: {
-      ordinary: "Se instalează când vrei tu.",
       hermes:
         "Are nevoie de Hermes {{hermes}} sau mai nou. Actualizează întâi Hermes, mai jos. O actualizare Hermes nu poate fi anulată, așa că Helpovi nu o face automat.",
       shared:
@@ -1292,8 +1283,7 @@ export const settings: Translated = {
     chats: "Unde se află conversațiile tale",
     chatsLine: "În Hermes, pe acest server.",
     license: "Licență",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Pentru uz comercial este nevoie de o licență comercială de la Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi este gratuit și open source, și pentru companii.",
     diagnostics: "Descarcă un fișier de diagnosticare",
     diagnosticsPreparing: "Se pregătește…",
     diagnosticsFooter:

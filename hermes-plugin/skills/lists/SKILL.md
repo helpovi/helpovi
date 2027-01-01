@@ -3,7 +3,7 @@ name: lists
 description: "Does the same work for many: messages, prices, records, tickets, leads, pages. Use it for more than about five of one kind, or when work is a table, an export or an inbox to go through."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

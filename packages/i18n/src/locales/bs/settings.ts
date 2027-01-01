@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Radni prostor i Botovi",
-    access: "Pristup i sigurnost",
     services_one: "{{count}} usluga",
     services_few: "{{count}} usluge",
     services_other: "{{count}} usluga",
@@ -85,14 +83,8 @@ export const settings: Translated = {
     bots: "Botovi",
     people: "Ljudi",
     transfer: "Premještanje i predaja",
-    server: "Server",
-    remoteAccess: "Daljinski pristup",
-    backups: "Sigurnosne kopije",
     backupsOn: "Uključeno",
     backupsOff: "Isključeno",
-    security: "Prijava i sigurnost",
-    changes: "Historija promjena",
-    about: "O aplikaciji",
   },
   chat: {
     title: "Razgovor",
@@ -818,7 +810,6 @@ export const settings: Translated = {
     when: "Instalira se automatski kad Botovi završe ono što rade. Najranije: {{from}}. Najkasnije: {{latest}}.",
     postponed: "Odgođeno do: {{from}}. Nakon toga se instalira automatski. Najkasnije: {{latest}}.",
     hold: {
-      ordinary: "Instalirat će se kad vi to odlučite.",
       hermes:
         "Potreban je Hermes {{hermes}} ili noviji. Prvo ažurirajte Hermes ispod. Ažuriranje Hermesa se ne može opozvati, pa ga Helpovi ne pokreće sam.",
       shared:
@@ -1282,8 +1273,7 @@ export const settings: Translated = {
     chats: "Gdje se čuvaju razgovori",
     chatsLine: "U Hermesu na ovom serveru.",
     license: "Licenca",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Za komercijalnu upotrebu treba komercijalna licenca Helpovija.",
+    licenseLine: "Apache License 2.0. Helpovi je besplatan i otvorenog koda, i za firme.",
     diagnostics: "Preuzmi dijagnostički fajl",
     diagnosticsPreparing: "Priprema…",
     diagnosticsFooter:

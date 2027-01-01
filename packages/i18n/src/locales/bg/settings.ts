@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Пространство и ботове",
-    access: "Достъп и сигурност",
     services_one: "{{count}} услуга",
     services_other: "{{count}} услуги",
     quiet: "Тихо от {{start}} до {{end}}",
@@ -84,14 +82,8 @@ export const settings: Translated = {
     bots: "Ботове",
     people: "Хора",
     transfer: "Преместване и предаване",
-    server: "Сървър",
-    remoteAccess: "Отдалечен достъп",
-    backups: "Резервни копия",
     backupsOn: "Включени",
     backupsOff: "Изключени",
-    security: "Вход и сигурност",
-    changes: "История на промените",
-    about: "Относно",
   },
   chat: {
     title: "Чат",
@@ -817,7 +809,6 @@ export const settings: Translated = {
     when: "Ще се инсталира автоматично, щом ботовете ви приключат започнатото. Най-рано: {{from}}, най-късно: {{latest}}",
     postponed: "Отложено до {{from}}, после ще се инсталира автоматично. Най-късно: {{latest}}",
     hold: {
-      ordinary: "Ще се инсталира, когато вие решите.",
       hermes:
         "Нужен е Hermes {{hermes}} или по-нов. Първо актуализирайте Hermes по-долу. Актуализацията на Hermes не може да се отмени, затова Helpovi не я прави сам.",
       shared:
@@ -1278,8 +1269,7 @@ export const settings: Translated = {
     chats: "Къде са чатовете ви",
     chatsLine: "В Hermes на този сървър.",
     license: "Лиценз",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. За търговска употреба трябва търговски лиценз от Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi е безплатен и с отворен код, и за фирми.",
     diagnostics: "Изтегли диагностичен файл",
     diagnosticsPreparing: "Подготовка…",
     diagnosticsFooter:

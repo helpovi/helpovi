@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Простор и ботови",
-    access: "Пристап и безбедност",
     services_one: "{{count}} услуга",
     services_other: "{{count}} услуги",
     quiet: "Тивко од {{start}} до {{end}}",
@@ -83,14 +81,8 @@ export const settings: Translated = {
     bots: "Ботови",
     people: "Луѓе",
     transfer: "Преместување и предавање",
-    server: "Сервер",
-    remoteAccess: "Далечински пристап",
-    backups: "Резервни копии",
     backupsOn: "Вклучено",
     backupsOff: "Исклучено",
-    security: "Најава и безбедност",
-    changes: "Историја на промени",
-    about: "За Helpovi",
   },
   chat: {
     title: "Разговор",
@@ -813,7 +805,6 @@ export const settings: Translated = {
     when: "Ќе се инсталира автоматски кога ботовите ќе го завршат тоа што го работат. Најрано: {{from}}. Најдоцна: {{latest}}.",
     postponed: "Одложено до: {{from}}. Потоа ќе се инсталира автоматски. Најдоцна: {{latest}}.",
     hold: {
-      ordinary: "Ќе се инсталира кога ќе одлучите вие.",
       hermes:
         "Треба Hermes {{hermes}} или понов. Прво ажурирајте го Hermes подолу. Ажурирањето на Hermes не може да се поништи, па Helpovi не го прави сам.",
       shared:
@@ -1274,8 +1265,7 @@ export const settings: Translated = {
     chats: "Каде се вашите разговори",
     chatsLine: "Во Hermes, на овој сервер.",
     license: "Лиценца",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. За комерцијална употреба треба комерцијална лиценца од Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi е бесплатен и со отворен код, и за фирми.",
     diagnostics: "Преземи дијагностичка датотека",
     diagnosticsPreparing: "Се подготвува…",
     diagnosticsFooter:

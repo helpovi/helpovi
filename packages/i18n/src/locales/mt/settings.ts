@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Spazju tax-xogħol u Bots",
-    access: "Aċċess u sigurtà",
     services_one: "servizz wieħed",
     services_two: "żewġ servizzi",
     services_few: "{{count}} servizzi",
@@ -90,14 +88,8 @@ export const settings: Translated = {
     bots: "Bots",
     people: "Nies",
     transfer: "Mexxi u għaddi",
-    server: "Server",
-    remoteAccess: "Aċċess mill-bogħod",
-    backups: "Backups",
     backupsOn: "Mixgħulin",
     backupsOff: "Mitfijin",
-    security: "Dħul u sigurtà",
-    changes: "Kronoloġija tal-bidliet",
-    about: "Dwar",
   },
   chat: {
     title: "Chat",
@@ -833,7 +825,6 @@ export const settings: Translated = {
     when: "Meta l-Bots tiegħek ilestu dak li qed jagħmlu, jinstalla ruħu wara dan il-ħin: {{from}}. L-iktar tard: {{latest}}.",
     postponed: "Pospost sa dan il-ħin: {{from}}. Wara jinstalla ruħu. L-iktar tard: {{latest}}.",
     hold: {
-      ordinary: "Jiġi installat meta tagħżel int.",
       hermes:
         "Għandu bżonn Hermes {{hermes}} jew iktar ġdid. L-ewwel aġġorna Hermes hawn taħt. Aġġornament ta’ Hermes ma jistax jitreġġa’ lura, għalhekk Helpovi ma jagħmlux waħdu.",
       shared:
@@ -1303,8 +1294,7 @@ export const settings: Translated = {
     chats: "Fejn jinżammu ċ-chats tiegħek",
     chatsLine: "F’Hermes fuq dan is-server.",
     license: "Liċenzja",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Għal użu kummerċjali trid liċenzja kummerċjali minn Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi huwa b’xejn u b’sors miftuħ, għall-kumpaniji wkoll.",
     diagnostics: "Niżżel fajl dijanjostiku",
     diagnosticsPreparing: "Qed jitlesta…",
     diagnosticsFooter:

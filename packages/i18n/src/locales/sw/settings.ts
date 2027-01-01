@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Eneo la kazi na Bot",
-    access: "Ufikiaji na usalama",
     services_one: "Huduma {{count}}",
     services_other: "Huduma {{count}}",
     quiet: "Utulivu {{start}}–{{end}}",
@@ -84,14 +82,8 @@ export const settings: Translated = {
     bots: "Bot",
     people: "Watu",
     transfer: "Kuhamisha na kukabidhi",
-    server: "Seva",
-    remoteAccess: "Ufikiaji wa mbali",
-    backups: "Nakala rudufu",
     backupsOn: "Imewashwa",
     backupsOff: "Imezimwa",
-    security: "Kuingia na usalama",
-    changes: "Historia ya mabadiliko",
-    about: "Kuhusu",
   },
   chat: {
     title: "Gumzo",
@@ -823,7 +815,6 @@ export const settings: Translated = {
     postponed:
       "Limeahirishwa hadi {{from}}. Baada ya hapo litajisakinisha lenyewe. Mwisho kabisa: {{latest}}.",
     hold: {
-      ordinary: "Litasakinishwa utakapoamua.",
       hermes:
         "Linahitaji Hermes {{hermes}} au toleo jipya zaidi. Sasisha kwanza Hermes hapa chini. Sasisho la Hermes haliwezi kutenduliwa, kwa hiyo Helpovi haiisasishi yenyewe.",
       shared:
@@ -1289,8 +1280,7 @@ export const settings: Translated = {
     chats: "Mahali magumzo yako yanapohifadhiwa",
     chatsLine: "Kwenye Hermes ndani ya seva hii.",
     license: "Leseni",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Matumizi ya kibiashara yanahitaji leseni ya kibiashara kutoka Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi ni bure na ya chanzo huria, hata kwa kampuni.",
     diagnostics: "Pakua faili ya uchunguzi",
     diagnosticsPreparing: "Inaandaa…",
     diagnosticsFooter:

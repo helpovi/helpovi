@@ -43,8 +43,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Vinnusvæði og Bottar",
-    access: "Aðgangur og öryggi",
     services_one: "{{count}} þjónusta",
     services_other: "{{count}} þjónustur",
     quiet: "Kyrrðartími {{start}} til {{end}}",
@@ -84,14 +82,8 @@ export const settings: Translated = {
     bots: "Bottar",
     people: "Fólk",
     transfer: "Flutningur og afhending",
-    server: "Netþjónn",
-    remoteAccess: "Fjaraðgangur",
-    backups: "Öryggisafrit",
     backupsOn: "Kveikt",
     backupsOff: "Slökkt",
-    security: "Innskráning og öryggi",
-    changes: "Breytingasaga",
-    about: "Um Helpovi",
   },
   chat: {
     title: "Spjall",
@@ -806,7 +798,6 @@ export const settings: Translated = {
     postponed:
       "Uppfærslunni var frestað. Hún verður sett upp sjálfkrafa. Í fyrsta lagi: {{from}}. Í síðasta lagi: {{latest}}.",
     hold: {
-      ordinary: "Uppfærslan er sett upp þegar þú velur það.",
       hermes:
         "Uppfærslan þarf Hermes {{hermes}} eða nýrra. Uppfærðu Hermes fyrst hér fyrir neðan. Helpovi gerir það ekki sjálfkrafa því að ekki er hægt að afturkalla uppfærslu á Hermes.",
       shared:
@@ -1269,7 +1260,7 @@ export const settings: Translated = {
     chatsLine: "Í Hermes á þessum netþjóni.",
     license: "Leyfi",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Til notkunar í atvinnuskyni þarf viðskiptaleyfi frá Helpovi.",
+      "Apache License 2.0. Helpovi er ókeypis og opinn hugbúnaður, líka fyrir fyrirtæki.",
     diagnostics: "Sækja greiningarskrá",
     diagnosticsPreparing: "Undirbýr…",
     diagnosticsFooter:

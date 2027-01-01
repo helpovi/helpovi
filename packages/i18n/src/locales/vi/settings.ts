@@ -44,8 +44,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Không gian làm việc và Bot",
-    access: "Truy cập và bảo mật",
     services_one: "{{count}} dịch vụ",
     services_other: "{{count}} dịch vụ",
     quiet: "Yên tĩnh {{start}}–{{end}}",
@@ -86,14 +84,8 @@ export const settings: Translated = {
     bots: "Bot",
     people: "Thành viên",
     transfer: "Chuyển và bàn giao",
-    server: "Máy chủ",
-    remoteAccess: "Truy cập từ xa",
-    backups: "Sao lưu",
     backupsOn: "Bật",
     backupsOff: "Tắt",
-    security: "Đăng nhập và bảo mật",
-    changes: "Nhật ký thay đổi",
-    about: "Giới thiệu",
   },
   chat: {
     title: "Đoạn chat",
@@ -807,7 +799,6 @@ export const settings: Translated = {
     when: "Tự cài đặt khi các Bot làm xong việc đang dở, sớm nhất {{from}} và muộn nhất {{latest}}.",
     postponed: "Đã hoãn đến {{from}}. Sau đó bản này sẽ tự cài đặt, muộn nhất {{latest}}.",
     hold: {
-      ordinary: "Bản này chờ đến khi bạn cài đặt.",
       hermes:
         "Bản này cần Hermes {{hermes}} trở lên. Hãy cập nhật Hermes ở bên dưới trước. Cập nhật Hermes thì không hoàn tác được nên Helpovi không tự làm bước này.",
       shared:
@@ -1268,8 +1259,7 @@ export const settings: Translated = {
     chats: "Nơi lưu đoạn chat",
     chatsLine: "Trong Hermes trên máy chủ này.",
     license: "Giấy phép",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Dùng cho mục đích thương mại cần giấy phép thương mại từ Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi miễn phí và là mã nguồn mở, cho cả công ty.",
     diagnostics: "Tải xuống tệp chẩn đoán",
     diagnosticsPreparing: "Đang chuẩn bị…",
     diagnosticsFooter:

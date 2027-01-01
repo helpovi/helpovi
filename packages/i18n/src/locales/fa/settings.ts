@@ -43,8 +43,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "فضای کاری و ربات‌ها",
-    access: "دسترسی و امنیت",
     services_one: "{{count}} سرویس",
     services_other: "{{count}} سرویس",
     quiet: "سکوت از {{start}} تا {{end}}",
@@ -84,14 +82,8 @@ export const settings: Translated = {
     bots: "ربات‌ها",
     people: "افراد",
     transfer: "انتقال و واگذاری",
-    server: "سرور",
-    remoteAccess: "دسترسی از راه دور",
-    backups: "پشتیبان‌گیری",
     backupsOn: "روشن",
     backupsOff: "خاموش",
-    security: "ورود و امنیت",
-    changes: "تاریخچهٔ تغییرات",
-    about: "درباره",
   },
   chat: {
     title: "گفتگو",
@@ -799,7 +791,6 @@ export const settings: Translated = {
     when: "بعد از {{from}}، وقتی کار فعلی ربات‌ها تمام شود، خودکار نصب می‌شود؛ حداکثر تا {{latest}}.",
     postponed: "تا {{from}} به تعویق افتاد. بعد از آن خودکار نصب می‌شود؛ حداکثر تا {{latest}}.",
     hold: {
-      ordinary: "هر وقت خودتان بخواهید نصب می‌شود.",
       hermes:
         "به Hermes {{hermes}} یا جدیدتر نیاز دارد. اول Hermes را پایین همین صفحه به‌روز کنید. به‌روزرسانی Hermes قابل برگشت نیست، برای همین Helpovi آن را خودکار انجام نمی‌دهد.",
       shared:
@@ -1259,8 +1250,7 @@ export const settings: Translated = {
     chats: "محل نگهداری گفتگوها",
     chatsLine: "در Hermes روی همین سرور.",
     license: "مجوز",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. برای استفادهٔ تجاری باید از Helpovi مجوز تجاری بگیرید.",
+    licenseLine: "Apache License 2.0. Helpovi رایگان و متن‌باز است، برای شرکت‌ها هم.",
     diagnostics: "دانلود فایل عیب‌یابی",
     diagnosticsPreparing: "در حال آماده‌سازی…",
     diagnosticsFooter:

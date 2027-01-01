@@ -6,7 +6,7 @@ Check the rungs in order and use the first one that works ([ADR-006](../../decis
 | --- | --- | --- |
 | 1. Hermes API or feature | The installed docs (`apps/docs/content/en/user-guide/`, `developer-guide/`), the served-method lists in `developer-guide/programmatic-integration.md`, and the source under `~/.hermes/hermes-agent/`. | The doc page or source file and the method's served status at the installed version. |
 | 2. Hermes catalog plugin | `hermes plugins search <term>` with `HERMES_HOME` set to `.dev/hermes`. | The plugin's code read for what it accesses, its maintenance and license, the pinned version or commit. Being in the catalog is not a code review. |
-| 3. Helpovi's Hermes plugin (`hermes-plugin/`) | Company-layer work and general jobs Hermes lacks, written in Python under PolyForm-Noncommercial-1.0.0. | Why rungs 1 and 2 fail. |
+| 3. Helpovi's Hermes plugin (`hermes-plugin/`) | Company-layer work and general jobs Hermes lacks, written in Python under the Apache License 2.0. | Why rungs 1 and 2 fail. |
 | 4. Helpovi server (`apps/server`, `packages/api`) | Composition of Hermes results with Helpovi's own records, identity, notifications and audit. | Why the plugin is the wrong place (it needs Helpovi's database or sign-in). |
 | 5. `packages/core` | Client logic shared by every client: chat state, Bot state, formatting. | Why the server cannot own it. |
 | 6. Platform code | What only one platform can do: Swift extensions, Electron tray, a native module. | Why core cannot own it. |
@@ -21,7 +21,7 @@ Check the rungs in order and use the first one that works ([ADR-006](../../decis
 
 ## Helpovi's Hermes plugin
 
-`hermes-plugin/` is a Python Hermes plugin under PolyForm-Noncommercial-1.0.0, checked against the Hermes version `HERMES_TESTED_VERSION` names ([install.ts](../../../../../packages/hermes/src/install.ts)). It has the routes, tools, prompt sections, notes and gates below:
+`hermes-plugin/` is a Python Hermes plugin under the Apache License 2.0, checked against the Hermes version `HERMES_TESTED_VERSION` names ([install.ts](../../../../../packages/hermes/src/install.ts)). It has the routes, tools, prompt sections, notes and gates below:
 
 - `plugin.yaml` names the plugin `helpovi`, carries its version and lists its tools in `provides_tools` and its hooks in `provides_hooks`; `__init__.py` registers the tools in the `helpovi` toolset, the system prompt sections `helpovi.answer-style`, `helpovi.conduct` and `helpovi.operating-policy`, the read-only skills in `skills/` (`ctx.register_skill`), the hooks and the middleware. Hermes runs hooks of one kind in the order `register` adds them, and the first message of a blocked call is the one the Bot gets, so read that function before adding a gate: a refusal that is final comes before one that would hold the call for a person.
 - Modules without an entry of their own below open with a docstring that says what they do and why Hermes does not: `pace.py` (a turn that runs long or in circles), `until_done.py` (work until a check finds it done), `each.py` (one step for every row), `question_shape.py` (a question nobody could press), `plans_only.py` (services a plan covers), `meetings.py` (one video call) and the route modules in `dashboard/`.

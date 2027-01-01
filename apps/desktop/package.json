@@ -4,7 +4,7 @@
   "private": true,
   "description": "Helpovi for macOS, Windows and Linux: the company's Helpovi in its own window.",
   "homepage": "https://github.com/helpovi/helpovi",
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "license": "Apache-2.0",
   "author": "Helpovi",
   "type": "module",
   "main": "dist/main.cjs",

@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Hapësira e punës dhe Botët",
-    access: "Qasja dhe siguria",
     services_one: "{{count}} shërbim",
     services_other: "{{count}} shërbime",
     quiet: "Mos shqetëso {{start}}–{{end}}",
@@ -83,14 +81,8 @@ export const settings: Translated = {
     bots: "Botët",
     people: "Njerëzit",
     transfer: "Zhvendosja dhe dorëzimi",
-    server: "Serveri",
-    remoteAccess: "Qasja në distancë",
-    backups: "Kopjet rezervë",
     backupsOn: "Aktive",
     backupsOff: "Joaktive",
-    security: "Hyrja dhe siguria",
-    changes: "Historiku i ndryshimeve",
-    about: "Rreth Helpovi",
   },
   chat: {
     title: "Biseda",
@@ -808,7 +800,6 @@ export const settings: Translated = {
     when: "Instalohet vetë sapo Botët e tu të mbarojnë punën që kanë në dorë. Jo më herët se: {{from}}. Më së voni: {{latest}}.",
     postponed: "U shty deri: {{from}}. Pastaj instalohet vetë, më së voni: {{latest}}.",
     hold: {
-      ordinary: "Instalohet kur të vendosësh ti.",
       hermes:
         "Kërkon Hermes {{hermes}} ose më të ri. Më parë përditëso Hermes më poshtë. Përditësimi i Hermes nuk zhbëhet dot, ndaj Helpovi nuk e bën vetë.",
       shared:
@@ -1271,8 +1262,7 @@ export const settings: Translated = {
     chats: "Ku ruhen bisedat",
     chatsLine: "Në Hermes, në këtë server.",
     license: "Licenca",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Për përdorim tregtar duhet një licencë tregtare nga Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi është falas dhe me kod të hapur, edhe për kompanitë.",
     diagnostics: "Shkarko skedarin e diagnostikimit",
     diagnosticsPreparing: "Po përgatitet…",
     diagnosticsFooter:

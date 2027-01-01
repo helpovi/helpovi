@@ -3,7 +3,7 @@ name: guide
 description: How you work in Helpovi. Its references hold the detail of one kind of work, such as an app, a view or a new Bot. Open one when you lack what it holds, or when someone asks how Helpovi works.
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

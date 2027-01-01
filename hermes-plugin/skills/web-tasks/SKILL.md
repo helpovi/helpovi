@@ -3,7 +3,7 @@ name: web-tasks
 description: "Does a job on a website: a form, a booking, a seller or admin panel, an upload, an export. Use it before work in the browser, or when a service has no connection."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

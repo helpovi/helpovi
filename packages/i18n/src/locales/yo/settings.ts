@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Ibi iṣẹ́ àti àwọn Bot",
-    access: "Ìwọlé àti ààbò",
     services_other: "Olùpèsè {{count}}",
     quiet: "Ìdákẹ́jẹ́ {{start}}–{{end}}",
     devices_other: "Ẹ̀rọ {{count}}",
@@ -81,14 +79,8 @@ export const settings: Translated = {
     bots: "Àwọn Bot",
     people: "Èèyàn",
     transfer: "Kó lọ tàbí fi lé lọ́wọ́",
-    server: "Sáfà",
-    remoteAccess: "Ìwọlé láti òkèèrè",
-    backups: "Ẹ̀dà ìpamọ́",
     backupsOn: "Títàn",
     backupsOff: "Pípa",
-    security: "Ìwọlé àti ààbò",
-    changes: "Àkọsílẹ̀ àyípadà",
-    about: "Nípa Helpovi",
   },
   chat: {
     title: "Ìtàkùrọ̀sọ",
@@ -792,7 +784,6 @@ export const settings: Translated = {
     postponed:
       "Ó ti sún síwájú di {{from}}. Lẹ́yìn náà, á wọ ẹ̀rọ fúnra rẹ̀. Kò ní pẹ́ ju {{latest}} lọ.",
     hold: {
-      ordinary: "Ó máa wọ ẹ̀rọ nígbà tí o bá fẹ́.",
       hermes:
         "Ó nílò Hermes {{hermes}} tàbí èyí tó tuntun ju bẹ́ẹ̀ lọ. Kọ́kọ́ mú Hermes dójú ìwọ̀n nísàlẹ̀ yìí. Ìmúdójúìwọ̀n Hermes kò ṣeé dá padà, nítorí náà Helpovi kì í ṣe é fúnra rẹ̀.",
       shared:
@@ -1252,7 +1243,7 @@ export const settings: Translated = {
     chats: "Ibi tí ìtàkùrọ̀sọ rẹ wà",
     chatsLine: "Nínú Hermes lórí sáfà yìí.",
     license: "Ìwé àṣẹ ìlò",
-    licenseLine: "PolyForm Noncommercial 1.0.0. Ìlò fún ìṣòwò nílò ìwé àṣẹ ìṣòwò láti ọ̀dọ̀ Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi jẹ́ ọ̀fẹ́ àti orísun ṣíṣí, fún àwọn ilé-iṣẹ́ pẹ̀lú.",
     diagnostics: "Gba fáìlì àyẹ̀wò ìṣòro sílẹ̀",
     diagnosticsPreparing: "Ń ṣètò rẹ̀…",
     diagnosticsFooter:

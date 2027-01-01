@@ -1,7 +1,7 @@
 ---
 name: manage-helpovi
 description: "How an outside assistant runs a Helpovi workspace for a person: give Bots work, follow it, answer for the person, set things up. Read it first in a conversation about Helpovi."
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 ---
 
 # Working in Helpovi for a person

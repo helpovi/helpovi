@@ -3,7 +3,7 @@ name: research
 description: "Answers a question from many sources and says what holds. Use it to compare offers, suppliers or markets, look into a company or topic, or prepare a decision with facts from outside."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

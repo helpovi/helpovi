@@ -3,7 +3,7 @@ name: buying
 description: "Finds, compares, orders, books and returns things, and follows the delivery. Use it for a purchase, a booking, a better price, a return, a refund or 'where is my order'."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

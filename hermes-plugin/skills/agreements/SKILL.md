@@ -3,7 +3,7 @@ name: agreements
 description: "Prepares, compares, sends out and tracks contracts, offers and other papers to sign. Use it for an agreement to read or write, a signature to collect, a renewal or a notice."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

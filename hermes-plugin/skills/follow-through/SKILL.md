@@ -3,7 +3,7 @@ name: follow-through
 description: "Carries work to its confirmed end: who has the next move, when to look again, when it is closed. Use it for whatever waits on a reply, a delivery, a payment or another Bot."
 version: 1.0.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:

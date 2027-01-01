@@ -45,8 +45,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Workspace und Bots",
-    access: "Zugriff und Sicherheit",
     services_one: "{{count}} Dienst",
     services_other: "{{count}} Dienste",
     quiet: "Ruhezeit {{start}}–{{end}}",
@@ -86,14 +84,8 @@ export const settings: Translated = {
     bots: "Bots",
     people: "Personen",
     transfer: "Umziehen und übergeben",
-    server: "Server",
-    remoteAccess: "Fernzugriff",
-    backups: "Backups",
     backupsOn: "An",
     backupsOff: "Aus",
-    security: "Anmeldung und Sicherheit",
-    changes: "Änderungsverlauf",
-    about: "Info",
   },
   chat: {
     title: "Chat",
@@ -830,7 +822,6 @@ export const settings: Translated = {
     postponed:
       "Verschoben bis {{from}}. Danach installiert sich das Update von selbst. Spätestens: {{latest}}.",
     hold: {
-      ordinary: "Du entscheidest, wann sie installiert wird.",
       hermes:
         "Dafür ist Hermes {{hermes}} oder neuer nötig. Aktualisiere zuerst weiter unten Hermes. Ein Hermes-Update lässt sich nicht rückgängig machen, deshalb startet Helpovi es nicht von selbst.",
       shared:
@@ -1296,8 +1287,7 @@ export const settings: Translated = {
     chats: "Wo deine Chats liegen",
     chatsLine: "In Hermes auf diesem Server.",
     license: "Lizenz",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Für die kommerzielle Nutzung brauchst du eine kommerzielle Lizenz von Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi ist kostenlos und Open Source, auch für Unternehmen.",
     diagnostics: "Diagnosedatei herunterladen",
     diagnosticsPreparing: "Wird vorbereitet…",
     diagnosticsFooter:

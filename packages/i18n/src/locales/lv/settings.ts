@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Darbvieta un Boti",
-    access: "Piekļuve un drošība",
     services_zero: "{{count}} pakalpojumu",
     services_one: "{{count}} pakalpojums",
     services_other: "{{count}} pakalpojumi",
@@ -85,14 +83,8 @@ export const settings: Translated = {
     bots: "Boti",
     people: "Cilvēki",
     transfer: "Pārcelšana un nodošana",
-    server: "Serveris",
-    remoteAccess: "Attālā piekļuve",
-    backups: "Rezerves kopijas",
     backupsOn: "Ieslēgtas",
     backupsOff: "Izslēgtas",
-    security: "Pierakstīšanās un drošība",
-    changes: "Izmaiņu vēsture",
-    about: "Par Helpovi",
   },
   chat: {
     title: "Čats",
@@ -819,7 +811,6 @@ export const settings: Translated = {
     postponed:
       "Atlikts, pēc tam tiks instalēts automātiski. Agrākais laiks: {{from}}. Vēlākais: {{latest}}.",
     hold: {
-      ordinary: "Instalējiet, kad jums ērti.",
       hermes:
         "Vajadzīgs Hermes {{hermes}} vai jaunāks. Vispirms atjauniniet Hermes tālāk šajā lapā. Hermes atjauninājumu nevar atsaukt, tāpēc Helpovi pats to neinstalē.",
       shared:
@@ -1283,7 +1274,7 @@ export const settings: Translated = {
     chatsLine: "Hermes šajā serverī.",
     license: "Licence",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Komerciālai lietošanai vajadzīga Helpovi komerciālā licence.",
+      "Apache License 2.0. Helpovi ir bez maksas un ar atvērtu pirmkodu, arī uzņēmumiem.",
     diagnostics: "Lejupielādēt diagnostikas failu",
     diagnosticsPreparing: "Sagatavo…",
     diagnosticsFooter:

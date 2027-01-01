@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Prostor a Boti",
-    access: "Přístup a zabezpečení",
     services_one: "{{count}} služba",
     services_few: "{{count}} služby",
     services_many: "{{count}} služby",
@@ -88,14 +86,8 @@ export const settings: Translated = {
     bots: "Boti",
     people: "Lidé",
     transfer: "Přesun a předání",
-    server: "Server",
-    remoteAccess: "Vzdálený přístup",
-    backups: "Zálohy",
     backupsOn: "Zapnuto",
     backupsOff: "Vypnuto",
-    security: "Přihlášení a zabezpečení",
-    changes: "Historie změn",
-    about: "O aplikaci",
   },
   chat: {
     title: "Chat",
@@ -822,7 +814,6 @@ export const settings: Translated = {
     when: "Nainstaluje se sama, až vaši Boti dokončí rozdělanou práci. Nejdřív: {{from}}. Nejpozději: {{latest}}.",
     postponed: "Odloženo do: {{from}}. Potom se nainstaluje sama. Nejpozději: {{latest}}.",
     hold: {
-      ordinary: "Nainstaluje se, až budete chtít.",
       hermes:
         "Potřebuje Hermes {{hermes}} nebo novější. Nejdřív níže aktualizujte Hermes. Jeho aktualizaci nejde vrátit zpět, proto ji Helpovi sám nespustí.",
       shared:
@@ -1290,7 +1281,7 @@ export const settings: Translated = {
     chatsLine: "V Hermesu na tomto serveru.",
     license: "Licence",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Komerční použití vyžaduje komerční licenci od Helpovi.",
+      "Apache License 2.0. Helpovi je zdarma a s otevřeným zdrojovým kódem, i pro firmy.",
     diagnostics: "Stáhnout diagnostický soubor",
     diagnosticsPreparing: "Příprava…",
     diagnosticsFooter:

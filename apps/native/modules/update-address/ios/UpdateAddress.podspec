@@ -4,7 +4,7 @@ Pod::Spec.new do |s|
   s.summary        = 'Gives expo-updates the address of the paired Helpovi server'
   s.author         = 'Helpovi'
   s.homepage       = 'https://github.com/helpovi/helpovi'
-  s.license        = 'PolyForm-Noncommercial-1.0.0'
+  s.license        = 'Apache-2.0'
   s.platforms      = { :ios => '16.4' }
   s.source         = { git: '' }
   s.static_framework = true

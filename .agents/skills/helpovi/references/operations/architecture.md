@@ -152,7 +152,7 @@ Outside a container, an owner's set-up brings LibreOffice ([steps/documents.ts](
 
 ## License and names
 
-- [LICENSE.md](../../../../../LICENSE.md) holds the PolyForm Noncommercial License 1.0.0 with the licensor's `Required Notice:` line, licensor Helpovi; commercial use needs a separate commercial license ([ADR-021](../../decisions/021-noncommercial-license.md)). The root [package.json](../../../../../package.json) declares `PolyForm-Noncommercial-1.0.0`, and `apps/cli/scripts/bundle.mjs` copies it into the published package; the [README](../../../../../README.md) summarizes the terms.
+- [LICENSE.md](../../../../../LICENSE.md) holds the Apache License 2.0, and [NOTICE](../../../../../NOTICE) the copyright line, licensor Helpovi ([ADR-021](../../decisions/021-apache-license.md)). The root [package.json](../../../../../package.json) declares `Apache-2.0`, and `apps/cli/scripts/bundle.mjs` copies it into the published package, which ships both files; the [README](../../../../../README.md) summarizes the terms.
 - Workspace packages use private `@helpovi/*` names; none is published. The npm package `helpovi` and the `@helpovi` scope are not reserved yet; that comes with the first npm release, before any public text names the install command, which needs the maintainer's authorization ([ADR-022](../../decisions/022-distribution-through-the-installer.md)).
 - No release bundles dependency license texts yet.
 

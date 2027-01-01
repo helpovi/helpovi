@@ -45,8 +45,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Wurin aiki da Bots",
-    access: "Shiga da tsaro",
     services_one: "Sabis {{count}}",
     services_other: "Sabis {{count}}",
     quiet: "Shiru {{start}} zuwa {{end}}",
@@ -86,14 +84,8 @@ export const settings: Translated = {
     bots: "Bots",
     people: "Mutane",
     transfer: "Ƙaura da miƙawa",
-    server: "Server",
-    remoteAccess: "Shiga daga nesa",
-    backups: "Kwafin ajiya",
     backupsOn: "A kunne",
     backupsOff: "A kashe",
-    security: "Shiga da tsaro",
-    changes: "Tarihin canje-canje",
-    about: "Game da Helpovi",
   },
   chat: {
     title: "Hira",
@@ -813,7 +805,6 @@ export const settings: Translated = {
     postponed:
       "An jinkirta ta zuwa {{from}}. Bayan nan Helpovi zai girka ta da kansa, kuma ba zai wuce {{latest}} ba.",
     hold: {
-      ordinary: "Za a girka ta ne lokacin da kuka zaɓa.",
       hermes:
         "Tana buƙatar Hermes {{hermes}} zuwa sama. Ku fara sabunta Hermes a ƙasa. Ba za a iya warware sabuntawar Hermes ba, don haka Helpovi ba ya yin ta da kansa.",
       shared:
@@ -1277,8 +1268,7 @@ export const settings: Translated = {
     chats: "Inda hirarrakinku suke",
     chatsLine: "A Hermes na wannan server.",
     license: "Lasisi",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Amfani don kasuwanci na buƙatar lasisin kasuwanci daga Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi kyauta ne kuma buɗaɗɗen tushe ne, har ga kamfanoni.",
     diagnostics: "Sauke fayil na gano matsala",
     diagnosticsPreparing: "Ana shiryawa…",
     diagnosticsFooter:

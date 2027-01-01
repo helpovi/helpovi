@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Пространство и боты",
-    access: "Доступ и безопасность",
     services_one: "{{count}} сервис",
     services_few: "{{count}} сервиса",
     services_many: "{{count}} сервисов",
@@ -87,14 +85,8 @@ export const settings: Translated = {
     bots: "Боты",
     people: "Люди",
     transfer: "Перенос и передача",
-    server: "Сервер",
-    remoteAccess: "Удалённый доступ",
-    backups: "Резервные копии",
     backupsOn: "Вкл.",
     backupsOff: "Выкл.",
-    security: "Вход и безопасность",
-    changes: "История изменений",
-    about: "О программе",
   },
   chat: {
     title: "Чат",
@@ -834,7 +826,6 @@ export const settings: Translated = {
     postponed:
       "Установка отложена. Новое время: {{from}}. После него обновление установится автоматически. Не позже: {{latest}}.",
     hold: {
-      ordinary: "Установится, когда вы решите.",
       hermes:
         "Нужен Hermes {{hermes}} или новее. Сначала обновите Hermes ниже на этой странице. Обновление Hermes нельзя отменить, поэтому Helpovi не запускает его сам.",
       shared:
@@ -1304,8 +1295,7 @@ export const settings: Translated = {
     chats: "Где хранятся чаты",
     chatsLine: "В Hermes на этом сервере.",
     license: "Лицензия",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Для коммерческого использования нужна коммерческая лицензия от Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi бесплатен, его код открыт, в том числе для компаний.",
     diagnostics: "Скачать файл диагностики",
     diagnosticsPreparing: "Подготовка…",
     diagnosticsFooter:

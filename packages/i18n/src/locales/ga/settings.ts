@@ -44,8 +44,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Spás oibre agus Botanna",
-    access: "Rochtain agus slándáil",
     services_one: "Seirbhís amháin",
     services_two: "{{count}} sheirbhís",
     services_few: "{{count}} sheirbhís",
@@ -92,14 +90,8 @@ export const settings: Translated = {
     bots: "Botanna",
     people: "Daoine",
     transfer: "Bog agus tabhair ar láimh",
-    server: "Freastalaí",
-    remoteAccess: "Cianrochtain",
-    backups: "Cúltacaí",
     backupsOn: "Ar siúl",
     backupsOff: "Múchta",
-    security: "Logáil isteach agus slándáil",
-    changes: "Stair na n-athruithe",
-    about: "Maidir leis",
   },
   chat: {
     title: "Comhrá",
@@ -859,7 +851,6 @@ export const settings: Translated = {
     postponed:
       "Curtha siar go dtí: {{from}}. Suiteálfar go huathoibríoch é ina dhiaidh sin. Ar a dhéanaí: {{latest}}.",
     hold: {
-      ordinary: "Suiteálfar é nuair a iarrfaidh tú é.",
       hermes:
         "Teastaíonn Hermes {{hermes}} nó leagan níos nuaí uaidh. Nuashonraigh Hermes thíos ar dtús. Ní féidir nuashonrú Hermes a chur ar ceal, agus mar sin ní dhéanann Helpovi uaidh féin é.",
       shared:
@@ -1334,7 +1325,7 @@ export const settings: Translated = {
     chatsLine: "In Hermes ar an bhfreastalaí seo.",
     license: "Ceadúnas",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Teastaíonn ceadúnas tráchtála ó Helpovi d’úsáid tráchtála.",
+      "Apache License 2.0. Tá Helpovi saor in aisce agus foinse oscailte, do chomhlachtaí freisin.",
     diagnostics: "Íoslódáil comhad diagnóisice",
     diagnosticsPreparing: "Á ullmhú…",
     diagnosticsFooter:

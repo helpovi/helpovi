@@ -44,8 +44,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Ruang kerja dan Bot",
-    access: "Akses dan keamanan",
     services_other: "{{count}} layanan",
     quiet: "Jam tenang {{start}}–{{end}}",
     devices_other: "{{count}} perangkat",
@@ -83,14 +81,8 @@ export const settings: Translated = {
     bots: "Bot",
     people: "Orang",
     transfer: "Pindahkan dan serahkan",
-    server: "Server",
-    remoteAccess: "Akses jarak jauh",
-    backups: "Cadangan",
     backupsOn: "Aktif",
     backupsOff: "Nonaktif",
-    security: "Login dan keamanan",
-    changes: "Riwayat perubahan",
-    about: "Tentang",
   },
   chat: {
     title: "Chat",
@@ -801,7 +793,6 @@ export const settings: Translated = {
     when: "Diinstal otomatis setelah {{from}}, begitu Bot Anda menyelesaikan pekerjaannya, dan paling lambat {{latest}}.",
     postponed: "Ditunda sampai {{from}}. Setelah itu diinstal otomatis, paling lambat {{latest}}.",
     hold: {
-      ordinary: "Baru diinstal saat Anda memilih untuk menginstalnya.",
       hermes:
         "Perlu Hermes {{hermes}} atau yang lebih baru. Perbarui dulu Hermes di bawah. Pembaruan Hermes tidak bisa diurungkan, jadi Helpovi tidak melakukannya secara otomatis.",
       shared:
@@ -1267,8 +1258,7 @@ export const settings: Translated = {
     chats: "Tempat chat Anda disimpan",
     chatsLine: "Di Hermes pada server ini.",
     license: "Lisensi",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Penggunaan komersial memerlukan lisensi komersial dari Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi gratis dan open source, untuk perusahaan juga.",
     diagnostics: "Unduh file diagnostik",
     diagnosticsPreparing: "Menyiapkan…",
     diagnosticsFooter:

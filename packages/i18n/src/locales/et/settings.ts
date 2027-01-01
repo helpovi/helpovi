@@ -43,8 +43,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Tööruum ja Botid",
-    access: "Juurdepääs ja turvalisus",
     services_one: "{{count}} teenus",
     services_other: "{{count}} teenust",
     quiet: "Vaikne aeg {{start}}–{{end}}",
@@ -84,14 +82,8 @@ export const settings: Translated = {
     bots: "Botid",
     people: "Inimesed",
     transfer: "Kolimine ja üleandmine",
-    server: "Server",
-    remoteAccess: "Kaugjuurdepääs",
-    backups: "Varundamine",
     backupsOn: "Sees",
     backupsOff: "Väljas",
-    security: "Sisselogimine ja turvalisus",
-    changes: "Muudatuste logi",
-    about: "Teave",
   },
   chat: {
     title: "Vestlus",
@@ -809,7 +801,6 @@ export const settings: Translated = {
     postponed:
       "Edasi lükatud, installib end hiljem ise. Kõige varem: {{from}}. Hiljemalt: {{latest}}.",
     hold: {
-      ordinary: "Installi see siis, kui sulle sobib.",
       hermes:
         "Vaja on Hermest {{hermes}} või uuemat. Uuenda kõigepealt Hermes, selle leiad altpoolt. Hermese uuendust ei saa tagasi võtta, seepärast ei tee Helpovi seda ise.",
       shared:
@@ -1272,8 +1263,7 @@ export const settings: Translated = {
     chats: "Kus sinu vestlused on",
     chatsLine: "Selle serveri Hermeses.",
     license: "Litsents",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Äriliseks kasutamiseks on vaja Helpovi ärilitsentsi.",
+    licenseLine: "Apache License 2.0. Helpovi on tasuta ja avatud lähtekoodiga, ka ettevõtetele.",
     diagnostics: "Laadi alla diagnostikafail",
     diagnosticsPreparing: "Ettevalmistamine…",
     diagnosticsFooter:

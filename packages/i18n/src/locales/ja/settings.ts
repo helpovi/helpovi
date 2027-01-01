@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "ワークスペースとボット",
-    access: "アクセスとセキュリティ",
     services_other: "{{count}}件のサービス",
     quiet: "サイレント時間: {{start}}〜{{end}}",
     devices_other: "{{count}}台のデバイス",
@@ -81,14 +79,8 @@ export const settings: Translated = {
     bots: "ボット",
     people: "メンバー",
     transfer: "移行と引き継ぎ",
-    server: "サーバー",
-    remoteAccess: "リモートアクセス",
-    backups: "バックアップ",
     backupsOn: "オン",
     backupsOff: "オフ",
-    security: "ログインとセキュリティ",
-    changes: "変更履歴",
-    about: "Helpoviについて",
   },
   chat: {
     title: "チャット",
@@ -817,7 +809,6 @@ export const settings: Translated = {
     postponed:
       "{{from}}まで延期しました。その後、遅くとも{{latest}}までに自動でインストールされます。",
     hold: {
-      ordinary: "好きなときにインストールできます。",
       hermes:
         "Hermes {{hermes}}以降が必要です。先に、下の項目でHermesをアップデートしてください。Hermesのアップデートは元に戻せないため、Helpoviが自動で行うことはありません。",
       shared:
@@ -1277,7 +1268,7 @@ export const settings: Translated = {
     chats: "チャットの保存場所",
     chatsLine: "このサーバーのHermesに保存されます。",
     license: "ライセンス",
-    licenseLine: "PolyForm Noncommercial 1.0.0。商用利用には、Helpoviの商用ライセンスが必要です。",
+    licenseLine: "Apache License 2.0。Helpoviは無料のオープンソースで、企業でも無料で使えます。",
     diagnostics: "診断ファイルをダウンロード",
     diagnosticsPreparing: "準備中…",
     diagnosticsFooter:

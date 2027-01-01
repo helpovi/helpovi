@@ -31,7 +31,7 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual(manifest["api"], "plugin_api.py")
         self.assertTrue(manifest["tab"]["hidden"])
         self.assertNotIn("entry", manifest)
-        self.assertEqual(plugin["license"], "PolyForm-Noncommercial-1.0.0")
+        self.assertEqual(plugin["license"], "Apache-2.0")
 
 
 class RoutesTest(unittest.TestCase):

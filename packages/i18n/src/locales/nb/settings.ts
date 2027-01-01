@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Arbeidsområde og Boter",
-    access: "Tilgang og sikkerhet",
     services_one: "{{count}} tjeneste",
     services_other: "{{count}} tjenester",
     quiet: "Stilletid {{start}}–{{end}}",
@@ -83,14 +81,8 @@ export const settings: Translated = {
     bots: "Boter",
     people: "Personer",
     transfer: "Flytt og overfør",
-    server: "Server",
-    remoteAccess: "Fjerntilgang",
-    backups: "Sikkerhetskopiering",
     backupsOn: "På",
     backupsOff: "Av",
-    security: "Innlogging og sikkerhet",
-    changes: "Endringslogg",
-    about: "Om",
   },
   chat: {
     title: "Chat",
@@ -809,7 +801,6 @@ export const settings: Translated = {
     when: "Installeres av seg selv etter {{from}}, så snart Botene dine er ferdige med det de holder på med, og senest {{latest}}.",
     postponed: "Utsatt til {{from}}. Etter det installeres den av seg selv, senest {{latest}}.",
     hold: {
-      ordinary: "Den installeres når du selv vil.",
       hermes:
         "Den trenger Hermes {{hermes}} eller nyere. Oppdater Hermes nedenfor først. En Hermes-oppdatering kan ikke angres, så Helpovi gjør det ikke av seg selv.",
       shared:
@@ -1274,8 +1265,7 @@ export const settings: Translated = {
     chats: "Her ligger chattene dine",
     chatsLine: "I Hermes på denne serveren.",
     license: "Lisens",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Kommersiell bruk krever en kommersiell lisens fra Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi er gratis og åpen kildekode, også for bedrifter.",
     diagnostics: "Last ned en diagnosefil",
     diagnosticsPreparing: "Gjør klar…",
     diagnosticsFooter:

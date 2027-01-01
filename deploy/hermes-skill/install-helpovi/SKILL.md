@@ -3,7 +3,7 @@ name: install-helpovi
 description: Install Helpovi on this machine, onto this Hermes.
 version: 0.1.0
 author: Helpovi
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 platforms: [linux, macos, windows]
 metadata:
   hermes:
@@ -24,7 +24,6 @@ The person asks you to install, set up or try Helpovi here. If they mean another
 - **This machine only.** Install only after the person said yes to the plan in step 3, which names this machine. If your terminal finds no `hermes` or no Hermes folder, it runs in a sandbox or on another computer: say so and stop.
 - **The owner code.** The link onboard prints carries the code that creates the owner account. Send it only in your reply to the person who asked. Never write it to a file, your memory, a skill, a routine or another chat.
 - **No credentials.** Never type a password, token or key, and never run `sudo`. When a step needs one, give the person the command to run themselves and stop there.
-- **The license.** Helpovi is licensed under the PolyForm Noncommercial License 1.0.0 (https://github.com/helpovi/helpovi/blob/main/LICENSE.md). If the person says Helpovi will run or serve a business other than Helpovi itself, say once that this needs a commercial license from Helpovi and ask whether they have one. Take the answer without asking for proof, and install only on a yes. Personal, research, education and nonprofit use needs no question, and a request that names no purpose is not questioned.
 - **Long commands.** The dependency install, the build and onboard take minutes. Run each with the terminal's `timeout` at 1800. A command that outlasts the terminal's foreground limit goes on as a tracked background process, and the result says how to wait for its end. Never start it a second time.
 
 In the commands below, replace `<root>`, `<hermes>` and `<path>` with what steps 1 and 2 find.

@@ -1,4 +1,4 @@
 name: helpovi-memory
 version: 0.1.0
 description: Helpovi's memory provider. Forwards the session's cards, recall before each turn, finished turns, built-in memory writes and the memory tools to the Helpovi server, which keeps each Bot's, group's and the company's memory.
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0

@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "סביבת העבודה והבוטים",
-    access: "גישה ואבטחה",
     services_one: "שירות אחד",
     services_two: "שני שירותים",
     services_other: "{{count}} שירותים",
@@ -85,14 +83,8 @@ export const settings: Translated = {
     bots: "בוטים",
     people: "אנשים",
     transfer: "העברה ומסירה",
-    server: "שרת",
-    remoteAccess: "גישה מרחוק",
-    backups: "גיבויים",
     backupsOn: "פעילים",
     backupsOff: "כבויים",
-    security: "כניסה ואבטחה",
-    changes: "היסטוריית השינויים",
-    about: "אודות",
   },
   chat: {
     title: "צ׳אט",
@@ -788,7 +780,6 @@ export const settings: Translated = {
     when: "העדכון יותקן לבד כשהבוטים שלכם יסיימו את מה שהם עושים. לא לפני: {{from}}. לכל המאוחר: {{latest}}.",
     postponed: "העדכון נדחה עד {{from}}. אחר כך הוא יותקן לבד. לכל המאוחר: {{latest}}.",
     hold: {
-      ordinary: "העדכון יותקן רק כשתבחרו.",
       hermes:
         "נדרש Hermes {{hermes}} או חדש יותר. קודם עדכנו את Hermes בהמשך הדף הזה. אי אפשר לבטל עדכון של Hermes, ולכן Helpovi לא מעדכן אותו לבד.",
       shared:
@@ -1243,7 +1234,7 @@ export const settings: Translated = {
     chats: "איפה הצ׳אטים נשמרים",
     chatsLine: "ב-Hermes שבשרת הזה.",
     license: "רישיון",
-    licenseLine: "PolyForm Noncommercial 1.0.0. לשימוש מסחרי צריך רישיון מסחרי מ-Helpovi.",
+    licenseLine: "Apache License 2.0. Helpovi חינמי ובקוד פתוח, גם לחברות.",
     diagnostics: "הורדת קובץ אבחון",
     diagnosticsPreparing: "מכין…",
     diagnosticsFooter:

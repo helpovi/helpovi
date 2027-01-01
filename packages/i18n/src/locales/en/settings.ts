@@ -1298,8 +1298,7 @@ export const settings = {
     chats: "Where your chats live",
     chatsLine: "In Hermes on this server.",
     license: "License",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Commercial use needs a commercial license from Helpovi.",
+    licenseLine: "Apache License 2.0. Free and open source, for companies too.",
     diagnostics: "Download a diagnostics file",
     diagnosticsPreparing: "Preparing…",
     diagnosticsFooter:

@@ -41,8 +41,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "工作区和 Bot",
-    access: "访问和安全",
     services_other: "{{count}} 个服务",
     quiet: "免打扰 {{start}}–{{end}}",
     devices_other: "{{count}} 台设备",
@@ -79,14 +77,8 @@ export const settings: Translated = {
     bots: "Bot",
     people: "成员",
     transfer: "迁移和移交",
-    server: "服务器",
-    remoteAccess: "远程访问",
-    backups: "备份",
     backupsOn: "已开启",
     backupsOff: "已关闭",
-    security: "登录和安全",
-    changes: "变更记录",
-    about: "关于",
   },
   chat: {
     title: "聊天",
@@ -747,7 +739,6 @@ export const settings: Translated = {
     when: "{{from}} 之后，等 Bot 完成手头的工作就会自动安装。最迟安装时间：{{latest}}。",
     postponed: "已推迟到 {{from}}，之后会自动安装。最迟安装时间：{{latest}}。",
     hold: {
-      ordinary: "由你决定何时安装。",
       hermes:
         "需要 Hermes {{hermes}} 或更高版本，请先在下方更新 Hermes。Hermes 更新后无法撤销，因此 Helpovi 不会自动更新它。",
       shared:
@@ -1197,7 +1188,7 @@ export const settings: Translated = {
     chats: "聊天的保存位置",
     chatsLine: "在这台服务器的 Hermes 中。",
     license: "许可证",
-    licenseLine: "PolyForm Noncommercial 1.0.0。商业用途需要从 Helpovi 获得商业许可。",
+    licenseLine: "Apache License 2.0。Helpovi 免费且开源，公司使用也免费。",
     diagnostics: "下载诊断文件",
     diagnosticsPreparing: "正在准备…",
     diagnosticsFooter:

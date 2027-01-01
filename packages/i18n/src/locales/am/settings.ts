@@ -41,8 +41,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "የሥራ ቦታ እና ቦቶች",
-    access: "መዳረሻ እና ደህንነት",
     services_one: "{{count}} አገልግሎት",
     services_other: "{{count}} አገልግሎቶች",
     quiet: "ጸጥታ ከ{{start}} እስከ {{end}}",
@@ -81,14 +79,8 @@ export const settings: Translated = {
     bots: "ቦቶች",
     people: "ሰዎች",
     transfer: "ማዛወር እና ማስተላለፍ",
-    server: "ሰርቨር",
-    remoteAccess: "የርቀት መዳረሻ",
-    backups: "ምትኬዎች",
     backupsOn: "በርቷል",
     backupsOff: "ጠፍቷል",
-    security: "መግቢያ እና ደህንነት",
-    changes: "የለውጦች መዝገብ",
-    about: "ስለ Helpovi",
   },
   chat: {
     title: "ውይይት",
@@ -761,7 +753,6 @@ export const settings: Translated = {
     when: "ቦቶችዎ የያዙትን ሥራ ሲጨርሱ በራሱ ይጫናል። የሚጫነው ከዚህ ጊዜ በኋላ ነው፦ {{from}}። ቢዘገይ እስከ {{latest}}።",
     postponed: "እስከ {{from}} እንዲቆይ ተደርጓል። ከዚያ በኋላ በራሱ ይጫናል፤ ቢዘገይ እስከ {{latest}}።",
     hold: {
-      ordinary: "የሚጫነው እርስዎ ሲፈልጉ ነው።",
       hermes:
         "Hermes {{hermes}} ወይም ከዚያ የበለጠ አዲስ ስሪት ያስፈልገዋል። መጀመሪያ ከታች Hermesን ያዘምኑ። የHermes ዝማኔ ሊቀለበስ ስለማይችል Helpovi በራሱ አያዘምነውም።",
       shared:
@@ -1213,7 +1204,7 @@ export const settings: Translated = {
     chats: "ውይይቶችዎ ያሉበት",
     chatsLine: "በዚህ ሰርቨር ላይ ባለው Hermes ውስጥ።",
     license: "የአጠቃቀም ፈቃድ",
-    licenseLine: "PolyForm Noncommercial 1.0.0። ለንግድ ለመጠቀም ከHelpovi የንግድ ፈቃድ ያስፈልጋል።",
+    licenseLine: "Apache License 2.0። Helpovi ለኩባንያዎችም ጭምር ነፃና ክፍት ምንጭ ነው።",
     diagnostics: "የምርመራ ፋይል አውርድ",
     diagnosticsPreparing: "በማዘጋጀት ላይ…",
     diagnosticsFooter:

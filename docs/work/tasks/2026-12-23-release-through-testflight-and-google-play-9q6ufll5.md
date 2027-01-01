@@ -31,7 +31,7 @@ People install Helpovi from the App Store and Google Play.
 
 ## Scope
 
-Open the Apple Developer and Google Play accounts, sign builds locally, and prepare the store pages in the released languages, privacy answers, age rating, screenshots and a public demo workspace for reviewers. Meet the store rules on deleting an account inside the app, consent before personal data goes to an outside AI service, and apps shown inside the app. Decide where the commercial license is explained, and keep its purchase out of the app until the payment rules are checked. Add the release steps to the operations reference.
+Open the Apple Developer and Google Play accounts, sign builds locally, and prepare the store pages in the released languages, privacy answers, age rating, screenshots and a public demo workspace for reviewers. Meet the store rules on deleting an account inside the app, consent before personal data goes to an outside AI service, and apps shown inside the app. Add the release steps to the operations reference.
 
 ## Acceptance criteria
 

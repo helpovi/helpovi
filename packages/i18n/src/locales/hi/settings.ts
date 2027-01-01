@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "वर्कस्पेस और बॉट",
-    access: "एक्सेस और सुरक्षा",
     services_one: "{{count}} सेवा",
     services_other: "{{count}} सेवाएँ",
     quiet: "{{start}} से {{end}} तक शांत",
@@ -83,14 +81,8 @@ export const settings: Translated = {
     bots: "बॉट",
     people: "लोग",
     transfer: "ट्रांसफ़र करें और सौंपें",
-    server: "सर्वर",
-    remoteAccess: "रिमोट एक्सेस",
-    backups: "बैकअप",
     backupsOn: "चालू",
     backupsOff: "बंद",
-    security: "साइन इन और सुरक्षा",
-    changes: "बदलावों का लॉग",
-    about: "जानकारी",
   },
   chat: {
     title: "चैट",
@@ -784,7 +776,6 @@ export const settings: Translated = {
     when: "{{from}} के बाद, आपके बॉट का मौजूदा काम पूरा होते ही यह अपने आप इंस्टॉल हो जाएगा, हर हाल में {{latest}} तक।",
     postponed: "{{from}} तक टाला गया। उसके बाद यह अपने आप इंस्टॉल हो जाएगा, हर हाल में {{latest}} तक।",
     hold: {
-      ordinary: "यह तभी इंस्टॉल होगा जब आप चाहेंगे।",
       hermes:
         "इसके लिए Hermes {{hermes}} या उससे नया वर्शन चाहिए। पहले नीचे Hermes अपडेट करें। Hermes का अपडेट वापस नहीं लिया जा सकता, इसलिए Helpovi उसे अपने आप नहीं करता।",
       shared:
@@ -1240,8 +1231,7 @@ export const settings: Translated = {
     chats: "आपकी चैट कहाँ रहती हैं",
     chatsLine: "इस सर्वर के Hermes में।",
     license: "लाइसेंस",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0। कमर्शियल इस्तेमाल के लिए Helpovi से कमर्शियल लाइसेंस लेना ज़रूरी है।",
+    licenseLine: "Apache License 2.0। Helpovi मुफ़्त और ओपन सोर्स है, कंपनियों के लिए भी।",
     diagnostics: "डायग्नोस्टिक फ़ाइल डाउनलोड करें",
     diagnosticsPreparing: "तैयार हो रही है…",
     diagnosticsFooter:

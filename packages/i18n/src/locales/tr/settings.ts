@@ -1301,8 +1301,7 @@ export const settings: Catalog["settings"] = {
     chats: "Sohbetlerin nerede",
     chatsLine: "Bu sunucudaki Hermes’te.",
     license: "Lisans",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. Ticari kullanım için Helpovi’den ticari lisans gerekir.",
+    licenseLine: "Apache License 2.0. Şirketler için de ücretsiz ve açık kaynaktır.",
     diagnostics: "Tanı dosyasını indir",
     diagnosticsPreparing: "Hazırlanıyor…",
     diagnosticsFooter:

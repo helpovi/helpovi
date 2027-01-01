@@ -1,6 +1,6 @@
 # Third-party notices
 
-Helpovi is released under the [PolyForm Noncommercial License 1.0.0](LICENSE.md), and commercial use needs a commercial license from Helpovi. Parts of this repository are copied or adapted from other projects whose licenses allow it; this file keeps the notices those licenses require. It is the one place in the repository that names those projects (AGENTS.md "Everything in Helpovi's own name").
+Helpovi is released under the [Apache License 2.0](LICENSE.md). Parts of this repository are copied or adapted from other projects whose licenses allow it; this file keeps the notices those licenses require. It is the one place in the repository that names those projects (AGENTS.md "Everything in Helpovi's own name").
 
 Each copied file starts with a one-line comment that points to its entry here by the entry's heading. A skill folder kept exactly as its source publishes it is listed here by folder and its files carry no pointer, so an update from the source replaces them whole; a file Helpovi changes gets the pointer. Dependencies installed as packages carry their own licenses and are not listed here.
 

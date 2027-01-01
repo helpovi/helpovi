@@ -68,6 +68,7 @@ copy(join(root, "templates"), "templates");
 const phone = process.argv.find((arg) => arg.startsWith("--phone="))?.slice(8);
 if (phone) copy(phone, "phone");
 copy(join(root, "LICENSE.md"), "LICENSE.md");
+copy(join(root, "NOTICE"), "NOTICE");
 copy(join(root, "THIRD_PARTY_NOTICES.md"), "THIRD_PARTY_NOTICES.md");
 
 function files(folder) {
@@ -149,6 +150,7 @@ const manifest = {
     ...(phone ? ["phone"] : []),
     "npm-shrinkwrap.json",
     "LICENSE.md",
+    "NOTICE",
     "THIRD_PARTY_NOTICES.md",
   ],
   engines: { node: `>=${minNode}` },

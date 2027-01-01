@@ -42,8 +42,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "워크스페이스와 봇",
-    access: "접근 권한과 보안",
     services_other: "서비스 {{count}}개",
     quiet: "방해 금지 {{start}}~{{end}}",
     devices_other: "기기 {{count}}대",
@@ -81,14 +79,8 @@ export const settings: Translated = {
     bots: "봇",
     people: "사람",
     transfer: "이전과 인계",
-    server: "서버",
-    remoteAccess: "원격 접속",
-    backups: "백업",
     backupsOn: "켜짐",
     backupsOff: "꺼짐",
-    security: "로그인과 보안",
-    changes: "변경 기록",
-    about: "정보",
   },
   chat: {
     title: "채팅",
@@ -792,7 +784,6 @@ export const settings: Translated = {
     postponed:
       "{{from}}까지 미뤘어요. 그 뒤에 자동으로 설치되고, 늦어도 {{latest}}까지는 설치돼요.",
     hold: {
-      ordinary: "원할 때 직접 설치하면 돼요.",
       hermes:
         "Hermes {{hermes}} 이상이 필요해요. 먼저 아래에서 Hermes를 업데이트하세요. Hermes 업데이트는 되돌릴 수 없어서 Helpovi가 자동으로 하지 않아요.",
       shared:
@@ -1252,8 +1243,7 @@ export const settings: Translated = {
     chats: "채팅 저장 위치",
     chatsLine: "이 서버의 Hermes에 저장돼요.",
     license: "라이선스",
-    licenseLine:
-      "PolyForm Noncommercial 1.0.0. 상업적으로 쓰려면 Helpovi의 상업용 라이선스가 필요해요.",
+    licenseLine: "Apache License 2.0. Helpovi는 무료 오픈 소스이고, 회사에서 써도 무료예요.",
     diagnostics: "진단 파일 다운로드",
     diagnosticsPreparing: "준비 중…",
     diagnosticsFooter:

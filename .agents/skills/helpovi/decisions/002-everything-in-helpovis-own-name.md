@@ -13,7 +13,7 @@ Helpovi takes ideas from other products and is written entirely by AI agents, wh
 
 Code, comments, documentation, commit messages and file names are written in Helpovi's own words and never name the products Helpovi takes ideas from.
 
-- Code may be copied from another project under a permissive license (MIT, BSD, ISC, Apache-2.0 and the like); copyleft (GPL, AGPL, LGPL, MPL) and unlicensed code is not copied, because Helpovi ships under PolyForm-Noncommercial-1.0.0 and sells commercial licenses ([ADR-021](021-noncommercial-license.md)).
+- Code may be copied from another project under a permissive license (MIT, BSD, ISC, Apache-2.0 and the like); copyleft (GPL, AGPL, LGPL, MPL) and unlicensed code is not copied, because Helpovi ships under the Apache License 2.0 and copyleft terms would bind its own code ([ADR-021](021-apache-license.md)).
 - [THIRD_PARTY_NOTICES.md](../../../../THIRD_PARTY_NOTICES.md) keeps each copy's license notice, source, version and Helpovi paths. It is the only file that names an outside project. Each copied file starts with a one-line comment pointing to its entry by heading, without the project's name; a vendor skill folder kept exactly as its source publishes it is listed by folder instead and carries no pointer, so an update from the source replaces it whole.
 - Dependencies (Hermes, npm, Expo and Python packages, services Helpovi calls) are named only where they are used: manifests, imports, configuration and the license listing.
 - The product, licensor, npm package and scope are all `helpovi` ([ADR-022](022-distribution-through-the-installer.md)). "Hermes" and "Nous" never appear in the product name or logo; "works with Hermes" is allowed. Write `hermes-agent` and `hermes-engine` where Hermes Agent and React Native's JavaScript engine could be confused.
@@ -41,4 +41,4 @@ Review each diff for outside product names before its commit; every copied file 
 
 ## Revisit conditions
 
-Revisit when Helpovi's own license changes (a copyleft source could then become possible), when the notices file grows large enough that a generated license listing should replace it, or when review misses names often enough that a check is worth its upkeep.
+Revisit when the notices file grows large enough that a generated license listing should replace it, or when review misses names often enough that a check is worth its upkeep.

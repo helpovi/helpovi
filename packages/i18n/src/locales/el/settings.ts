@@ -44,8 +44,6 @@ export const settings: Translated = {
   },
   index: {
     titleEmail: "{{title}} · {{email}}",
-    companyAndBots: "Χώρος εργασίας και Bot",
-    access: "Πρόσβαση και ασφάλεια",
     services_one: "{{count}} υπηρεσία",
     services_other: "{{count}} υπηρεσίες",
     quiet: "Ησυχία από {{start}} έως {{end}}",
@@ -86,14 +84,8 @@ export const settings: Translated = {
     bots: "Bot",
     people: "Άτομα",
     transfer: "Μεταφορά και παράδοση",
-    server: "Διακομιστής",
-    remoteAccess: "Απομακρυσμένη πρόσβαση",
-    backups: "Αντίγραφα ασφαλείας",
     backupsOn: "Ενεργά",
     backupsOff: "Ανενεργά",
-    security: "Είσοδος και ασφάλεια",
-    changes: "Ιστορικό αλλαγών",
-    about: "Πληροφορίες",
   },
   chat: {
     title: "Συνομιλία",
@@ -832,7 +824,6 @@ export const settings: Translated = {
     postponed:
       "Αναβλήθηκε έως {{from}} και μετά εγκαθίσταται μόνη της, έως {{latest}} το αργότερο.",
     hold: {
-      ordinary: "Εγκαθίσταται όποτε το επιλέξετε.",
       hermes:
         "Χρειάζεται Hermes {{hermes}} ή νεότερο. Ενημερώστε πρώτα το Hermes πιο κάτω. Μια ενημέρωση του Hermes δεν αναιρείται, γι’ αυτό το Helpovi δεν την κάνει μόνο του.",
       shared:
@@ -1303,7 +1294,7 @@ export const settings: Translated = {
     chatsLine: "Στο Hermes, σε αυτόν τον διακομιστή.",
     license: "Άδεια χρήσης",
     licenseLine:
-      "PolyForm Noncommercial 1.0.0. Για εμπορική χρήση χρειάζεται εμπορική άδεια από το Helpovi.",
+      "Apache License 2.0. Το Helpovi είναι δωρεάν και ανοιχτού κώδικα, και για εταιρείες.",
     diagnostics: "Λήψη αρχείου διαγνωστικών",
     diagnosticsPreparing: "Προετοιμασία…",
     diagnosticsFooter:
