@@ -7,6 +7,7 @@
     "dev": "expo start --clear --port 5733",
     "ios": "node scripts/native.mts open ios",
     "android": "node scripts/native.mts open android",
+    "ios:install": "node scripts/native.mts install ios",
     "icon": "node scripts/app-icon.mts",
     "native-version": "node scripts/native-version.mts",
     "phone:code": "node scripts/phone-code.mts",

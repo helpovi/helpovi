@@ -3,6 +3,8 @@
  *
  *   node scripts/native.mts open ios|android [--device <name>]   the development app, with Metro
  *   node scripts/native.mts build ios|android                    a release build for a simulator
+ *   node scripts/native.mts install ios --device <name>          a release build on a real iPhone or
+ *     iPad, signed for the Apple team HELPOVI_APPLE_TEAM names
  *
  * `ios/` and `android/` are written by `expo prebuild` and written again when anything the native
  * part is made of changes (its fingerprint), so nobody edits them or remembers to renew them.
@@ -118,9 +120,42 @@ export async function build(system: System): Promise<string> {
   return join(products, bundle);
 }
 
+/** Puts the app as people get it on a real iPhone or iPad, over the one it has. */
+async function install(device: string): Promise<void> {
+  const team = process.env.HELPOVI_APPLE_TEAM;
+  if (!team) throw new Error("Name the Apple team that signs the app in HELPOVI_APPLE_TEAM.");
+  await prepare("ios");
+  const output = join(app, "ios/build");
+  run("ios", "xcodebuild", [
+    "-workspace",
+    join(app, "ios/Helpovi.xcworkspace"),
+    "-scheme",
+    "Helpovi",
+    "-configuration",
+    "Release",
+    "-destination",
+    "generic/platform=iOS",
+    "-derivedDataPath",
+    output,
+    "-quiet",
+    "-allowProvisioningUpdates",
+    `DEVELOPMENT_TEAM=${team}`,
+    "CODE_SIGN_STYLE=Automatic",
+    "build",
+  ]);
+  const bundle = join(output, "Build/Products/Release-iphoneos/Helpovi.app");
+  run("ios", "xcrun", ["devicectl", "device", "install", "app", "--device", device, bundle]);
+}
+
 async function main([action, system, ...rest]: string[]): Promise<void> {
+  if (action === "install" && system === "ios" && rest[0] === "--device" && rest[1]) {
+    await install(rest[1]);
+    return;
+  }
   if ((system !== "ios" && system !== "android") || (action !== "open" && action !== "build"))
-    throw new Error("Usage: native.mts open|build ios|android [--device <name>]");
+    throw new Error(
+      "Usage: native.mts open|build ios|android [--device <name>] | install ios --device <name>",
+    );
   if (action === "build") {
     console.log(await build(system));
     return;

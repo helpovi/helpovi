@@ -34,7 +34,7 @@
 
 ## Builds
 
-[scripts/native.mts](../../../../../apps/native/scripts/native.mts) builds on this computer with no Expo account. It writes `ios/` and `android/` with `expo prebuild`, which git ignores, and writes them again when the fingerprint of the native part changes or when `ios/build` was deleted, because `pod install` puts headers there that a build alone does not bring back. `pnpm native:ios` and `pnpm native:android` open the development app with Metro on port 5733. `build` makes a release build for a simulator, which `pnpm smoke:native` installs. For Android it packs the code again every time, because Gradle looks for changes in the app's folder alone and misses those of other packages.
+[scripts/native.mts](../../../../../apps/native/scripts/native.mts) builds on this computer with no Expo account. It writes `ios/` and `android/` with `expo prebuild`, which git ignores, and writes them again when the fingerprint of the native part changes or when `ios/build` was deleted, because `pod install` puts headers there that a build alone does not bring back. `pnpm native:ios` and `pnpm native:android` open the development app with Metro on port 5733. `build` makes a release build for a simulator, which `pnpm smoke:native` installs. `HELPOVI_APPLE_TEAM=<id> pnpm --filter native ios:install --device <name>` puts a release build on a real iPhone or iPad that is paired with this Mac, signed by that team for development. For Android it packs the code again every time, because Gradle looks for changes in the app's folder alone and misses those of other packages.
 
 ## Updates without a build
 
@@ -55,6 +55,7 @@ An installed app takes newer code from the server it follows ([ADR-033](../../de
 ## Pages
 
 - What a page reads and changes comes from `@helpovi/core/queries`; the phone's files hold layout alone. `pnpm dupes:check` lets the two apps share a layout and refuses a copied query.
+- A setting that a search finds opens its page at `?at=<mark>`, and the page scrolls to the control with that mark ([setting-arrival.ts](../../../../../apps/native/lib/setting-arrival.ts)). A row, button or switch carries the mark as its `testID`; anything else goes in a `Landing`. The marks are the web's element ids, listed in `PALETTE_SETTINGS`.
 - A file goes to storage before it is shown, shared or sent ([temporary-files.ts](../../../../../apps/native/lib/temporary-files.ts)). Opened files go when the app locks, starts or loses its session.
 - [live-frame.tsx](../../../../../apps/native/components/chat/live-frame.tsx) shows a Bot's page and a company app in a web view without cookies. Helpovi's own page lies between the two and holds the app in a sandboxed frame. Its messages carry a token the app cannot read ([ADR-028](../../decisions/028-company-apps-in-isolated-frames.md)).
 - A sign-in to a connected service opens the phone's browser and returns on `helpovi://connection-return`. The server accepts the answer only from the person who started it.
