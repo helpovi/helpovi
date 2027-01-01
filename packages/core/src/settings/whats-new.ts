@@ -20,6 +20,47 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.5.0",
+    notes: [
+      {
+        id: "quiet-updates",
+        title: "settings.whatsNew.notes.quietUpdates.title",
+        body: "settings.whatsNew.notes.quietUpdates.body",
+        page: "/settings/server",
+      },
+      {
+        id: "works-locally",
+        title: "settings.whatsNew.notes.worksLocally.title",
+        body: "settings.whatsNew.notes.worksLocally.body",
+        page: null,
+      },
+      {
+        id: "every-device",
+        title: "settings.whatsNew.notes.everyDevice.title",
+        body: "settings.whatsNew.notes.everyDevice.body",
+        page: "/settings/notifications",
+      },
+      {
+        id: "find-settings",
+        title: "settings.whatsNew.notes.findSettings.title",
+        body: "settings.whatsNew.notes.findSettings.body",
+        page: "/settings",
+      },
+      {
+        id: "kept-forms",
+        title: "settings.whatsNew.notes.keptForms.title",
+        body: "settings.whatsNew.notes.keptForms.body",
+        page: null,
+      },
+      {
+        id: "open-source",
+        title: "settings.whatsNew.notes.openSource.title",
+        body: "settings.whatsNew.notes.openSource.body",
+        page: "/settings/about",
+      },
+    ],
+  },
+  {
     version: "0.1.6",
     notes: [
       {

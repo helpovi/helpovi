@@ -998,6 +998,30 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      quietUpdates: {
+        title: "Updates install themselves",
+        body: "New versions now go in while nobody uses Helpovi and no Bot works, without steps to follow. An owner can turn this off.",
+      },
+      worksLocally: {
+        title: "No interruption on Helpovi’s own computer",
+        body: "The desktop app there no longer needs the outside connection. A browser there is offered the same page without it, in one press.",
+      },
+      everyDevice: {
+        title: "Notifications reach all your devices",
+        body: "Your phone, browsers and desktop app now hear the same news together, and one that could not be delivered is tried again.",
+      },
+      findSettings: {
+        title: "Find any setting",
+        body: "Settings are in three groups, and the search above them opens the one you mean, right at its place.",
+      },
+      keptForms: {
+        title: "What you started writing stays",
+        body: "Close a new task, a routine or a comment halfway, and it is there when you come back, as long as the app stays open.",
+      },
+      openSource: {
+        title: "Helpovi is open source",
+        body: "Its license is now Apache 2.0, so you may use, change and share it, for your business too.",
+      },
       remoteBack: {
         title: "Remote access comes back by itself",
         body: "If the connection that opens Helpovi from elsewhere stops, it starts again by itself. Repair brings it back too.",

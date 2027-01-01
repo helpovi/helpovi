@@ -1001,6 +1001,30 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      quietUpdates: {
+        title: "Güncellemeler kendiliğinden kuruluyor",
+        body: "Yeni sürümler artık kimse Helpovi’yi kullanmıyor ve hiçbir Bot çalışmıyorken kuruluyor, izleyeceğin adım yok. Bir sahip bunu kapatabilir.",
+      },
+      worksLocally: {
+        title: "Helpovi’nin kendi bilgisayarında kesinti yok",
+        body: "Oradaki masaüstü uygulaması artık dış bağlantıya ihtiyaç duymuyor. Tarayıcıya da aynı sayfayı onsuz, tek dokunuşla açma önerisi çıkıyor.",
+      },
+      everyDevice: {
+        title: "Bildirimler bütün cihazlarına geliyor",
+        body: "Telefonun, tarayıcıların ve masaüstü uygulaman artık aynı haberi birlikte alıyor. Ulaştırılamayan bildirim yeniden deneniyor.",
+      },
+      findSettings: {
+        title: "Her ayarı bul",
+        body: "Ayarlar üç grupta toplandı. Üstteki arama, aradığın ayarı tam yerinde açıyor.",
+      },
+      keptForms: {
+        title: "Yazmaya başladığın yerinde duruyor",
+        body: "Yeni bir görevi, rutini ya da yorumu yarıda kapatsan da uygulama açık kaldıkça döndüğünde seni bekliyor.",
+      },
+      openSource: {
+        title: "Helpovi artık açık kaynak",
+        body: "Lisansı artık Apache 2.0. Onu işin için de kullanabilir, değiştirebilir ve paylaşabilirsin.",
+      },
       remoteBack: {
         title: "Uzaktan erişim kendiliğinden geri geliyor",
         body: "Helpovi’yi başka yerlerden açan bağlantı durursa kendiliğinden yeniden başlıyor. Onarım da onu geri getiriyor.",
