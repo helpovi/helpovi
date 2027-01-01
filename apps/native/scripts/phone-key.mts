@@ -8,12 +8,13 @@
 import { spawnSync } from "node:child_process";
 import {
   chmodSync,
-  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   realpathSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
@@ -49,7 +50,9 @@ function main(folder: string | undefined): void {
   const made = mkdtempSync(join(tmpdir(), "helpovi-certificate-"));
   try {
     makePhoneKey(folder, made);
-    copyFileSync(join(made, "certificate.pem"), out);
+    // Git keeps LF line ends, and the native version's hash is taken from the file's bytes.
+    const written = readFileSync(join(made, "certificate.pem"), "utf8");
+    writeFileSync(out, written.replaceAll("\r\n", "\n"));
   } finally {
     rmSync(made, { recursive: true, force: true });
   }

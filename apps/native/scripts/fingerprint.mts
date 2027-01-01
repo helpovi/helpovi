@@ -16,6 +16,8 @@ export const SYSTEMS: readonly System[] = ["ios", "android"];
 export async function fingerprint(system: System): Promise<string> {
   const { hash } = await createFingerprintAsync(app, {
     platforms: [system],
+    // The app's settings hold only the certificate's path; another one is another native part.
+    extraSources: [{ type: "file", filePath: "certificate.pem", reasons: ["certificate"] }],
     sourceSkips:
       SourceSkips.PackageJsonScriptsAll |
       SourceSkips.GitIgnore |
