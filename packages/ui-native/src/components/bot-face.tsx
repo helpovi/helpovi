@@ -21,6 +21,8 @@ import { usePaintedFace } from "./face-painter";
 const LIVE_FROM = 64;
 /** From this size the face can be touched. */
 const NEAR_FROM = 96;
+/** How long a live face moves on after the last news of its Bot before it holds still to save power. */
+const REST_AFTER_MS = 10_000;
 /** How often a live face hears the voice's level; each time is a message to its page. */
 const LEVEL_MS = 80;
 /**
@@ -38,6 +40,7 @@ const STILL_EYES: Partial<Record<BotFaceState, StillEyes>> = {
 
 const PAGE = facePage(`
 const face = new NgAvatar.AvatarElement();
+face.setAttribute("rest-after", ${REST_AFTER_MS});
 face.addEventListener("face-shown", () => say("shown"), { once: true });
 window.show = ({ look, state, size, still, muted }) => {
   face.setAttribute("motion", still ? "reduce" : "full");

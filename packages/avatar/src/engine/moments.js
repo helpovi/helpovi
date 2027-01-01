@@ -2,6 +2,7 @@
 // a waiting loop is only left where its motion is back at its start, an expression that ends
 // while its moment goes on comes back now and then, and a loop already on screen keeps going.
 import { AvatarElement } from "./extension-host.js";
+import { isQuiet } from "./rest.js";
 import { reducedMotion } from "./shared.js";
 import { BOT_STATES } from "@helpovi/tokens";
 import { MOMENT_EXPRESSIONS } from "../expressions.ts";
@@ -11,6 +12,8 @@ const SEAM = { default: 1600, wave: 1100, wrap: 2400 };
 // Moments that are over once their expression has played.
 const PASSING = new Set(["done", "error"]);
 const CALM_MS = 6000;
+// The same pause for a face nothing has happened to for a while (`rest-after`).
+const QUIET_MS = 30_000;
 
 const expressionOf = (face, moment, previous) => {
   const own = face._moments?.[moment];
@@ -70,7 +73,8 @@ function show(face, moment, expression) {
       expression === "input" ||
       expression === "sleep" ||
       reducedMotion(face);
-    if (current() && !stays) face._momentTimer = setTimeout(again, CALM_MS);
+    if (current() && !stays)
+      face._momentTimer = setTimeout(again, isQuiet(face) ? QUIET_MS : CALM_MS);
   }, passed);
 }
 

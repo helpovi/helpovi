@@ -26,6 +26,9 @@ import "./eye-color.js";
 import "./round-eyes.js";
 import "./moments.js";
 import "./look.js";
+import { addRest } from "./rest.js";
+
+addRest(AvatarElement.prototype);
 
 // Defined last: the browser keeps the lifecycle callbacks the class has at this moment.
 if (!customElements.get("ng-avatar")) customElements.define("ng-avatar", AvatarElement);
