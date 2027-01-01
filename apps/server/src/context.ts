@@ -40,10 +40,11 @@ export function workspaceContext({
 
   async function createContext(
     context: HonoContext,
-    workspaces?: WorkspaceManager,
+    atServer: boolean,
+    manager?: WorkspaceManager,
   ): Promise<ApiContext> {
     const session = await signIn.getSession(context.req.raw.headers);
-    return { ...serverContext, session, workspaces };
+    return { ...serverContext, session, atServer, workspaces: atServer ? manager : undefined };
   }
   return { serverContext, createContext };
 }

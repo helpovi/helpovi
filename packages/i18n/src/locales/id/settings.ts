@@ -503,8 +503,6 @@ export const settings: Translated = {
     proxyAddress: "Alamat IP komputer proxy",
     proxyAddressHint:
       "Misalnya 192.168.1.10. Helpovi membatasi percobaan masuk per pengunjung dan hanya memercayai alamat ini untuk mengenali pengunjungnya.",
-    leaving:
-      "Alamat halaman ini, {{address}}, tidak berfungsi lagi setelah perubahan. Setelah itu, buka {{next}}. Komputer ini selalu bisa membuka http://localhost:{{port}}.",
     passkeys:
       "Kunci sandi hanya berfungsi di alamat tempat kunci itu dibuat. Di alamat baru, masuk sekali dengan kata sandi, lalu tambahkan kunci sandi di sana.",
     apply: "Terapkan",
@@ -525,8 +523,6 @@ export const settings: Translated = {
     signInOpen: "Buka login Cloudflare",
     restarting: "Tersimpan. Helpovi sedang dimulai ulang dengan alamat baru…",
     back: "Akses jarak jauh diubah. Helpovi kini bisa dibuka di {{address}}.",
-    elsewhere: "Tersimpan. Alamat ini tidak berfungsi lagi. Buka Helpovi di alamat barunya.",
-    openNew: "Buka {{address}}",
     later: "Tersimpan. Berlaku saat Helpovi dijalankan lagi.",
     timeout: "Helpovi belum kembali. Tunggu sebentar, lalu muat ulang halaman ini.",
     proxySettings:

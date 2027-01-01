@@ -509,8 +509,6 @@ export const settings: Translated = {
     proxyAddress: "IP-adress till proxyns dator",
     proxyAddressHint:
       "Till exempel 192.168.1.10. Helpovi begränsar antalet inloggningsförsök per besökare och litar bara på den här adressen när det gäller vem besökaren är.",
-    leaving:
-      "Sidans adress, {{address}}, slutar fungera efter ändringen. Öppna {{next}} efteråt. På den här datorn fungerar alltid http://localhost:{{port}}.",
     passkeys:
       "En lösennyckel fungerar bara på adressen där den skapades. Logga in en gång med lösenord på den nya adressen och lägg till en lösennyckel där.",
     apply: "Använd",
@@ -531,8 +529,6 @@ export const settings: Translated = {
     signInOpen: "Öppna Cloudflares inloggning",
     restarting: "Sparat. Helpovi startar om med den nya adressen…",
     back: "Fjärråtkomsten har ändrats. Helpovi svarar på {{address}}.",
-    elsewhere: "Sparat. Den här adressen slutar fungera nu. Öppna Helpovi på den nya adressen.",
-    openNew: "Öppna {{address}}",
     later: "Sparat. Det börjar gälla nästa gång Helpovi startar.",
     timeout: "Helpovi är inte igång igen än. Vänta en stund och ladda om sidan.",
     proxySettings:

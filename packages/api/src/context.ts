@@ -53,6 +53,11 @@ export interface AssistantCaller {
 
 export type Context = {
   session: Session | null;
+  /**
+   * The request came from the server's own computer, over loopback and through no proxy or tunnel;
+   * absent means it did not.
+   */
+  atServer?: boolean;
   /** Only a direct request to the installation's first workspace may provision another. */
   workspaces?: WorkspaceManager;
   /** Set only for a Bot's call; `session` is then null. */

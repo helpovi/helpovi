@@ -173,16 +173,6 @@ export const phone: Translated = {
       "Cet espace de travail ne s’ouvre que sur l’ordinateur du serveur. Configurez l’accès à distance dans ses paramètres là-bas pour l’ouvrir ici.",
     copyCode: "Copier le code",
     codeCopied: "Copié",
-    sendThere: "Envoyer à un autre appareil",
-    leavingPhone:
-      "Ce téléphone perdra l’espace de travail à l’adresse {{address}}. Ensuite, ouvrez-le ici à l’adresse {{next}}.",
-    leavingPhoneThere:
-      "Ce téléphone perdra l’espace de travail. Ensuite, il ne s’ouvre que sur l’ordinateur du serveur, à http://localhost:{{port}}.",
-    elsewhere: "Helpovi change d’adresse. Ouvrez-le là-bas dans un instant.",
-    onlyThere:
-      "Helpovi ne s’ouvre plus que sur l’ordinateur du serveur. Utilisez cette adresse là-bas.",
-    notThereYet:
-      "La nouvelle adresse ne répond pas encore depuis ce téléphone. Réessayez dans un instant.",
   },
   notFound: {
     title: "Cette page n’existe pas",

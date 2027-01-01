@@ -171,14 +171,6 @@ export const phone: Translated = {
       "Šī darbvieta atveras tikai servera datorā. Lai to atvērtu šeit, tur iestatījumos iestatiet attālo piekļuvi.",
     copyCode: "Kopēt kodu",
     codeCopied: "Nokopēts",
-    sendThere: "Nosūtīt uz citu ierīci",
-    leavingPhone:
-      "Šis tālrunis zaudēs darbvietu adresē {{address}}. Pēc tam atveriet to šeit adresē {{next}}.",
-    leavingPhoneThere:
-      "Šis tālrunis zaudēs darbvietu. Pēc tam tā atvērsies tikai servera datorā, adresē http://localhost:{{port}}.",
-    elsewhere: "Helpovi pārceļas uz jaunu adresi. Pēc brīža atveriet to tur.",
-    onlyThere: "Helpovi tagad atveras tikai servera datorā. Izmantojiet tur šo adresi.",
-    notThereYet: "Jaunajā adresē no šī tālruņa vēl neviens neatbild. Mēģiniet pēc brīža vēlreiz.",
   },
   notFound: {
     title: "Šādas lapas nav",

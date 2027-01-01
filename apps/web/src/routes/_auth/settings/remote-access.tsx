@@ -5,6 +5,7 @@ import {
   useAccessNow,
   useAccessReach,
   useAccessStatus,
+  serverOwnAddress,
   useRemoteAccess,
 } from "@helpovi/core/queries";
 import { joinList, useTranslation } from "@helpovi/i18n";
@@ -13,7 +14,7 @@ import { Field, Input } from "@helpovi/ui/components/field";
 import { Spinner } from "@helpovi/ui/components/spinner";
 import { Switch } from "@helpovi/ui/components/switch";
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, CircleAlert, Globe, TriangleAlert } from "lucide-react";
+import { Check, CircleAlert, Globe, Monitor, TriangleAlert } from "lucide-react";
 
 import { ChoiceList } from "@/components/choice-list";
 import { ListGroup, Row, Tile } from "@/components/settings/list";
@@ -28,7 +29,8 @@ export const Route = createFileRoute("/_auth/settings/remote-access")({
 /**
  * Remote access (ADR-013): the owner sees how people reach this Helpovi and switches it
  * to another way, as the installer's `helpovi connect` does, without a terminal. The server sets
- * the way up step by step, saves it and restarts with it.
+ * the way up step by step, saves it and restarts with it. Only its own computer may change it;
+ * any other device reads it here and learns why.
  */
 function RemoteAccessScreen() {
   const { t, i18n } = useTranslation();
@@ -40,7 +42,11 @@ function RemoteAccessScreen() {
       <OwnerOnly access={access} status={status}>
         {(data) =>
           data.installed ? (
-            <Change status={data} />
+            data.changeable ? (
+              <Change status={data} />
+            ) : (
+              <ReadOnly status={data} />
+            )
           ) : (
             <EmptyState
               art={
@@ -110,9 +116,24 @@ function Current({ status }: { status: Installed }) {
   );
 }
 
+function ReadOnly({ status }: { status: Installed }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Current status={status} />
+      <Notice id="remote-access-read-only" icon={<Monitor />}>
+        <p>{t("settings.remoteAccess.onlyThere")}</p>
+        <p className="mt-1 [overflow-wrap:anywhere]">
+          {t("settings.remoteAccess.onlyThereHow", { address: serverOwnAddress(status) })}
+        </p>
+      </Notice>
+    </>
+  );
+}
+
 function Change({ status }: { status: Installed }) {
   const { t } = useTranslation();
-  const form = useAccessChange(status, typeof window === "undefined" ? "" : window.location.origin);
+  const form = useAccessChange(status);
   const { phase, kind } = form;
   if (phase.name === "running") return <Progress phase={phase} onStop={form.stop} />;
   if (phase.name === "done") return <Finished phase={phase} onClose={form.close} />;
@@ -262,7 +283,7 @@ function Change({ status }: { status: Installed }) {
         ) : null}
         {form.leaving ? (
           <Notice tone="warning" icon={<TriangleAlert />}>
-            <p>{t("settings.remoteAccess.leaving", form.leaving)}</p>
+            <p>{form.leaving}</p>
             <p className="mt-1">{t("settings.remoteAccess.passkeys")}</p>
           </Notice>
         ) : null}
@@ -358,11 +379,6 @@ function Finished({
         <Notice icon={<Check className="text-success" />} role="status">
           {t("settings.remoteAccess.back", { address: event.url })}
         </Notice>
-      ) : state === "elsewhere" ? (
-        <Notice tone="warning" icon={<TriangleAlert />} role="status">
-          <p>{t("settings.remoteAccess.elsewhere")}</p>
-          <p className="mt-1">{t("settings.remoteAccess.passkeys")}</p>
-        </Notice>
       ) : state === "later" ? (
         <Notice icon={<Check className="text-success" />} role="status">
           {t("settings.remoteAccess.later")}
@@ -386,11 +402,7 @@ function Finished({
         </section>
       ) : null}
 
-      {state === "elsewhere" ? (
-        <a href={event.url} className={buttonVariants({ variant: "primary", size: "form" })}>
-          {t("settings.remoteAccess.openNew", { address: event.url })}
-        </a>
-      ) : state !== "restarting" ? (
+      {state !== "restarting" ? (
         <Button variant="primary" size="form" onClick={onClose}>
           {t("settings.remoteAccess.done")}
         </Button>

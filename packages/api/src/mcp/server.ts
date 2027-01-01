@@ -725,6 +725,8 @@ function sessionFor(person: Person, grant: AssistantGrant): Session {
 /** What the server gives the endpoint for one call. */
 export interface AssistantRequest extends AssistantCall {
   workspaces?: WorkspaceManager;
+  /** The assistant runs on the server's own computer and asked there (`Context.atServer`). */
+  atServer?: boolean;
   changeAccount: (change: AccountChange) => Promise<AccountAnswer>;
 }
 
@@ -759,7 +761,7 @@ export function assistantEndpoint(server: ServerContext, options: Options = {}) 
   const handlers = { owner: handlerFor(true), member: handlerFor(false) };
 
   const callerFor = (person: Person, asked: AssistantRequest): Caller => {
-    const { grant, origin, workspaces, changeAccount } = asked;
+    const { grant, origin, workspaces, atServer, changeAccount } = asked;
     const { userId, clientId } = grant;
     const owner = person.superadmin === true;
     const holder = `${userId}\n${clientId}`;
@@ -774,6 +776,7 @@ export function assistantEndpoint(server: ServerContext, options: Options = {}) 
       context: {
         ...server,
         workspaces,
+        atServer,
         session: sessionFor(person, grant),
         assistant: { clientId, name: grant.name },
       },

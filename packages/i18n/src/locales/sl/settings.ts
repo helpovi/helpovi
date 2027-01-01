@@ -519,8 +519,6 @@ export const settings: Translated = {
     proxyAddress: "Naslov IP računalnika s proxyjem",
     proxyAddressHint:
       "Na primer 192.168.1.10. Helpovi omejuje poskuse prijave za vsakega obiskovalca posebej, kdo je obiskovalec, pa izve samo s tega naslova.",
-    leaving:
-      "Naslov te strani, {{address}}, po spremembi ne bo več deloval. Nato odprite {{next}}. Na tem računalniku vedno deluje http://localhost:{{port}}.",
     passkeys:
       "Ključ za dostop deluje samo na naslovu, na katerem je bil ustvarjen. Na novem naslovu se enkrat prijavite z geslom in tam dodajte nov ključ.",
     apply: "Uveljavi",
@@ -541,8 +539,6 @@ export const settings: Translated = {
     signInOpen: "Odpri prijavo v Cloudflare",
     restarting: "Shranjeno. Helpovi se znova zaganja z novim naslovom…",
     back: "Oddaljeni dostop je spremenjen. Helpovi se odpre na naslovu {{address}}.",
-    elsewhere: "Shranjeno. Ta naslov ne deluje več. Odprite Helpovi na novem naslovu.",
-    openNew: "Odpri {{address}}",
     later: "Shranjeno. Začne veljati ob naslednjem zagonu Helpovija.",
     timeout: "Helpovi še ne deluje. Počakajte trenutek in znova naložite to stran.",
     proxySettings: "Te nastavitve dodajte v svoj proxy. Shranjene so tudi v mapi {{folder}}.",

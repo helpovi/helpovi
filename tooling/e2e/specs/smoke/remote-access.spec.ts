@@ -52,6 +52,29 @@ test("Settings leads the owner to remote access, which names the way people reac
   await capture("remote-access-form", open);
 });
 
+test("a device elsewhere reads how people reach Helpovi, learns why it can't change it, and is refused", async ({
+  page,
+  capture,
+  stack,
+}) => {
+  // What a tunnel or a proxy adds to every request it passes on.
+  const elsewhere = async (each: Page) => {
+    await each.setExtraHTTPHeaders({ "x-forwarded-for": "203.0.113.9" });
+    await each.goto("/settings/remote-access");
+    await expect(each.locator("#remote-access-read-only")).toBeVisible({ timeout: 60_000 });
+    await expect(each.locator("#remote-access-now")).toBeVisible(ACT);
+    await expect(form(each)).toHaveCount(0);
+  };
+  await elsewhere(page);
+  await capture("remote-access-read-only", elsewhere);
+  const refused = await page.request.post(`${stack.web}/rpc/remoteAccess/change`, {
+    headers: { origin: new URL(stack.web).origin, "x-forwarded-for": "203.0.113.9" },
+    data: { json: { kind: "local" } },
+  });
+  expect(refused.status()).toBe(403);
+  expect(await refused.text()).toContain("ONLY_AT_SERVER");
+});
+
 test("a browser on the server's own computer is offered its address there, and one press opens the same page", async ({
   page,
   capture,
@@ -104,7 +127,7 @@ test("a malformed address is refused and nothing changes", async ({
   unreached(
     info,
     "remote-access-leaving",
-    "the smoke stack's page is on this computer's own address, which every way of access keeps",
+    "the smoke stack has no address for other devices that a change could take away",
   );
   unreached(info, "remote-access-sign-in", "a Cloudflare sign-in needs a real Cloudflare account");
 });

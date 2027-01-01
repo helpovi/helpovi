@@ -158,13 +158,6 @@ export const phone: Translated = {
       "这个工作区只能在服务器本机打开。请在那里的设置中开启远程访问，才能在这里打开。",
     copyCode: "复制验证码",
     codeCopied: "已复制",
-    sendThere: "发到另一台设备",
-    leavingPhone: "这部手机将无法再通过 {{address}} 访问工作区。之后请在这里用 {{next}} 打开。",
-    leavingPhoneThere:
-      "这部手机将无法再访问工作区。之后只能在服务器本机通过 http://localhost:{{port}} 打开。",
-    elsewhere: "Helpovi 正在迁到新网址，请稍后在那里打开。",
-    onlyThere: "Helpovi 现在只能在服务器本机打开。请在那里使用这个网址。",
-    notThereYet: "这部手机暂时还无法访问新网址，请稍后重试。",
   },
   notFound: {
     title: "页面不存在",

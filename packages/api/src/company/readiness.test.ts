@@ -208,7 +208,10 @@ test("a member reads whether the owners' items are ready, and nothing of their p
   const remote = itemOf(owner, "remoteAccess");
   assert.equal(remote.reason, "remoteLocal");
   assert.equal(remote.fixes[0]?.action, null, "no action a Bot would run");
-  assert.match(remote.detail, /An owner opens Settings, Remote access .* on their own device/);
+  assert.match(
+    remote.detail,
+    /An owner opens Settings, Remote access .* on the computer Helpovi runs on/,
+  );
 
   const member = await readiness(context(await signedIn(false), async () => hub, home));
   for (const id of ["backups", "remoteAccess", "phone"] as const) {

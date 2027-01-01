@@ -170,15 +170,6 @@ export const phone: Translated = {
       "Þetta vinnusvæði opnast aðeins á tölvu netþjónsins sjálfs. Settu upp fjaraðgang í stillingunum þar til að opna það hér.",
     copyCode: "Afrita kóðann",
     codeCopied: "Afritað",
-    sendThere: "Senda í annað tæki",
-    leavingPhone:
-      "Þessi sími missir samband við vinnusvæðið á {{address}}. Opnaðu það eftir það hér á {{next}}.",
-    leavingPhoneThere:
-      "Þessi sími missir samband við vinnusvæðið. Eftir það opnast það aðeins á tölvu netþjónsins sjálfs, á http://localhost:{{port}}.",
-    elsewhere: "Helpovi er að flytja á nýtt veffang. Opnaðu það þar eftir augnablik.",
-    onlyThere: "Helpovi opnast nú aðeins á tölvu netþjónsins sjálfs. Notaðu þetta veffang þar.",
-    notThereYet:
-      "Ekkert svarar enn á nýja veffanginu úr þessum síma. Reyndu aftur eftir augnablik.",
   },
   notFound: {
     title: "Þessi síða er ekki til",

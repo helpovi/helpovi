@@ -500,8 +500,14 @@ export const settings = {
     proxyAddress: "The proxy computer’s IP address",
     proxyAddressHint:
       "Such as 192.168.1.10. Helpovi limits sign-in attempts per visitor and learns who is visiting only from this address.",
+    onlyThere:
+      "Only the computer Helpovi runs on can change this, because a change could cut this device off.",
+    onlyThereHow:
+      "On that computer, open {{address}}. On a server without a screen, run helpovi connect.",
     leaving:
-      "This page’s address, {{address}}, stops working after the change. Open {{next}} afterwards; this computer always opens http://localhost:{{port}}.",
+      "Phones and other computers can’t open {{address}} after the change. They open {{next}} instead.",
+    leavingAll:
+      "Phones and other computers can’t open {{address}} after the change. Helpovi then opens only on this computer.",
     passkeys:
       "A passkey works only at the address it was made at: at the new address, sign in with your password once and add a passkey there.",
     apply: "Apply",
@@ -522,8 +528,6 @@ export const settings = {
     signInOpen: "Open Cloudflare sign-in",
     restarting: "Saved. Helpovi is restarting with the new address…",
     back: "Remote access changed. Helpovi answers at {{address}}.",
-    elsewhere: "Saved. This address stops working now: open Helpovi at its new address.",
-    openNew: "Open {{address}}",
     later: "Saved. It applies the next time Helpovi starts.",
     timeout: "Helpovi hasn’t come back yet. Wait a moment, then reload this page.",
     proxySettings: "Put these settings in your proxy. They’re also saved in {{folder}}.",

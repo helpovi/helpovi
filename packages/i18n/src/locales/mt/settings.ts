@@ -521,8 +521,6 @@ export const settings: Translated = {
     proxyAddress: "Indirizz IP tal-kompjuter tal-proxy",
     proxyAddressHint:
       "Bħal 192.168.1.10. Helpovi jillimita kemm-il darba kull viżitatur jista’ jipprova jidħol, u minn dan l-indirizz biss isir jaf min qed iżur.",
-    leaving:
-      "L-indirizz ta’ din il-paġna, {{address}}, ma jibqax jaħdem wara l-bidla. Imbagħad iftaħ {{next}}. Dan il-kompjuter dejjem jiftaħ http://localhost:{{port}}.",
     passkeys:
       "Passkey taħdem biss fl-indirizz fejn inħolqot: fl-indirizz il-ġdid, idħol darba bil-password u żid passkey hemm.",
     apply: "Applika",
@@ -543,9 +541,6 @@ export const settings: Translated = {
     signInOpen: "Iftaħ id-dħul ta’ Cloudflare",
     restarting: "Il-bidla ġiet issejvjata. Helpovi qed jirristartja bl-indirizz il-ġdid…",
     back: "L-aċċess mill-bogħod inbidel. Helpovi jinfetaħ minn {{address}}.",
-    elsewhere:
-      "Il-bidla ġiet issejvjata. Dan l-indirizz ma jibqax jaħdem: iftaħ Helpovi mill-indirizz il-ġdid.",
-    openNew: "Iftaħ {{address}}",
     later: "Il-bidla ġiet issejvjata. Tibda tgħodd id-darba li jmiss li jibda Helpovi.",
     timeout: "Helpovi għadu ma reġax beda. Stenna ftit u erġa’ llowdja din il-paġna.",
     proxySettings:

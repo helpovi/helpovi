@@ -515,8 +515,6 @@ export const settings: Translated = {
     proxyAddress: "Anwani ya IP ya kompyuta ya proxy",
     proxyAddressHint:
       "Kwa mfano 192.168.1.10. Helpovi huwekea kila mgeni kikomo cha majaribio ya kuingia, na humtambua mgeni kupitia anwani hii pekee.",
-    leaving:
-      "Anwani ya ukurasa huu, {{address}}, itaacha kufanya kazi baada ya mabadiliko. Baadaye fungua {{next}}. Kompyuta hii hufungua http://localhost:{{port}} wakati wote.",
     passkeys:
       "Ufunguo wa siri hufanya kazi kwenye anwani ulipoundwa pekee. Kwenye anwani mpya, ingia mara moja kwa nenosiri lako, kisha uongeze ufunguo wa siri huko.",
     apply: "Tumia",
@@ -537,9 +535,6 @@ export const settings: Translated = {
     signInOpen: "Fungua ukurasa wa Cloudflare",
     restarting: "Imehifadhiwa. Helpovi inaanza upya kwa anwani mpya…",
     back: "Ufikiaji wa mbali umebadilishwa. Helpovi sasa hufunguka kwenye {{address}}.",
-    elsewhere:
-      "Imehifadhiwa. Anwani hii imeacha kufanya kazi: fungua Helpovi kwa anwani yake mpya.",
-    openNew: "Fungua {{address}}",
     later: "Imehifadhiwa. Itaanza kutumika Helpovi ikianza tena.",
     timeout: "Helpovi bado haijarudi. Subiri kidogo, kisha upakie ukurasa huu upya.",
     proxySettings: "Weka mipangilio hii kwenye proxy yako. Imehifadhiwa pia kwenye {{folder}}.",

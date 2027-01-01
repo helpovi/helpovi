@@ -514,8 +514,6 @@ export const settings: Translated = {
     proxyAddress: "IP adresa računara na kom je proxy",
     proxyAddressHint:
       "Npr. 192.168.1.10. Helpovi ograničava broj pokušaja prijave po posetiocu, a podatak o tome ko je posetilac prihvata samo sa ove adrese.",
-    leaving:
-      "Adresa ove stranice, {{address}}, prestaje da radi posle promene. Tada otvorite {{next}}. Na ovom računaru uvek radi http://localhost:{{port}}.",
     passkeys:
       "Pristupni ključ radi samo na adresi na kojoj je napravljen. Na novoj adresi se jednom prijavite lozinkom i tamo dodajte novi pristupni ključ.",
     apply: "Primeni",
@@ -536,8 +534,6 @@ export const settings: Translated = {
     signInOpen: "Otvori prijavu na Cloudflare",
     restarting: "Sačuvano. Helpovi se restartuje sa novom adresom…",
     back: "Daljinski pristup je promenjen. Helpovi je sada na adresi {{address}}.",
-    elsewhere: "Sačuvano. Ova adresa više ne radi. Otvorite Helpovi na novoj adresi.",
-    openNew: "Otvori {{address}}",
     later: "Sačuvano. Počinje da važi kad se Helpovi sledeći put pokrene.",
     timeout: "Helpovi još nije proradio. Sačekajte malo, pa ponovo učitajte ovu stranicu.",
     proxySettings: "Unesite ova podešavanja u svoj proxy. Sačuvana su i u folderu {{folder}}.",

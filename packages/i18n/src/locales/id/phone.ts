@@ -170,15 +170,6 @@ export const phone: Translated = {
       "Ruang kerja ini hanya terbuka di komputer server itu sendiri. Siapkan akses jarak jauh di pengaturannya di sana agar bisa dibuka di sini.",
     copyCode: "Salin kode",
     codeCopied: "Disalin",
-    sendThere: "Kirim ke perangkat lain",
-    leavingPhone:
-      "Ponsel ini akan kehilangan ruang kerja di {{address}}. Setelahnya, buka di sini lewat {{next}}.",
-    leavingPhoneThere:
-      "Ponsel ini akan kehilangan ruang kerja. Setelahnya ruang kerja hanya terbuka di komputer server itu sendiri, di http://localhost:{{port}}.",
-    elsewhere: "Helpovi pindah ke alamat baru. Buka di sana sebentar lagi.",
-    onlyThere:
-      "Helpovi sekarang hanya terbuka di komputer server itu sendiri. Pakai alamat ini di sana.",
-    notThereYet: "Belum ada yang menjawab di alamat baru dari ponsel ini. Coba lagi sebentar lagi.",
   },
   notFound: {
     title: "Halaman ini tidak ada",

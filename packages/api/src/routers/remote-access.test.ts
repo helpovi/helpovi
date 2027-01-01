@@ -76,6 +76,7 @@ function context(session: Session | null, installation?: string): Context {
   return {
     session,
     db: store.db,
+    atServer: true,
     trustedOrigins: ["http://localhost:5841", "http://127.0.0.1:5841"],
     hermes: () => Promise.reject(new Error("Remote access never reaches Hermes")),
     ...(installation ? { installation } : {}),
@@ -164,6 +165,30 @@ test("the owner switches an installation to an own domain and learns where it an
     readFileSync(join(home, "helpovi.env"), "utf8"),
     /HELPOVI_URL=https:\/\/helpovi\.example\.test/,
   );
+});
+
+test("an owner on another device reads the way of access and cannot change it", async () => {
+  const session = await owner();
+  const elsewhere = { ...context(session, home), atServer: false };
+  const status = await call(appRouter.remoteAccess.status, undefined, { context: elsewhere });
+  assert.equal(status.installed && status.changeable, false);
+  const there = await call(appRouter.remoteAccess.status, undefined, {
+    context: context(session, home),
+  });
+  assert.equal(there.installed && there.changeable, true);
+
+  const saved = () =>
+    ["install.json", "helpovi.env"].map((file) => readFileSync(join(home, file), "utf8"));
+  const before = saved();
+  await assert.rejects(
+    call(
+      appRouter.remoteAccess.change,
+      { kind: "proxy", url: "https://helpovi.example.test", remote: null },
+      { context: elsewhere },
+    ),
+    (error: unknown) => error instanceof ORPCError && error.code === "ONLY_AT_SERVER",
+  );
+  assert.deepEqual(saved(), before);
 });
 
 test("a malformed address ends the change unsaved, and a server without the installer says so", async () => {

@@ -169,15 +169,6 @@ export const phone: Catalog["phone"] = {
       "Bu çalışma alanı yalnızca sunucunun kendi bilgisayarında açılıyor. Burada açmak için oradaki ayarlarından uzaktan erişimi kur.",
     copyCode: "Kodu kopyala",
     codeCopied: "Kopyalandı",
-    sendThere: "Başka bir cihaza gönder",
-    leavingPhone:
-      "Bu telefon çalışma alanına {{address}} adresinden artık ulaşamayacak. Sonrasında burada {{next}} adresinden aç.",
-    leavingPhoneThere:
-      "Bu telefon çalışma alanına artık ulaşamayacak. Sonrasında yalnızca sunucunun kendi bilgisayarında, http://localhost:{{port}} adresinde açılır.",
-    elsewhere: "Helpovi yeni bir adrese geçiyor. Birazdan oradan aç.",
-    onlyThere:
-      "Helpovi artık yalnızca sunucunun kendi bilgisayarında açılıyor. Bu adresi orada kullan.",
-    notThereYet: "Yeni adres bu telefona henüz yanıt vermiyor. Birazdan yeniden dene.",
   },
   notFound: {
     title: "Böyle bir sayfa yok",

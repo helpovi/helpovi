@@ -168,14 +168,6 @@ export const phone = {
       "This workspace opens only on the server’s own computer. Set up remote access in its settings there to open it here.",
     copyCode: "Copy the code",
     codeCopied: "Copied",
-    sendThere: "Send it to another device",
-    leavingPhone:
-      "This phone will lose the workspace at {{address}}. Afterwards, open it here at {{next}}.",
-    leavingPhoneThere:
-      "This phone will lose the workspace. Afterwards it opens only on the server’s own computer, at http://localhost:{{port}}.",
-    elsewhere: "Helpovi is moving to a new address. Open it there in a moment.",
-    onlyThere: "Helpovi now opens only on the server’s own computer. Use this address there.",
-    notThereYet: "Nothing answers at the new address from this phone yet. Try again in a moment.",
   },
   notFound: {
     title: "This page does not exist",

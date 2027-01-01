@@ -508,8 +508,6 @@ export const settings: Translated = {
     proxyAddress: "プロキシのコンピューターのIPアドレス",
     proxyAddressHint:
       "例: 192.168.1.10。Helpoviはアクセス元ごとにログインの試行回数を制限します。アクセス元の情報は、このアドレスから届いたものだけを信頼します。",
-    leaving:
-      "変更すると、このページのアドレス（{{address}}）は使えなくなります。変更後は{{next}}を開いてください。このコンピューターでは、いつでもhttp://localhost:{{port}}で開けます。",
     passkeys:
       "パスキーは、作成したアドレスでしか使えません。新しいアドレスでは、一度パスワードでログインしてからパスキーを追加してください。",
     apply: "適用",
@@ -530,9 +528,6 @@ export const settings: Translated = {
     signInOpen: "Cloudflareのログインを開く",
     restarting: "保存しました。新しいアドレスでHelpoviを再起動中…",
     back: "リモートアクセスを変更しました。Helpoviは{{address}}で開けます。",
-    elsewhere:
-      "保存しました。このアドレスは使えなくなります。新しいアドレスでHelpoviを開いてください。",
-    openNew: "{{address}}を開く",
     later: "保存しました。次にHelpoviを起動したときに反映されます。",
     timeout: "Helpoviがまだ起動していません。少し待ってから、このページを再読み込みしてください。",
     proxySettings: "この設定をプロキシに追加してください。{{folder}}にも保存されています。",

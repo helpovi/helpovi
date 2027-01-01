@@ -508,8 +508,6 @@ export const settings: Translated = {
     proxyAddress: "Puhverserveri arvuti IP-aadress",
     proxyAddressHint:
       "Näiteks 192.168.1.10. Helpovi piirab iga külastaja sisselogimiskatseid ja saab külastaja kohta teavet ainult sellelt aadressilt.",
-    leaving:
-      "Selle lehe aadress {{address}} pärast muudatust enam ei tööta. Ava siis {{next}}. Selles arvutis avaneb alati http://localhost:{{port}}.",
     passkeys:
       "Pääsuvõti töötab ainult aadressil, kus see loodi. Uuel aadressil logi üks kord sisse parooliga ja lisa seal uus pääsuvõti.",
     apply: "Rakenda",
@@ -530,8 +528,6 @@ export const settings: Translated = {
     signInOpen: "Ava Cloudflare’i sisselogimine",
     restarting: "Salvestatud. Helpovi taaskäivitub uue aadressiga…",
     back: "Kaugjuurdepääs on muudetud. Helpovi avaneb nüüd aadressil {{address}}.",
-    elsewhere: "Salvestatud. See aadress enam ei tööta: ava Helpovi uuel aadressil.",
-    openNew: "Ava {{address}}",
     later: "Salvestatud. Muudatus hakkab kehtima, kui Helpovi järgmine kord käivitub.",
     timeout: "Helpovi ei tööta veel. Oota veidi ja laadi see leht uuesti.",
     proxySettings:

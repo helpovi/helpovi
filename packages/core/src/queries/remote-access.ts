@@ -10,7 +10,7 @@ import { joinList, useTranslation } from "@helpovi/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 
-import { hostOf } from "../server-address.ts";
+import { hostOf, isLoopbackHost } from "../server-address.ts";
 import { useApi } from "./api.ts";
 import { useAccessStatus } from "./settings.ts";
 
@@ -99,22 +99,27 @@ export function useAccessNow(status: InstalledAccess) {
   };
 }
 
-/** Where people would open Helpovi after switching to `choice`, the address on this computer last. */
-function addressesAfter(status: InstalledAccess, choice: AccessChoice | null): string[] {
-  const loopback = [`http://localhost:${status.port}`, `http://127.0.0.1:${status.port}`];
-  if (!choice) return loopback;
+const atLoopback = (address: string) =>
+  URL.canParse(address) && isLoopbackHost(new URL(address).hostname);
+
+/** Where the server's own computer opens Helpovi, the one place that changes the way of access. */
+export const serverOwnAddress = (status: InstalledAccess) =>
+  status.addresses.find(atLoopback) ?? `http://localhost:${status.port}`;
+
+/** Where other devices would open Helpovi after switching to `choice`; null where none could. */
+function addressAfter(status: InstalledAccess, choice: AccessChoice): string | null {
   switch (choice.kind) {
     case "local":
-      return loopback;
+      return null;
     case "lan":
-      return status.lan ? [status.lan, ...loopback] : loopback;
+      return status.lan;
     case "cloudflare":
     case "cloudflare-token":
-      return [`https://${choice.hostname.trim().toLowerCase()}`, ...loopback];
+      return `https://${choice.hostname.trim().toLowerCase()}`;
     case "tailscale":
-      return status.tailnetName ? [`https://${status.tailnetName}`, ...loopback] : loopback;
+      return status.tailnetName ? `https://${status.tailnetName}` : null;
     case "proxy":
-      return [originOf(choice.url) ?? "", ...loopback];
+      return originOf(choice.url);
   }
 }
 
@@ -131,17 +136,17 @@ export type AccessPhase =
   | {
       name: "done";
       event: Done;
-      state: "restarting" | "back" | "elsewhere" | "later" | "timeout";
+      state: "restarting" | "back" | "later" | "timeout";
     };
 
 const FORM: AccessPhase = { name: "form", problem: null, stopped: false };
 
 /**
  * Switching the way of access: the choice with what it needs, then the server setting it up step
- * by step, saving it and restarting with it. `here` is the address this app reached the server at,
- * which a change may take away.
+ * by step, saving it and restarting with it. Only the server's own computer may, whose address
+ * every way of access keeps.
  */
-export function useAccessChange(status: InstalledAccess, here: string) {
+export function useAccessChange(status: InstalledAccess) {
   const { t } = useTranslation();
   const { client, orpc } = useApi();
   const queryClient = useQueryClient();
@@ -177,14 +182,11 @@ export function useAccessChange(status: InstalledAccess, here: string) {
           : null;
     }
   })();
-  const next = addressesAfter(status, choice);
-  const leaves =
-    choice !== null && !next.includes(here) && !(kind === "lan" && status.kind === "lan");
+  const next = choice && addressAfter(status, choice);
+  const leaves = choice !== null && !atLoopback(status.url) && next !== status.url;
 
   const finish = async (event: Done) => {
     if (!event.restarts) return setPhase({ name: "done", event, state: "later" });
-    if (!event.addresses.includes(here))
-      return setPhase({ name: "done", event, state: "elsewhere" });
     setPhase({ name: "done", event, state: "restarting" });
     await sleep(2_000);
     for (let left = RESTART_TRIES; left > 0; left -= 1) {
@@ -304,8 +306,12 @@ export function useAccessChange(status: InstalledAccess, here: string) {
       problem === "recordExists" && choice?.kind === "cloudflare"
         ? () => void apply({ ...choice, overwriteDns: true })
         : null,
-    /** The change takes the address this app is on away: where it opens next, to say so first. */
-    leaving: leaves ? { address: here, next: next[0] ?? "", port: status.port } : null,
+    /** The change takes away the address other devices open, said before it is made. */
+    leaving: !leaves
+      ? null
+      : next
+        ? t("settings.remoteAccess.leaving", { address: status.url, next })
+        : t("settings.remoteAccess.leavingAll", { address: status.url }),
     canApply: choice !== null,
     apply: () => {
       if (choice) void apply(choice);

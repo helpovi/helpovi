@@ -171,15 +171,6 @@ export const phone: Translated = {
       "Tento pracovný priestor sa otvára len na vlastnom počítači servera. Ak ho chcete otvoriť tu, nastavte tam v nastaveniach vzdialený prístup.",
     copyCode: "Kopírovať kód",
     codeCopied: "Skopírované",
-    sendThere: "Poslať na iné zariadenie",
-    leavingPhone:
-      "Tento telefón príde o pracovný priestor na adrese {{address}}. Potom ho tu otvorte na adrese {{next}}.",
-    leavingPhoneThere:
-      "Tento telefón príde o pracovný priestor. Potom sa bude otvárať len na vlastnom počítači servera, na adrese http://localhost:{{port}}.",
-    elsewhere: "Helpovi sa sťahuje na novú adresu. O chvíľu ho otvorte tam.",
-    onlyThere: "Helpovi sa teraz otvára len na vlastnom počítači servera. Túto adresu použite tam.",
-    notThereYet:
-      "Na novej adrese sa z tohto telefónu zatiaľ nič neozýva. O chvíľu to skúste znova.",
   },
   notFound: {
     title: "Táto stránka neexistuje",

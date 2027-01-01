@@ -39,6 +39,7 @@ import { followTunnel } from "@helpovi/api/remote-access/reach";
 import { followReleases } from "@helpovi/api/updates/start";
 import { HELPOVI_VERSION } from "@helpovi/api/version";
 import { trustedOriginsFor } from "@helpovi/auth";
+import { isOwnComputer } from "@helpovi/auth/phone";
 import { noteAssistantUse } from "@helpovi/auth/assistant-grants";
 import { ASSISTANT_PATH } from "@helpovi/auth/assistants";
 import { APP_BRIDGE } from "@helpovi/core/app-bridge";
@@ -52,12 +53,12 @@ import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
 import { RPCHandler as SocketRPCHandler } from "@orpc/server/ws";
 import { ZodToJsonSchemaConverter } from "@orpc/zod/zod4";
-import { Hono } from "hono";
+import { type Context as HonoContext, Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 
 import type { WorkspaceManager } from "@helpovi/api/context";
-import { clientAddress, reachedAddress, trustedProxies } from "./client-address";
+import { clientAddress, plainAddress, reachedAddress, trustedProxies } from "./client-address";
 import { workspaceContext } from "./context";
 import { liveSocketRoute } from "./live-socket";
 import {
@@ -209,12 +210,12 @@ export async function workspaceApplication(
       const asked = await signIn.assistant(c.req.raw);
       if (asked instanceof Response) return asked;
       void noteAssistantUse(db, asked.grant).catch(() => undefined);
-      const direct =
-        manager && localOwnerRequest(c.req.raw.headers, getConnInfo(c).remote.address, ENV);
+      const atServer = fromThisComputer(c);
       const address = clientAddress(c.req.raw.headers, getConnInfo(c).remote.address, proxies);
       const answer = await assistants.answer(c.req.raw, {
         ...asked,
-        ...(direct ? { workspaces: manager } : {}),
+        atServer,
+        ...(atServer && manager ? { workspaces: manager } : {}),
         changeAccount: (change) => signIn.changeAccount(asked, change, address),
       });
       return answer ?? c.body(null, 401);
@@ -359,9 +360,7 @@ export async function workspaceApplication(
       if (c.req.method !== "POST" && !(development && c.req.method === "GET"))
         return c.text("Method Not Allowed", 405);
       if (!fromOwnPage(c.req.raw.headers, pages)) return c.text("Forbidden", 403);
-      const direct =
-        manager && localOwnerRequest(c.req.raw.headers, getConnInfo(c).remote.address, ENV);
-      const context = await createContext(c, direct ? manager : undefined);
+      const context = await createContext(c, fromThisComputer(c), manager);
       const maximum = bodyMaximum(pathname.slice(prefix.length), context.session?.user);
       return limitBody(maximum)(c, async () => {
         const result =
@@ -473,28 +472,8 @@ export async function workspaceApplication(
   }
 }
 
-function localOwnerRequest(headers: Headers, address: string | undefined, env: CoercedEnvSchema) {
-  const port = env.PORT ?? 5731;
-  if (address !== "127.0.0.1" && address !== "::1" && address !== "::ffff:127.0.0.1") return false;
-  const host = headers.get("host");
-  // In development Vite serves the app at its own port and forwards the browser's Host and Origin.
-  const devWeb =
-    env.NODE_ENV === "development" && /^http:\/\/localhost:\d+$/.test(env.CORS_ORIGIN)
-      ? env.CORS_ORIGIN
-      : undefined;
-  if (host !== "localhost:" + port && host !== "127.0.0.1:" + port && devWeb !== "http://" + host)
-    return false;
-  if (
-    headers.has("forwarded") ||
-    headers.has("x-forwarded-for") ||
-    headers.has("x-forwarded-host") ||
-    headers.has("x-forwarded-proto") ||
-    headers.has("x-real-ip") ||
-    headers.has("cf-connecting-ip")
-  )
-    return false;
-  const origin = headers.get("origin");
-  return !origin || origin === "http://" + host || origin === devWeb;
-}
+/** Whether the request came straight from a browser or program on this computer. */
+const fromThisComputer = (c: HonoContext) =>
+  isOwnComputer(c.req.raw.headers, plainAddress(getConnInfo(c).remote.address ?? ""));
 
 export type WorkspaceApplication = Awaited<ReturnType<typeof workspaceApplication>>;

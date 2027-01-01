@@ -170,14 +170,6 @@ export const phone: Translated = {
       "Kjo hapësirë pune hapet vetëm në vetë kompjuterin e serverit. Konfiguro qasjen në distancë te cilësimet e saj atje, për ta hapur këtu.",
     copyCode: "Kopjo kodin",
     codeCopied: "U kopjua",
-    sendThere: "Dërgoje te një pajisje tjetër",
-    leavingPhone:
-      "Ky telefon do ta humbë hapësirën e punës te {{address}}. Pastaj hape këtu te {{next}}.",
-    leavingPhoneThere:
-      "Ky telefon do ta humbë hapësirën e punës. Pastaj ajo hapet vetëm në vetë kompjuterin e serverit, te http://localhost:{{port}}.",
-    elsewhere: "Helpovi po kalon në një adresë të re. Hape atje pas pak.",
-    onlyThere: "Helpovi tani hapet vetëm në vetë kompjuterin e serverit. Përdore këtë adresë atje.",
-    notThereYet: "Te adresa e re nuk përgjigjet ende asgjë nga ky telefon. Provo përsëri pas pak.",
   },
   notFound: {
     title: "Kjo faqe nuk ekziston",

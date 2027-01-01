@@ -323,7 +323,7 @@ async function remoteAccess(reads: Reads): Promise<Shape> {
         "This server runs without Helpovi's installer (a container or development), so how people reach it is set where it runs.",
     };
   const change =
-    "An owner opens Settings, Remote access (/settings/remote-access) on their own device and sets up a way from anywhere: a Cloudflare tunnel (a sign-in in a browser), Tailscale or the company's own domain. No Bot does it for them";
+    "An owner opens Settings, Remote access (/settings/remote-access) on the computer Helpovi runs on, the only place that can change it, and sets up a way from anywhere: a Cloudflare tunnel (a sign-in in a browser), Tailscale or the company's own domain. No Bot does it for them";
   if (found.access.kind === "local")
     return {
       state: "missing",

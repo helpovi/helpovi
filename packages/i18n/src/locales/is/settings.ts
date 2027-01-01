@@ -506,8 +506,6 @@ export const settings: Translated = {
     proxyAddress: "IP-tala proxy-þjónsins",
     proxyAddressHint:
       "Til dæmis 192.168.1.10. Helpovi takmarkar innskráningartilraunir hvers gests og treystir aðeins þessari IP-tölu til að segja hver gesturinn er.",
-    leaving:
-      "Veffang þessarar síðu, {{address}}, hættir að virka eftir breytinguna. Opnaðu þá {{next}}. Á þessari tölvu virkar http://localhost:{{port}} alltaf.",
     passkeys:
       "Aðgangslykill virkar aðeins á veffanginu þar sem hann var búinn til. Skráðu þig einu sinni inn með lykilorði á nýja veffanginu og bættu við aðgangslykli þar.",
     apply: "Breyta",
@@ -528,8 +526,6 @@ export const settings: Translated = {
     signInOpen: "Opna innskráningu hjá Cloudflare",
     restarting: "Vistað. Helpovi endurræsist með nýja veffanginu…",
     back: "Fjaraðgangi breytt. Helpovi svarar á {{address}}.",
-    elsewhere: "Vistað. Þetta veffang hættir að virka núna. Opnaðu Helpovi á nýja veffanginu.",
-    openNew: "Opna {{address}}",
     later: "Vistað. Tekur gildi næst þegar Helpovi ræsist.",
     timeout: "Helpovi er ekki komið aftur. Bíddu andartak og endurhladdu síðuna.",
     proxySettings: "Settu þessar stillingar í proxy-þjóninn. Þær eru líka vistaðar í {{folder}}.",

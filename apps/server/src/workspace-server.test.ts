@@ -215,6 +215,18 @@ if (!["profile list","plugins enable helpovi"].includes(process.argv.slice(2).jo
     ).status,
     403,
   );
+  // Remote access is changed only by a request made on this computer, not through its tunnel. The
+  // address is malformed, so the one that gets through changes nothing either.
+  const change = "/api-reference/remoteAccess/change";
+  const access = { kind: "cloudflare", hostname: "not a host" };
+  for (const relayed of ["cf-connecting-ip", "x-forwarded-for"]) {
+    const refused = await post(port, host, change, primary.cookie, access, {
+      [relayed]: "127.0.0.1",
+    });
+    assert.equal(refused.status, 403);
+    assert.match(refused.text, /ONLY_AT_SERVER/);
+  }
+  assert.equal((await post(port, host, change, primary.cookie, access)).status, 200);
   // Another site, a sandboxed frame and a request a browser calls cross-site run nothing.
   const foreign: Record<string, string>[] = [
     { origin: "https://evil.example" },

@@ -523,8 +523,6 @@ export const settings: Translated = {
     proxyAddress: "Indirizzo IP del computer del proxy",
     proxyAddressHint:
       "Per esempio 192.168.1.10. Helpovi limita i tentativi di accesso per visitatore e riconosce chi si collega solo tramite questo indirizzo.",
-    leaving:
-      "Dopo la modifica l’indirizzo di questa pagina, {{address}}, non funzionerà più. Apri {{next}}; da questo computer puoi sempre usare http://localhost:{{port}}.",
     passkeys:
       "Una passkey funziona solo all’indirizzo in cui è stata creata. Al nuovo indirizzo accedi una volta con la password e aggiungi lì una passkey.",
     apply: "Applica",
@@ -545,8 +543,6 @@ export const settings: Translated = {
     signInOpen: "Apri accesso a Cloudflare",
     restarting: "Modifica salvata. Helpovi si sta riavviando con il nuovo indirizzo…",
     back: "Accesso remoto modificato. Ora Helpovi è raggiungibile su {{address}}.",
-    elsewhere: "Modifica salvata. Questo indirizzo non funziona più: apri Helpovi da quello nuovo.",
-    openNew: "Apri {{address}}",
     later: "Modifica salvata. Sarà attiva al prossimo avvio di Helpovi.",
     timeout: "Helpovi non è ancora ripartito. Aspetta un attimo, poi ricarica questa pagina.",
     proxySettings: "Inserisci queste impostazioni nel tuo proxy. Le trovi anche in {{folder}}.",

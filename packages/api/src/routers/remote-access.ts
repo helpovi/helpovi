@@ -6,11 +6,11 @@ import {
   restartLater,
   serviceHome,
 } from "@helpovi/installer/access";
-import { eventIterator } from "@orpc/server";
+import { eventIterator, ORPCError } from "@orpc/server";
 import { z } from "zod";
 
 import { onOwnDevice } from "../access/own-device";
-import { superadminProcedure } from "../index";
+import { o, superadminProcedure } from "../index";
 import { changing, reachOf } from "../remote-access/reach";
 import {
   accessChangeEventSchema,
@@ -40,6 +40,18 @@ const exactChoice = z.discriminatedUnion("kind", [
   tailscale.strict(),
   proxy.strict(),
 ]);
+
+const ONLY_THERE =
+  "How people reach Helpovi is changed only on the computer Helpovi runs on, because a change can " +
+  "cut off whoever asks from elsewhere. An owner opens Helpovi there at its localhost address, or " +
+  "runs `helpovi connect` on a server without a screen.";
+
+/** Refuses an owner who asks from any other device, whatever address brought them here. */
+const atServer = o.middleware(({ context, next }) => {
+  if (!context.atServer)
+    throw new ORPCError("ONLY_AT_SERVER", { status: 403, message: ONLY_THERE });
+  return next();
+});
 
 /** Says why a change failed in the person's words; the server's log keeps the tool's own. */
 function problemOf(error: unknown): AccessProblem {
@@ -151,6 +163,7 @@ export const remoteAccessRouter = {
       tailnetName: found.tailscale.running ? found.tailscale.dnsName : null,
       cloudflareSignedIn: found.cloudflareSignedIn,
       startedAt: STARTED_AT,
+      changeable: context.atServer === true,
     } satisfies RemoteAccess;
   }),
 
@@ -164,11 +177,12 @@ export const remoteAccessRouter = {
 
   /**
    * Sets up another way of access step by step, as `helpovi connect` does, saves it and restarts
-   * the server with it. The owner's explicit choice on their own device is the authorization
-   * ADR-013 asks for; a Bot only opens the card that takes the tunnel's token from them.
+   * the server with it. The owner's explicit choice on the server's own computer is the
+   * authorization ADR-013 asks for; a Bot only opens the card that takes the tunnel's token.
    */
   change: superadminProcedure
-    .use(onOwnDevice("/settings/remote-access"))
+    .use(onOwnDevice("/settings/remote-access", { also: ONLY_THERE }))
+    .use(atServer)
     .input(exactChoice)
     .output(eventIterator(accessChangeEventSchema))
     .handler(async function* ({ context, input, signal }) {

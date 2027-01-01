@@ -527,8 +527,6 @@ export const settings: Translated = {
     proxyAddress: "Adresse IP de l’ordinateur du proxy",
     proxyAddressHint:
       "Par exemple 192.168.1.10. Helpovi limite les tentatives de connexion par visiteur et ne se fie qu’à cette adresse pour savoir qui se présente.",
-    leaving:
-      "L’adresse de cette page, {{address}}, ne fonctionnera plus après le changement. Ouvrez ensuite {{next}} ; sur cet ordinateur, http://localhost:{{port}} s’ouvre toujours.",
     passkeys:
       "Une clé d’accès ne fonctionne qu’à l’adresse où elle a été créée. À la nouvelle adresse, connectez-vous une fois avec votre mot de passe et ajoutez-y une clé d’accès.",
     apply: "Appliquer",
@@ -549,9 +547,6 @@ export const settings: Translated = {
     signInOpen: "Ouvrir la connexion Cloudflare",
     restarting: "Enregistré. Helpovi redémarre avec la nouvelle adresse…",
     back: "Accès à distance modifié. Helpovi répond à l’adresse {{address}}.",
-    elsewhere:
-      "Enregistré. Cette adresse ne fonctionne plus : ouvrez Helpovi à sa nouvelle adresse.",
-    openNew: "Ouvrir {{address}}",
     later: "Enregistré. Le changement s’appliquera au prochain démarrage de Helpovi.",
     timeout: "Helpovi n’est pas encore revenu. Attendez un instant, puis rechargez cette page.",
     proxySettings:

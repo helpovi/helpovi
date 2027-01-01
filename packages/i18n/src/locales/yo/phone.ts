@@ -169,14 +169,6 @@ export const phone: Translated = {
       "Orí kọ̀ǹpútà sáfà fúnra rẹ̀ nìkan ni ibi iṣẹ́ yìí ti ń ṣí. Láti ṣí i níbí, ṣètò ìwọlé láti òkèèrè nínú ààtò rẹ̀ níbẹ̀.",
     copyCode: "Ṣàdàkọ kóòdù náà",
     codeCopied: "Ti ṣàdàkọ",
-    sendThere: "Fi í ránṣẹ́ sí ẹ̀rọ mìíràn",
-    leavingPhone:
-      "Fóònù yìí máa pàdánù ibi iṣẹ́ tó wà ní {{address}}. Lẹ́yìn náà, ṣí i níbí ní {{next}}.",
-    leavingPhoneThere:
-      "Fóònù yìí máa pàdánù ibi iṣẹ́ yìí. Lẹ́yìn náà, orí kọ̀ǹpútà sáfà fúnra rẹ̀ nìkan ló máa ti ṣí, ní http://localhost:{{port}}.",
-    elsewhere: "Helpovi ń kó lọ sí àdírẹ́sì tuntun. Ṣí i níbẹ̀ láìpẹ́.",
-    onlyThere: "Orí kọ̀ǹpútà sáfà fúnra rẹ̀ nìkan ni Helpovi ti ń ṣí báyìí. Lo àdírẹ́sì yìí níbẹ̀.",
-    notThereYet: "Kò tíì sí ohun tó ń dáhùn fóònù yìí ní àdírẹ́sì tuntun. Tún gbìyànjú láìpẹ́.",
   },
   notFound: {
     title: "Ojú ìwé yìí kò sí",

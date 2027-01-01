@@ -172,15 +172,6 @@ export const phone: Translated = {
       "Ši darbo erdvė atsidaro tik pačiame serverio kompiuteryje. Norėdami atidaryti čia, ten nustatymuose nustatykite nuotolinę prieigą.",
     copyCode: "Kopijuoti kodą",
     codeCopied: "Nukopijuota",
-    sendThere: "Siųsti į kitą įrenginį",
-    leavingPhone:
-      "Šis telefonas neteks darbo erdvės adresu {{address}}. Po to čia atidarykite ją adresu {{next}}.",
-    leavingPhoneThere:
-      "Šis telefonas neteks darbo erdvės. Po to ji atsidarys tik pačiame serverio kompiuteryje, adresu http://localhost:{{port}}.",
-    elsewhere: "„Helpovi“ keliasi į naują adresą. Netrukus atidarykite ten.",
-    onlyThere:
-      "„Helpovi“ dabar atsidaro tik pačiame serverio kompiuteryje. Ten naudokite šį adresą.",
-    notThereYet: "Nauju adresu iš šio telefono dar niekas neatsako. Netrukus bandykite dar kartą.",
   },
   notFound: {
     title: "Tokio puslapio nėra",

@@ -509,8 +509,6 @@ export const settings: Translated = {
     proxyAddress: "Adireshin IP na kwamfutar proxy",
     proxyAddressHint:
       "Misali 192.168.1.10. Helpovi na iyakance yawan gwajin shiga na kowane mai ziyara, kuma daga wannan adireshin kaɗai yake sanin wanda ke ziyara.",
-    leaving:
-      "Adireshin wannan shafin, {{address}}, zai daina aiki bayan canjin. Ku buɗe {{next}} daga baya. Wannan kwamfutar na iya buɗe http://localhost:{{port}} a kowane lokaci.",
     passkeys:
       "Mabuɗin shiga na aiki ne kawai a adireshin da aka ƙirƙire shi. A sabon adireshin, ku shiga da kalmar sirri sau ɗaya, sannan ku ƙara mabuɗin shiga a can.",
     apply: "Yi canjin",
@@ -531,9 +529,6 @@ export const settings: Translated = {
     signInOpen: "Buɗe shafin shiga Cloudflare",
     restarting: "An ajiye. Ana sake kunna Helpovi da sabon adireshi…",
     back: "An canza shiga daga nesa. Helpovi na buɗewa a {{address}}.",
-    elsewhere:
-      "An ajiye. Wannan adireshin ya daina aiki yanzu. Ku buɗe Helpovi a sabon adireshinsa.",
-    openNew: "Buɗe {{address}}",
     later: "An ajiye. Zai fara aiki idan aka sake kunna Helpovi.",
     timeout: "Helpovi bai dawo ba tukuna. Ku ɗan jira, sannan ku sake loda wannan shafin.",
     proxySettings: "Ku sa waɗannan saitunan a proxy ɗinku. An kuma ajiye su a {{folder}}.",

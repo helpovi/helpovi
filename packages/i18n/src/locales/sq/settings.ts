@@ -507,8 +507,6 @@ export const settings: Translated = {
     proxyAddress: "Adresa IP e kompjuterit me proxy",
     proxyAddressHint:
       "Si 192.168.1.10. Helpovi i kufizon përpjekjet e hyrjes për çdo vizitor dhe vetëm nga kjo adresë mëson kush po viziton.",
-    leaving:
-      "Adresa e kësaj faqeje, {{address}}, nuk do të funksionojë më pas ndryshimit. Më pas hap {{next}}. Në këtë kompjuter hapet gjithmonë http://localhost:{{port}}.",
     passkeys:
       "Një çelës kalimi funksionon vetëm në adresën ku u krijua. Në adresën e re hyr një herë me fjalëkalim dhe shto atje një çelës kalimi.",
     apply: "Zbato",
@@ -529,8 +527,6 @@ export const settings: Translated = {
     signInOpen: "Hap hyrjen në Cloudflare",
     restarting: "U ruajt. Helpovi po riniset me adresën e re…",
     back: "Qasja në distancë ndryshoi. Helpovi hapet te {{address}}.",
-    elsewhere: "U ruajt. Kjo adresë nuk funksionon më: hape Helpovi te adresa e re.",
-    openNew: "Hap {{address}}",
     later: "U ruajt. Zbatohet herën tjetër që niset Helpovi.",
     timeout: "Helpovi nuk është rikthyer ende. Prit pak, pastaj ringarkoje këtë faqe.",
     proxySettings: "Vendosi këto cilësime në proxy. Janë ruajtur edhe te {{folder}}.",

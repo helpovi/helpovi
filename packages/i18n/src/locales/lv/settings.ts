@@ -512,8 +512,6 @@ export const settings: Translated = {
     proxyAddress: "Starpniekservera datora IP adrese",
     proxyAddressHint:
       "Piemēram, 192.168.1.10. Helpovi ierobežo pierakstīšanās mēģinājumus katram apmeklētājam un tikai no šīs adreses uzzina, kurš ir kurš.",
-    leaving:
-      "Pēc izmaiņām šīs lapas adrese {{address}} vairs nedarbosies. Tad atveriet {{next}}. Šajā datorā vienmēr darbojas http://localhost:{{port}}.",
     passkeys:
       "Piekļuves atslēga darbojas tikai adresē, kurā tā izveidota. Jaunajā adresē vienreiz pierakstieties ar paroli un pievienojiet tur piekļuves atslēgu.",
     apply: "Lietot",
@@ -534,8 +532,6 @@ export const settings: Translated = {
     signInOpen: "Atvērt Cloudflare pierakstīšanos",
     restarting: "Saglabāts. Helpovi restartējas ar jauno adresi…",
     back: "Attālā piekļuve mainīta. Helpovi tagad ir pieejams šeit: {{address}}.",
-    elsewhere: "Saglabāts. Šī adrese vairs nedarbojas, tāpēc atveriet Helpovi jaunajā.",
-    openNew: "Atvērt {{address}}",
     later: "Saglabāts. Stāsies spēkā, kad Helpovi nākamreiz tiks palaists.",
     timeout: "Helpovi vēl nedarbojas. Mirkli uzgaidiet un ielādējiet šo lapu vēlreiz.",
     proxySettings:

@@ -172,15 +172,6 @@ export const phone: Translated = {
       "Deze werkruimte opent alleen op de computer van de server zelf. Stel daar in de instellingen toegang op afstand in om haar hier te openen.",
     copyCode: "Code kopiëren",
     codeCopied: "Gekopieerd",
-    sendThere: "Naar een ander apparaat sturen",
-    leavingPhone:
-      "Deze telefoon verliest de werkruimte op {{address}}. Open haar daarna hier op {{next}}.",
-    leavingPhoneThere:
-      "Deze telefoon verliest de werkruimte. Daarna opent ze alleen op de computer van de server zelf, op http://localhost:{{port}}.",
-    elsewhere: "Helpovi verhuist naar een nieuw adres. Open het daar zo.",
-    onlyThere: "Helpovi opent nu alleen op de computer van de server zelf. Gebruik daar dit adres.",
-    notThereYet:
-      "Op het nieuwe adres antwoordt vanaf deze telefoon nog niets. Probeer het zo opnieuw.",
   },
   notFound: {
     title: "Deze pagina bestaat niet",

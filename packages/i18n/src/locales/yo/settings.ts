@@ -499,8 +499,6 @@ export const settings: Translated = {
     proxyAddress: "Àdírẹ́sì IP kọ̀ǹpútà proxy náà",
     proxyAddressHint:
       "Bíi 192.168.1.10. Helpovi ń fi ààlà sí iye ìgbà tí àlejò kọ̀ọ̀kan lè gbìyànjú láti wọlé, àdírẹ́sì yìí nìkan ló sì fi ń mọ ẹni tó wá.",
-    leaving:
-      "Àdírẹ́sì ojú ìwé yìí, {{address}}, kò ní ṣiṣẹ́ mọ́ lẹ́yìn àyípadà náà. Ṣí {{next}} nígbà náà. Kọ̀ǹpútà yìí lè ṣí http://localhost:{{port}} nígbà gbogbo.",
     passkeys:
       "Àdírẹ́sì tí o ti ṣẹ̀dá kọ́kọ́rọ́ ìwọlé nìkan ló ti ń ṣiṣẹ́. Ní àdírẹ́sì tuntun, fi ọ̀rọ̀ aṣínà rẹ wọlé lẹ́ẹ̀kan, kí o sì fi kọ́kọ́rọ́ ìwọlé kún un níbẹ̀.",
     apply: "Lò ó",
@@ -521,8 +519,6 @@ export const settings: Translated = {
     signInOpen: "Ṣí ìwọlé Cloudflare",
     restarting: "Ó ti wọ ìpamọ́. Helpovi ń tún bẹ̀rẹ̀ pẹ̀lú àdírẹ́sì tuntun…",
     back: "Ìwọlé láti òkèèrè ti yí padà. Helpovi ń ṣí ní {{address}}.",
-    elsewhere: "Ó ti wọ ìpamọ́. Àdírẹ́sì yìí kò ṣiṣẹ́ mọ́: ṣí Helpovi ní àdírẹ́sì rẹ̀ tuntun.",
-    openNew: "Ṣí {{address}}",
     later: "Ó ti wọ ìpamọ́. Ó máa ṣiṣẹ́ nígbà tí Helpovi bá tún bẹ̀rẹ̀.",
     timeout: "Helpovi kò tíì padà. Dúró díẹ̀, kí o wá tún ojú ìwé yìí ṣí.",
     proxySettings: "Fi ààtò yìí sínú proxy rẹ. Ó tún wà ní ìpamọ́ nínú {{folder}}.",

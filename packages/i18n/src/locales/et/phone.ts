@@ -169,15 +169,6 @@ export const phone: Translated = {
       "See tööruum avaneb ainult serveri enda arvutis. Siin avamiseks seadista seal seadetes kaugjuurdepääs.",
     copyCode: "Kopeeri kood",
     codeCopied: "Kopeeritud",
-    sendThere: "Saada teise seadmesse",
-    leavingPhone:
-      "See telefon kaotab aadressil {{address}} oleva tööruumi. Seejärel ava see siin aadressil {{next}}.",
-    leavingPhoneThere:
-      "See telefon kaotab tööruumi. Seejärel avaneb see ainult serveri enda arvutis aadressil http://localhost:{{port}}.",
-    elsewhere: "Helpovi kolib uuele aadressile. Ava see hetke pärast seal.",
-    onlyThere: "Helpovi avaneb nüüd ainult serveri enda arvutis. Kasuta seal seda aadressi.",
-    notThereYet:
-      "Uuel aadressil ei vasta sellest telefonist veel midagi. Proovi hetke pärast uuesti.",
   },
   notFound: {
     title: "Sellist lehte pole",

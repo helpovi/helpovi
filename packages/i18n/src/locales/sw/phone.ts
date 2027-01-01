@@ -170,15 +170,6 @@ export const phone: Translated = {
       "Eneo hili la kazi hufunguka kwenye kompyuta ya seva yenyewe tu. Weka ufikiaji wa mbali kwenye mipangilio yake huko ili kulifungua hapa.",
     copyCode: "Nakili msimbo",
     codeCopied: "Umenakiliwa",
-    sendThere: "Itume kwa kifaa kingine",
-    leavingPhone:
-      "Simu hii itapoteza eneo la kazi lililo {{address}}. Baadaye lifungue hapa kwa {{next}}.",
-    leavingPhoneThere:
-      "Simu hii itapoteza eneo la kazi. Baadaye litafunguka kwenye kompyuta ya seva yenyewe tu, kwa http://localhost:{{port}}.",
-    elsewhere: "Helpovi inahamia kwenye anwani mpya. Ifungue huko baada ya muda mfupi.",
-    onlyThere: "Helpovi sasa hufunguka kwenye kompyuta ya seva yenyewe tu. Tumia anwani hii huko.",
-    notThereYet:
-      "Bado hakuna kinachojibu kwenye anwani mpya kutoka simu hii. Jaribu tena baada ya muda mfupi.",
   },
   notFound: {
     title: "Ukurasa huu haupo",

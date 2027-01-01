@@ -166,14 +166,6 @@ export const phone: Translated = {
       "이 워크스페이스는 서버 컴퓨터에서만 열려요. 여기에서 열려면 거기의 설정에서 원격 접속을 설정하세요.",
     copyCode: "코드 복사",
     codeCopied: "복사됨",
-    sendThere: "다른 기기로 보내기",
-    leavingPhone:
-      "이 휴대폰에서는 {{address}}의 워크스페이스에 접속할 수 없게 돼요. 이후에는 {{next}}에서 여세요.",
-    leavingPhoneThere:
-      "이 휴대폰에서는 워크스페이스에 접속할 수 없게 돼요. 이후에는 서버 컴퓨터의 http://localhost:{{port}} 에서만 열려요.",
-    elsewhere: "Helpovi가 새 주소로 옮기는 중이에요. 잠시 후 거기에서 여세요.",
-    onlyThere: "Helpovi가 이제 서버 컴퓨터에서만 열려요. 거기에서 이 주소를 사용하세요.",
-    notThereYet: "이 휴대폰에서는 아직 새 주소가 응답하지 않아요. 잠시 후 다시 시도해 주세요.",
   },
   notFound: {
     title: "존재하지 않는 페이지예요",

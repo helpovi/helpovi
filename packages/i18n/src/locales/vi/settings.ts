@@ -506,8 +506,6 @@ export const settings: Translated = {
     proxyAddress: "Địa chỉ IP của máy tính chạy proxy",
     proxyAddressHint:
       "Ví dụ 192.168.1.10. Helpovi giới hạn số lần thử đăng nhập của từng người truy cập và chỉ nhận biết họ qua địa chỉ này.",
-    leaving:
-      "Sau khi thay đổi, địa chỉ của trang này ({{address}}) sẽ ngừng hoạt động. Khi đó hãy mở {{next}}. Máy tính này luôn mở được http://localhost:{{port}}.",
     passkeys:
       "Khóa truy cập chỉ dùng được ở địa chỉ đã tạo ra khóa. Ở địa chỉ mới, đăng nhập một lần bằng mật khẩu rồi thêm khóa truy cập tại đó.",
     apply: "Áp dụng",
@@ -528,8 +526,6 @@ export const settings: Translated = {
     signInOpen: "Mở trang đăng nhập Cloudflare",
     restarting: "Đã lưu. Helpovi đang khởi động lại với địa chỉ mới…",
     back: "Đã đổi truy cập từ xa. Helpovi mở được tại {{address}}.",
-    elsewhere: "Đã lưu. Địa chỉ này ngừng hoạt động từ bây giờ, hãy mở Helpovi ở địa chỉ mới.",
-    openNew: "Mở {{address}}",
     later: "Đã lưu. Thay đổi có hiệu lực từ lần khởi động Helpovi tiếp theo.",
     timeout: "Helpovi chưa chạy lại. Chờ một lát rồi tải lại trang này.",
     proxySettings: "Đưa các cài đặt này vào proxy của bạn. Chúng cũng được lưu trong {{folder}}.",

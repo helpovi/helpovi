@@ -495,8 +495,6 @@ export const settings: Translated = {
     proxyAddress: "כתובת ה-IP של מחשב הפרוקסי",
     proxyAddressHint:
       "למשל 192.168.1.10. Helpovi מגביל את ניסיונות הכניסה של כל מבקר, ורק לפי הכתובת הזאת הוא יודע מי המבקר.",
-    leaving:
-      "הכתובת של הדף הזה, {{address}}, תפסיק לעבוד אחרי השינוי. פתחו אז את {{next}}. במחשב הזה הכתובת http://localhost:{{port}} עובדת תמיד.",
     passkeys:
       "מפתח גישה עובד רק בכתובת שבה נוצר. בכתובת החדשה, היכנסו פעם אחת עם הסיסמה והוסיפו שם מפתח גישה.",
     apply: "החלה",
@@ -517,8 +515,6 @@ export const settings: Translated = {
     signInOpen: "פתיחת הכניסה ל-Cloudflare",
     restarting: "השינוי נשמר. Helpovi מופעל מחדש עם הכתובת החדשה…",
     back: "הגישה מרחוק השתנתה. Helpovi זמין בכתובת {{address}}.",
-    elsewhere: "השינוי נשמר. הכתובת הזאת מפסיקה לעבוד עכשיו. פתחו את Helpovi בכתובת החדשה.",
-    openNew: "פתיחת {{address}}",
     later: "השינוי נשמר. הוא ייכנס לתוקף בפעם הבאה ש-Helpovi יופעל.",
     timeout: "Helpovi עדיין לא חזר לפעול. חכו רגע וטענו את הדף מחדש.",
     proxySettings: "הוסיפו את ההגדרות האלה לפרוקסי. הן נשמרו גם בתיקייה {{folder}}.",

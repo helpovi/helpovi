@@ -174,16 +174,6 @@ export const phone: Translated = {
       "Ní osclaíonn an spás oibre seo ach ar ríomhaire an fhreastalaí féin. Socraigh cianrochtain sna socruithe ansin chun é a oscailt anseo.",
     copyCode: "Cóipeáil an cód",
     codeCopied: "Cóipeáilte",
-    sendThere: "Seol chuig gléas eile é",
-    leavingPhone:
-      "Caillfidh an guthán seo an spás oibre ag {{address}}. Ina dhiaidh sin, oscail anseo é ag {{next}}.",
-    leavingPhoneThere:
-      "Caillfidh an guthán seo an spás oibre. Ina dhiaidh sin ní osclóidh sé ach ar ríomhaire an fhreastalaí féin, ag http://localhost:{{port}}.",
-    elsewhere: "Tá Helpovi ag bogadh go seoladh nua. Oscail ansin é i gceann nóiméid.",
-    onlyThere:
-      "Ní osclaíonn Helpovi anois ach ar ríomhaire an fhreastalaí féin. Úsáid an seoladh seo ansin.",
-    notThereYet:
-      "Ní fhreagraíonn aon rud ag an seoladh nua ón nguthán seo fós. Bain triail eile as i gceann nóiméid.",
   },
   notFound: {
     title: "Níl an leathanach seo ann",

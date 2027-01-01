@@ -172,15 +172,6 @@ export const phone: Translated = {
       "Ez a munkaterület csak a szerver saját számítógépén nyílik meg. Ahhoz, hogy itt is megnyíljon, ott a beállításokban állíts be távoli elérést.",
     copyCode: "Kód másolása",
     codeCopied: "Másolva",
-    sendThere: "Küldés másik készülékre",
-    leavingPhone:
-      "Ez a telefon elveszíti a munkaterületet ezen a címen: {{address}}. Utána itt ezen a címen nyisd meg: {{next}}.",
-    leavingPhoneThere:
-      "Ez a telefon elveszíti a munkaterületet. Utána csak a szerver saját számítógépén nyílik meg, a http://localhost:{{port}} címen.",
-    elsewhere: "A Helpovi új címre költözik. Kicsit később ott nyisd meg.",
-    onlyThere:
-      "A Helpovi mostantól csak a szerver saját számítógépén nyílik meg. Ott ezt a címet használd.",
-    notThereYet: "Erről a telefonról az új cím még nem válaszol. Próbáld újra kicsit később.",
   },
   notFound: {
     title: "Ez az oldal nem létezik",

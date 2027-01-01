@@ -169,15 +169,6 @@ export const phone: Translated = {
       "Dette arbeidsområdet åpnes bare på datamaskinen til serveren. Sett opp fjerntilgang i innstillingene der for å åpne det her.",
     copyCode: "Kopier koden",
     codeCopied: "Kopiert",
-    sendThere: "Send den til en annen enhet",
-    leavingPhone:
-      "Denne telefonen mister arbeidsområdet på {{address}}. Etterpå åpner du det her på {{next}}.",
-    leavingPhoneThere:
-      "Denne telefonen mister arbeidsområdet. Etterpå åpnes det bare på datamaskinen til serveren, på http://localhost:{{port}}.",
-    elsewhere: "Helpovi flytter til en ny adresse. Åpne den der om et øyeblikk.",
-    onlyThere: "Helpovi åpnes nå bare på datamaskinen til serveren. Bruk denne adressen der.",
-    notThereYet:
-      "Ingenting svarer på den nye adressen fra denne telefonen ennå. Prøv igjen om et øyeblikk.",
   },
   notFound: {
     title: "Denne siden finnes ikke",

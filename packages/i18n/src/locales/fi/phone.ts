@@ -171,15 +171,6 @@ export const phone: Translated = {
       "Työtila aukeaa vain palvelimen omalla tietokoneella. Jos haluat avata sen tästä, ota siellä asetuksissa etäkäyttö käyttöön.",
     copyCode: "Kopioi koodi",
     codeCopied: "Kopioitu",
-    sendThere: "Lähetä toiselle laitteelle",
-    leavingPhone:
-      "Puhelin menettää yhteyden työtilaan osoitteessa {{address}}. Avaa se sen jälkeen täällä osoitteessa {{next}}.",
-    leavingPhoneThere:
-      "Puhelin menettää yhteyden työtilaan. Sen jälkeen se aukeaa vain palvelimen omalla tietokoneella osoitteessa http://localhost:{{port}}.",
-    elsewhere: "Helpovi siirtyy uuteen osoitteeseen. Avaa se sieltä hetken kuluttua.",
-    onlyThere:
-      "Helpovi aukeaa nyt vain palvelimen omalla tietokoneella. Käytä siellä tätä osoitetta.",
-    notThereYet: "Uusi osoite ei vielä vastaa tästä puhelimesta. Yritä hetken kuluttua uudelleen.",
   },
   notFound: {
     title: "Tätä sivua ei ole",

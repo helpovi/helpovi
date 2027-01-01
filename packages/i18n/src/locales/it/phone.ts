@@ -171,15 +171,6 @@ export const phone: Translated = {
       "Questo spazio di lavoro si apre solo sul computer del server. Per aprirlo qui, configura l’accesso remoto nelle sue impostazioni.",
     copyCode: "Copia il codice",
     codeCopied: "Copiato",
-    sendThere: "Invia a un altro dispositivo",
-    leavingPhone:
-      "Questo telefono perderà lo spazio di lavoro all’indirizzo {{address}}. Poi aprilo qui all’indirizzo {{next}}.",
-    leavingPhoneThere:
-      "Questo telefono perderà lo spazio di lavoro. Poi si aprirà solo sul computer del server, su http://localhost:{{port}}.",
-    elsewhere: "Helpovi si sta spostando a un nuovo indirizzo. Aprilo lì tra poco.",
-    onlyThere: "Helpovi ora si apre solo sul computer del server. Usa questo indirizzo lì.",
-    notThereYet:
-      "Da questo telefono al nuovo indirizzo non risponde ancora nulla. Riprova tra poco.",
   },
   notFound: {
     title: "Questa pagina non esiste",

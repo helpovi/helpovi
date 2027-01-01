@@ -473,8 +473,6 @@ export const settings: Translated = {
     proxyAddress: "代理所在电脑的 IP 地址",
     proxyAddressHint:
       "例如 192.168.1.10。Helpovi 会限制每位访客的登录尝试次数，并且只相信来自这个地址的访客信息。",
-    leaving:
-      "更改后，当前网址 {{address}} 将无法使用，请改为打开 {{next}}。在这台电脑上始终可以打开 http://localhost:{{port}}。",
     passkeys: "通行密钥只在创建时所用的网址有效。请在新网址用密码登录一次，然后添加新的通行密钥。",
     apply: "应用",
     applying: "正在应用…",
@@ -494,8 +492,6 @@ export const settings: Translated = {
     signInOpen: "打开 Cloudflare 登录页面",
     restarting: "已保存。Helpovi 正在使用新网址重启…",
     back: "已更改远程访问。现在可以通过 {{address}} 打开 Helpovi。",
-    elsewhere: "已保存。当前网址即将失效，请通过新网址打开 Helpovi。",
-    openNew: "打开 {{address}}",
     later: "已保存，Helpovi 下次启动时生效。",
     timeout: "Helpovi 还没有重新启动。请稍等片刻，然后重新加载页面。",
     proxySettings: "请把这些设置添加到你的代理中。它们也保存在 {{folder}}。",

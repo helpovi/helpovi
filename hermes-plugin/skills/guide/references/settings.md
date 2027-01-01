@@ -51,7 +51,7 @@ Each person confirms the address they write from at `/settings/mail`, by a link 
 
 ## Reaching it from outside
 
-The owner changes it at `/settings/remote-access`, on their own device. A Cloudflare Tunnel is what to advise: a secure address and no port to open. Tailscale suits a few people who all install it. An own domain needs someone who keeps its server. The local network alone gives no notifications and no passkeys. Never advise opening a port on a router.
+The owner changes it at `/settings/remote-access`, only on the computer Helpovi runs on, opened at its localhost address; a phone or another computer shows it read only, because a change could cut that device off. On a server without a screen, the owner runs `helpovi connect` there. A Cloudflare Tunnel is what to advise: a secure address and no port to open. Tailscale suits a few people who all install it. An own domain needs someone who keeps its server. The local network alone gives no notifications and no passkeys. Never advise opening a port on a router.
 
 ## Backups
 

@@ -173,16 +173,6 @@ export const phone: Translated = {
       "Dieser Workspace öffnet sich nur auf dem Computer des Servers selbst. Richte dort in den Einstellungen den Fernzugriff ein, um ihn hier zu öffnen.",
     copyCode: "Code kopieren",
     codeCopied: "Kopiert",
-    sendThere: "An ein anderes Gerät senden",
-    leavingPhone:
-      "Dieses Handy verliert den Workspace unter {{address}}. Öffne ihn hier danach unter {{next}}.",
-    leavingPhoneThere:
-      "Dieses Handy verliert den Workspace. Danach öffnet er sich nur auf dem Computer des Servers selbst, unter http://localhost:{{port}}.",
-    elsewhere: "Helpovi zieht auf eine neue Adresse um. Öffne es dort in einem Moment.",
-    onlyThere:
-      "Helpovi öffnet sich jetzt nur noch auf dem Computer des Servers selbst. Nutze dort diese Adresse.",
-    notThereYet:
-      "Unter der neuen Adresse antwortet von diesem Handy aus noch nichts. Versuch es gleich noch einmal.",
   },
   notFound: {
     title: "Diese Seite gibt es nicht",

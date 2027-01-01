@@ -518,8 +518,6 @@ export const settings: Translated = {
     proxyAddress: "Adresa IP a computerului cu proxy-ul",
     proxyAddressHint:
       "De exemplu 192.168.1.10. Helpovi limitează încercările de conectare pentru fiecare vizitator și află cine este vizitatorul doar de la această adresă.",
-    leaving:
-      "După modificare, adresa acestei pagini, {{address}}, nu mai funcționează. Deschide apoi {{next}}. Pe acest computer, http://localhost:{{port}} funcționează întotdeauna.",
     passkeys:
       "O cheie de acces funcționează doar la adresa la care a fost creată. La adresa nouă, conectează-te o dată cu parola și adaugă acolo o cheie de acces.",
     apply: "Aplică",
@@ -540,8 +538,6 @@ export const settings: Translated = {
     signInOpen: "Deschide conectarea la Cloudflare",
     restarting: "S-a salvat. Helpovi repornește cu adresa nouă…",
     back: "Accesul la distanță s-a modificat. Helpovi răspunde la {{address}}.",
-    elsewhere: "S-a salvat. Adresa aceasta nu mai funcționează: deschide Helpovi la adresa nouă.",
-    openNew: "Deschide {{address}}",
     later: "S-a salvat. Se aplică data viitoare când pornește Helpovi.",
     timeout: "Helpovi nu a pornit încă. Așteaptă puțin, apoi reîncarcă pagina.",
     proxySettings: "Pune aceste setări în proxy. Sunt salvate și în {{folder}}.",

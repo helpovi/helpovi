@@ -43,6 +43,8 @@ export const remoteAccessSchema = z.discriminatedUnion("installed", [
     cloudflareSignedIn: z.boolean(),
     /** When this server process started, so a client sees the restart a change asks for. */
     startedAt: z.date(),
+    /** Whether the reader may change it from here: only on the server's own computer. */
+    changeable: z.boolean(),
   }),
 ]);
 export type RemoteAccess = z.infer<typeof remoteAccessSchema>;

@@ -1293,7 +1293,7 @@ export const ACTION_LINES: {
       check:
         "Check whether the address people open from outside answers, and start its tunnel again when it stopped.",
       change:
-        "Change how people reach Helpovi from outside: a tunnel, a private network, a domain. An owner does it on their own device, never a Bot.",
+        "Change how people reach Helpovi from outside: a tunnel, a private network, a domain. An owner does it on the computer Helpovi runs on, never a Bot.",
     },
   },
   secrets: {

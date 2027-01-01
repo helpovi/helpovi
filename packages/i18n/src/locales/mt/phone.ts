@@ -171,16 +171,6 @@ export const phone: Translated = {
       "Dan l-ispazju tax-xogħol jinfetaħ biss fuq il-kompjuter tas-server innifsu. Issettja l-aċċess mill-bogħod fis-settings tiegħu hemm biex tiftħu hawn.",
     copyCode: "Ikkopja l-kodiċi",
     codeCopied: "Ikkupjat",
-    sendThere: "Ibagħtu lil apparat ieħor",
-    leavingPhone:
-      "Dan il-mowbajl jitlef l-ispazju tax-xogħol f’{{address}}. Wara, iftħu hawn f’{{next}}.",
-    leavingPhoneThere:
-      "Dan il-mowbajl jitlef l-ispazju tax-xogħol. Wara jinfetaħ biss fuq il-kompjuter tas-server innifsu, f’http://localhost:{{port}}.",
-    elsewhere: "Helpovi sejjer f’indirizz ġdid. Iftħu hemm ftit ieħor.",
-    onlyThere:
-      "Issa Helpovi jinfetaħ biss fuq il-kompjuter tas-server innifsu. Uża dan l-indirizz hemm.",
-    notThereYet:
-      "Fl-indirizz il-ġdid għad ma jirrispondi xejn minn dan il-mowbajl. Erġa’ pprova ftit ieħor.",
   },
   notFound: {
     title: "Din il-paġna ma teżistix",

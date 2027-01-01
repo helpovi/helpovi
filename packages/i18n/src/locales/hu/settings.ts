@@ -514,8 +514,6 @@ export const settings: Translated = {
     proxyAddress: "A proxy számítógépének IP-címe",
     proxyAddressHint:
       "Például 192.168.1.10. A Helpovi látogatónként korlátozza a bejelentkezési kísérleteket, és csak erről a címről tudja meg, ki a látogató.",
-    leaving:
-      "Ennek az oldalnak a címe ({{address}}) a módosítás után nem működik. Utána ezt nyisd meg: {{next}}. Ezen a számítógépen mindig megnyílik itt: http://localhost:{{port}}.",
     passkeys:
       "Az azonosítókulcs csak azon a címen működik, ahol létrehoztad. Az új címen jelentkezz be egyszer a jelszavaddal, és ott is adj hozzá egyet.",
     apply: "Alkalmazás",
@@ -536,8 +534,6 @@ export const settings: Translated = {
     signInOpen: "Cloudflare-bejelentkezés megnyitása",
     restarting: "Mentve. A Helpovi újraindul az új címmel…",
     back: "A távoli elérés módosult. A Helpovi itt érhető el: {{address}}.",
-    elsewhere: "Mentve. Ez a cím mostantól nem működik, nyisd meg a Helpovit az új címén.",
-    openNew: "Megnyitás: {{address}}",
     later: "Mentve. A Helpovi következő indításakor lép életbe.",
     timeout: "A Helpovi még nem indult újra. Várj egy kicsit, majd töltsd újra ezt az oldalt.",
     proxySettings:

@@ -515,8 +515,6 @@ export const settings: Translated = {
     proxyAddress: "Välityspalvelimen IP-osoite",
     proxyAddressHint:
       "Esimerkiksi 192.168.1.10. Helpovi rajoittaa kirjautumisyrityksiä kävijää kohti ja hyväksyy tiedon kävijästä vain tästä osoitteesta.",
-    leaving:
-      "Tämän sivun osoite {{address}} lakkaa toimimasta muutoksen jälkeen. Avaa sen jälkeen {{next}}. Tällä tietokoneella toimii aina http://localhost:{{port}}.",
     passkeys:
       "Pääsyavain toimii vain osoitteessa, jossa se on luotu. Kirjaudu uudessa osoitteessa kerran salasanalla ja lisää sinne uusi pääsyavain.",
     apply: "Ota käyttöön",
@@ -537,9 +535,6 @@ export const settings: Translated = {
     signInOpen: "Avaa Cloudflaren kirjautuminen",
     restarting: "Tallennettu. Helpovi käynnistyy uudelleen uudessa osoitteessa…",
     back: "Etäkäyttö on muutettu. Helpovi on nyt osoitteessa {{address}}.",
-    elsewhere:
-      "Tallennettu. Tämä osoite lakkaa nyt toimimasta. Avaa Helpovi sen uudessa osoitteessa.",
-    openNew: "Avaa {{address}}",
     later: "Tallennettu. Tulee voimaan, kun Helpovi käynnistyy seuraavan kerran.",
     timeout: "Helpovi ei ole vielä käynnissä. Odota hetki ja lataa sivu uudelleen.",
     proxySettings:

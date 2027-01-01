@@ -171,16 +171,6 @@ export const phone: Translated = {
       "Spațiul de lucru se deschide doar pe computerul serverului. Configurează acolo accesul la distanță din setările lui ca să îl deschizi aici.",
     copyCode: "Copiază codul",
     codeCopied: "Copiat",
-    sendThere: "Trimite-l pe alt dispozitiv",
-    leavingPhone:
-      "Telefonul va pierde spațiul de lucru de la {{address}}. După aceea, deschide-l aici la {{next}}.",
-    leavingPhoneThere:
-      "Telefonul va pierde spațiul de lucru. După aceea se deschide doar pe computerul serverului, la http://localhost:{{port}}.",
-    elsewhere: "Helpovi se mută la o adresă nouă. Deschide-l acolo peste puțin timp.",
-    onlyThere:
-      "Helpovi se deschide acum doar pe computerul serverului. Folosește acolo această adresă.",
-    notThereYet:
-      "Nimic nu răspunde încă de la adresa nouă de pe acest telefon. Încearcă din nou peste puțin timp.",
   },
   notFound: {
     title: "Această pagină nu există",

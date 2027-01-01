@@ -170,16 +170,6 @@ export const phone: Translated = {
       "Wannan wurin aiki na buɗewa a kwamfutar server kaɗai. Ku kafa shiga daga nesa a saitunansa a can don buɗe shi a nan.",
     copyCode: "Kwafa lambar",
     codeCopied: "An kwafa",
-    sendThere: "Aika shi zuwa wata na’ura",
-    leavingPhone:
-      "Wannan wayar za ta rasa wurin aiki da ke {{address}}. Bayan haka, ku buɗe shi a nan a {{next}}.",
-    leavingPhoneThere:
-      "Wannan wayar za ta rasa wurin aiki. Bayan haka zai buɗe a kwamfutar server kaɗai, a http://localhost:{{port}}.",
-    elsewhere: "Helpovi na komawa sabon adireshi. Ku buɗe shi a can nan da ɗan lokaci.",
-    onlyThere:
-      "Yanzu Helpovi na buɗewa a kwamfutar server kaɗai. Ku yi amfani da wannan adireshin a can.",
-    notThereYet:
-      "Babu abin da ke amsawa a sabon adireshin daga wannan wayar tukuna. Ku sake gwadawa nan da ɗan lokaci.",
   },
   notFound: {
     title: "Babu wannan shafin",

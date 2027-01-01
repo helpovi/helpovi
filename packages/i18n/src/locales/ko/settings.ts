@@ -497,8 +497,6 @@ export const settings: Translated = {
     proxyAddress: "프록시 컴퓨터의 IP 주소",
     proxyAddressHint:
       "예: 192.168.1.10. Helpovi는 방문자별로 로그인 시도 횟수를 제한하고, 이 주소에서 온 정보로만 방문자를 구분해요.",
-    leaving:
-      "변경하면 이 페이지의 주소({{address}})는 더 이상 열리지 않아요. 그 뒤에는 {{next}} 주소로 여세요. 이 컴퓨터에서는 언제나 http://localhost:{{port}} 주소로 열 수 있어요.",
     passkeys:
       "패스키는 만든 주소에서만 쓸 수 있어요. 새 주소에서는 비밀번호로 한 번 로그인하고 패스키를 새로 추가하세요.",
     apply: "적용",
@@ -519,8 +517,6 @@ export const settings: Translated = {
     signInOpen: "Cloudflare 로그인 열기",
     restarting: "저장했어요. 새 주소로 Helpovi를 다시 시작하는 중…",
     back: "원격 접속을 변경했어요. 이제 {{address}} 주소로 접속할 수 있어요.",
-    elsewhere: "저장했어요. 이 주소는 이제 열리지 않으니 새 주소로 Helpovi를 여세요.",
-    openNew: "{{address}} 열기",
     later: "저장했어요. 다음에 Helpovi를 시작할 때 적용돼요.",
     timeout: "Helpovi가 아직 켜지지 않았어요. 잠시 기다렸다가 이 페이지를 새로고침하세요.",
     proxySettings: "이 설정을 프록시에 넣으세요. {{folder}} 폴더에도 저장돼 있어요.",

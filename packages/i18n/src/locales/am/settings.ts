@@ -480,8 +480,6 @@ export const settings: Translated = {
     proxyAddress: "የፕሮክሲው ኮምፒውተር IP አድራሻ",
     proxyAddressHint:
       "ለምሳሌ 192.168.1.10። Helpovi ለእያንዳንዱ ጎብኚ የመግቢያ ሙከራዎችን ይገድባል፤ ጎብኚው ማን እንደሆነ የሚያውቀው ከዚህ አድራሻ ብቻ ነው።",
-    leaving:
-      "የዚህ ገጽ አድራሻ {{address}} ከለውጡ በኋላ አይሠራም። ከዚያ በኋላ {{next}} ይክፈቱ፤ በዚህ ኮምፒውተር ላይ http://localhost:{{port}} ሁልጊዜ ይከፈታል።",
     passkeys:
       "የይለፍ ቁልፍ የሚሠራው በተፈጠረበት አድራሻ ብቻ ነው፦ በአዲሱ አድራሻ አንዴ በይለፍ ቃልዎ ይግቡና እዚያ አዲስ የይለፍ ቁልፍ ያክሉ።",
     apply: "ተግብር",
@@ -501,8 +499,6 @@ export const settings: Translated = {
     signInOpen: "የCloudflare መግቢያን ክፈት",
     restarting: "ተቀምጧል። Helpovi በአዲሱ አድራሻ እንደገና በመጀመር ላይ ነው…",
     back: "የርቀት መዳረሻው ተቀይሯል። Helpovi አሁን የሚከፈተው በ{{address}} ነው።",
-    elsewhere: "ተቀምጧል። ይህ አድራሻ ከአሁን በኋላ አይሠራም፦ Helpoviን በአዲሱ አድራሻው ይክፈቱ።",
-    openNew: "ክፈት፦ {{address}}",
     later: "ተቀምጧል። Helpovi በሚቀጥለው ጊዜ ሲጀምር ይተገበራል።",
     timeout: "Helpovi ገና አልተመለሰም። ትንሽ ይጠብቁና ይህን ገጽ እንደገና ይጫኑ።",
     proxySettings: "እነዚህን ቅንብሮች በፕሮክሲዎ ውስጥ ያስገቡ። በ{{folder}} ውስጥም ተቀምጠዋል።",

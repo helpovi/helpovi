@@ -521,8 +521,6 @@ export const settings: Translated = {
     proxyAddress: "Proxy kompiuterio IP adresas",
     proxyAddressHint:
       "Pvz., 192.168.1.10. „Helpovi“ riboja kiekvieno lankytojo bandymus prisijungti, o kas lankosi, sužino tik iš šio adreso.",
-    leaving:
-      "Po pakeitimo šio puslapio adresas {{address}} nebeveiks. Tada atidarykite {{next}}. Šiame kompiuteryje visada veikia http://localhost:{{port}}.",
     passkeys:
       "Prieigos raktas veikia tik tuo adresu, kuriuo buvo sukurtas. Naujuoju adresu vieną kartą prisijunkite su slaptažodžiu ir pridėkite prieigos raktą ten.",
     apply: "Taikyti",
@@ -543,8 +541,6 @@ export const settings: Translated = {
     signInOpen: "Atidaryti „Cloudflare“ prisijungimą",
     restarting: "Išsaugota. „Helpovi“ paleidžiamas iš naujo nauju adresu…",
     back: "Nuotolinė prieiga pakeista. „Helpovi“ pasiekiamas adresu {{address}}.",
-    elsewhere: "Išsaugota. Šis adresas nebeveikia, atidarykite „Helpovi“ naujuoju.",
-    openNew: "Atidaryti {{address}}",
     later: "Išsaugota. Įsigalios kitą kartą paleidus „Helpovi“.",
     timeout: "„Helpovi“ dar neveikia. Šiek tiek palaukite ir įkelkite šį puslapį iš naujo.",
     proxySettings:

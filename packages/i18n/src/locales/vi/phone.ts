@@ -167,14 +167,6 @@ export const phone: Translated = {
       "Không gian làm việc này chỉ mở trên chính máy chủ. Thiết lập truy cập từ xa trong cài đặt ở đó để mở tại đây.",
     copyCode: "Sao chép mã",
     codeCopied: "Đã sao chép",
-    sendThere: "Gửi sang thiết bị khác",
-    leavingPhone:
-      "Điện thoại này sẽ mất không gian làm việc ở {{address}}. Sau đó mở tại đây ở {{next}}.",
-    leavingPhoneThere:
-      "Điện thoại này sẽ mất không gian làm việc. Sau đó chỉ mở được trên chính máy chủ, tại http://localhost:{{port}}.",
-    elsewhere: "Helpovi đang chuyển sang địa chỉ mới. Mở ở đó sau giây lát.",
-    onlyThere: "Helpovi giờ chỉ mở trên chính máy chủ. Dùng địa chỉ này ở đó.",
-    notThereYet: "Chưa có gì phản hồi ở địa chỉ mới từ điện thoại này. Thử lại sau giây lát.",
   },
   notFound: {
     title: "Trang này không tồn tại",

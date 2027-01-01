@@ -539,8 +539,6 @@ export const settings: Translated = {
     proxyAddress: "Seoladh IP ríomhaire an tseachfhreastalaí",
     proxyAddressHint:
       "Mar shampla 192.168.1.10. Cuireann Helpovi teorainn le hiarrachtaí logála isteach gach cuairteora, agus is ón seoladh seo amháin a fhaigheann sé amach cé atá ar cuairt.",
-    leaving:
-      "Ní oibreoidh seoladh an leathanaigh seo, {{address}}, tar éis an athraithe. Oscail {{next}} ina dhiaidh sin. Osclaíonn an ríomhaire seo http://localhost:{{port}} i gcónaí.",
     passkeys:
       "Ní oibríonn paseochair ach ag an seoladh ar cruthaíodh ann í. Ag an seoladh nua, logáil isteach le do phasfhocal uair amháin agus cuir paseochair leis ansin.",
     apply: "Cuir i bhfeidhm",
@@ -561,9 +559,6 @@ export const settings: Translated = {
     signInOpen: "Oscail logáil isteach Cloudflare",
     restarting: "Sábháilte. Tá Helpovi ag atosú leis an seoladh nua…",
     back: "Athraíodh an chianrochtain. Freagraíonn Helpovi ag {{address}}.",
-    elsewhere:
-      "Sábháilte. Ní oibreoidh an seoladh seo as seo amach: oscail Helpovi ag a sheoladh nua.",
-    openNew: "Oscail {{address}}",
     later: "Sábháilte. Beidh feidhm leis an chéad uair eile a thosóidh Helpovi.",
     timeout: "Níl Helpovi ar ais fós. Fan nóiméad agus athlódáil an leathanach seo.",
     proxySettings:

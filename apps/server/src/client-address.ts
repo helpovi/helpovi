@@ -6,7 +6,8 @@ export interface TrustedProxies {
   has(address: string): boolean;
 }
 
-const plain = (address: string) => address.replace(/^::ffff:(?=\d+\.)/i, "");
+/** An IPv4 address as itself where the socket names it in its IPv6 form. */
+export const plainAddress = (address: string) => address.replace(/^::ffff:(?=\d+\.)/i, "");
 
 /**
  * The proxies whose `X-Forwarded-For` the server believes: programs on this computer, such as a
@@ -47,7 +48,7 @@ export function reachedAddress(env: unknown): string {
   const known = incomingSchema.safeParse(env);
   if (!known.success) return "";
   const { localAddress, localPort } = known.data.incoming.socket;
-  const address = plain(localAddress);
+  const address = plainAddress(localAddress);
   return `${isIP(address) === 6 ? `[${address}]` : address}:${localPort}`;
 }
 
@@ -61,8 +62,10 @@ export function clientAddress(
   remote: string | undefined,
   proxies: TrustedProxies,
 ): string {
-  let address = plain(remote ?? "");
-  const hops = (headers.get("x-forwarded-for") ?? "").split(",").map((hop) => plain(hop.trim()));
+  let address = plainAddress(remote ?? "");
+  const hops = (headers.get("x-forwarded-for") ?? "")
+    .split(",")
+    .map((hop) => plainAddress(hop.trim()));
   while (proxies.has(address)) {
     const hop = hops.pop();
     if (!hop || !isIP(hop)) break;

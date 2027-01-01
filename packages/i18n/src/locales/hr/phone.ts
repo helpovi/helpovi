@@ -171,15 +171,6 @@ export const phone: Translated = {
       "Ovaj se radni prostor otvara samo na računalu poslužitelja. Da biste ga otvorili ovdje, ondje u postavkama postavite udaljeni pristup.",
     copyCode: "Kopiraj kod",
     codeCopied: "Kopirano",
-    sendThere: "Pošalji na drugi uređaj",
-    leavingPhone:
-      "Ovaj će mobitel izgubiti radni prostor na adresi {{address}}. Poslije ga ovdje otvorite na adresi {{next}}.",
-    leavingPhoneThere:
-      "Ovaj će mobitel izgubiti radni prostor. Poslije se otvara samo na računalu poslužitelja, na adresi http://localhost:{{port}}.",
-    elsewhere: "Helpovi se seli na novu adresu. Za koji trenutak otvorite ga ondje.",
-    onlyThere: "Helpovi se sada otvara samo na računalu poslužitelja. Ondje koristite ovu adresu.",
-    notThereYet:
-      "Na novoj adresi s ovog mobitela još ništa ne odgovara. Pokušajte ponovno za koji trenutak.",
   },
   notFound: {
     title: "Ova stranica ne postoji",

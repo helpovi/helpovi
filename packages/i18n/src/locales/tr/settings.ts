@@ -498,8 +498,14 @@ export const settings: Catalog["settings"] = {
     proxyAddress: "Proxy bilgisayarının IP adresi",
     proxyAddressHint:
       "192.168.1.10 gibi. Helpovi giriş denemelerini ziyaretçi başına sınırlar ve ziyaretçinin kim olduğunu yalnız bu adresten öğrenir.",
+    onlyThere:
+      "Bunu yalnızca Helpovi’nin kurulu olduğu bilgisayardan değiştirebilirsin, çünkü bir değişiklik bu cihazın bağlantısını kesebilir.",
+    onlyThereHow:
+      "O bilgisayarda {{address}} adresini aç. Ekranı olmayan bir sunucuda helpovi connect komutunu çalıştır.",
     leaving:
-      "Bu sayfanın adresi olan {{address}} değişiklikten sonra çalışmaz. Sonra {{next}} adresini aç; bu bilgisayar http://localhost:{{port}} adresini her zaman açar.",
+      "Telefonlar ve başka bilgisayarlar değişiklikten sonra {{address}} adresini açamaz. Onun yerine {{next}} adresini açarlar.",
+    leavingAll:
+      "Telefonlar ve başka bilgisayarlar değişiklikten sonra {{address}} adresini açamaz. Helpovi o zaman yalnızca bu bilgisayarda açılır.",
     passkeys:
       "Geçiş anahtarı yalnız oluşturulduğu adreste çalışır: yeni adreste bir kez parolanla gir ve orada yeni bir geçiş anahtarı ekle.",
     apply: "Uygula",
@@ -520,8 +526,6 @@ export const settings: Catalog["settings"] = {
     signInOpen: "Cloudflare girişini aç",
     restarting: "Kaydedildi. Helpovi yeni adresle yeniden başlıyor…",
     back: "Uzaktan erişim değişti. Helpovi {{address}} adresinde açılıyor.",
-    elsewhere: "Kaydedildi. Bu adres artık çalışmıyor: Helpovi’yi yeni adresinden aç.",
-    openNew: "{{address}} adresini aç",
     later: "Kaydedildi. Helpovi bir sonraki açılışında geçerli olur.",
     timeout: "Helpovi henüz geri gelmedi. Biraz bekle, sonra bu sayfayı yenile.",
     proxySettings: "Bu ayarları proxy’ne ekle. {{folder}} klasörüne de kaydedildi.",

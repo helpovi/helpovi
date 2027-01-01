@@ -518,8 +518,6 @@ export const settings: Translated = {
     proxyAddress: "IP adresa počítača s proxy",
     proxyAddressHint:
       "Napríklad 192.168.1.10. Helpovi obmedzuje počet pokusov o prihlásenie pre každého návštevníka a kto ním je, zistí iba z tejto adresy.",
-    leaving:
-      "Adresa tejto stránky, {{address}}, prestane po zmene fungovať. Potom otvorte {{next}}. Na tomto počítači bude vždy fungovať http://localhost:{{port}}.",
     passkeys:
       "Prístupový kľúč funguje iba na adrese, na ktorej vznikol. Na novej adrese sa raz prihláste heslom a pridajte si tam nový.",
     apply: "Použiť",
@@ -540,8 +538,6 @@ export const settings: Translated = {
     signInOpen: "Otvoriť prihlásenie do Cloudflare",
     restarting: "Uložené. Helpovi sa reštartuje s novou adresou…",
     back: "Vzdialený prístup je zmenený. Helpovi nájdete na adrese {{address}}.",
-    elsewhere: "Uložené. Táto adresa už prestáva fungovať, otvorte Helpovi na novej.",
-    openNew: "Otvoriť {{address}}",
     later: "Uložené. Prejaví sa pri ďalšom spustení Helpovi.",
     timeout: "Helpovi ešte nenabehol. Chvíľu počkajte a načítajte túto stránku znova.",
     proxySettings: "Tieto nastavenia vložte do svojho proxy. Uložené sú aj v priečinku {{folder}}.",

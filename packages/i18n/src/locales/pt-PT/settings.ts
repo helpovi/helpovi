@@ -521,8 +521,6 @@ export const settings: Translated = {
     proxyAddress: "Endereço IP do computador do proxy",
     proxyAddressHint:
       "Por exemplo 192.168.1.10. O Helpovi limita as tentativas de início de sessão por visitante e só por este endereço sabe quem está a visitar.",
-    leaving:
-      "O endereço desta página, {{address}}, deixa de funcionar depois da alteração. A partir daí, abre {{next}}; este computador abre sempre http://localhost:{{port}}.",
     passkeys:
       "Uma chave de acesso só funciona no endereço onde foi criada: no novo endereço, inicia sessão uma vez com a palavra-passe e adiciona lá uma chave de acesso.",
     apply: "Aplicar",
@@ -543,9 +541,6 @@ export const settings: Translated = {
     signInOpen: "Abrir início de sessão",
     restarting: "Alterações guardadas. O Helpovi está a reiniciar com o novo endereço…",
     back: "Acesso remoto alterado. O Helpovi responde em {{address}}.",
-    elsewhere:
-      "Alterações guardadas. Este endereço deixa agora de funcionar: abre o Helpovi no novo.",
-    openNew: "Abrir {{address}}",
     later: "Alterações guardadas. Aplicam-se da próxima vez que o Helpovi iniciar.",
     timeout: "O Helpovi ainda não voltou. Espera um pouco e recarrega esta página.",
     proxySettings: "Coloca estas definições no teu proxy. Também ficaram guardadas em {{folder}}.",
