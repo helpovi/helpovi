@@ -436,6 +436,10 @@ export const files = {
     empty: "Henüz hiçbir Bot dosya teslim etmedi.",
     partial: "Bazı Bot’ların sohbetleri okunamadı; bu liste bazı dosyaları kaçırmış olabilir.",
     loadError: "Bot’ların teslim ettikleri okunamadı.",
+    search: "Ada göre ara",
+    bot: "Bot",
+    anyBot: "Bütün Bot’lar",
+    noMatch: "Uyan dosya yok.",
     by: "{{bot}} gönderdi",
   },
   versions: {

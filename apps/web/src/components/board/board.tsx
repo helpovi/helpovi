@@ -370,12 +370,14 @@ function useOpenAtWork(ready: boolean) {
 
 /**
  * The wide board: a pill per Bot with cards, which narrows the columns to that Bot's (its pill
- * again, or All, widens them back), then the columns side by side in Hermes's workflow order.
+ * again, or All, widens them back), then the columns side by side in Hermes's workflow order. The
+ * columns hold what `searched` matches, so the counts and "Select all" are of the matches too.
  */
 function WideBoard({
   columns,
   around,
   search,
+  searched,
   many,
   onSearch,
   onPick,
@@ -383,6 +385,7 @@ function WideBoard({
   columns: ShownColumn[];
   around: CardAround;
   search: BoardSearch;
+  searched: string;
   many: ManyCards;
   onSearch: (next: Partial<BoardSearch>) => void;
   onPick: Pick;
@@ -448,23 +451,41 @@ function WideBoard({
           className="flex-wrap"
         />
       )}
-      <div
-        id="board"
-        ref={lanes}
-        className="-mx-8 flex min-h-0 flex-1 items-stretch gap-3 overflow-x-auto px-8 pb-2 scroll-fade-x [scrollbar-width:thin]"
-      >
-        {shown.map((column) => (
-          <Lane
-            key={column.status}
-            column={column}
-            around={around}
-            selected={search.card}
-            many={many}
-            onPick={onPick}
-          />
-        ))}
-      </div>
+      {searched && shown.every((column) => column.cards.length === 0) ? (
+        <NoMatch searched={searched} />
+      ) : (
+        <div
+          id="board"
+          ref={lanes}
+          className="-mx-8 flex min-h-0 flex-1 items-stretch gap-3 overflow-x-auto px-8 pb-2 scroll-fade-x [scrollbar-width:thin]"
+        >
+          {shown.map((column) => (
+            <Lane
+              key={column.status}
+              column={column}
+              around={around}
+              selected={search.card}
+              many={many}
+              onPick={onPick}
+            />
+          ))}
+        </div>
+      )}
     </>
+  );
+}
+
+/** What stands in place of the board when no task on it holds the searched words. */
+function NoMatch({ searched }: { searched: string }) {
+  const { t } = useTranslation();
+  return (
+    <p
+      id="board-no-match"
+      role="status"
+      className="py-10 text-center text-footnote text-pretty text-ink-3"
+    >
+      {t("board.search.noMatch", { query: searched })}
+    </p>
   );
 }
 
@@ -683,8 +704,8 @@ export function BoardScreen({
       onKinds={() => setKinds(true)}
     />
   );
-  const cardSearch = useCardSearch(!wide && size > 0);
-  const phone = phoneColumns(columns, cardSearch.searched, around, search.column);
+  const cardSearch = useCardSearch({ shown: size > 0, wide });
+  const matches = phoneColumns(columns, cardSearch.searched, around, search.column);
 
   const blocking = blockingId ? cards.find((card) => card.id === blockingId) : undefined;
   const pick: Pick = (card, to) => {
@@ -802,26 +823,21 @@ export function BoardScreen({
             ) : null}
             {wide ? (
               <WideBoard
-                columns={columns}
+                columns={matches.found}
                 around={around}
                 search={search}
+                searched={cardSearch.searched}
                 many={many}
                 onSearch={onSearch}
                 onPick={pick}
               />
-            ) : phone.noMatch ? (
-              <p
-                id="board-no-match"
-                role="status"
-                className="py-10 text-center text-footnote text-pretty text-ink-3"
-              >
-                {t("board.search.noMatch", { query: cardSearch.searched })}
-              </p>
+            ) : matches.noMatch ? (
+              <NoMatch searched={cardSearch.searched} />
             ) : (
               <PhoneBoard
-                columns={phone.found}
+                columns={matches.found}
                 around={around}
-                chosen={phone.open}
+                chosen={matches.open}
                 many={many}
                 dragging={dragging}
                 onSearch={onSearch}

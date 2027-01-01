@@ -4,6 +4,11 @@ export const routines: Catalog["routines"] = {
   title: "Rutinler",
   botIntro: "{{name}} bunları zamanı gelince kendiliğinden yapar. Sonuçlar sohbete düşer.",
   allIntro: "Bot’larının kendiliğinden yaptığı her şey",
+  find: {
+    label: "Rutinlerde ara",
+    noMatch: "Uyan rutin yok.",
+    clear: "Filtreleri temizle",
+  },
   count_one: "{{count}} rutin",
   count_other: "{{count}} rutin",
   onCount: "{{count}} açık",

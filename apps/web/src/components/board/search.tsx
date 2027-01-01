@@ -5,11 +5,12 @@ import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * The board's own search on a phone, where its drawing puts it in the bar: a magnifier before New
- * task that opens a field across the bar. Escape clears the words, then closes the field, and
- * closing hands focus back to the magnifier. `search` and `field` go to the page as they are.
+ * The board's own search. In the wide frame its field stands in the page's header. On a phone the
+ * drawing puts it in the bar: a magnifier before New task that opens a field across the bar. Escape
+ * clears the words, then closes the field, and closing hands focus back to the magnifier. `search`
+ * and `field` go to the page as they are.
  */
-export function useCardSearch(shown: boolean): {
+export function useCardSearch({ shown, wide }: { shown: boolean; wide: boolean }): {
   searched: string;
   search: ReactNode;
   field: ReactNode;
@@ -19,7 +20,7 @@ export function useCardSearch(shown: boolean): {
   const disc = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const wasOpen = useRef(false);
-  const open = shown && query !== null;
+  const open = shown && !wide && query !== null;
   useEffect(() => {
     if (open) input.current?.focus();
     else if (wasOpen.current) disc.current?.focus();
@@ -27,6 +28,20 @@ export function useCardSearch(shown: boolean): {
   }, [open]);
 
   if (!shown) return { searched: "", search: false, field: undefined };
+  if (wide)
+    return {
+      searched: query?.trim() ?? "",
+      search: undefined,
+      field: (
+        <SearchField
+          name="card-search"
+          label={t("board.search.label")}
+          value={query ?? ""}
+          onChange={(words) => setQuery(words || null)}
+          className="w-56"
+        />
+      ),
+    };
   if (query === null) {
     return {
       searched: "",

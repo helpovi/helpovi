@@ -298,6 +298,18 @@ test("a person comments on, parks, gives, blocks, archives and brings back a car
   await expect(standing(page)).toHaveAttribute("data-status", "done", { timeout: 30_000 });
   await expect(history(page, "completed")).toHaveCount(1);
 
+  // The wide board's search stands in its header and narrows every column to what holds the words;
+  // Select all then picks the matches alone.
+  await page.goto("/board");
+  const field = page.locator('input[name="card-search"]');
+  await field.fill(MOVED, { timeout: 60_000 });
+  await expect(tile(page, id)).toBeVisible();
+  await expect(page.locator('#board [id^="card-"]')).toHaveCount(1);
+  await field.fill("no task holds these words");
+  await expect(page.locator("#board-no-match")).toBeVisible();
+  await field.press("Escape");
+  await expect(tile(page, id)).toBeVisible();
+
   // A phone shows one column at a time, the one whose pill is pressed; another pill shows another.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/board");

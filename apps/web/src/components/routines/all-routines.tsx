@@ -1,10 +1,12 @@
 import type { Bot } from "@helpovi/api/schemas/bots";
-import { dayKey, groupRoutines, routineKey } from "@helpovi/core";
+import { dayKey, findIn, groupRoutines, routineKey } from "@helpovi/core";
 import { useRoutineWords, useEveryRoutine } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { hueForBot } from "@helpovi/tokens";
-import { IconButton, iconButtonVariants, MainAction } from "@helpovi/ui/components/button";
+import { Button, IconButton, iconButtonVariants, MainAction } from "@helpovi/ui/components/button";
+import { SearchField } from "@helpovi/ui/components/search-field";
 import { Segmented } from "@helpovi/ui/components/segmented";
+import { Select } from "@helpovi/ui/components/select";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, ChevronRight, Plus } from "lucide-react";
@@ -33,10 +35,15 @@ import { RunsList } from "./runs-list";
 
 type View = "list" | "calendar" | "runs" | "ready";
 
+/** Up to this many routines are read at a glance, without a search. */
+const SHORT = 8;
+
 /**
  * Every Bot's routines on one page: grouped by when they next run, with the open one beside the
  * list where the window has room; all of them on a calendar (`?view=calendar`); every run they made
- * (`?view=runs`); or the ready jobs to choose one from (`?view=ready`). On a phone the page is the Work tab's, and the bar opens the calendar.
+ * (`?view=runs`); or the ready jobs to choose one from (`?view=ready`). The list and the calendar
+ * narrow to one Bot's (`?of=`) and, once there are many, by name. On a phone the page is the Work
+ * tab's, and the bar opens the calendar.
  */
 export function AllRoutines({
   search,
@@ -49,7 +56,9 @@ export function AllRoutines({
   const wide = useWide();
   const title = useWorkTitle(t("routines.title"));
   const split = useTwoPanes();
-  const { now } = useRoutineWords();
+  const words = useRoutineWords();
+  const { now } = words;
+  const [query, setQuery] = useState("");
   const view: View = search.view ?? "list";
   const bots = useQuery({ ...orpc.bots.list.queryOptions(), meta: { ownErrorState: true } });
   const all = useEveryRoutine();
@@ -88,10 +97,63 @@ export function AllRoutines({
       ? `${count} · ${onCount}`
       : undefined;
 
+  const searched = routines.length > SHORT ? query.trim() : "";
+  const shown = routines.filter(
+    (routine) =>
+      (!search.of || routine.botId === search.of) &&
+      (!searched || findIn(words.name(routine), searched).length > 0),
+  );
   const open =
     search.routine === undefined && search.bot === undefined
-      ? groupRoutines(routines, now, i18n.language)[0]?.routines[0]
+      ? groupRoutines(shown, now, i18n.language)[0]?.routines[0]
       : routines.find((r) => r.id === search.routine && r.botId === search.bot);
+  const withRoutines = new Set(routines.map((routine) => routine.botId));
+  if (search.of) withRoutines.add(search.of);
+  const narrowing =
+    withRoutines.size > 1 || routines.length > SHORT ? (
+      <div className="flex flex-wrap items-center gap-2">
+        {routines.length > SHORT ? (
+          <SearchField
+            name="routine-search"
+            label={t("routines.find.label")}
+            value={query}
+            onChange={setQuery}
+            className="min-w-48 flex-1 compact:max-w-72"
+          />
+        ) : null}
+        {withRoutines.size > 1 ? (
+          <Select
+            aria-label={t("routines.runs.botFilter")}
+            name="routines-of"
+            value={search.of ?? ""}
+            // The open routine may be another Bot's, so the list opens its own first one.
+            onValueChange={(of) =>
+              onSearch({ of: of || undefined, bot: undefined, routine: undefined })
+            }
+            options={[
+              { value: "", label: t("routines.runs.anyBot") },
+              ...[...withRoutines].map((id) => ({ value: id, label: botOf(id).name })),
+            ]}
+            className="min-w-40 flex-1 compact:max-w-56"
+          />
+        ) : null}
+      </div>
+    ) : null;
+  const noMatch = (
+    <div id="routines-no-match" role="status" className="py-8 text-center">
+      <p className="text-footnote text-pretty text-ink-2">{t("routines.find.noMatch")}</p>
+      <Button
+        className="mt-3"
+        data-action="clear-routines"
+        onClick={() => {
+          setQuery("");
+          onSearch({ of: undefined });
+        }}
+      >
+        {t("routines.find.clear")}
+      </Button>
+    </div>
+  );
   const add = t("routines.newRoutine");
   const views = (
     <Segmented
@@ -127,7 +189,7 @@ export function AllRoutines({
             {any && view === "list" ? (
               <Link
                 to="/routines"
-                search={{ view: "calendar" }}
+                search={{ view: "calendar", of: search.of }}
                 replace
                 data-view="calendar"
                 aria-label={t("routines.showOnCalendar")}
@@ -211,24 +273,38 @@ export function AllRoutines({
               {view === "runs" ? (
                 <RunsList bots={known} />
               ) : (
-                <RoutineCalendar
-                  routines={routines}
-                  botOf={botOf}
-                  span={search.span ?? "week"}
-                  day={search.day ?? dayKey(Date.now())}
-                  onMove={(to) => onSearch(to)}
-                />
+                <>
+                  {narrowing}
+                  {shown.length === 0 ? (
+                    noMatch
+                  ) : (
+                    <RoutineCalendar
+                      routines={shown}
+                      botOf={botOf}
+                      span={search.span ?? "week"}
+                      day={search.day ?? dayKey(Date.now())}
+                      onMove={(to) => onSearch(to)}
+                    />
+                  )}
+                </>
               )}
             </div>
+          ) : shown.length === 0 ? (
+            <>
+              {narrowing}
+              {noMatch}
+            </>
           ) : split ? (
             <div className="grid grid-cols-[24rem_minmax(0,1fr)] items-start gap-4">
+              {narrowing ? <div className="col-span-2">{narrowing}</div> : null}
               <RoutineList
-                routines={routines}
+                routines={shown}
                 botOf={rowBot}
                 showBot
                 split
                 current={open}
                 link="all"
+                of={search.of}
                 toggle={toggle}
               />
               {open ? (
@@ -243,14 +319,17 @@ export function AllRoutines({
               )}
             </div>
           ) : (
-            <RoutineList
-              routines={routines}
-              botOf={rowBot}
-              showBot
-              split={false}
-              link="page"
-              toggle={toggle}
-            />
+            <>
+              {narrowing}
+              <RoutineList
+                routines={shown}
+                botOf={rowBot}
+                showBot
+                split={false}
+                link="page"
+                toggle={toggle}
+              />
+            </>
           )}
         </div>
       )}

@@ -434,6 +434,10 @@ export const files = {
     empty: "No Bot has handed over a file yet.",
     partial: "Some Bots' chats couldn't be read, so this list may miss files.",
     loadError: "Couldn't read what the Bots handed over.",
+    search: "Search by name",
+    bot: "Bot",
+    anyBot: "Every Bot",
+    noMatch: "No file matches.",
     by: "From {{bot}}",
   },
   versions: {

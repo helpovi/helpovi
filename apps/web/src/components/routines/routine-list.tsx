@@ -20,7 +20,8 @@ export interface RowBot {
  * The routines grouped by when they next run, each group a white card of rows: the Bot's face,
  * the routine's name and how it stands, and its switch. On a phone a row also says when it runs
  * and opens the routine's page; `split`, beside the open routine, a row is one line shorter and
- * opens the routine beside the list. `link` names where a row leads.
+ * opens the routine beside the list. `link` names where a row leads, and `of` the Bot the list is
+ * narrowed to, which the address keeps.
  */
 export function RoutineList({
   routines,
@@ -29,6 +30,7 @@ export function RoutineList({
   split,
   current,
   link,
+  of,
   toggle,
 }: {
   routines: readonly Routine[];
@@ -40,6 +42,7 @@ export function RoutineList({
   current?: Routine | null;
   /** `page` opens the routine's own page; `all` opens it beside every Bot's routines. */
   link: "page" | "all";
+  of?: string | undefined;
   toggle: ReturnType<typeof useRoutineToggle>;
 }) {
   const { t, i18n } = useTranslation();
@@ -82,6 +85,7 @@ export function RoutineList({
                     current != null && current.id === routine.id && current.botId === routine.botId
                   }
                   link={link}
+                  of={of}
                   toggle={toggle}
                 />
               ))}
@@ -100,6 +104,7 @@ function Row({
   split,
   current,
   link,
+  of,
   toggle,
 }: {
   routine: Routine;
@@ -108,6 +113,7 @@ function Row({
   split: boolean;
   current: boolean;
   link: "page" | "all";
+  of: string | undefined;
   toggle: ReturnType<typeof useRoutineToggle>;
 }) {
   const { t } = useTranslation();
@@ -205,7 +211,7 @@ function Row({
       {link === "all" ? (
         <Link
           to="/routines"
-          search={{ bot: routine.botId, routine: routine.id }}
+          search={{ bot: routine.botId, routine: routine.id, of }}
           replace
           aria-current={current ? "page" : undefined}
           className={linkClass}

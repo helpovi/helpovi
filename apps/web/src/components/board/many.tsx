@@ -63,12 +63,14 @@ export function ManyBar({
 }) {
   const { t } = useTranslation();
   const idle = many.picked.length === 0 || many.pending;
+  // A search may hide some of the picked tasks, which stay picked.
+  const inView = new Set(shown.map(({ id }) => id));
   return (
     <SelectionToolbar
       label={t("board.many.label")}
       allLabel={t("board.many.all")}
       clearLabel={t("board.many.stop")}
-      count={many.picked.length}
+      count={many.picked.filter(({ id }) => inView.has(id)).length}
       total={shown.length}
       words={t("board.many.count", { count: many.picked.length })}
       onAll={(all) => many.all(all ? shown : [])}

@@ -2,6 +2,11 @@ export const routines = {
   title: "Routines",
   botIntro: "What {{name}} does on its own, on a schedule. Results land in the chat.",
   allIntro: "Everything your Bots do on their own",
+  find: {
+    label: "Search routines",
+    noMatch: "No routine matches.",
+    clear: "Clear filters",
+  },
   count_one: "{{count}} routine",
   count_other: "{{count}} routines",
   onCount: "{{count}} on",

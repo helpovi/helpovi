@@ -1,6 +1,6 @@
 import type { Bot } from "@helpovi/api/schemas/bots";
 import type { HandedOver as HandedFiles } from "@helpovi/api/schemas/files";
-import { fileSize } from "@helpovi/core";
+import { fileSize, findIn } from "@helpovi/core";
 import {
   useFileBots,
   useFileTime,
@@ -9,12 +9,14 @@ import {
   useVersionSpace,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
-import { buttonVariants, IconButton } from "@helpovi/ui/components/button";
+import { Button, buttonVariants, IconButton } from "@helpovi/ui/components/button";
+import { SearchField } from "@helpovi/ui/components/search-field";
 import { Select } from "@helpovi/ui/components/select";
 import { Spinner } from "@helpovi/ui/components/spinner";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownToLine } from "lucide-react";
+import { useState } from "react";
 
 import { useWorkTitle } from "@/components/board/work-switch";
 import { useChatFileDownload } from "@/components/chat/chat-file";
@@ -107,6 +109,75 @@ export function HandedRow({ file, bot }: { file: HandedFile; bot: Bot | undefine
   );
 }
 
+/** A list up to this long is read at a glance, without a search. */
+const SHORT = 8;
+
+/** The handed-over files as one card, found by name or by the Bot that made them once many. */
+function HandedList({ files }: { files: readonly HandedFile[] }) {
+  const { t } = useTranslation();
+  const bots = useFileBots();
+  const sayBot = useSayBot();
+  const [query, setQuery] = useState("");
+  const [by, setBy] = useState("");
+  const long = files.length > SHORT;
+  const makers = [...new Set(files.map((file) => file.botId))];
+  const words = query.trim();
+  const shown = long
+    ? files.filter(
+        (file) => (!by || file.botId === by) && (!words || findIn(file.name, words).length > 0),
+      )
+    : files;
+  return (
+    <>
+      {long ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <SearchField
+            name="handed-search"
+            label={t("files.handedOver.search")}
+            value={query}
+            onChange={setQuery}
+            className="min-w-48 flex-1 compact:max-w-72"
+          />
+          {makers.length > 1 ? (
+            <Select
+              aria-label={t("files.handedOver.bot")}
+              name="handed-bot"
+              value={by}
+              onValueChange={setBy}
+              options={[
+                { value: "", label: t("files.handedOver.anyBot") },
+                ...makers.map((id) => ({ value: id, label: sayBot(bots.get(id)?.name, id) })),
+              ]}
+              className="min-w-40 flex-1 compact:max-w-56"
+            />
+          ) : null}
+        </div>
+      ) : null}
+      {shown.length === 0 ? (
+        <div id="handed-over-no-match" role="status" className="py-8 text-center">
+          <p className="text-footnote text-pretty text-ink-2">{t("files.handedOver.noMatch")}</p>
+          <Button
+            className="mt-3"
+            data-action="clear-handed"
+            onClick={() => {
+              setQuery("");
+              setBy("");
+            }}
+          >
+            {t("files.filter.clear")}
+          </Button>
+        </div>
+      ) : (
+        <ul id="handed-over" className={cardRows}>
+          {shown.map((file) => (
+            <HandedRow key={`${file.botId}:${file.path}`} file={file} bot={bots.get(file.botId)} />
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
 /** How much the versions of handed-over files may take on the server, for an owner. */
 function VersionSpace() {
   const { t } = useTranslation();
@@ -143,7 +214,6 @@ function VersionSpace() {
 export function HandedOver({ section = false }: { section?: boolean }) {
   const { t } = useTranslation();
   const title = useWorkTitle(t("files.title"));
-  const bots = useFileBots();
   const handed = useQuery({
     ...orpc.files.handedOver.queryOptions(),
     meta: { ownErrorState: true },
@@ -171,15 +241,7 @@ export function HandedOver({ section = false }: { section?: boolean }) {
           {handed.data.files.length === 0 ? (
             <EmptyState id="handed-over-empty">{t("files.handedOver.empty")}</EmptyState>
           ) : (
-            <ul id="handed-over" className={cardRows}>
-              {handed.data.files.map((file) => (
-                <HandedRow
-                  key={`${file.botId}:${file.path}`}
-                  file={file}
-                  bot={bots.get(file.botId)}
-                />
-              ))}
-            </ul>
+            <HandedList files={handed.data.files} />
           )}
           <VersionSpace />
         </section>

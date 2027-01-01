@@ -20,12 +20,16 @@ export interface RoutinesSearch {
   /** The routine open beside the list where the window has room: its Bot and its id. */
   bot?: string;
   routine?: string;
+  /** The Bot whose routines alone the list and the calendar show. */
+  of?: string;
 }
 
 const isView = (value: unknown): value is NonNullable<RoutinesSearch["view"]> =>
   value === "calendar" || value === "runs" || value === "ready";
 const ID = /^[\w.-]{1,80}$/;
 const idOf = (value: unknown) => (typeof value === "string" && ID.test(value) ? value : undefined);
+const botOf = (value: unknown) =>
+  typeof value === "string" && COMPANY_BOT_ID.test(value) ? value : undefined;
 
 export const Route = createFileRoute("/_auth/routines")({
   validateSearch: (search: Record<string, unknown>): RoutinesSearch => ({
@@ -35,8 +39,9 @@ export const Route = createFileRoute("/_auth/routines")({
       typeof search.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(search.day)
         ? search.day
         : undefined,
-    bot: typeof search.bot === "string" && COMPANY_BOT_ID.test(search.bot) ? search.bot : undefined,
+    bot: botOf(search.bot),
     routine: idOf(search.routine),
+    of: botOf(search.of),
   }),
   component: AllRoutinesRoute,
 });
