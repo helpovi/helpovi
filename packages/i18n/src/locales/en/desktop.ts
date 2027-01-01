@@ -148,7 +148,7 @@ export const desktop = {
     connect: "Connect",
     connecting: "Connecting…",
     back: "Back to {{host}}",
-    hint: "Whoever set up Helpovi has the address. It is the one you open in a browser.",
+    hint: "An owner of the workspace has the address. It is the one you open in a browser.",
     invalid: "Enter a web address such as helpovi.example.com.",
     insecure: "Use the https address. Plain http only works on your own network.",
     unreachable: "Nothing answers at {{host}}. Check the address and your connection.",

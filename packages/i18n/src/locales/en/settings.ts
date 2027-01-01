@@ -14,7 +14,7 @@ export const settings = {
     failed: "The repair stopped before it finished. Try it again.",
     notInstalled: "This server doesn’t run from an installation Helpovi can repair.",
   },
-  readOnly: "Only the person who set up Helpovi can change this.",
+  readOnly: "Only an owner can change this.",
   mainBot: {
     fallback: "Your main Bot",
   },

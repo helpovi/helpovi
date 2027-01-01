@@ -4,7 +4,7 @@ export const auth: Catalog["auth"] = {
   signIn: "Giriş yap",
   signOut: "Çıkış yap",
   welcomeBack: "Tekrar hoş geldin",
-  signInHint: "Yeni misin? Helpovi’yi kuran kişiden bir davet bağlantısı iste.",
+  signInHint: "Yeni misin? Çalışma alanının bir sahibinden davet bağlantısı iste.",
   ownerTitle: "Helpovi’yi kur",
   ownerIntro:
     "Buradaki ilk kişi sensin. Bu çalışma alanını yönetebilir ve başkalarını davet edebilirsin.",

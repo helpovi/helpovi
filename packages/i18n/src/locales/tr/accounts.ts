@@ -8,7 +8,7 @@ export const accounts: Catalog["accounts"] = {
     defaultFooter: "{{name}} bu modelle düşünür, bu bilgisayardaki yeni Bot’lar da bununla başlar.",
   },
   loadError: "Modeller şu an yüklenemiyor. Hermes’in çalıştığından emin ol, sonra tekrar dene.",
-  readOnly: "Modelleri ve servisleri yalnız Helpovi’yi kuran kişi değiştirebilir.",
+  readOnly: "Modelleri ve servisleri yalnızca bir sahip değiştirebilir.",
   defaultTitle: "Varsayılan model",
   defaultNone: "Henüz yok",
   defaultFooter:

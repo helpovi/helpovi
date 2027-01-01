@@ -144,7 +144,7 @@ export const voice = {
     saved: "Saved the voice for {{name}} · {{voice}}",
     savedAll: "Saved the voice for every Bot · {{voice}}",
     hello: "Hi, I’m {{name}}. This is how I sound.",
-    member: "The person who set up Helpovi chooses the voice.",
+    member: "An owner chooses the voice.",
     loadError: "Can’t read the voice settings. Check that Hermes is running, then try again.",
   },
 } as const;

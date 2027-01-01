@@ -193,7 +193,7 @@ export const memory = {
     offSteps:
       "To turn it on, choose memory’s models, then set memory up on this computer, or use a Honcho you already run.",
     ownHoncho: "Use a Honcho you already run",
-    offNotAdmin: "Memory is off. The person who set up Helpovi can turn it on here.",
+    offNotAdmin: "Memory is off. An owner can turn it on here.",
     connect: "Turn on",
     address: "Honcho address",
     addressHint: "Where your Honcho answers, such as https://honcho.example.com.",

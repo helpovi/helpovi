@@ -80,7 +80,7 @@ export const abilities: Catalog["abilities"] = {
     installFailed: "Yüklenemedi. Tekrar dene.",
     blocked: "Hermes içinde tehlikeli bir şey buldu, bu yüzden yüklenemez.",
     ownerOnly:
-      "Beceriyi yalnız Helpovi’yi kuran kişi yükleyebilir, çünkü başkalarının yazdığı dosyaları ekler.",
+      "Beceriyi yalnızca bir sahip yükleyebilir, çünkü başkalarının yazdığı dosyaları ekler.",
     trust: {
       builtin: "Hermes’le gelir",
       trusted: "Güvenilir bir kaynaktan",
@@ -104,7 +104,7 @@ export const abilities: Catalog["abilities"] = {
     empty: "Henüz eklenti yok. Hermes kataloğundaki eklentiler {{name}} için yeni araçlar ekler.",
     open: "Eklenti bul",
     ownerOnly:
-      "Eklentileri yalnız Helpovi’yi kuran kişi açıp kapatabilir, çünkü sunucuda kendi kodlarını çalıştırırlar.",
+      "Eklentileri yalnızca bir sahip açıp kapatabilir, çünkü sunucuda kendi kodlarını çalıştırırlar.",
     changeFailed: "{{plugin}} değiştirilemedi. Tekrar dene.",
     removed: "Yüklendikten sonra Hermes kataloğundan çıkarıldı",
     fromGit: "Katalogdan değil, kendi adresinden yüklendi",
@@ -171,7 +171,7 @@ export const abilities: Catalog["abilities"] = {
       refused: "Hermes yüklemedi: {{reason}}",
       tooNew: "Bu sunucudaki Hermes’ten daha yeni bir sürüm gerekiyor.",
       ownerOnly:
-        "Eklentiyi yalnız Helpovi’yi kuran kişi yükleyebilir, çünkü başkalarının yazdığı kodu çalıştırır.",
+        "Eklentiyi yalnızca bir sahip yükleyebilir, çünkü başkalarının yazdığı kodu çalıştırır.",
       tier: {
         official: "Hermes yaptı",
         verified: "Hermes denetledi",
@@ -231,7 +231,7 @@ export const abilities: Catalog["abilities"] = {
     shared: "Tek metindir: değişiklik kullanan her Bot’a ulaşır.",
     sharedByOwner:
       "Kullanan her Bot için tek metindir, bu yüzden onu yalnız çalışma alanının bir sahibi değiştirir. Kendi Bot’larında yine açıp kapatabilirsin.",
-    ownerOnly: "Başkaları yazdığı için bunu diğer Bot’larda yalnız Helpovi’yi kuran kişi açabilir.",
+    ownerOnly: "Başkaları yazdığı için bunu diğer Bot’larda yalnızca bir sahip açabilir.",
   },
   skill: {
     content: "İçeriği",
@@ -266,7 +266,7 @@ export const abilities: Catalog["abilities"] = {
     blocked: "Bu Bot’un bilgisayarında henüz çalışmıyor",
     setUp: "Kur",
     setUpInModels: "Modeller’de kur",
-    ownerOnly: "Bunu yalnız Helpovi’yi kuran kişi açabilir, çünkü sunucuya bir program kurar.",
+    ownerOnly: "Bunu yalnızca bir sahip açabilir, çünkü sunucuya bir program kurar.",
     settingUp: "{{name}}, {{tool}} aracını hazırlıyor. Bu birkaç dakika sürebilir.",
     changeFailed: "{{tool}} değiştirilemedi. Tekrar dene.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -300,7 +300,7 @@ export const abilities: Catalog["abilities"] = {
     save: "Kaydet",
     saving: "Kaydediliyor…",
     ownerOnly:
-      "Servis anahtarlarını kullanmak ücretli olabilir. Bu yüzden servisi yalnızca Helpovi’yi kuran kişi bağlayabilir.",
+      "Servis anahtarlarını kullanmak ücretli olabilir. Bu yüzden servisi yalnızca bir sahip bağlayabilir.",
     refused: "Hermes değerlerden birini kabul etmedi. Kontrol edip tekrar dene.",
     failed: "Kurulamadı. Tekrar dene.",
     stillNeeds: "{{service}} hâlâ anahtarlarını bekliyor.",

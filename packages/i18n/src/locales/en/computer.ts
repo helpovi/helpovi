@@ -17,8 +17,7 @@ export const computer = {
   setup: {
     title: "Set up computers for your Bots",
     body: "Every Bot gets a small desktop of its own on the server, about 200 MB, installed once. Then you can watch them work and take over when they need you.",
-    member:
-      "{{name}} has no computer yet. The person who set up Helpovi can add it from this page.",
+    member: "{{name}} has no computer yet. An owner can add it from this page.",
     whatTitle: "What it installs",
     what: "A virtual screen and a light desktop (TigerVNC and Xfce) from the server’s own package manager. Nothing runs until a Bot’s computer is turned on.",
     start: "Set up",

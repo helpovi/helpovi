@@ -189,7 +189,7 @@ export const memory: Catalog["memory"] = {
     offSteps:
       "Açmak için belleğin modellerini seç, sonra belleği bu bilgisayara kur ya da zaten çalıştırdığın bir Honcho’yu kullan.",
     ownHoncho: "Zaten çalıştırdığın bir Honcho’yu kullan",
-    offNotAdmin: "Bellek kapalı. Helpovi’yi kuran kişi belleği buradan açabilir.",
+    offNotAdmin: "Bellek kapalı. Bir sahip belleği buradan açabilir.",
     connect: "Aç",
     address: "Honcho adresi",
     addressHint: "Honcho’nun yanıt verdiği adres, örneğin https://honcho.example.com.",

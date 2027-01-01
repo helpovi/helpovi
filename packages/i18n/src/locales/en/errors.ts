@@ -1,5 +1,5 @@
 export const errors = {
-  signUpClosed: "New accounts need an invitation. Ask the person who set up Helpovi for a link.",
+  signUpClosed: "New accounts need an invitation. Ask an owner of the workspace for a link.",
   invitationInvalid:
     "This invitation link doesn’t work. Check that you copied all of it, or ask for a new one.",
   invitationExpired: "This invitation has expired. Ask for a new link.",

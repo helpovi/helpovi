@@ -6,7 +6,7 @@ export const accounts = {
     defaultFooter: "{{name}} uses this model, and new Bots on this computer start with it.",
   },
   loadError: "Can’t load models right now. Check that Hermes is running, then try again.",
-  readOnly: "Only the person who set up Helpovi can change models and services.",
+  readOnly: "Only an owner can change models and services.",
   defaultTitle: "Default model",
   defaultNone: "None yet",
   defaultFooter:

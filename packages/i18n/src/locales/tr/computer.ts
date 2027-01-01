@@ -20,8 +20,7 @@ export const computer: Catalog["computer"] = {
   setup: {
     title: "Bot’ların için bilgisayarları kur",
     body: "Her Bot sunucuda kendine ait küçük bir masaüstü alır; yaklaşık 200 MB, bir kez kurulur. Sonra çalışmalarını izler, sana ihtiyaç duyduklarında devralırsın.",
-    member:
-      "{{name}} Bot’unun henüz bilgisayarı yok. Helpovi’yi kuran kişi bu sayfadan ekleyebilir.",
+    member: "{{name}} Bot’unun henüz bilgisayarı yok. Bir sahip bu sayfadan ekleyebilir.",
     whatTitle: "Neler kurulur",
     what: "Sunucunun kendi paket yöneticisinden bir sanal ekran ve hafif bir masaüstü (TigerVNC ve Xfce). Bir Bot’un bilgisayarı açılana kadar hiçbiri çalışmaz.",
     start: "Kur",

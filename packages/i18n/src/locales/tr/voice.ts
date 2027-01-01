@@ -146,7 +146,7 @@ export const voice: Catalog["voice"] = {
     saved: "{{name}} için ses kaydedildi · {{voice}}",
     savedAll: "Tüm Bot’lar için ses kaydedildi · {{voice}}",
     hello: "Merhaba, ben {{name}}. Sesim böyle.",
-    member: "Sesi, Helpovi’yi kuran kişi seçer.",
+    member: "Sesi bir sahip seçer.",
     loadError: "Ses ayarları okunamıyor. Hermes’in çalıştığından emin ol, sonra tekrar dene.",
   },
 };

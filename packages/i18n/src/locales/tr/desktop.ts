@@ -146,7 +146,7 @@ export const desktop: Catalog["desktop"] = {
     connect: "Bağlan",
     connecting: "Bağlanıyor…",
     back: "{{host}} adresine dön",
-    hint: "Adresi Helpovi’yi kuran kişi bilir. Tarayıcıda açtığın adresle aynıdır.",
+    hint: "Adresi çalışma alanının sahibi bilir. Tarayıcıda açtığın adresle aynıdır.",
     invalid: "helpovi.example.com gibi bir web adresi gir.",
     insecure: "https adresini kullan. Düz http yalnızca kendi ağında çalışır.",
     unreachable: "{{host}} adresinde cevap veren yok. Adresi ve bağlantını kontrol et.",

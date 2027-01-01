@@ -16,7 +16,7 @@ export const settings: Catalog["settings"] = {
     failed: "Onarım bitmeden durdu. Yeniden dene.",
     notInstalled: "Bu sunucu Helpovi’nin onarabileceği bir kurulumdan çalışmıyor.",
   },
-  readOnly: "Bunu yalnız Helpovi’yi kuran kişi değiştirebilir.",
+  readOnly: "Bunu yalnızca bir sahip değiştirebilir.",
   mainBot: {
     fallback: "Ana Bot’un",
   },

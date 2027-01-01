@@ -108,7 +108,7 @@ export const onboarding: Catalog["onboarding"] = {
   },
   waiting: {
     title: "Çalışma alanın hazırlanıyor",
-    body: "Helpovi’yi kuran kişi henüz bitirmedi. Bitirdiğinde bu sayfa kendiliğinden ilerler.",
+    body: "Bir sahip çalışma alanını hâlâ kuruyor. Bitince bu sayfa kendiliğinden ilerler.",
     model: "Sırada: Bot’ların düşüneceği bir model.",
     bot: "Ana Bot hâlâ hazırlanıyor.",
     lookAround: "Yine de etrafa bak",

@@ -1,7 +1,7 @@
 import type { Catalog } from "../en";
 
 export const errors: Catalog["errors"] = {
-  signUpClosed: "Yeni hesap için davet gerekiyor. Helpovi’yi kuran kişiden bir bağlantı iste.",
+  signUpClosed: "Yeni hesap için davet gerekiyor. Çalışma alanının bir sahibinden bağlantı iste.",
   invitationInvalid:
     "Bu davet bağlantısı çalışmıyor. Tamamını kopyaladığından emin ol ya da yeni bir bağlantı iste.",
   invitationExpired: "Bu davetin süresi doldu. Yeni bir bağlantı iste.",

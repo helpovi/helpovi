@@ -102,7 +102,7 @@ export const onboarding = {
   },
   waiting: {
     title: "Your workspace is still being set up",
-    body: "The person who set up Helpovi hasn’t finished yet. This page moves on by itself once they’re done.",
+    body: "An owner is still setting up the workspace. This page moves on by itself once that’s done.",
     model: "Still to come: a model for the Bots to think with.",
     bot: "The main Bot is still getting ready.",
     lookAround: "Look around anyway",

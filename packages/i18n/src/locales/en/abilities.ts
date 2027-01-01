@@ -79,8 +79,7 @@ export const abilities = {
     installedFor: "Installed. {{name}} can use it from its next message.",
     installFailed: "Couldn’t install it. Try again.",
     blocked: "Hermes found something dangerous in it, so it can’t be installed.",
-    ownerOnly:
-      "Only the person who set up Helpovi can install know-how, because it adds files written by others.",
+    ownerOnly: "Only an owner can install know-how, because it adds files written by others.",
     trust: {
       builtin: "Comes with Hermes",
       trusted: "From a trusted source",
@@ -104,7 +103,7 @@ export const abilities = {
     empty: "No plugins yet. Plugins from Hermes’s catalog give {{name}} new tools.",
     open: "Find plugins",
     ownerOnly:
-      "Only the person who set up Helpovi can turn plugins on or off, because they run their own code on the server.",
+      "Only an owner can turn plugins on or off, because they run their own code on the server.",
     changeFailed: "Couldn’t change {{plugin}}. Try again.",
     removed: "Taken out of Hermes’s catalog since it was installed",
     fromGit: "Installed from its own address, not the catalog",
@@ -169,8 +168,7 @@ export const abilities = {
         "Couldn’t install it. Hermes may have refused it after its check, or the download failed.",
       refused: "Hermes didn’t install it: {{reason}}",
       tooNew: "It needs a newer Hermes than this server runs.",
-      ownerOnly:
-        "Only the person who set up Helpovi can install plugins, because they run code written by others.",
+      ownerOnly: "Only an owner can install plugins, because they run code written by others.",
       tier: {
         official: "Made by Hermes",
         verified: "Checked by Hermes",
@@ -229,8 +227,7 @@ export const abilities = {
     shared: "It’s one text: a change reaches every Bot that uses it.",
     sharedByOwner:
       "It’s one text for every Bot that uses it, so only an owner of this workspace changes it. You can still turn it on or off for your Bots.",
-    ownerOnly:
-      "Only the person who set up Helpovi can turn this on for more Bots, because it was written by others.",
+    ownerOnly: "Only an owner can turn this on for more Bots, because it was written by others.",
   },
   skill: {
     content: "What it says",
@@ -265,8 +262,7 @@ export const abilities = {
     blocked: "Doesn’t work on this Bot’s computer yet",
     setUp: "Set it up",
     setUpInModels: "Set it up in Models",
-    ownerOnly:
-      "Only the person who set up Helpovi can turn this on, because it installs a program on the server.",
+    ownerOnly: "Only an owner can turn this on, because it installs a program on the server.",
     settingUp: "{{name}} is getting {{tool}} ready. This can take a few minutes.",
     changeFailed: "Couldn’t change {{tool}}. Try again.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -298,8 +294,7 @@ export const abilities = {
     turnOn: "Turn {{tool}} on for {{name}}",
     save: "Save",
     saving: "Saving…",
-    ownerOnly:
-      "Only the person who set up Helpovi can connect a service because using its keys may cost money.",
+    ownerOnly: "Only an owner can connect a service because using its keys may cost money.",
     refused: "Hermes didn’t take one of the values. Check it and try again.",
     failed: "Couldn’t set it up. Try again.",
     stillNeeds: "{{service}} still needs its keys.",

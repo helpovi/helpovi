@@ -37,7 +37,7 @@ import { SignInPanel, TerminalSignIns } from "./sign-in-panel";
 
 /**
  * One service up close: what is left of its plan, what it cost lately, its keys and accounts and
- * how they take turns. Everyone reads it; the person who set up Helpovi also changes it.
+ * how they take turns. Everyone reads it; an owner also changes it.
  */
 export function ServiceSheet({
   service,

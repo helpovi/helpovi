@@ -2,7 +2,7 @@ export const auth = {
   signIn: "Sign in",
   signOut: "Sign out",
   welcomeBack: "Welcome back",
-  signInHint: "New here? Ask the person who set up Helpovi for an invitation link.",
+  signInHint: "New here? Ask an owner of the workspace for an invitation link.",
   ownerTitle: "Set up Helpovi",
   ownerIntro: "You’re the first person here. You can manage this workspace and invite others.",
   dataMissing:
