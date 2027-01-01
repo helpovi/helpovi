@@ -50,6 +50,14 @@ export const phone: Translated = {
     locked: "Helpovi er læst",
     unlock: "Aflæsa",
     ask: "Aflæsa Helpovi",
+    after: {
+      title: "Læsa eftir að þú ferð úr forritinu",
+      now: "Strax",
+      seconds_one: "Eftir {{count}} sekúndu",
+      seconds_other: "Eftir {{count}} sekúndur",
+      minutes_one: "Eftir {{count}} mínútu",
+      minutes_other: "Eftir {{count}} mínútur",
+    },
   },
   files: {
     from: "Hvaðan?",

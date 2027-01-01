@@ -49,6 +49,14 @@ export const phone: Translated = {
     locked: "Helpovi on lukus",
     unlock: "Ava lukk",
     ask: "Ava Helpovi lukk",
+    after: {
+      title: "Lukusta pärast lahkumist",
+      now: "Kohe",
+      seconds_one: "{{count}} sekundi pärast",
+      seconds_other: "{{count}} sekundi pärast",
+      minutes_one: "{{count}} minuti pärast",
+      minutes_other: "{{count}} minuti pärast",
+    },
   },
   files: {
     from: "Kust?",

@@ -46,6 +46,14 @@ export const phone: Translated = {
     locked: "Helpovi लॉक है",
     unlock: "अनलॉक करें",
     ask: "Helpovi अनलॉक करें",
+    after: {
+      title: "ऐप छोड़ने के बाद लॉक करें",
+      now: "तुरंत",
+      seconds_one: "{{count}} सेकंड बाद",
+      seconds_other: "{{count}} सेकंड बाद",
+      minutes_one: "{{count}} मिनट बाद",
+      minutes_other: "{{count}} मिनट बाद",
+    },
   },
   files: {
     from: "कहाँ से?",

@@ -1055,6 +1055,10 @@ export const settings: Translated = {
         title: "Inqas xogħol għall-mowbajl tiegħek",
         body: "Wiċċ Bot issa jistrieħ meta ma jkun qed jiġri xejn, u għalhekk l-app tal-mowbajl taħdem inqas waqt li chat tkun miftuħa.",
       },
+      appLockTime: {
+        title: "Agħżel meta tissakkar l-app tal-mowbajl",
+        body: "Meta l-app tkun issettjata li tissakkar, ħarsa qasira lejn app oħra ma titolbokx aktar turi min int. Int tagħżel kemm tista’ ddum barra.",
+      },
       accessAtHome: {
         title: "L-aċċess mill-bogħod jinbidel b’mod aktar sigur",
         body: "Issa jinbidel biss fuq il-kompjuter li jaħdem fuqu Helpovi, biex ħadd ma jaqta’ l-mowbajl tiegħu stess bi żball.",

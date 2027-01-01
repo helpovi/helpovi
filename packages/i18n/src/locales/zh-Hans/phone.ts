@@ -45,6 +45,12 @@ export const phone: Translated = {
     locked: "Helpovi 已锁定",
     unlock: "解锁",
     ask: "解锁 Helpovi",
+    after: {
+      title: "离开后锁定",
+      now: "立即",
+      seconds_other: "{{count}} 秒后",
+      minutes_other: "{{count}} 分钟后",
+    },
   },
   files: {
     from: "从哪里添加？",

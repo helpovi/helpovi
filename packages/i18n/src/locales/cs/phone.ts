@@ -50,6 +50,18 @@ export const phone: Translated = {
     locked: "Helpovi je zamčený",
     unlock: "Odemknout",
     ask: "Odemknout Helpovi",
+    after: {
+      title: "Zamknout po odchodu",
+      now: "Ihned",
+      seconds_one: "Po {{count}} sekundě",
+      seconds_few: "Po {{count}} sekundách",
+      seconds_many: "Po {{count}} sekundy",
+      seconds_other: "Po {{count}} sekundách",
+      minutes_one: "Po {{count}} minutě",
+      minutes_few: "Po {{count}} minutách",
+      minutes_many: "Po {{count}} minuty",
+      minutes_other: "Po {{count}} minutách",
+    },
   },
   files: {
     from: "Odkud?",

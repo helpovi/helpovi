@@ -49,6 +49,18 @@ export const phone: Translated = {
     locked: "Helpovi заблокирован",
     unlock: "Разблокировать",
     ask: "Разблокируйте Helpovi",
+    after: {
+      title: "Блокировать после выхода",
+      now: "Сразу",
+      seconds_one: "Через {{count}} секунду",
+      seconds_few: "Через {{count}} секунды",
+      seconds_many: "Через {{count}} секунд",
+      seconds_other: "Через {{count}} секунды",
+      minutes_one: "Через {{count}} минуту",
+      minutes_few: "Через {{count}} минуты",
+      minutes_many: "Через {{count}} минут",
+      minutes_other: "Через {{count}} минуты",
+    },
   },
   files: {
     from: "Откуда?",

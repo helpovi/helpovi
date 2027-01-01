@@ -50,6 +50,14 @@ export const phone: Translated = {
     locked: "Helpovi on lukittu",
     unlock: "Avaa lukitus",
     ask: "Avaa Helpovin lukitus",
+    after: {
+      title: "Lukitse poistumisen jälkeen",
+      now: "Heti",
+      seconds_one: "{{count}} sekunnin kuluttua",
+      seconds_other: "{{count}} sekunnin kuluttua",
+      minutes_one: "{{count}} minuutin kuluttua",
+      minutes_other: "{{count}} minuutin kuluttua",
+    },
   },
   files: {
     from: "Mistä?",

@@ -1043,6 +1043,10 @@ export const settings: Translated = {
         title: "Mai puțină muncă pentru telefonul tău",
         body: "Fața unui Bot se odihnește acum când nu se întâmplă nimic, așa că aplicația de pe telefon lucrează mai puțin cât timp un chat e deschis.",
       },
+      appLockTime: {
+        title: "Alege când se blochează aplicația de pe telefon",
+        body: "Cu blocarea activată, o privire scurtă în altă aplicație nu îți mai cere să confirmi cine ești. Tu alegi cât timp poți lipsi.",
+      },
       accessAtHome: {
         title: "Accesul la distanță se schimbă mai sigur",
         body: "Acum se schimbă doar pe computerul pe care rulează Helpovi, așa că nimeni nu își deconectează telefonul din greșeală.",

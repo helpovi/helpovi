@@ -1045,6 +1045,10 @@ export const settings: Translated = {
         title: "Weniger Arbeit für dein Handy",
         body: "Das Gesicht eines Bots ruht jetzt, solange nichts passiert. So arbeitet die Handy-App weniger, während ein Chat offen ist.",
       },
+      appLockTime: {
+        title: "Wähle, wann sich die Handy-App sperrt",
+        body: "Mit eingeschalteter App-Sperre fragt ein kurzer Blick in eine andere App nicht mehr, wer du bist. Du wählst, wie lange du weg sein kannst.",
+      },
       accessAtHome: {
         title: "Fernzugriff lässt sich sicherer ändern",
         body: "Er lässt sich jetzt nur noch auf dem Computer ändern, auf dem Helpovi läuft. So trennt niemand aus Versehen das eigene Handy.",

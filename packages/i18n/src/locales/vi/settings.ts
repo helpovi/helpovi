@@ -1018,6 +1018,10 @@ export const settings: Translated = {
         title: "Điện thoại của bạn đỡ phải làm việc",
         body: "Gương mặt của Bot giờ nghỉ khi không có gì diễn ra, nên ứng dụng điện thoại làm việc ít hơn trong lúc mở cuộc trò chuyện.",
       },
+      appLockTime: {
+        title: "Chọn lúc ứng dụng điện thoại tự khóa",
+        body: "Khi bật khóa ứng dụng, xem nhanh một ứng dụng khác không còn khiến bạn phải xác nhận danh tính. Bạn chọn mình có thể rời đi bao lâu.",
+      },
       accessAtHome: {
         title: "Thay đổi truy cập từ xa an toàn hơn",
         body: "Giờ chỉ thay đổi được trên máy tính đang chạy Helpovi, nên không ai lỡ tay ngắt kết nối điện thoại của chính mình.",

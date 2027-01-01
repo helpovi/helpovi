@@ -1001,6 +1001,10 @@ export const settings: Translated = {
         title: "Iṣẹ́ dín kù fún fóònù rẹ",
         body: "Ojú Bot máa ń sinmi báyìí nígbà tí ohunkóhun kò bá ń ṣẹlẹ̀, nítorí náà áàpù fóònù ń ṣiṣẹ́ díẹ̀ nígbà tí ìjíròrò bá ṣí sílẹ̀.",
       },
+      appLockTime: {
+        title: "Yan ìgbà tí áàpù fóònù máa ń tì",
+        body: "Nígbà tí títì áàpù bá wà ní títàn, wíwo áàpù mìíràn fún ìgbà díẹ̀ kò ní béèrè ẹni tí o jẹ́ mọ́. Ìwọ lo máa yan bí o ṣe lè pẹ́ tó níta.",
+      },
       accessAtHome: {
         title: "Yíyí ìwọlé láti òkèèrè padà ti ní ààbò sí i",
         body: "Orí kọ̀ǹpútà tí Helpovi ti ń ṣiṣẹ́ nìkan ló ti ń yí padà báyìí, kí ẹnikẹ́ni má baà ṣèèṣì gé fóònù ara rẹ̀ kúrò.",

@@ -1059,6 +1059,10 @@ export const settings: Translated = {
         title: "Moins de travail pour votre téléphone",
         body: "Le visage d’un Bot se repose maintenant quand rien ne se passe : l’appli du téléphone travaille moins quand une discussion est ouverte.",
       },
+      appLockTime: {
+        title: "Choisissez quand l’appli du téléphone se verrouille",
+        body: "Avec le verrouillage activé, un bref coup d’œil à une autre appli ne vous demande plus qui vous êtes. Vous choisissez combien de temps vous pouvez vous absenter.",
+      },
       accessAtHome: {
         title: "L’accès à distance se change plus sûrement",
         body: "Il ne se change plus que sur l’ordinateur où Helpovi fonctionne. Ainsi, personne ne coupe son propre téléphone par erreur.",

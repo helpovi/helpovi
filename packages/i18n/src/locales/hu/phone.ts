@@ -51,6 +51,14 @@ export const phone: Translated = {
     locked: "A Helpovi zárolva van",
     unlock: "Feloldás",
     ask: "A Helpovi feloldása",
+    after: {
+      title: "Zárolás kilépés után",
+      now: "Azonnal",
+      seconds_one: "{{count}} másodperc után",
+      seconds_other: "{{count}} másodperc után",
+      minutes_one: "{{count}} perc után",
+      minutes_other: "{{count}} perc után",
+    },
   },
   files: {
     from: "Honnan?",

@@ -49,6 +49,14 @@ export const phone: Translated = {
     locked: "Helpovi đã khóa",
     unlock: "Mở khóa",
     ask: "Mở khóa Helpovi",
+    after: {
+      title: "Khóa sau khi rời ứng dụng",
+      now: "Ngay lập tức",
+      seconds_one: "Sau {{count}} giây",
+      seconds_other: "Sau {{count}} giây",
+      minutes_one: "Sau {{count}} phút",
+      minutes_other: "Sau {{count}} phút",
+    },
   },
   files: {
     from: "Lấy từ đâu?",

@@ -50,6 +50,16 @@ export const phone: Translated = {
     locked: "Helpovi è bloccato",
     unlock: "Sblocca",
     ask: "Sblocca Helpovi",
+    after: {
+      title: "Blocca dopo l’uscita",
+      now: "Subito",
+      seconds_one: "Dopo {{count}} secondo",
+      seconds_many: "Dopo {{count}} di secondi",
+      seconds_other: "Dopo {{count}} secondi",
+      minutes_one: "Dopo {{count}} minuto",
+      minutes_many: "Dopo {{count}} di minuti",
+      minutes_other: "Dopo {{count}} minuti",
+    },
   },
   files: {
     from: "Da dove?",

@@ -49,6 +49,12 @@ export const phone: Translated = {
     locked: "Helpovi wà ní títì",
     unlock: "Ṣí i",
     ask: "Ṣí títì Helpovi",
+    after: {
+      title: "Tì í lẹ́yìn tí o bá jáde",
+      now: "Lẹ́sẹ̀kẹsẹ̀",
+      seconds_other: "Lẹ́yìn ìṣẹ́jú àáyá {{count}}",
+      minutes_other: "Lẹ́yìn ìṣẹ́jú {{count}}",
+    },
   },
   files: {
     from: "Láti ibo?",

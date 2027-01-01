@@ -1086,6 +1086,10 @@ export const settings: Translated = {
         title: "Níos lú oibre do do ghuthán",
         body: "Ligeann aghaidh Bot a scíth anois nuair nach bhfuil aon rud ag tarlú, agus mar sin oibríonn an aip ghutháin níos lú agus comhrá ar oscailt.",
       },
+      appLockTime: {
+        title: "Roghnaigh cathain a ghlasálann an aip ghutháin",
+        body: "Nuair atá an glas aipe ar siúl, ní iarrtar ort a thuilleadh a chruthú cé thú féin tar éis sracfhéachaint ar aip eile. Roghnaíonn tú cá fhad is féidir leat a bheith as láthair.",
+      },
       accessAtHome: {
         title: "Tá sé níos sábháilte cianrochtain a athrú",
         body: "Ní athraítear anois í ach ar an ríomhaire ar a bhfuil Helpovi ag rith, ionas nach ngearrann aon duine a ghuthán féin amach trí thimpiste.",

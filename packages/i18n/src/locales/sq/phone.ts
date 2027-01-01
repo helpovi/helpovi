@@ -50,6 +50,14 @@ export const phone: Translated = {
     locked: "Helpovi është i kyçur",
     unlock: "Shkyç",
     ask: "Shkyç Helpovi",
+    after: {
+      title: "Kyç pas daljes",
+      now: "Menjëherë",
+      seconds_one: "Pas {{count}} sekonde",
+      seconds_other: "Pas {{count}} sekondash",
+      minutes_one: "Pas {{count}} minute",
+      minutes_other: "Pas {{count}} minutash",
+    },
   },
   files: {
     from: "Nga ku?",

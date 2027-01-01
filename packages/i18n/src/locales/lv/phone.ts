@@ -50,6 +50,16 @@ export const phone: Translated = {
     locked: "Helpovi ir aizslēgts",
     unlock: "Atslēgt",
     ask: "Atslēgt Helpovi",
+    after: {
+      title: "Slēgt pēc iziešanas",
+      now: "Uzreiz",
+      seconds_zero: "Pēc {{count}} sekundēm",
+      seconds_one: "Pēc {{count}} sekundes",
+      seconds_other: "Pēc {{count}} sekundēm",
+      minutes_zero: "Pēc {{count}} minūtēm",
+      minutes_one: "Pēc {{count}} minūtes",
+      minutes_other: "Pēc {{count}} minūtēm",
+    },
   },
   files: {
     from: "No kurienes?",

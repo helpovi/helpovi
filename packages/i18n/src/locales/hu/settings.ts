@@ -1033,6 +1033,10 @@ export const settings: Translated = {
         title: "Kevesebb munka a telefonodnak",
         body: "A Botok arca mostantól pihen, amikor nem történik semmi, így a telefonos alkalmazás kevesebbet dolgozik, amíg egy csevegés nyitva van.",
       },
+      appLockTime: {
+        title: "Válaszd ki, mikor záródjon a telefonos alkalmazás",
+        body: "Ha az alkalmazászár be van kapcsolva, egy másik alkalmazásra vetett rövid pillantás után már nem kell igazolnod, ki vagy. Te választod ki, meddig lehetsz távol.",
+      },
       accessAtHome: {
         title: "Biztonságosabb a távoli elérés módosítása",
         body: "Mostantól csak azon a számítógépen módosítható, amelyen a Helpovi fut, így senki sem szakítja meg véletlenül a saját telefonja kapcsolatát.",

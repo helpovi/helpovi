@@ -1016,6 +1016,10 @@ export const settings: Translated = {
         title: "Ponsel Anda bekerja lebih ringan",
         body: "Wajah Bot kini beristirahat saat tidak ada yang terjadi, jadi aplikasi ponsel bekerja lebih sedikit selama obrolan terbuka.",
       },
+      appLockTime: {
+        title: "Pilih kapan aplikasi ponsel terkunci",
+        body: "Saat kunci aplikasi aktif, melihat aplikasi lain sebentar tidak lagi meminta Anda membuktikan identitas. Anda memilih berapa lama boleh pergi.",
+      },
       accessAtHome: {
         title: "Akses jarak jauh lebih aman diubah",
         body: "Kini hanya bisa diubah di komputer tempat Helpovi berjalan, jadi tidak ada yang tak sengaja memutus ponselnya sendiri.",

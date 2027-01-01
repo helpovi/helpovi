@@ -51,6 +51,14 @@ export const phone: Translated = {
     locked: "Το Helpovi είναι κλειδωμένο",
     unlock: "Ξεκλείδωμα",
     ask: "Ξεκλείδωμα Helpovi",
+    after: {
+      title: "Κλείδωμα μετά την έξοδο",
+      now: "Αμέσως",
+      seconds_one: "Μετά από {{count}} δευτερόλεπτο",
+      seconds_other: "Μετά από {{count}} δευτερόλεπτα",
+      minutes_one: "Μετά από {{count}} λεπτό",
+      minutes_other: "Μετά από {{count}} λεπτά",
+    },
   },
   files: {
     from: "Από πού;",

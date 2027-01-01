@@ -1035,6 +1035,10 @@ export const settings: Translated = {
         title: "Vähemmän työtä puhelimellesi",
         body: "Botin kasvot lepäävät nyt, kun mitään ei tapahdu, joten puhelinsovellus tekee vähemmän työtä keskustelun ollessa auki.",
       },
+      appLockTime: {
+        title: "Valitse, milloin puhelinsovellus lukittuu",
+        body: "Kun sovelluksen lukitus on päällä, lyhyt vilkaisu toiseen sovellukseen ei enää vaadi todistamaan, kuka olet. Valitset itse, kuinka kauan voit olla poissa.",
+      },
       accessAtHome: {
         title: "Etäkäyttöä on turvallisempi muuttaa",
         body: "Sitä voi nyt muuttaa vain tietokoneella, jolla Helpovi toimii, joten kukaan ei katkaise vahingossa oman puhelimensa yhteyttä.",

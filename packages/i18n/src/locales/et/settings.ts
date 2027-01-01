@@ -1021,6 +1021,10 @@ export const settings: Translated = {
         title: "Su telefonil on vähem tööd",
         body: "Boti nägu nüüd puhkab, kui midagi ei toimu, nii et telefonirakendus teeb avatud vestluse ajal vähem tööd.",
       },
+      appLockTime: {
+        title: "Vali, millal telefonirakendus lukustub",
+        body: "Kui rakenduse lukk on sees, ei küsita pärast lühikest pilku teise rakendusse enam, kes sa oled. Sina valid, kui kaua võid eemal olla.",
+      },
       accessAtHome: {
         title: "Kaugjuurdepääsu on turvalisem muuta",
         body: "Seda saab nüüd muuta ainult arvutis, kus Helpovi töötab, nii et keegi ei katkesta kogemata oma telefoni ühendust.",

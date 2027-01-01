@@ -49,6 +49,12 @@ export const phone: Translated = {
     locked: "Helpovi가 잠겨 있어요",
     unlock: "잠금 해제",
     ask: "Helpovi 잠금 해제",
+    after: {
+      title: "앱에서 나간 뒤 잠금",
+      now: "즉시",
+      seconds_other: "{{count}}초 후",
+      minutes_other: "{{count}}분 후",
+    },
   },
   files: {
     from: "어디에서 가져올까요?",

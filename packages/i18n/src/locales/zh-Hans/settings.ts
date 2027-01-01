@@ -941,6 +941,10 @@ export const settings: Translated = {
         title: "手机的负担更轻",
         body: "没有动静时，Bot 的头像现在会休息，因此打开聊天时手机应用的工作量更少。",
       },
+      appLockTime: {
+        title: "选择手机应用何时锁定",
+        body: "开启应用锁后，短暂查看其他应用不再需要重新验证身份。你可以选择离开多久才锁定。",
+      },
       accessAtHome: {
         title: "更改远程访问更安全",
         body: "现在只能在运行 Helpovi 的电脑上更改，不会有人误把自己的手机断开。",

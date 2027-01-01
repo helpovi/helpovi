@@ -50,6 +50,14 @@ export const phone: Translated = {
     locked: "Helpovi a kulle yake",
     unlock: "Buɗe",
     ask: "Buɗe Helpovi",
+    after: {
+      title: "Kulle bayan kun fita",
+      now: "Nan take",
+      seconds_one: "Bayan daƙiƙa {{count}}",
+      seconds_other: "Bayan daƙiƙa {{count}}",
+      minutes_one: "Bayan minti {{count}}",
+      minutes_other: "Bayan minti {{count}}",
+    },
   },
   files: {
     from: "Daga ina?",

@@ -1030,7 +1030,11 @@ export const settings: Translated = {
     notes: {
       restingFaces: {
         title: "Mazāk darba jūsu tālrunim",
-        body: "Bot seja tagad atpūšas, kad nekas nenotiek, tāpēc tālruņa lietotne strādā mazāk, kamēr saruna ir atvērta.",
+        body: "Bota seja tagad atpūšas, kad nekas nenotiek, tāpēc tālruņa lietotne strādā mazāk, kamēr saruna ir atvērta.",
+      },
+      appLockTime: {
+        title: "Izvēlieties, kad tālruņa lietotne tiek slēgta",
+        body: "Kad lietotnes slēdzene ir ieslēgta, pēc īsa skatiena citā lietotnē vairs nav jāapliecina, kas esat. Jūs izvēlaties, cik ilgi varat būt prom.",
       },
       accessAtHome: {
         title: "Attālo piekļuvi mainīt ir drošāk",

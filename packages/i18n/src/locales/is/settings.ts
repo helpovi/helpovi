@@ -1016,7 +1016,11 @@ export const settings: Translated = {
     notes: {
       restingFaces: {
         title: "Minni vinna fyrir símann þinn",
-        body: "Andlit Bots hvílist nú þegar ekkert gerist, svo símaforritið vinnur minna á meðan spjall er opið.",
+        body: "Andlit Botta hvílist nú þegar ekkert gerist, svo símaforritið vinnur minna á meðan spjall er opið.",
+      },
+      appLockTime: {
+        title: "Veldu hvenær símaforritið læsist",
+        body: "Þegar forritslásinn er á þarftu ekki lengur að sýna hver þú ert eftir að hafa litið snöggt í annað forrit. Þú velur hversu lengi þú getur verið í burtu.",
       },
       accessAtHome: {
         title: "Öruggara að breyta fjaraðgangi",

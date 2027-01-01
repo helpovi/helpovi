@@ -1054,8 +1054,12 @@ export const settings: Translated = {
     open: "Otwórz",
     notes: {
       restingFaces: {
-        title: "Mniej pracy dla Twojego telefonu",
+        title: "Mniej pracy dla twojego telefonu",
         body: "Twarz Bota odpoczywa teraz, gdy nic się nie dzieje, więc aplikacja na telefonie mniej pracuje przy otwartym czacie.",
+      },
+      appLockTime: {
+        title: "Wybierz, kiedy blokuje się aplikacja na telefonie",
+        body: "Przy włączonej blokadzie krótkie zajrzenie do innej aplikacji nie wymaga już potwierdzania, kim jesteś. Ty wybierasz, jak długo może cię nie być.",
       },
       accessAtHome: {
         title: "Bezpieczniejsza zmiana dostępu zdalnego",

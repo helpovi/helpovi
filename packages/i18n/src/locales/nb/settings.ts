@@ -1024,6 +1024,10 @@ export const settings: Translated = {
         title: "Mindre arbeid for telefonen din",
         body: "Ansiktet til en Bot hviler nå når ingenting skjer, så telefonappen jobber mindre mens en chat er åpen.",
       },
+      appLockTime: {
+        title: "Velg når telefonappen låses",
+        body: "Når applåsen er på, må du ikke lenger vise hvem du er etter en kort titt i en annen app. Du velger hvor lenge du kan være borte.",
+      },
       accessAtHome: {
         title: "Tryggere å endre fjerntilgang",
         body: "Den kan nå bare endres på datamaskinen Helpovi kjører på, så ingen kobler fra sin egen telefon ved en feil.",

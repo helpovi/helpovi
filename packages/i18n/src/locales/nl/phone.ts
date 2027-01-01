@@ -51,6 +51,14 @@ export const phone: Translated = {
     locked: "Helpovi is vergrendeld",
     unlock: "Ontgrendelen",
     ask: "Helpovi ontgrendelen",
+    after: {
+      title: "Vergrendelen na verlaten",
+      now: "Meteen",
+      seconds_one: "Na {{count}} seconde",
+      seconds_other: "Na {{count}} seconden",
+      minutes_one: "Na {{count}} minuut",
+      minutes_other: "Na {{count}} minuten",
+    },
   },
   files: {
     from: "Waar vandaan?",

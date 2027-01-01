@@ -50,6 +50,14 @@ export const phone: Translated = {
     locked: "Helpovi är låst",
     unlock: "Lås upp",
     ask: "Lås upp Helpovi",
+    after: {
+      title: "Lås när du lämnar appen",
+      now: "Direkt",
+      seconds_one: "Efter {{count}} sekund",
+      seconds_other: "Efter {{count}} sekunder",
+      minutes_one: "Efter {{count}} minut",
+      minutes_other: "Efter {{count}} minuter",
+    },
   },
   files: {
     from: "Varifrån?",

@@ -1050,6 +1050,10 @@ export const settings: Translated = {
         title: "Menos trabalho para o teu telemóvel",
         body: "A cara de um Bot agora descansa quando nada acontece, por isso a app do telemóvel trabalha menos com uma conversa aberta.",
       },
+      appLockTime: {
+        title: "Escolhe quando a app do telemóvel se bloqueia",
+        body: "Com o bloqueio ativo, ver outra app por um momento já não te pede que confirmes quem és. Tu escolhes quanto tempo podes estar fora.",
+      },
       accessAtHome: {
         title: "Alterar o acesso remoto é mais seguro",
         body: "Agora só se altera no computador onde o Helpovi funciona, para que ninguém desligue o próprio telemóvel por engano.",

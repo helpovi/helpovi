@@ -1046,6 +1046,10 @@ export const settings: Translated = {
         title: "Manj dela za vaš telefon",
         body: "Obraz Bota zdaj počiva, ko se nič ne dogaja, zato aplikacija na telefonu dela manj, ko je klepet odprt.",
       },
+      appLockTime: {
+        title: "Izberite, kdaj se aplikacija na telefonu zaklene",
+        body: "Ko je zaklep aplikacije vklopljen, vam po kratkem pogledu v drugo aplikacijo ni več treba potrditi, kdo ste. Sami izberete, kako dolgo ste lahko odsotni.",
+      },
       accessAtHome: {
         title: "Oddaljeni dostop je varneje spreminjati",
         body: "Zdaj se spreminja samo na računalniku, na katerem deluje Helpovi, zato nihče pomotoma ne prekine povezave svojega telefona.",

@@ -50,6 +50,12 @@ export const phone: Translated = {
     locked: "Helpovi terkunci",
     unlock: "Buka kunci",
     ask: "Buka kunci Helpovi",
+    after: {
+      title: "Kunci setelah Anda keluar",
+      now: "Langsung",
+      seconds_other: "Setelah {{count}} detik",
+      minutes_other: "Setelah {{count}} menit",
+    },
   },
   files: {
     from: "Dari mana?",

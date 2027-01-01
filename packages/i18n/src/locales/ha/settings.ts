@@ -1026,6 +1026,10 @@ export const settings: Translated = {
         title: "Ƙarancin aiki ga wayarku",
         body: "Yanzu fuskar Bot tana hutawa idan babu abin da ke faruwa, don haka manhajar waya tana rage aiki yayin da hira ke buɗe.",
       },
+      appLockTime: {
+        title: "Ku zaɓi lokacin da manhajar waya take kullewa",
+        body: "Idan kullen manhaja yana kunne, ɗan duba wata manhaja ba ya sake neman ku nuna ko ku wane ne. Ku ne kuke zaɓar tsawon lokacin da za ku iya fita.",
+      },
       accessAtHome: {
         title: "Canza shiga daga nesa ya fi aminci",
         body: "Yanzu ana canza shi ne kawai a kwamfutar da Helpovi ke aiki a kanta, don kada wani ya katse wayarsa bisa kuskure.",

@@ -50,6 +50,18 @@ export const phone: Translated = {
     locked: "Helpovi je zaklenjen",
     unlock: "Odkleni",
     ask: "Odklenite Helpovi",
+    after: {
+      title: "Zakleni po izhodu",
+      now: "Takoj",
+      seconds_one: "Po {{count}} sekundi",
+      seconds_two: "Po {{count}} sekundah",
+      seconds_few: "Po {{count}} sekundah",
+      seconds_other: "Po {{count}} sekundah",
+      minutes_one: "Po {{count}} minuti",
+      minutes_two: "Po {{count}} minutah",
+      minutes_few: "Po {{count}} minutah",
+      minutes_other: "Po {{count}} minutah",
+    },
   },
   files: {
     from: "Od kod?",

@@ -1032,6 +1032,10 @@ export const settings: Translated = {
         title: "Manje posla za vaš telefon",
         body: "Lice Bota sada miruje kad se ništa ne dešava, pa aplikacija na telefonu manje radi dok je razgovor otvoren.",
       },
+      appLockTime: {
+        title: "Izaberite kada se aplikacija na telefonu zaključava",
+        body: "Kad je zaključavanje aplikacije uključeno, kratak pogled na drugu aplikaciju više ne traži potvrdu ko ste. Vi birate koliko dugo možete biti odsutni.",
+      },
       accessAtHome: {
         title: "Daljinski pristup je bezbednije menjati",
         body: "Sada se menja samo na računaru na kom radi Helpovi, pa niko greškom ne prekida vezu sopstvenog telefona.",

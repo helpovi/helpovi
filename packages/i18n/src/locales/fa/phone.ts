@@ -49,6 +49,14 @@ export const phone: Translated = {
     locked: "Helpovi قفل است",
     unlock: "باز کردن قفل",
     ask: "باز کردن قفل Helpovi",
+    after: {
+      title: "قفل بعد از خروج",
+      now: "بلافاصله",
+      seconds_one: "بعد از {{count}} ثانیه",
+      seconds_other: "بعد از {{count}} ثانیه",
+      minutes_one: "بعد از {{count}} دقیقه",
+      minutes_other: "بعد از {{count}} دقیقه",
+    },
   },
   files: {
     from: "از کجا؟",

@@ -1021,6 +1021,10 @@ export const settings: Translated = {
         title: "Më pak punë për telefonin tënd",
         body: "Fytyra e një Boti tani pushon kur nuk ndodh asgjë, ndaj aplikacioni i telefonit punon më pak kur një bisedë është e hapur.",
       },
+      appLockTime: {
+        title: "Zgjidh kur kyçet aplikacioni i telefonit",
+        body: "Me kyçjen e aplikacionit të ndezur, një shikim i shkurtër te një aplikacion tjetër nuk të pyet më kush je. Ti zgjedh sa gjatë mund të largohesh.",
+      },
       accessAtHome: {
         title: "Qasja në distancë ndryshohet më sigurt",
         body: "Tani ndryshohet vetëm në kompjuterin ku punon Helpovi, që askush të mos e shkëputë gabimisht telefonin e vet.",

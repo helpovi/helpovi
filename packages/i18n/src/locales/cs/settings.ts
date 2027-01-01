@@ -1041,6 +1041,10 @@ export const settings: Translated = {
         title: "Méně práce pro váš telefon",
         body: "Tvář Bota teď odpočívá, když se nic neděje, takže aplikace v telefonu při otevřeném chatu méně pracuje.",
       },
+      appLockTime: {
+        title: "Zvolte, kdy se aplikace v telefonu zamkne",
+        body: "Se zapnutým zámkem aplikace se vás Helpovi po krátkém pohledu do jiné aplikace už neptá, kdo jste. Sami volíte, jak dlouho můžete být pryč.",
+      },
       accessAtHome: {
         title: "Bezpečnější změna vzdáleného přístupu",
         body: "Teď se mění jen na počítači, kde Helpovi běží, takže si nikdo omylem neodpojí vlastní telefon.",

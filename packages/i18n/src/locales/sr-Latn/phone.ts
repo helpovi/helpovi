@@ -51,6 +51,16 @@ export const phone: Translated = {
     locked: "Helpovi je zaključan",
     unlock: "Otključaj",
     ask: "Otključajte Helpovi",
+    after: {
+      title: "Zaključaj posle izlaska",
+      now: "Odmah",
+      seconds_one: "Posle {{count}} sekunde",
+      seconds_few: "Posle {{count}} sekunde",
+      seconds_other: "Posle {{count}} sekundi",
+      minutes_one: "Posle {{count}} minuta",
+      minutes_few: "Posle {{count}} minuta",
+      minutes_other: "Posle {{count}} minuta",
+    },
   },
   files: {
     from: "Odakle?",

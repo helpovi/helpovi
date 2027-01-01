@@ -51,6 +51,18 @@ export const phone: Translated = {
     locked: "„Helpovi“ užrakintas",
     unlock: "Atrakinti",
     ask: "Atrakinkite „Helpovi“",
+    after: {
+      title: "Užrakinti išėjus",
+      now: "Iš karto",
+      seconds_one: "Po {{count}} sekundės",
+      seconds_few: "Po {{count}} sekundžių",
+      seconds_many: "Po {{count}} sekundės",
+      seconds_other: "Po {{count}} sekundžių",
+      minutes_one: "Po {{count}} minutės",
+      minutes_few: "Po {{count}} minučių",
+      minutes_many: "Po {{count}} minutės",
+      minutes_other: "Po {{count}} minučių",
+    },
   },
   files: {
     from: "Iš kur?",

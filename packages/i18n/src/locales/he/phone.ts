@@ -47,6 +47,16 @@ export const phone: Translated = {
     locked: "Helpovi נעול",
     unlock: "ביטול הנעילה",
     ask: "ביטול הנעילה של Helpovi",
+    after: {
+      title: "נעילה אחרי יציאה",
+      now: "מיד",
+      seconds_one: "אחרי שנייה",
+      seconds_two: "אחרי שתי שניות",
+      seconds_other: "אחרי {{count}} שניות",
+      minutes_one: "אחרי דקה",
+      minutes_two: "אחרי שתי דקות",
+      minutes_other: "אחרי {{count}} דקות",
+    },
   },
   files: {
     from: "מאיפה?",

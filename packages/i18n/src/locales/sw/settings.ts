@@ -1038,6 +1038,10 @@ export const settings: Translated = {
         title: "Kazi kidogo kwa simu yako",
         body: "Uso wa Bot sasa hupumzika wakati hakuna kinachotokea, kwa hiyo programu ya simu hufanya kazi kidogo gumzo likiwa wazi.",
       },
+      appLockTime: {
+        title: "Chagua wakati programu ya simu inapojifunga",
+        body: "Kufunga programu kukiwa kumewashwa, kutazama programu nyingine kwa muda mfupi hakukuulizi tena wewe ni nani. Unachagua muda unaoweza kuwa mbali.",
+      },
       accessAtHome: {
         title: "Ni salama zaidi kubadilisha ufikiaji wa mbali",
         body: "Sasa hubadilishwa kwenye kompyuta ambayo Helpovi inaendeshwa pekee, ili mtu asikate simu yake mwenyewe kwa bahati mbaya.",

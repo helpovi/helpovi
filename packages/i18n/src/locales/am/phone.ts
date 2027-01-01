@@ -45,6 +45,14 @@ export const phone: Translated = {
     locked: "Helpovi ተቆልፏል",
     unlock: "ክፈት",
     ask: "Helpoviን ክፈት",
+    after: {
+      title: "ከወጡ በኋላ ቆልፍ",
+      now: "ወዲያውኑ",
+      seconds_one: "ከ{{count}} ሰከንድ በኋላ",
+      seconds_other: "ከ{{count}} ሰከንዶች በኋላ",
+      minutes_one: "ከ{{count}} ደቂቃ በኋላ",
+      minutes_other: "ከ{{count}} ደቂቃዎች በኋላ",
+    },
   },
   files: {
     from: "ከየት?",

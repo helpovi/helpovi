@@ -1043,6 +1043,10 @@ export const settings: Translated = {
         title: "Minder werk voor je telefoon",
         body: "Het gezicht van een Bot rust nu als er niets gebeurt, dus de telefoonapp werkt minder terwijl een chat openstaat.",
       },
+      appLockTime: {
+        title: "Kies wanneer de telefoonapp vergrendelt",
+        body: "Met de appvergrendeling aan hoef je na een korte blik op een andere app niet meer te laten zien wie je bent. Je kiest zelf hoelang je weg kunt zijn.",
+      },
       accessAtHome: {
         title: "Toegang op afstand is veiliger te wijzigen",
         body: "Dat kan nu alleen op de computer waarop Helpovi draait, zodat niemand per ongeluk de eigen telefoon afsluit.",

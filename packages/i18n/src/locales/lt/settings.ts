@@ -1048,7 +1048,11 @@ export const settings: Translated = {
     notes: {
       restingFaces: {
         title: "Mažiau darbo jūsų telefonui",
-        body: "Kai nieko nevyksta, Bot veidas dabar ilsisi, todėl telefono programa mažiau dirba, kol pokalbis atidarytas.",
+        body: "Kai nieko nevyksta, Boto veidas dabar ilsisi, todėl telefono programėlė mažiau dirba, kol pokalbis atidarytas.",
+      },
+      appLockTime: {
+        title: "Pasirinkite, kada užsirakina telefono programėlė",
+        body: "Kai programėlės užraktas įjungtas, trumpai žvilgtelėjus į kitą programėlę nebereikia patvirtinti, kas esate. Jūs pasirenkate, po kiek laiko ji užsirakina.",
       },
       accessAtHome: {
         title: "Nuotolinę prieigą keisti saugiau",

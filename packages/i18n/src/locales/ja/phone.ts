@@ -51,6 +51,12 @@ export const phone: Translated = {
     locked: "Helpoviはロックされています",
     unlock: "ロック解除",
     ask: "Helpoviのロックを解除",
+    after: {
+      title: "アプリを離れた後のロック",
+      now: "すぐに",
+      seconds_other: "{{count}}秒後",
+      minutes_other: "{{count}}分後",
+    },
   },
   files: {
     from: "どこから？",

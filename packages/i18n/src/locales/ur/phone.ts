@@ -48,6 +48,14 @@ export const phone: Translated = {
     locked: "Helpovi لاک ہے",
     unlock: "لاک کھولیں",
     ask: "Helpovi کا لاک کھولیں",
+    after: {
+      title: "ایپ چھوڑنے کے بعد لاک کریں",
+      now: "فوراً",
+      seconds_one: "{{count}} سیکنڈ بعد",
+      seconds_other: "{{count}} سیکنڈ بعد",
+      minutes_one: "{{count}} منٹ بعد",
+      minutes_other: "{{count}} منٹ بعد",
+    },
   },
   files: {
     from: "کہاں سے؟",
