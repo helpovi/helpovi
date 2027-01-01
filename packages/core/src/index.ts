@@ -28,6 +28,7 @@ export * from "./voice";
 export * from "./notifications";
 export * from "./groups";
 export * from "./security/devices.ts";
+export * from "./security/lock-after.ts";
 export * from "./company/policy.ts";
 export * from "./company/team.ts";
 export * from "./company/decisions.ts";

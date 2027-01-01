@@ -48,6 +48,14 @@ export const phone = {
     locked: "Helpovi is locked",
     unlock: "Unlock",
     ask: "Unlock Helpovi",
+    after: {
+      title: "Lock after you leave",
+      now: "Immediately",
+      seconds_one: "After {{count}} second",
+      seconds_other: "After {{count}} seconds",
+      minutes_one: "After {{count}} minute",
+      minutes_other: "After {{count}} minutes",
+    },
   },
   files: {
     from: "Where from?",

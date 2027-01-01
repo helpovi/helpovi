@@ -1,3 +1,4 @@
+import { asksAgain, readLockAfter, type LockAfter } from "@helpovi/core";
 import * as LocalAuthentication from "expo-local-authentication";
 import * as ScreenCapture from "expo-screen-capture";
 import * as SecureStore from "expo-secure-store";
@@ -7,19 +8,28 @@ import { AppState, Platform } from "react-native";
 import { emptyOpenedFiles } from "./temporary-files";
 
 // The app lock. While it is on, the system shows no picture of the app in the app switcher, and an
-// app that was in the background opens only after the phone knows the person by face, fingerprint or
-// its passcode.
+// app that was in the background for the time the person chose opens only after the phone knows them
+// by face, fingerprint or its passcode. A start always asks.
 
 const KEY = "helpovi.lock";
+const AFTER_KEY = "helpovi.lock-after";
 
 interface Lock {
   on: boolean;
-  /** Waits for the person to show who they are. */
+  after: LockAfter;
+  /** Covered, which it is from the moment the app is left. */
   locked: boolean;
+  /** Opens only once the person showed who they are. */
+  asks: boolean;
 }
 
 const on = SecureStore.getItem(KEY) === "on";
-let lock: Lock = { on, locked: on };
+let lock: Lock = {
+  on,
+  after: readLockAfter(SecureStore.getItem(AFTER_KEY)),
+  locked: on,
+  asks: on,
+};
 const listeners = new Set<() => void>();
 function change(next: Partial<Lock>) {
   lock = { ...lock, ...next };
@@ -41,12 +51,25 @@ if (on) void hide(true);
 
 // Android asks for the passcode on a screen of its own, which must not lock the app again.
 let asking = false;
+// No timer runs in the background, so the return measures how long the app was away.
+let leftAt: number | null = null;
 AppState.addEventListener("change", (state) => {
-  if (state === "background" && lock.on && !asking) {
+  if (state === "background" && lock.on && !lock.locked && !asking) {
+    leftAt = Date.now();
     change({ locked: true });
-    emptyOpenedFiles();
+    if (lock.after === 0) ask();
+  } else if (state === "active" && leftAt !== null) {
+    if (asksAgain(leftAt, Date.now(), lock.after)) ask();
+    else change({ locked: false });
+    leftAt = null;
   }
 });
+
+function ask() {
+  if (lock.asks) return;
+  change({ asks: true });
+  emptyOpenedFiles();
+}
 
 export function useAppLock(): Lock {
   return useSyncExternalStore(
@@ -77,7 +100,18 @@ const canAsk = async () =>
  * that needed the passcode, and nothing else could open the app any more.
  */
 export async function unlock(message: string, cancel: string): Promise<void> {
-  if (!(await canAsk()) || (await known(message, cancel))) change({ locked: false });
+  if (!(await canAsk()) || (await known(message, cancel))) change({ locked: false, asks: false });
+}
+
+/** Sets how long the app may be away, once the phone knew the person. */
+export async function setLockAfter(
+  after: LockAfter,
+  message: string,
+  cancel: string,
+): Promise<void> {
+  if ((await canAsk()) && !(await known(message, cancel))) return;
+  await SecureStore.setItemAsync(AFTER_KEY, `${after}`);
+  change({ after });
 }
 
 /** Turns the lock on or off once the phone knew the person. */
@@ -91,6 +125,6 @@ export async function setAppLock(
   await hide(next);
   if (next) await SecureStore.setItemAsync(KEY, "on");
   else await SecureStore.deleteItemAsync(KEY);
-  change({ on: next, locked: false });
+  change({ on: next, locked: false, asks: false });
   return "done";
 }

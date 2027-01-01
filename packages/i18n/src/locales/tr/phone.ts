@@ -49,6 +49,14 @@ export const phone: Catalog["phone"] = {
     locked: "Helpovi kilitli",
     unlock: "Kilidi aç",
     ask: "Helpovi kilidini aç",
+    after: {
+      title: "Uygulamadan çıkınca kilitle",
+      now: "Hemen",
+      seconds_one: "{{count}} saniye sonra",
+      seconds_other: "{{count}} saniye sonra",
+      minutes_one: "{{count}} dakika sonra",
+      minutes_other: "{{count}} dakika sonra",
+    },
   },
   files: {
     from: "Nereden?",

@@ -8,12 +8,21 @@ import { FullWindowOverlay } from "react-native-screens";
 import { Mark } from "@/components/mark";
 import { unlock, useAppLock } from "@/lib/app-lock";
 
-/** Covers the whole app, its open sheets included, until the phone knows the person. */
+/**
+ * Covers the whole app, its open sheets included, while it is away and until the phone knows the
+ * person. A return within the chosen time takes the cover off without a question.
+ */
 export function LockCover() {
-  const { locked } = useAppLock();
+  const { locked, asks } = useAppLock();
   return locked ? (
     <Above>
-      <Ask />
+      {asks ? (
+        <Ask />
+      ) : (
+        <View className="flex-1 items-center justify-center bg-bg">
+          <Mark size={64} />
+        </View>
+      )}
     </Above>
   ) : null;
 }

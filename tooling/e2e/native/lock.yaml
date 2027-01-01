@@ -1,4 +1,4 @@
-# The app lock: turning it on, a start and a return that ask, and the app switcher.
+# The app lock: turning it on, how soon it asks, a start and a return that ask, the app switcher.
 appId: com.helpovi.bot
 ---
 - launchApp:
@@ -63,6 +63,32 @@ appId: com.helpovi.bot
     timeout: 20000
 - takeScreenshot: lock-on
 
+# A short absence asks nothing.
+- pressKey: Home
+- waitForAnimationToEnd
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible:
+      id: "lock-after"
+    timeout: 10000
+- assertNotVisible:
+    id: "unlock"
+
+# The time it may be away is the person's choice.
+- tapOn:
+    id: "lock-after"
+- tapOn: "Immediately|Hemen"
+- waitForAnimationToEnd
+- runScript:
+    file: people.js
+    env:
+      ACTION: show
+- extendedWaitUntil:
+    visible: ".*(Immediately|Hemen).*"
+    timeout: 20000
+- takeScreenshot: lock-after
+
 # A start asks.
 - stopApp
 - launchApp
@@ -77,7 +103,7 @@ appId: com.helpovi.bot
       id: "roster"
     timeout: 20000
 
-# So does a return, and the app switcher shows nothing of the app.
+# So does a return once it locks immediately, and the app switcher shows nothing of the app.
 - pressKey: Home
 - waitForAnimationToEnd
 - launchApp:
