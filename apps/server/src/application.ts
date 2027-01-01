@@ -117,7 +117,7 @@ export async function workspaceApplication(
   manager?: WorkspaceManager,
 ) {
   const services = createServices(ENV, write, () => !manager || manager.list().length > 0);
-  const { db, hermes, installations, signIn, log } = services;
+  const { db, computer, hermes, installations, signIn, log } = services;
   const { serverContext, createContext } = workspaceContext(services);
   try {
     // An installed server brings its database to the schema it ships with before it answers anyone;
@@ -225,7 +225,11 @@ export async function workspaceApplication(
     );
 
     // What an installer, a container's health check or a proxy asks to learn the server is up.
-    app.get("/api/health", (c) => c.json({ ok: true, version: HELPOVI_VERSION }));
+    app.get("/api/health", (c) => {
+      const { headers } = c.req.raw;
+      computer.asked(headers, clientAddress(headers, getConnInfo(c).remote.address, proxies));
+      return c.json({ ok: true, version: HELPOVI_VERSION });
+    });
 
     // Helpovi's Hermes plugin calls the company tools here; it sits before the session middleware
     // because a tool call carries the channel's token, not a person's session.

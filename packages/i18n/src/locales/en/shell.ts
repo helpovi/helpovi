@@ -302,6 +302,17 @@ export const shell = {
     hide: "Hide sidebars",
     show: "Show sidebars",
   },
+  /** Offered in a browser on the computer Helpovi runs on, when it came through the outside address. */
+  thisComputer: {
+    offer: "Helpovi runs on this computer. Open it here and it works without the internet too.",
+    open: "Open here",
+    later: "Not now",
+    opened: "Helpovi is open in a new tab. You can close this one.",
+    failed: "It didn’t open. Helpovi may be running on another computer.",
+    done: "OK",
+    expired: "This link is no longer valid",
+    goOn: "Open Helpovi",
+  },
   /** A fold button's tooltip: what it does, then its keys. */
   withKeys: "{{label}} ({{keys}})",
 } as const;

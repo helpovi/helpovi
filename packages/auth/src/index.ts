@@ -27,9 +27,10 @@ import { passwordFallback } from "./password";
 import { phonePairing } from "./phone";
 import { signInLimits } from "./rate-limit";
 import { signOutAssistants } from "./sign-out-assistants";
+import { type ThisComputer, thisComputerSignIn } from "./this-computer";
 import { authenticatorCodes, UNUSED_TWO_FACTOR_PATHS } from "./two-factor";
 
-export { trustedOriginsFor, type AuthConfig };
+export { trustedOriginsFor, type AuthConfig, type ThisComputer };
 
 /** Where `createSignIn` tells better-auth the caller's address; it replaces what a caller sends. */
 const CLIENT_ADDRESS = "x-helpovi-client-address";
@@ -65,6 +66,7 @@ export function createAuth(
   env: AuthConfig,
   database: Database,
   cookies: CookieSecurity = "secure",
+  computer?: ThisComputer,
 ) {
   // Accounts the passkey sign-up admitted itself; the sign-up rules let each through once.
   const admitted = new Set<string>();
@@ -117,6 +119,7 @@ export function createAuth(
       signOutAssistants(database),
       ...authenticatorCodes(),
       ...desktopSignIn(env.CORS_ORIGIN),
+      thisComputerSignIn(CLIENT_ADDRESS, computer),
       phonePairing(phoneAddressesFor(env), {
         caller: CLIENT_ADDRESS,
         reached: REACHED_ADDRESS,
@@ -159,10 +162,10 @@ export interface SignIn {
  * A request naming one of the plain hosts signs in with plain cookies, every other one with Secure
  * cookies; both read the same accounts and sessions.
  */
-export function createSignIn(env: AuthConfig, database: Database): SignIn {
-  const secure = createAuth(env, database, "secure");
+export function createSignIn(env: AuthConfig, database: Database, computer?: ThisComputer): SignIn {
+  const secure = createAuth(env, database, "secure", computer);
   const hosts = plainHostsFor(env);
-  const plain = hosts.size > 0 ? createAuth(env, database, "plain") : secure;
+  const plain = hosts.size > 0 ? createAuth(env, database, "plain", computer) : secure;
   const authFor = (headers: Headers) =>
     hosts.has(headers.get("host")?.toLowerCase() ?? "") ? plain : secure;
   const named = originNamedBy(env);

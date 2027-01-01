@@ -1,5 +1,6 @@
 import { CompanyHermes } from "@helpovi/api/company/installations";
 import { HELPOVI_VERSION } from "@helpovi/api/version";
+import { ownComputer } from "@helpovi/api/remote-access/this-computer";
 import { createSignIn } from "@helpovi/auth";
 import { createDb } from "@helpovi/db";
 import { HermesHub } from "@helpovi/hermes";
@@ -19,7 +20,8 @@ export function createServices(
     write(line);
   };
   const db = createDb(env);
-  const signIn = createSignIn(env, db);
+  const computer = ownComputer(env.HELPOVI_HOME);
+  const signIn = createSignIn(env, db, computer);
 
   const installations = new CompanyHermes(db, () =>
     HermesHub.fromEnv(env, {
@@ -29,7 +31,16 @@ export function createServices(
     }),
   );
 
-  return { env, db, signIn, installations, hermes: installations.resolve, log, recentLog };
+  return {
+    env,
+    db,
+    computer,
+    signIn,
+    installations,
+    hermes: installations.resolve,
+    log,
+    recentLog,
+  };
 }
 
 export type Services = ReturnType<typeof createServices>;

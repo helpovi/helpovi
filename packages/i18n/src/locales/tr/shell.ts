@@ -303,5 +303,15 @@ export const shell: Catalog["shell"] = {
     hide: "Kenar çubuklarını gizle",
     show: "Kenar çubuklarını göster",
   },
+  thisComputer: {
+    offer: "Helpovi bu bilgisayarda çalışıyor. Buradan açarsan internet kesilse de kullanırsın.",
+    open: "Buradan aç",
+    later: "Şimdi değil",
+    opened: "Helpovi yeni sekmede açıldı. Bu sekmeyi kapatabilirsin.",
+    failed: "Açılmadı. Helpovi başka bir bilgisayarda çalışıyor olabilir.",
+    done: "Tamam",
+    expired: "Bu bağlantı artık geçerli değil",
+    goOn: "Helpovi’yi aç",
+  },
   withKeys: "{{label}} ({{keys}})",
 };

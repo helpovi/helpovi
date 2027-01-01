@@ -52,6 +52,37 @@ test("Settings leads the owner to remote access, which names the way people reac
   await capture("remote-access-form", open);
 });
 
+test("a browser on the server's own computer is offered its address there, and one press opens the same page", async ({
+  page,
+  capture,
+  stack,
+}) => {
+  // The stack has no outside address, so the server's answer about where the browser sits is set;
+  // the code, the new tab's sign-in and its word back are real.
+  const here = new URL(stack.web).origin;
+  const offered = async (each: Page) => {
+    await each.route("**/api/auth/this-computer", (route) =>
+      route.fulfill({ json: { origin: here } }),
+    );
+    await each.goto("/board");
+    await expect(each.locator('[data-offer="this-computer"]')).toBeVisible(ACT);
+  };
+  await offered(page);
+  await capture("this-computer-offer", offered);
+  const offer = page.locator('[data-offer="this-computer"]');
+  const opening = page.waitForEvent("popup");
+  await offer.locator('button[name="open-here"]').click(ACT);
+  const tab = await opening;
+  await tab.waitForURL(`${here}/board`, ACT);
+  await expect(tab.locator("main")).toBeVisible(ACT);
+  await offer.locator('button[name="done"]').click(ACT);
+  await expect(offer).toHaveCount(0);
+
+  await page.goto("/arrive#code=used&to=/board");
+  await expect(page.locator('main [role="alert"]')).toBeVisible(ACT);
+  expect(new URL(page.url()).hash, "the code leaves the address").toBe("");
+});
+
 test("a malformed address is refused and nothing changes", async ({
   page,
   capture,

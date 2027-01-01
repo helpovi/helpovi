@@ -1,9 +1,10 @@
 import { useTranslation } from "@helpovi/i18n";
 import { hueForBot } from "@helpovi/tokens";
 import { Button } from "@helpovi/ui/components/button";
-import { useId, useState } from "react";
+import { useState } from "react";
 
 import { BotFace } from "@/components/bot-face";
+import { OfferCard } from "@/components/shell/offer-card";
 
 import { deviceState, noteLanguageOf, turnOn, type DeviceState } from "./device";
 
@@ -29,7 +30,6 @@ export function NotificationOffer({
 }) {
   const { t, i18n } = useTranslation();
   const [asking, setAsking] = useState(false);
-  const label = useId();
   const hue = hueForBot(bot);
 
   const allow = async () => {
@@ -43,26 +43,17 @@ export function NotificationOffer({
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-[calc(var(--ng-inset-top)+var(--ng-bar-h)+20px)] z-50 flex justify-center px-4 min-[900px]:start-75">
-      <section
-        role="dialog"
-        aria-modal="false"
-        aria-labelledby={label}
-        className="glass pointer-events-auto flex w-full max-w-100 animate-pop flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl py-2.5 pe-2.5 ps-3 shadow-float"
-      >
-        <BotFace botId={bot.id} hue={hue} size={30} state="done" />
-        <p id={label} className="min-w-0 flex-[1_1_7rem] text-subhead font-medium text-balance">
-          {t("notifications.offer.text")}
-        </p>
-        <div className="ms-auto flex shrink-0 items-center gap-1">
-          <Button variant="quiet" name="later" onClick={onLater} disabled={asking}>
-            {t("notifications.offer.later")}
-          </Button>
-          <Button variant="primary" name="allow" onClick={() => void allow()} busy={asking}>
-            {t("notifications.offer.allow")}
-          </Button>
-        </div>
-      </section>
-    </div>
+    <OfferCard
+      name="notifications"
+      picture={<BotFace botId={bot.id} hue={hue} size={30} state="done" />}
+      text={t("notifications.offer.text")}
+    >
+      <Button variant="quiet" name="later" onClick={onLater} disabled={asking}>
+        {t("notifications.offer.later")}
+      </Button>
+      <Button variant="primary" name="allow" onClick={() => void allow()} busy={asking}>
+        {t("notifications.offer.allow")}
+      </Button>
+    </OfferCard>
   );
 }

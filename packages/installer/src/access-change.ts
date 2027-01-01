@@ -17,7 +17,7 @@ import { trustedOrigins, writeAccessEnv } from "./server-env";
 import { readInstallation, writeState, type Access, type InstallState } from "./state";
 import { originCert } from "./steps/cloudflare";
 import { servicesFor } from "./steps/service";
-import { workspaceAddress } from "./workspaces";
+import { localOrigin, workspaceAddress } from "./workspaces";
 
 export { serviceHome } from "./layout";
 
@@ -104,6 +104,15 @@ export async function readAccess(home: string): Promise<AccessOverview | null> {
 /** Starts the tunnel of the installation that holds `home` again when it stopped. */
 export const wakeTunnel = (home: string, log: (line: string) => void): Promise<void> =>
   keepTunnels(layoutOf(serviceHome(home)), log);
+
+/** Where the installation's own computer opens it, and the address people open. */
+export function ownAddresses(home: string): { local: string; url: string } | null {
+  const layout = layoutOf(home);
+  const state = readInstallation(layout);
+  return state
+    ? { local: localOrigin(layout, state.port), url: workspaceAddress(layout, state) }
+    : null;
+}
 
 /** The address a tunnel that Helpovi runs serves for the installation at `home`; null without one. */
 export function tunnelAddress(home: string): string | null {

@@ -21,6 +21,7 @@ import { useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { toast } from "sonner";
 
+import { ThisComputerOffer } from "@/components/shell/this-computer";
 import { BotFace } from "@/components/bot-face";
 
 import { currentDevice, noteLanguageOf, shouldOffer, syncDevice, turnOff } from "./device";
@@ -141,7 +142,8 @@ export function NotificationsLayer({
   useAppBadge(ready ? roster.unreadCount + waiting : null);
 
   const offer = useNotificationOffer(roster.rows, shouldOffer, inFront);
-  if (!offer.bot) return null;
+  // One card at a time has the place under the bar.
+  if (!offer.bot) return <ThisComputerOffer />;
   return (
     <NotificationOffer
       bot={offer.bot}

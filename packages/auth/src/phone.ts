@@ -36,6 +36,19 @@ const signed = (key: string, text: string) => createHmac("sha256", key).update(t
 const endKey = (secret: string, sessionId: string) =>
   signed(secret, `helpovi-phone-sign-in-end:${sessionId}`);
 
+/** Whether `address` is this computer's own, asked at one of its loopback names and by no proxy. */
+export function isOwnComputer(headers: Headers, address: string): boolean {
+  const host = headers.get("host") ?? "";
+  const origin = `http://${host}`;
+  if (!URL.canParse(origin)) return false;
+  const { hostname } = new URL(origin);
+  return (
+    (LOOPBACK_HOSTS.has(hostname) || hostname.endsWith(".localhost")) &&
+    !FORWARDED.some((name) => headers.has(name)) &&
+    within(loopback, address)
+  );
+}
+
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
 const own = new BlockList();
