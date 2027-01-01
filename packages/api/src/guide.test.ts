@@ -74,11 +74,9 @@ test("a section the guide sends a Bot to is in the file it names", () => {
 });
 
 test("the guide's page list holds every page of the app, and no other", () => {
-  // Signing in, the first welcome, a connection's return page and an assistant's request are never
-  // linked from a chat. Settings' page of assistants has no screen in the phone app yet, where a
-  // linked page must open too.
-  const unlinked =
-    /^\/(?:login|device|welcome|connection-return|assistant|settings\/assistants)(?:\/|$)/;
+  // Signing in, here or by a code from another address, the first welcome, a connection's return
+  // page and an assistant's request are never linked from a chat.
+  const unlinked = /^\/(?:login|arrive|device|welcome|connection-return|assistant)(?:\/|$)/;
   const tree = readFileSync(ROUTES, "utf8");
   const start = tree.indexOf("export interface FileRoutesByTo {");
   const pages = [...tree.slice(start, tree.indexOf("\n}", start)).matchAll(/^ {2}'([^']+)'/gm)]
