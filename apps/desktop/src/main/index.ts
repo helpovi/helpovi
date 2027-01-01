@@ -43,6 +43,7 @@ import {
   layoutOf,
   pendingUpdate,
   planOf,
+  readState,
   readInstallation,
   readOwnerCode,
   readWorkspaces,
@@ -104,6 +105,7 @@ import {
 import { CaptureGrants, capturesOf } from "./capture.ts";
 import {
   companyLabels,
+  atHome,
   followLocal,
   insideFolder,
   frontCompany,
@@ -119,6 +121,7 @@ import {
   withoutCompany,
   workspaceLink,
 } from "./companies.ts";
+import { carryOrigin } from "./carry.ts";
 import { showContextMenus } from "./context-menu.ts";
 import {
   appPath,
@@ -312,7 +315,7 @@ interface Slot {
   readonly id: string;
   readonly window: BrowserWindow;
   hiddenAt: number | null;
-  /** A direct visit to installation settings keeps the stored HTTPS origin for next launch. */
+  /** The page that creates a workspace, shown in a window that has no company yet. */
   managementOrigin?: string;
   /** What the address page in this window shows, and the installer flow it runs as it opens. */
   setup: { mode: SetupMode; prefill: string; flow: InstallFlow | null };
@@ -1269,7 +1272,7 @@ async function carryOutFlow(
     });
   else session.emit({ kind: "end", ok: false, message: strings.t("setup.noPackage"), open: false });
   slot.setup.flow = null;
-  followLocalInstall();
+  await followLocalInstall();
   updates.refreshLocal();
   showMenus();
   return ok;
@@ -1352,10 +1355,53 @@ function showWorkspaces(
   loadCompany(slot, origin + page);
 }
 
-/** The origin this computer opens its own Helpovi at: its HTTPS address, else localhost. */
-function localAddress(state: InstallState): string {
-  const url = planOf(state).url;
-  return url.startsWith("https://") ? new URL(url).origin : `http://localhost:${state.port}`;
+/**
+ * The origin this computer opens its own Helpovi at. Never the address other devices use: that one
+ * leads through a tunnel or a proxy, and the app would stop whenever the internet does.
+ */
+const localAddress = (state: InstallState): string => `http://localhost:${state.port}`;
+
+/**
+ * The origins other devices open this computer's Helpovi and its workspaces at, each with the one
+ * this computer uses; empty while only this computer opens them.
+ */
+function outsideAddresses(state: InstallState): ReadonlyMap<string, string> {
+  const home = localHome(app.isPackaged);
+  const places = new Map<string, string>();
+  const add = (of: InstallState, origin: string) => {
+    if (of.access.kind !== "local") places.set(new URL(planOf(of).url).origin, origin);
+  };
+  try {
+    for (const { id } of readWorkspaces(home, state.port)) {
+      const workspace = readState(layoutOf(join(home, "workspaces", id)));
+      if (workspace) add(workspace, workspaceOrigin(id, state.port));
+    }
+  } catch {
+    // Its own server names what is wrong with a workspace's record.
+  }
+  add(state, localAddress(state));
+  return places;
+}
+
+/** `url`, or the same page at this computer's own address when it names the one for other devices. */
+function atThisComputer(url: string): string {
+  const state = localInstall();
+  return state ? atHome(url, outsideAddresses(state)) : url;
+}
+
+/**
+ * The origin to open a page of the company at `server` at in the person's browser. For this
+ * computer's own it is the https address when that answers: the browser is signed in there, and a
+ * passkey works only at the address it was made at.
+ */
+async function browserOrigin(server: string): Promise<string> {
+  const state = localInstall();
+  const outside = [...(state ? outsideAddresses(state) : [])].find(
+    ([origin, home]) => home === server && origin.startsWith("https://"),
+  );
+  if (!outside) return server;
+  const probed = await probeServer([outside[0]], (url, init) => net.fetch(url, init), 3_000);
+  return probed.ok ? probed.origin : server;
 }
 
 /**
@@ -1380,18 +1426,33 @@ async function openLocal(slot: Slot, startup: boolean | null): Promise<ConnectRe
 }
 
 /**
- * Moves the company that is this computer's Helpovi to where its installation answers now, since
- * a reinstall can move its port; its window, when open, loads the new address.
+ * Moves the company that is this computer's Helpovi to where its installation answers on this
+ * computer now, with its sign-in and what its page keeps; its window, when open, loads the new
+ * address. One whose sign-in could not be taken along stays at the address other devices use, which
+ * still works, until the next start tries again.
  */
-function followLocalInstall(): void {
+async function followLocalInstall(): Promise<void> {
   const state = localInstall();
   if (!state) return;
   const before = companies();
-  const after = followLocal(before, localAddress(state), localWorkspaces(state));
-  if (after === before) return;
-  settings.update({ companies: [...after] });
+  const outside = outsideAddresses(state);
+  const after = followLocal(before, localAddress(state), localWorkspaces(state), outside);
   for (const moved of after) {
-    if (before.some((company) => company === moved)) continue;
+    const was = before.find((company) => company.id === moved.id);
+    if (!was || was.server === moved.server) continue;
+    try {
+      await carryOrigin(session.fromPartition(partitionOf(moved.id)), was.server, moved.server);
+    } catch (error) {
+      console.warn("Helpovi: a workspace's sign-in did not move to its new address.", error);
+      if (outside.has(was.server)) continue;
+    }
+    settings.update({
+      companies: companies().map((company) =>
+        company.id === moved.id
+          ? { ...company, server: moved.server, ...(moved.local ? { local: true as const } : {}) }
+          : company,
+      ),
+    });
     asides.closeOf(moved.id);
     const slot = slots.get(moved.id);
     if (!slot || !live(slot)) {
@@ -1720,14 +1781,17 @@ function guardSignInWindow(window: BrowserWindow, opener: string): void {
 function guardContents(contents: WebContents): void {
   contents.on("will-attach-webview", (event) => event.preventDefault());
 
-  contents.setWindowOpenHandler(({ url, frameName }) => {
+  contents.setWindowOpenHandler(({ url: asked, frameName }) => {
     const holder = holderOf(contents);
+    // A link to this computer's Helpovi is often written with the address other devices use.
+    const home = atThisComputer(asked);
+    const url = holder && originOf(home) === holder.server ? home : asked;
     if (!holder) {
       // A sign-in page's own pop-ups belong in the browser.
       if (isExternal(url) && takePress(contents, OPEN_WITHIN_MS)) void shell.openExternal(url);
       return { action: "deny" };
     }
-    switch (windowOpen(url, newWindows.take(contents, frameName, url), originsOf(holder))) {
+    switch (windowOpen(url, newWindows.take(contents, frameName, asked), originsOf(holder))) {
       case "sign-in":
         return {
           action: "allow",
@@ -2277,7 +2341,10 @@ function listen(): void {
     const actor = anyActorOf(event);
     if (!actor || typeof raw !== "string") return;
     const path = appPath(raw);
-    if (path !== null) void shell.openExternal(new URL(path, actor.server).toString());
+    if (path === null) return;
+    void browserOrigin(actor.server).then((origin) =>
+      shell.openExternal(new URL(path, origin).toString()),
+    );
   });
 
   // Windows and Linux show no menu bar: the page's menu button opens the application menu under it.
@@ -2365,7 +2432,13 @@ function listen(): void {
       const parsed = parseServerAddress(typed);
       if (!parsed.ok) return { ok: false, problem: parsed.problem, host: typed.trim() };
       const firstHost = parsed.candidates[0] ? hostOf(parsed.candidates[0]) : typed.trim();
-      const probed = await probeServer(parsed.candidates, (url, init) => net.fetch(url, init));
+      const installed = localInstall();
+      const outside = installed && outsideAddresses(installed);
+      const candidates = parsed.candidates.map((origin) => outside?.get(origin) ?? origin);
+      const here = installed && localAddress(installed);
+      if (parsed.candidates.some((origin) => outside?.get(origin) === here))
+        return openLocal(slot, typeof startup === "boolean" ? startup : null);
+      const probed = await probeServer(candidates, (url, init) => net.fetch(url, init));
       if (!probed.ok) return { ok: false, problem: probed.problem, host: firstHost };
       return connectTo(slot, probed.origin, null, startup);
     },
@@ -2693,7 +2766,8 @@ function handleLink(raw: string): void {
     addCompany(link.address);
     return;
   }
-  const company = linkCompany(companies(), link.server);
+  const server = link.server && (originOf(atThisComputer(link.server)) ?? link.server);
+  const company = linkCompany(companies(), server);
   if (!company) {
     if (!companies().length) addCompany();
     return;
@@ -2706,8 +2780,9 @@ async function start(): Promise<void> {
   settings = settingsStore(join(userData, "desktop.json"), (message) => console.warn(message));
   loginItem = systemLoginItem(app, APP_ID);
   loginItem?.refresh();
-  // A reinstall from a terminal may have moved this computer's Helpovi while the app was closed.
-  followLocalInstall();
+  // A reinstall from a terminal may have moved this computer's Helpovi while the app was closed, and
+  // releases to 0.1.6 opened it at the address other devices use.
+  await followLocalInstall();
   const stored = settings.read();
   removeStrayPartitions(
     userData,

@@ -90,29 +90,43 @@ export function markLocal(list: readonly Company[], id: string): Company[] {
 }
 
 /**
- * The list with this computer's Helpovi at `server`, where its installation answers now: a
- * reinstall can move its port and a new way in its address. Unchanged while another company of
- * the app is already at that address.
+ * The list with this computer's Helpovi at `server`, its own address on this computer, which a
+ * reinstall can move to another port, and with its `workspaces` at theirs. `outside` gives for each
+ * address other devices use the one on this computer, for a company the person added by it.
+ * Unchanged while another company of the app is already at that address.
  */
 export function followLocal(
   list: readonly Company[],
   server: string,
   workspaces: readonly string[] = [],
+  outside: ReadonlyMap<string, string> = new Map(),
 ): readonly Company[] {
+  const taken = new Set(list.map((company) => company.server));
   let changed = false;
   const next = list.map((company) => {
     const url = new URL(company.server);
     const target = company.local
       ? server
-      : workspaces.find(
+      : (outside.get(company.server) ??
+        workspaces.find(
           (origin) => url.protocol === "http:" && new URL(origin).hostname === url.hostname,
-        );
-    if (!target || target === company.server || list.some((other) => other.server === target))
-      return company;
+        ));
+    if (!target || taken.has(target)) return company;
+    taken.add(target);
     changed = true;
     return { ...company, server: target };
   });
-  return changed ? next : list;
+  if (!changed) return list;
+  const moved = next.find((company) => company.server === server);
+  return moved ? markLocal(next, moved.id) : next;
+}
+
+/** `url`, or the same page at this computer's own address when it names one of `outside`. */
+export function atHome(url: string, outside: ReadonlyMap<string, string>): string {
+  if (!URL.canParse(url)) return url;
+  const { origin, href } = new URL(url);
+  const home = outside.get(origin);
+  return home === undefined ? url : home + href.slice(origin.length);
 }
 
 /** The list with `id` at place `to`; unchanged for an unknown company or a place outside the list. */

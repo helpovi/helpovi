@@ -17,6 +17,7 @@ import {
   noteSchema,
 } from "./attention.ts";
 import {
+  atHome,
   followLocal,
   frontCompany,
   markLocal,
@@ -730,6 +731,33 @@ test("this computer's Helpovi follows its installation to a new port, unless ano
   );
   assert.equal(followLocal(local, "https://north.example.com"), local);
   assert.equal(followLocal(both, "http://localhost:5831"), both, "an unmarked company stays");
+});
+
+test("this computer's Helpovi opened by the address other devices use moves to its own", () => {
+  const outside = "https://north.example.com";
+  const home = "http://localhost:5831";
+  const list = withCompany(withCompany([], ACME, "https://acme.example.com"), NORTH, outside);
+  const moved = { id: NORTH, server: home, local: true };
+  const workspace = "http://ws-1.localhost:5831";
+  const places = new Map([
+    [outside, home],
+    ["https://second.example.com", workspace],
+  ]);
+  assert.deepEqual(followLocal(list, home, [], places), [list[0], moved]);
+  assert.deepEqual(followLocal(markLocal(list, NORTH), home, [], places), [list[0], moved]);
+  const second = withCompany([], ACME, "https://second.example.com");
+  assert.deepEqual(followLocal(second, home, [workspace], places), [
+    { id: ACME, server: workspace },
+  ]);
+  const twice = markLocal(withCompany(list, ACME, "http://localhost:5731"), ACME);
+  assert.deepEqual(
+    followLocal(twice, home, [], places).map(({ server }) => server),
+    [home, outside],
+    "one company at an address",
+  );
+  assert.equal(atHome(`${outside}/board?card=1#x`, places), `${home}/board?card=1#x`);
+  const other = "https://north.example.com.evil.test/";
+  assert.equal(atHome(other, places), other);
 });
 
 test("only a local installation can open a workspace link on its own port", () => {

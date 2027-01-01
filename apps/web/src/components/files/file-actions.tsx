@@ -1,4 +1,5 @@
 import { filePageAddress, nameOf, viewerOf } from "@helpovi/core";
+import { useOutsideOrigin } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import {
   Button,
@@ -272,6 +273,7 @@ export function OpenButtons({ file, compact }: { file: ListedFile; compact?: boo
 export function CopyLinkButton({ path, compact }: { path: string; compact?: boolean }) {
   const { t } = useTranslation();
   const { copied, copy } = useCopy();
+  const { origin } = useOutsideOrigin(window.location.origin);
   const label = copied ? t("files.open.copied") : t("files.open.copyLink");
   return (
     <ActionPill
@@ -279,7 +281,7 @@ export function CopyLinkButton({ path, compact }: { path: string; compact?: bool
       icon={copied ? Check : Link2}
       label={label}
       compact={compact}
-      onClick={() => void copy(filePageAddress(window.location.origin, path))}
+      onClick={() => void copy(filePageAddress(origin, path))}
     />
   );
 }

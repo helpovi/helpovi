@@ -45,6 +45,36 @@ const fixtures = useDevelopmentBots();
 
 let shell: ElectronApplication | null = null;
 
+/** Records in `home` a Helpovi installed on this computer, as its installer does. */
+function installHere(home: string, port: number, access: Record<string, string>) {
+  mkdirSync(join(home, "current"));
+  const now = new Date().toISOString();
+  writeFileSync(
+    join(home, "install.json"),
+    JSON.stringify({
+      schema: 1,
+      version: "0.0.1",
+      language: "tr",
+      port,
+      workspace: join(home, "workspace"),
+      hermes: {
+        mode: "separate",
+        bin: "hermes",
+        agentDir: home,
+        home: join(home, "hermes"),
+        lockDir: null,
+        version: null,
+      },
+      node: { source: "system", folder: dirname(process.execPath), version: process.version },
+      access,
+      service: "none",
+      gatewayService: false,
+      installedAt: now,
+      updatedAt: now,
+    }),
+  );
+}
+
 test("only the signed-in owner can pair a Hermes in the desktop window", async ({
   stack,
   owner,
@@ -676,6 +706,45 @@ test("the address page in Turkish, and an unanswered Helpovi", async ({ launch }
   shell = null;
 });
 
+test("this computer's Helpovi opens at its own address, whatever address other devices use", async ({
+  launch,
+}) => {
+  const cookies: string[] = [];
+  const standIn = createHttpServer((request, response) => {
+    if (serveCompanyManifest(request, response)) return;
+    cookies.push(request.headers.cookie ?? "");
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end("<!doctype html><title>Local</title><h1>Local</h1>");
+  });
+  await new Promise<void>((done) => standIn.listen(0, done));
+  const address = standIn.address();
+  if (address === null || typeof address === "string") throw new Error("No port");
+  const home = userDataDir();
+  // Nothing answers there, as while the internet is away.
+  const outside = "https://helpovi-outside.invalid";
+  installHere(home, address.port, {
+    kind: "cloudflare",
+    url: outside,
+    tunnelId: randomUUID(),
+    tunnelName: "helpovi",
+  });
+  const company = { id: randomUUID(), server: outside };
+  const data = userDataDir({ companies: [company], language: "en" });
+  try {
+    shell = await launch(data, "en", [], home);
+    const page = await shell.firstWindow();
+    await page.waitForURL(`http://localhost:${address.port}/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Local");
+    expect(storedCompanies(data).companies).toEqual([
+      { ...company, server: `http://localhost:${address.port}`, local: true },
+    ]);
+    await shell.close();
+  } finally {
+    shell = null;
+    standIn.close();
+  }
+});
+
 test("adding a workspace offers a new one on this computer once the app has its Helpovi", async ({
   launch,
 }, info) => {
@@ -689,32 +758,7 @@ test("adding a workspace offers a new one on this computer once the app has its 
   if (address === null || typeof address === "string") throw new Error("No port");
   const server = `http://localhost:${address.port}`;
   const home = userDataDir();
-  mkdirSync(join(home, "current"));
-  const now = new Date().toISOString();
-  writeFileSync(
-    join(home, "install.json"),
-    JSON.stringify({
-      schema: 1,
-      version: "0.0.1",
-      language: "tr",
-      port: address.port,
-      workspace: join(home, "workspace"),
-      hermes: {
-        mode: "separate",
-        bin: "hermes",
-        agentDir: home,
-        home: join(home, "hermes"),
-        lockDir: null,
-        version: null,
-      },
-      node: { source: "system", folder: dirname(process.execPath), version: process.version },
-      access: { kind: "local" },
-      service: "none",
-      gatewayService: false,
-      installedAt: now,
-      updatedAt: now,
-    }),
-  );
+  installHere(home, address.port, { kind: "local" });
   const addPage = async (app: ElectronApplication) => {
     const adding = app.waitForEvent("window");
     await clickMenu(app, { id: "add-company" });

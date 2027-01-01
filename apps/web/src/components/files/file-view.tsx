@@ -19,6 +19,7 @@ import {
   useEditing,
   useTextEdit,
   useKeptEntry,
+  useOutsideOrigin,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { hueForBot } from "@helpovi/tokens";
@@ -452,6 +453,7 @@ function PaneMore({ entry }: { entry: FolderEntry }) {
   const { t } = useTranslation();
   const open = useOpenOnComputer();
   const { copy } = useCopy();
+  const { origin } = useOutsideOrigin(window.location.origin);
   const viewer = viewerOf(entry.name);
   const saving = useSaveAs(textToSave(entry));
   const menu = (
@@ -479,7 +481,7 @@ function PaneMore({ entry }: { entry: FolderEntry }) {
         <MenuItem
           data-action="copy-link"
           icon={<Link2 aria-hidden />}
-          onClick={() => void copy(filePageAddress(window.location.origin, entry.path))}
+          onClick={() => void copy(filePageAddress(origin, entry.path))}
         >
           {t("files.open.copyLink")}
         </MenuItem>

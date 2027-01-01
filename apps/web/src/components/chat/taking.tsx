@@ -7,7 +7,7 @@ import {
   type TakenFile,
   type TakenMessage,
 } from "@helpovi/core";
-import type { GiveStart } from "@helpovi/core/queries";
+import { useOutsideOrigin, type GiveStart } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button, IconButton } from "@helpovi/ui/components/button";
 import { cn } from "@helpovi/ui/lib/utils";
@@ -71,13 +71,14 @@ async function readTaken(file: TakenFile): Promise<File> {
 const NONE: ReadonlyMap<string, TakenMessage> = new Map();
 const NOBODY: ReadonlySet<string> = new Set();
 
-/** The address of a message on this server, or of its group. */
+/** The address of a message on this server, or of its group, as every device opens it. */
 function useAddressOf(): (chat: string, rowId: number | null) => string {
   const router = useRouter();
+  const { origin } = useOutsideOrigin(window.location.origin);
   return useCallback(
     (chat, rowId) => {
       const place = conversationPlace(chat);
-      if (!place) return window.location.origin;
+      if (!place) return origin;
       const { href } =
         place.kind === "group"
           ? router.buildLocation({ to: "/groups/$groupId", params: { groupId: place.groupId } })
@@ -89,9 +90,9 @@ function useAddressOf(): (chat: string, rowId: number | null) => string {
                 ...(rowId === null ? {} : { row: rowId }),
               },
             });
-      return new URL(href, window.location.origin).href;
+      return new URL(href, origin).href;
     },
-    [router],
+    [router, origin],
   );
 }
 
