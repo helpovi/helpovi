@@ -545,10 +545,6 @@ export function DecisionSum({ view, className }: { view: DecisionView; className
   );
 }
 
-/** A button whose words a Bot wrote: as tall as they need. */
-const WRAPPING_BUTTON =
-  "h-auto min-h-10 py-2 whitespace-normal pointer-coarse:h-auto pointer-coarse:min-h-11";
-
 /** The answers the person here may give. */
 function useOffered(view: Pick<DecisionView, "kind" | "bot" | "data" | "options"> | undefined) {
   const { may } = useBotRights(view?.bot ?? "");
@@ -1029,7 +1025,7 @@ function Reverse({ view, bot }: { view: DecisionView; bot: string }) {
                     icon={<Undo2 aria-hidden />}
                     disabled={reverse.isPending}
                     onClick={() => run(option.id)}
-                    className={WRAPPING_BUTTON}
+                    wraps
                   >
                     {t("company.decisions.reverseTo", { option: option.label })}
                   </Button>
@@ -1217,7 +1213,7 @@ export function EscalationCard({
                         ? setCancelling(true)
                         : answer.mutate({ choice: option.id })
                     }
-                    className={WRAPPING_BUTTON}
+                    wraps
                   >
                     {words.option(view, option.id) ?? option.label}
                     {option.id === view.recommendation ? (

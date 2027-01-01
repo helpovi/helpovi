@@ -334,8 +334,25 @@ test("an answer in the chat reaches the Bot, and an escalation without a silence
   const { cookies } = await owner.session();
   const title = `Sign the lease ${tag}?`;
   await openChat(page);
-  await say(page, `The lease [[scenario: escalate ${title}|30]]`);
+  const long = "Sign for two years at the lower price, with the keys on January 25";
+  await say(page, `The lease [[scenario: escalate ${title}|30||Not now;${long}]]`);
   const { id } = await decisionTitled(stack, cookies, title);
+  // A long answer takes another line and stays inside its card.
+  const edges = await escalation(page, id)
+    .locator('button[name="answer"][value="2"]')
+    .evaluate((button) => {
+      const card = button.closest("[data-decision]")?.getBoundingClientRect();
+      const box = button.getBoundingClientRect();
+      const words = document.createRange();
+      words.selectNodeContents(button);
+      const said = words.getBoundingClientRect();
+      return {
+        beside: (card?.right ?? 0) - box.right,
+        above: said.top - box.top,
+        below: box.bottom - said.bottom,
+      };
+    });
+  expect(Math.min(edges.beside, edges.above, edges.below)).toBeGreaterThan(0);
   await escalation(page, id).locator('button[name="answer"][value="2"]').click();
   await expect(escalation(page, id)).toHaveAttribute("data-state", "answered", { timeout: 30_000 });
   await expect

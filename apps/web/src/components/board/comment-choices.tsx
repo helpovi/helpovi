@@ -56,7 +56,8 @@ export function CommentChoices({ cardId, set }: { cardId: string; set: ChoiceSet
             aria-describedby={`${id}-${index}`}
             disabled={busy || option.state !== "open"}
             onClick={() => press.mutate({ id: set.id, index })}
-            className="h-auto min-h-11 max-w-full py-1.5 text-start whitespace-normal compact:min-h-9"
+            wraps
+            className="text-start"
           >
             {label(option)}
           </Button>

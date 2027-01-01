@@ -183,7 +183,8 @@ function RingCard({
           <Button
             name={`stop-${call.why.kind}`}
             variant="quiet"
-            className="h-auto min-h-control-md w-full whitespace-normal"
+            wraps
+            className="w-full"
             disabled={busy}
             onClick={() => onSettle("declineAndStop")}
           >

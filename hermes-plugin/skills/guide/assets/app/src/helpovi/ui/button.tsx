@@ -45,6 +45,10 @@ export const buttonVariants = cva(
         lg: "h-control-lg w-full px-5 text-body [&_svg]:size-4.5",
         form: "h-control-lg w-full px-5 text-body compact:h-control-md compact:w-auto compact:min-w-24 compact:text-subhead not-first-of-type:compact:ms-2 [&_svg]:size-4.5",
       },
+      /** For words of any length, as a Bot writes them: as wide as its place at most, then taller. */
+      wraps: {
+        true: "h-auto! min-h-control-md max-w-full py-1.5 break-words whitespace-normal",
+      },
     },
     defaultVariants: { variant: "secondary", size: "md" },
   },
@@ -60,6 +64,7 @@ export type ButtonVariants = VariantProps<typeof buttonVariants>;
 export function Button({
   variant,
   size,
+  wraps,
   busy = false,
   icon,
   className,
@@ -81,7 +86,7 @@ export function Button({
       type={type}
       disabled={disabled || busy}
       aria-busy={busy || undefined}
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(buttonVariants({ variant, size, wraps }), className)}
       {...props}
     >
       {covers ? (
