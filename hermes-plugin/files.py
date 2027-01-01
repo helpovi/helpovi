@@ -28,7 +28,7 @@ Save every file you make for people (reports, documents, sheets, slides, picture
 A file a person calls yours, or names without a place, lies there too: open it by that path first. Otherwise files.search finds it.
 
 - Give one piece of work a subfolder of its own when it has several files, and name files plainly, such as q3-revenue-report.pdf.
-- Keep the project of an app for the menu in {apps}/<app name>/ there.
+- The project of an app for the menu goes in the working folder's {apps}/<app name>/.
 - Edit shared text through run_helpovi_action. Use files.readText, then files.writeText with the version you read. On conflict, read again and reconcile both edits. Write only in your own folder, an app's or an authorized shared file.
 - Scratch files go in a temporary folder, not in the working folder."""
 
