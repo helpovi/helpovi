@@ -1009,6 +1009,10 @@ export const settings: Catalog["settings"] = {
         title: "Telefonun daha az çalışıyor",
         body: "Bir şey olmadığında Bot’un yüzü artık dinleniyor. Böylece açık bir sohbet telefonunu daha az yoruyor.",
       },
+      appLockTime: {
+        title: "Telefon uygulamasının ne zaman kilitleneceğini seç",
+        body: "Uygulama kilidi açıkken başka bir uygulamaya kısa süre bakınca artık kim olduğun sorulmuyor. Ne kadar uzak kalabileceğini sen seçiyorsun.",
+      },
       accessAtHome: {
         title: "Uzaktan erişimi değiştirmek daha güvenli",
         body: "Artık yalnızca Helpovi’nin kurulu olduğu bilgisayardan değişiyor. Kimse yanlışlıkla kendi telefonunun bağlantısını kesmiyor.",

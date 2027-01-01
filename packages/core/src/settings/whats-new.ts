@@ -20,6 +20,17 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.5.2",
+    notes: [
+      {
+        id: "app-lock-time",
+        title: "settings.whatsNew.notes.appLockTime.title",
+        body: "settings.whatsNew.notes.appLockTime.body",
+        page: "/settings/security",
+      },
+    ],
+  },
+  {
     version: "0.5.1",
     notes: [
       {

@@ -1006,6 +1006,10 @@ export const settings = {
         title: "Less work for your phone",
         body: "A Bot’s face now rests while nothing happens, so the phone app works less while a chat is open.",
       },
+      appLockTime: {
+        title: "Choose when the phone app locks",
+        body: "With the app lock on, a short look at another app no longer asks who you are. You choose how long you can be away.",
+      },
       accessAtHome: {
         title: "Remote access is safer to change",
         body: "It now changes only on the computer Helpovi runs on, so nobody cuts off their own phone by mistake.",
