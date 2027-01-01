@@ -139,18 +139,15 @@ const KEY_ROW = "vapid";
 /** A question stays open for the original listeners until the Bot reports an answer. */
 interface OpenAsk {
   notice: Notice;
-  heard: Map<string, { remaining: Set<string>; reached: boolean }>;
-}
-
-/** A note told only where the person was, away from the app, for the other devices once they leave. */
-interface Held {
-  notice: Notice;
-  remaining: Set<string>;
-  at: number;
+  /** By person, the devices that wait while the person has its chat in front. */
+  waiting: Map<string, Set<string>>;
 }
 
 /** A note nobody heard because these tabs showed its chat, until one of them is heard from again. */
-interface Hidden extends Held {
+interface Hidden {
+  notice: Notice;
+  devices: Set<string>;
+  at: number;
   tabs: string[];
 }
 
@@ -393,7 +390,7 @@ const hrefOf = (fact: NoteFact) => {
  * Notifications from the server, so they reach a person whose tabs are all closed: the watcher
  * notices what the Bots do, and this tells the right devices of every person who wants to hear
  * about that Bot. Devices, choices and the push key pair are stored; presence, the questions still
- * open and the notes held for later live in memory.
+ * open and the notes a chat on screen hides live in memory.
  */
 export class Notifier {
   /** The calls Bots make to people, on the same facts, access and presence as the notes. */
@@ -404,9 +401,7 @@ export class Notifier {
   private readonly deliver: Deliver;
   private readonly asks = new Map<string, OpenAsk>();
   private readonly received = new Map<string, number>();
-  private readonly held = new Map<string, Map<string, Held>>();
   private readonly hidden = new Map<string, Map<string, Hidden>>();
-  private readonly wasHere = new Map<string, boolean>();
   private keys: Promise<VapidKeys> | null = null;
   private watcher: { stop(): void } | null = null;
   private watchingSince = Number.NEGATIVE_INFINITY;
@@ -925,9 +920,6 @@ export class Notifier {
       if ("gone" in input) this.presence.gone(userId, tab, input.seq);
       else if (!this.presence.report(userId, sessionId, { ...input, tab })) return;
       await this.refreshPresence(userId);
-      // Back in the app: what came meanwhile is there to see.
-      if (!("gone" in input) && input.active && this.presence.isLive(userId, tab))
-        this.held.delete(userId);
       await this.settleOne(userId);
     });
   }
@@ -958,20 +950,15 @@ export class Notifier {
   }
 
   /**
-   * Catches up with where people are: a question held while its chat was in front goes where the
-   * person is once they look away, and once they leave, the questions still open and the notes
-   * held for later go to the devices that have not heard them. A device never hears one twice.
+   * Catches up with where people are: a question whose chat was in front goes to all the person's
+   * devices once they look away. A device never hears one twice.
    */
   settle(): Promise<void> {
     return this.enqueue(async () => {
       this.forgetExpired();
-      const people = new Set([
-        ...this.wasHere.keys(),
-        ...this.presence.people(),
-        ...this.hidden.keys(),
-      ]);
+      const people = new Set([...this.presence.people(), ...this.hidden.keys()]);
       for (const ask of this.asks.values())
-        for (const userId of ask.heard.keys()) people.add(userId);
+        for (const userId of ask.waiting.keys()) people.add(userId);
       for (const userId of people) {
         await this.refreshPresence(userId);
         await this.settleOne(userId);
@@ -981,37 +968,17 @@ export class Notifier {
 
   private async settleOne(userId: string): Promise<void> {
     await this.unhide(userId);
-    for (const ask of this.asks.values()) {
-      const heard = ask.heard.get(userId);
-      if (!heard || heard.reached || !heard.remaining.size) continue;
-      const { fact } = ask.notice;
-      const devices = await this.hearingOf(fact, userId, heard.remaining);
-      const audience = this.presence.audience(userId, shownIn(fact), devices);
-      if (!audience) continue;
-      await this.send(ask.notice, userId, audience.to, true);
-      for (const id of audience.to) heard.remaining.delete(id);
-      heard.reached = audience.to.length > 0 || audience.everyone;
-      if (audience.everyone) heard.remaining.clear();
+    for (const { notice, waiting } of this.asks.values()) {
+      const devices = waiting.get(userId);
+      if (!devices || this.looksAt(userId, notice.fact)) continue;
+      waiting.delete(userId);
+      await this.send(notice, userId, await this.hearingOf(notice.fact, userId, devices), true);
     }
-    const here = this.presence.isHere(userId);
-    if (this.wasHere.get(userId) && !here) {
-      for (const ask of this.asks.values()) {
-        const heard = ask.heard.get(userId);
-        if (!heard?.remaining.size) continue;
-        const rest = await this.hearingOf(ask.notice.fact, userId, heard.remaining);
-        heard.remaining.clear();
-        await this.send(ask.notice, userId, rest, true);
-      }
-      const fresh = this.now() - TTL_S.note * 1000;
-      for (const held of this.held.get(userId)?.values() ?? []) {
-        if (held.at <= fresh) continue;
-        const devices = await this.hearingOf(held.notice.fact, userId, held.remaining);
-        await this.send(held.notice, userId, devices, false);
-      }
-      this.held.delete(userId);
-    }
-    if (here) this.wasHere.set(userId, true);
-    else this.wasHere.delete(userId);
+  }
+
+  /** Whether the person has the conversation of `fact` in front, touched lately or not. */
+  private looksAt(userId: string, fact: NoteFact): boolean {
+    return this.presence.viewers(userId, shownIn(fact)).length > 0;
   }
 
   // ── Telling ───────────────────────────────────────────────────────────────
@@ -1025,13 +992,12 @@ export class Notifier {
     }
   }
 
-  /** What the watcher noticed, told to everyone who wants it, where they are. */
+  /** What the watcher noticed, told to everyone who wants it, on all their devices alike. */
   hear(moment: Moment): Promise<void> {
     return this.enqueue(async () => {
       if (this.stopped) return;
       if (moment.kind === "answered") {
         this.asks.delete(moment.key);
-        this.forgetReminder(moment.key);
         this.calls.answered(moment.key);
         return;
       }
@@ -1052,24 +1018,16 @@ export class Notifier {
       if (!listeners.size) return;
       if (event) this.received.set(event, this.now());
       const notice = { fact, id: event ?? randomUUID() };
-      const open: OpenAsk | null = ask ? { notice, heard: new Map() } : null;
+      const open: OpenAsk | null = ask ? { notice, waiting: new Map() } : null;
       if (open && ask) this.asks.set(moment.key, open);
       for (const [userId, devices] of listeners) {
         // Before anything is kept: a note replaces the one before it about the same Bot.
         if (!(await this.hears(userId, fact))) continue;
         await this.refreshPresence(userId);
-        const audience = this.presence.audience(userId, shownIn(fact), devices);
-        const remaining = new Set(devices.filter((id) => !audience?.to.includes(id)));
-        open?.heard.set(userId, {
-          remaining,
-          reached: Boolean(audience?.to.length),
-        });
-        if (!ask) {
-          const held = { notice, remaining, at: this.now() };
-          this.hold(userId, held, audience);
-          this.hide(userId, held, audience);
-        }
-        if (audience) await this.send(notice, userId, audience.to, ask);
+        const looking = this.looksAt(userId, fact);
+        if (!ask) this.hide(userId, notice, devices, looking);
+        else if (looking) open?.waiting.set(userId, new Set(devices));
+        if (!looking) await this.send(notice, userId, devices, ask);
       }
     });
   }
@@ -1097,15 +1055,6 @@ export class Notifier {
     return true;
   }
 
-  /** A decision's reminder still kept for later has nothing left to say once it is answered. */
-  private forgetReminder(key: string): void {
-    for (const kept of [this.held, this.hidden])
-      for (const mine of kept.values())
-        for (const [tag, { notice }] of mine)
-          if (notice.fact.kind === "decision" && key === `decision:${notice.fact.decisionId}`)
-            mine.delete(tag);
-  }
-
   private async hears(userId: string, fact: NoteFact): Promise<boolean> {
     const { db } = this.options;
     const [access, own] = await Promise.all([
@@ -1118,34 +1067,17 @@ export class Notifier {
     return hearsOf(access, fact, own, rooms);
   }
 
-  /** Kept for the devices the person is not at, while they are at one but not in the app. */
-  private hold(
-    userId: string,
-    held: Held,
-    audience: { to: string[]; everyone: boolean } | null,
-  ): void {
-    const mine = this.held.get(userId) ?? new Map<string, Held>();
-    const { fact } = held.notice;
-    mine.delete(tagOf(fact));
-    if (audience && !audience.everyone && held.remaining.size && !this.presence.isActive(userId)) {
-      mine.set(tagOf(fact), held);
-    }
-    if (mine.size > 0) this.held.set(userId, mine);
-    else this.held.delete(userId);
-  }
-
-  /** Kept while the tabs that showed its chat may have closed without saying goodbye. */
-  private hide(
-    userId: string,
-    held: Held,
-    audience: { to: string[]; everyone: boolean } | null,
-  ): void {
+  /**
+   * Kept while the tabs that show its chat may have closed without saying goodbye. Any newer note of
+   * the same place replaces it.
+   */
+  private hide(userId: string, notice: Notice, devices: readonly string[], looking: boolean): void {
     const mine = this.hidden.get(userId) ?? new Map<string, Hidden>();
-    const { fact } = held.notice;
+    const { fact } = notice;
     mine.delete(tagOf(fact));
-    if (!audience) {
+    if (looking) {
       const tabs = this.presence.viewers(userId, shownIn(fact));
-      mine.set(tagOf(fact), { ...held, tabs });
+      mine.set(tagOf(fact), { notice, devices: new Set(devices), at: this.now(), tabs });
     }
     if (mine.size > 0) this.hidden.set(userId, mine);
     else this.hidden.delete(userId);
@@ -1154,7 +1086,7 @@ export class Notifier {
   /**
    * A tab heard from after a note it hid was open when the note came, so the person saw it there.
    * One that went quiet instead may have closed before (its goodbye lost, or the browser killed),
-   * so the note goes where the person is now.
+   * so the note goes to the person's devices now.
    */
   private async unhide(userId: string): Promise<void> {
     const mine = this.hidden.get(userId);
@@ -1166,12 +1098,10 @@ export class Notifier {
       else if (!tabs.some((tab) => this.presence.isLive(userId, tab))) {
         mine.delete(tag);
         if (kept.at <= fresh) continue;
-        const devices = await this.hearingOf(kept.notice.fact, userId, kept.remaining);
-        const audience = this.presence.audience(userId, shownIn(kept.notice.fact), devices);
-        if (!audience) continue;
-        for (const id of audience.to) kept.remaining.delete(id);
-        this.hold(userId, kept, audience);
-        await this.send(kept.notice, userId, audience.to, false);
+        const { notice } = kept;
+        if (this.looksAt(userId, notice.fact)) continue;
+        const devices = await this.hearingOf(notice.fact, userId, kept.devices);
+        await this.send(notice, userId, devices, false);
       }
     }
     if (mine.size === 0) this.hidden.delete(userId);
@@ -1529,7 +1459,6 @@ export class Notifier {
       this.watcher.stop();
       this.watcher = null;
       this.asks.clear();
-      this.held.clear();
       this.hidden.clear();
       this.calls.forgetWaiting();
       this.progress.forget();

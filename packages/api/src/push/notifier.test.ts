@@ -380,21 +380,20 @@ test("re-authentication rotates the registration, keeping only the same person's
   assert.deepEqual(s.to(), [theirs]);
 });
 
-test("held notices never move to replacement devices and a revoked session cannot hide a reply", async () => {
+test("a held question never moves to a replacement device and a revoked session cannot hide a reply", async () => {
   const s = setup();
   const me = await s.person("Me");
   const endpoint = "https://push.example.com/device";
   const phone = await s.device(me, endpoint);
   const laptop = await s.device(me);
-  await s.tab(me, { tab: "tab-laptop", device: laptop, active: false, here: true });
+  await s.tab(me, { tab: "tab-laptop", device: laptop, active: true, here: true, viewing: ada });
   await s.hear(ask());
-  await s.hear(reply());
-  assert.deepEqual(s.to(), [laptop, laptop]);
+  assert.deepEqual(s.to(), []);
   await s.notifier.remove(me, phone);
   const replacement = await s.device(me, endpoint);
-  s.clear();
   await s.tab(me, { tab: "tab-laptop", gone: true });
-  assert.deepEqual(s.to(), []);
+  assert.deepEqual(s.to(), [laptop]);
+  s.clear();
   await s.tab(me, { tab: "tab-laptop", device: laptop, active: true, here: true, viewing: ada });
   await s.store.db.delete(session).where(eq(session.id, s.sessionFor(laptop)));
   await s.hear(reply());
@@ -418,7 +417,7 @@ test(`a person has at most ${MAX_DEVICES} devices; the next one makes room by dr
   assert.ok(devices.some((device) => device.id === ids.at(-1)));
 });
 
-test("nowhere in the app: every device hears; using one device: only that one", async () => {
+test("every device hears, also while the person uses one of them", async () => {
   const s = setup();
   const me = await s.person("Me");
   const phone = await s.device(me);
@@ -428,7 +427,16 @@ test("nowhere in the app: every device hears; using one device: only that one", 
   s.clear();
   await s.tab(me, { tab: "tab-laptop", device: laptop, active: true, here: true });
   await s.hear(reply());
-  assert.deepEqual(s.to(), [laptop]);
+  assert.deepEqual(s.to().sort(), [laptop, phone].sort());
+  s.clear();
+  // The desktop app signs up for no push: it follows the server itself.
+  await s.tab(me, { tab: "tab-laptop", gone: true });
+  await s.tab(me, { tab: "tab-desktop", active: true, here: true });
+  await s.hear(reply());
+  assert.deepEqual(s.to().sort(), [laptop, phone].sort());
+  await s.tab(me, { tab: "tab-desktop", gone: true });
+  await s.notifier.settle();
+  assert.equal(s.sent.length, 2, "never twice");
 });
 
 test("a reply reaches the person of its chat alone, and nobody once they lost the Bot", async () => {
@@ -635,7 +643,7 @@ test("nobody hears about the chat the person is looking at, nor where notificati
   s.clear();
   await s.tab(me, { tab: "tab-laptop", active: true, here: true });
   await s.hear(reply(bora));
-  assert.deepEqual(s.to(), [], "using a browser that has them off: it is seen there");
+  assert.deepEqual(s.to(), [laptop], "the chat in front is the only thing that holds one back");
 });
 
 test("a budget's note reaches the person even in that Bot's chat, which does not show it", async () => {
@@ -658,36 +666,6 @@ test("a budget's note reaches the person even in that Bot's chat, which does not
     },
   });
   assert.deepEqual(s.to(), [laptop]);
-});
-
-test("at a device but not in the app: that device now, the others once the person leaves", async () => {
-  const s = setup();
-  const me = await s.person("Me");
-  const phone = await s.device(me);
-  const laptop = await s.device(me);
-  await s.tab(me, { tab: "tab-laptop", device: laptop, active: false, here: true });
-  await s.hear(reply());
-  assert.deepEqual(s.to(), [laptop]);
-  s.clear();
-  await s.tab(me, { tab: "tab-laptop", gone: true });
-  assert.deepEqual(s.to(), [phone], "the newest note, once, to the devices that missed it");
-  s.clear();
-  await s.tab(me, { tab: "tab-laptop", device: laptop, active: false, here: true });
-  await s.tab(me, { tab: "tab-laptop", gone: true });
-  assert.deepEqual(s.to(), [], "never twice");
-});
-
-test("back in the app before leaving, what came meanwhile is seen there and not sent on", async () => {
-  const s = setup();
-  const me = await s.person("Me");
-  await s.device(me);
-  const laptop = await s.device(me);
-  await s.tab(me, { tab: "tab-laptop", device: laptop, active: false, here: true });
-  await s.hear(reply());
-  s.clear();
-  await s.tab(me, { tab: "tab-laptop", device: laptop, active: true, here: true });
-  await s.tab(me, { tab: "tab-laptop", gone: true });
-  assert.deepEqual(s.to(), []);
 });
 
 test("a report that arrives after its tab's goodbye is dropped, so a closed tab never hides a note", async () => {
@@ -773,34 +751,6 @@ test("a note that waited behind a slow push is not sent once its device is turne
   assert.equal(s.sent.length, 1);
 });
 
-test("a reminder kept for the person's other devices goes nowhere once the decision is answered", async () => {
-  const s = setup();
-  const me = await s.person("Me");
-  await s.device(me);
-  const laptop = await s.device(me);
-  await s.tab(me, { tab: "tab-laptop", device: laptop, active: false, here: true });
-  await s.hear({
-    kind: "note",
-    eventId: "decision-reminder:d1",
-    fact: {
-      kind: "decision",
-      botId: ada,
-      botName: "ADA",
-      decisionId: "d1",
-      title: "Renew?",
-      recommendation: null,
-      actions: [],
-      reminder: { silence: null },
-    },
-  });
-  assert.deepEqual(s.to(), [laptop]);
-  await s.hear({ kind: "answered", key: "decision:d1" });
-  await s.tab(me, { tab: "tab-laptop", gone: true });
-  await s.notifier.settle();
-  await s.notifier.idle();
-  assert.deepEqual(s.to(), [laptop]);
-});
-
 test("a note hidden by a chat on screen is told once that tab goes quiet without a goodbye", async () => {
   const s = setup();
   const me = await s.person("Me");
@@ -840,20 +790,7 @@ test("a note hidden by a chat on screen is dropped once that tab is heard from: 
   assert.deepEqual(s.to(), [], "a goodbye after the note says the tab was open when it came");
 });
 
-test("a tab that goes quiet counts as gone, as when the computer sleeps", async () => {
-  const s = setup();
-  const me = await s.person("Me");
-  const phone = await s.device(me);
-  const laptop = await s.device(me);
-  await s.tab(me, { tab: "tab-laptop", device: laptop, active: false, here: true });
-  await s.hear(reply());
-  s.clear();
-  s.clock.now += TAB_TTL_MS + 1_000;
-  await s.notifier.settle();
-  assert.deepEqual(s.to(), [phone]);
-});
-
-test("a question waits while its chat is in front, goes where the person is once they look away, and everywhere once they leave", async () => {
+test("a question waits while its chat is in front and goes to every device once they look away", async () => {
   const s = setup();
   const me = await s.person("Me");
   const phone = await s.device(me);
@@ -862,9 +799,8 @@ test("a question waits while its chat is in front, goes where the person is once
   await s.hear(ask());
   assert.deepEqual(s.to(), [], "held while the chat is in front");
   await s.tab(me, { tab: "tab-laptop", device: laptop, active: false, here: true });
-  assert.deepEqual(s.to(), [laptop]);
+  assert.deepEqual(s.to().sort(), [laptop, phone].sort());
   await s.tab(me, { tab: "tab-laptop", gone: true });
-  assert.deepEqual(s.to(), [laptop, phone]);
   await s.notifier.settle();
   assert.equal(s.sent.length, 2, "each device once");
 });

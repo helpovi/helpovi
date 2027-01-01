@@ -55,7 +55,7 @@ export interface PresenceOptions {
 /**
  * Where the person is, as one tab sees it, told to the server when it changes and every 20
  * seconds while the person is at the device. Every tab reports, with notifications on or not: a
- * person in the app needs no buzz elsewhere. The platform calls `touch` on input, `setFront` as
+ * conversation in front of the person needs no note on any device. The platform calls `touch` on input, `setFront` as
  * the window comes and goes, and `setViewing` and `setReplying` as the screen changes.
  */
 export class PresenceTracker {
