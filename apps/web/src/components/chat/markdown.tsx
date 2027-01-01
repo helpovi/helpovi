@@ -48,15 +48,18 @@ const NoteScope = createContext("");
 /**
  * A Bot's Markdown, drawn from Helpovi's own tree: nothing in it becomes markup. `at` is when it
  * was written, so its views draw as they stood then; without it they draw as they stand now.
+ * `writing` while the Bot still adds to it.
  */
 export const Markdown = memo(function Markdown({
   text,
   at = null,
+  writing = false,
 }: {
   text: string;
   at?: number | null;
+  writing?: boolean;
 }) {
-  const tree = useMemo(() => parseMarkdown(text), [text]);
+  const tree = useMemo(() => parseMarkdown(text, writing), [text, writing]);
   const scope = useId();
   return (
     <NoteScope.Provider value={scope}>

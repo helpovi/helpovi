@@ -9,7 +9,12 @@ export interface ViewUse {
   name: string;
   data: unknown;
   problem: string | null;
+  /** The Bot is still writing the fence, so nothing can be said about its data yet. */
+  writing?: true;
 }
+
+/** Whether a code token's source ends with its closing fence. */
+export const fenceClosed = (raw: string): boolean => /\n {0,3}(?:`{3,}|~{3,})[ \t]*\n*$/.test(raw);
 
 /** The view a ```view fence names in its info string, after the word `view`, and its data. */
 export function readViewFence(info: string, body: string): ViewUse {

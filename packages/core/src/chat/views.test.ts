@@ -21,6 +21,22 @@ test("a view fence carries its data to the tree and the report, and a broken one
   assert.equal(plainText(tree.slice(0, 2)), "Clicks this week.\n\nclicks: 1830");
 });
 
+test("a view fence the Bot is still writing has no problem until it is closed or the reply ends", () => {
+  const started = 'Clicks.\n\n```view ad-results\n{"clicks": 18';
+  const block = (source: string, writing: boolean) =>
+    parseMarkdown(source, writing).find((each) => each.t === "view");
+  assert.deepEqual(block(started, true), {
+    t: "view",
+    name: "ad-results",
+    data: null,
+    problem: null,
+    writing: true,
+  });
+  assert.match(block(started, false)?.problem ?? "", /holds no JSON/);
+  assert.deepEqual(block(`${started}30}\n\`\`\``, true)?.data, { clicks: 1830 });
+  assert.match(block(`${started}\n\`\`\``, true)?.problem ?? "", /holds no JSON/);
+});
+
 test("a reply draws with the version live when it was written, and with none after a removal", () => {
   const history = [
     { id: "v1", at: 100, removed: false },

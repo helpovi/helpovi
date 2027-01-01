@@ -66,16 +66,19 @@ const OpenNote = createContext<(n: number) => void>(() => undefined);
 /**
  * A Bot's Markdown, drawn from Helpovi's own tree: nothing in it becomes markup. `at` is when it
  * was written, so its views draw as they stood then; without it they draw as they stand now.
+ * `writing` while the Bot still adds to it.
  */
 export const Markdown = memo(function Markdown({
   text,
   at = null,
+  writing = false,
 }: {
   text: string;
   at?: number | null;
+  writing?: boolean;
 }) {
   const { t } = useTranslation();
-  const tree = useMemo(() => parseMarkdown(text), [text]);
+  const tree = useMemo(() => parseMarkdown(text, writing), [text, writing]);
   const [note, setNote] = useState<number | null>(null);
   const notes = tree.flatMap((block) => (block.t === "notes" ? block.items : []));
   const opened = notes.find((each) => each.n === note);

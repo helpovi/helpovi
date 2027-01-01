@@ -95,7 +95,7 @@ function ReplyWords({ group, at, ctx }: { group: Words; at: number | null; ctx: 
       }
       className={botBubble}
     >
-      {group.text ? <Markdown text={group.text} at={at} /> : null}
+      {group.text ? <Markdown text={group.text} at={at} writing={group.streaming} /> : null}
       {group.streaming ? <View className="mt-1.5 size-2 rounded-full bg-accent" /> : null}
       {group.files?.length ? (
         <ReplyFiles

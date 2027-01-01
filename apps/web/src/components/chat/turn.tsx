@@ -111,7 +111,9 @@ export const TurnView = memo(function TurnView({
                 data-reply-card
                 className={cn("relative", botBubble, group.streaming && "chat-streaming")}
               >
-                {group.text ? <Markdown text={group.text} at={turn.endedAt} /> : null}
+                {group.text ? (
+                  <Markdown text={group.text} at={turn.endedAt} writing={group.streaming} />
+                ) : null}
                 {group.streaming ? (
                   <span
                     aria-hidden

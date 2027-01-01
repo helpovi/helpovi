@@ -11,7 +11,7 @@ import {
 
 import { withoutCallMarks } from "../voice/spoken.ts";
 import { appPage, type AppPage } from "./pages.ts";
-import { readViewFence, viewText, type ViewUse } from "./views.ts";
+import { fenceClosed, readViewFence, viewText, type ViewUse } from "./views.ts";
 import { readWidget, WIDGET_KINDS, widgetText, type Widget } from "./widgets.ts";
 
 /**
@@ -466,7 +466,9 @@ interface Notes {
   order: Map<string, number>;
   limits: Limits;
   /** Filled only when a caller asks what the reply named and what showed other than meant. */
-  report?: MarkdownReport;
+  report?: MarkdownReport | undefined;
+  /** The Bot is still adding to the source, so its last fence may be half written. */
+  writing: boolean;
 }
 
 /**
@@ -660,7 +662,11 @@ function blocks(tokens: Token[], notes: Notes): Block[] {
         if (kind === "math" && token.text.trim()) out.push({ t: "math", v: token.text.trim() });
         else if (kind === "mermaid" && token.text.trim()) out.push({ t: "diagram", v: token.text });
         else if (kind === "view") {
-          const view = readViewFence(token.lang ?? "", token.text);
+          const read = readViewFence(token.lang ?? "", token.text);
+          const view: ViewUse =
+            notes.writing && !fenceClosed(token.raw)
+              ? { name: read.name, data: null, problem: null, writing: true }
+              : read;
           notes.report?.views.push(view);
           out.push({ t: "view", ...view });
         } else out.push({ t: "code", lang, v: token.text });
@@ -717,9 +723,10 @@ function blocks(tokens: Token[], notes: Notes): Block[] {
 /**
  * Parses a Bot's Markdown (GitHub style; a single newline stays a line break). Footnotes the reply
  * cites follow it as one `notes` block; a citation of a footnote it never defines stays text.
+ * While the Bot is `writing` it, a view fence without its end is marked so instead of unreadable.
  */
-export function parseMarkdown(source: string): Block[] {
-  return parse(source);
+export function parseMarkdown(source: string, writing = false): Block[] {
+  return parse(source, undefined, writing);
 }
 
 /** What a reply names and what it shows other than its author meant, read as `parseMarkdown` reads it. */
@@ -735,9 +742,9 @@ export function markdownReport(source: string): MarkdownReport {
   };
 }
 
-function parse(source: string, report?: MarkdownReport): Block[] {
+function parse(source: string, report?: MarkdownReport, writing = false): Block[] {
   const limits = { depth: 0, work: 0 };
-  const notes: Notes = { defs: new Map(), order: new Map(), limits, report };
+  const notes: Notes = { defs: new Map(), order: new Map(), limits, report, writing };
   const tokens = lex(source, limits);
   for (const token of tokens) {
     const own = ownToken(token);

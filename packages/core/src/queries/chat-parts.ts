@@ -147,12 +147,13 @@ export const ViewMomentProvider = ViewMoment.Provider;
 /**
  * The version a reply's view draws with, as the view stood when the reply was written. It is
  * `unreadable` when the fence could not be read, no such view was registered then or the data
- * misses its schema, and `unread` when the server did not answer.
+ * misses its schema, `unread` when the server did not answer, and `opening` until the Bot has written
+ * all of the fence and the server has answered.
  */
 export function useReplyView(view: ViewUse) {
   const { orpc } = useApi();
   const at = useContext(ViewMoment);
-  const readable = view.problem === null;
+  const readable = view.problem === null && !view.writing;
   const history = useQuery({
     ...orpc.views.history.queryOptions({ input: { name: view.name } }),
     enabled: readable,
@@ -169,6 +170,7 @@ export function useReplyView(view: ViewUse) {
     () => (version.data ? viewDataProblem(version.data.schema, view.data) : null),
     [version.data, view.data],
   );
+  if (view.writing) return { state: "opening" as const };
   if (!readable || (history.data && id === null) || problem !== null)
     return { state: "unreadable" as const, label: version.data?.title ?? view.name };
   if (history.isError || version.isError) return { state: "unread" as const };
