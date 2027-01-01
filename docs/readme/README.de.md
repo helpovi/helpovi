@@ -27,7 +27,7 @@ Jeder Bot hat eine Rolle, ein Budget und eine Leitung. Die Bots geben Arbeit unt
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-Der Film begleitet einen Beispielshop für Kaffee mit elf Bots durch einen vollen Tag, in 93 Sekunden und mit englischem Sprechertext. Die Bilder zeigen denselben Shop. Seine Gespräche und seine Vorgeschichte sind Beispielinhalte, abgespielt in der echten App. Jedes Bild folgt deinem hellen oder dunklen Design.
+Der Film begleitet einen Beispielshop für Kaffee mit elf Bots durch einen vollen Tag, mit englischem Sprechertext. Die Bilder zeigen denselben Shop. Seine Gespräche und seine Vorgeschichte sind Beispielinhalte, abgespielt in der echten App. Jedes Bild folgt deinem hellen oder dunklen Design.
 
 ## Was du damit tun kannst
 
