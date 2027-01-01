@@ -70,6 +70,24 @@ test("the record Hermes keeps of a renamed profile does not read as an unfinishe
   assert.equal(gone.profiles.length, 1, "deleted under its later name");
 });
 
+test("a Bot the list has no model for gets the one its own settings name", async (t) => {
+  const { home, list } = await setup(t);
+  const hub = new HermesHub({ install: { home, bin: "unused", agentDir: home } });
+  t.after(() => hub.close());
+  const own: Record<string, object> = { ada: { provider: "local", default: "small" }, default: {} };
+  const asked: unknown[] = [];
+  const call = async (method: string, { name }: { name?: string }) => {
+    if (method === "profiles.list") return list("ada");
+    asked.push(name);
+    return { model: own[name ?? ""] };
+  };
+  t.mock.method(hub.bot("default"), "call", call as never);
+  const models = async () => (await hub.listBots()).map(({ model }) => model ?? null);
+  assert.deepEqual(await models(), [null, "small"]);
+  assert.deepEqual(await models(), [null, "small"]);
+  assert.deepEqual(asked, ["default", "ada"], "asked once, not with every list");
+});
+
 test("while a Bot is renamed the others stay listed, and it answers under its old name", async (t) => {
   const { home, dir, list } = await setup(t);
   const hub = new HermesHub({ install: { home, bin: "unused", agentDir: home } });
@@ -113,7 +131,8 @@ test("a Bot retired during a listing has it read again, and a closed hub ends it
   t.after(() => hub.close());
   let reads = 0;
   let during = () => {};
-  t.mock.method(hub.bot("default"), "call", async () => {
+  t.mock.method(hub.bot("default"), "call", async (method: string) => {
+    if (method !== "profiles.list") return {};
     reads += 1;
     during();
     return list("ada");

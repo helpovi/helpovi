@@ -1,3 +1,5 @@
+import { z } from "zod";
+
 import { HermesApi } from "./api";
 import { TelegramSetups, WhatsAppLinks } from "./messaging";
 import { AttachQueue } from "./attach-queue";
@@ -11,6 +13,14 @@ import { profilesListSchema, type HermesProfile } from "./schemas";
 const RESCAN_MS = 45_000;
 /** How long after a restart Hermes began the Bots' gateway may not answer. */
 const RESTART_MS = 45_000;
+/** How long the answer about a Bot listed without a model stands, and how long a listing waits for it. */
+const MODEL_ANSWER_MS = 60_000;
+const MODEL_WAIT_MS = 5_000;
+
+const describedModel = z.object({
+  model: z.object({ default: z.string().nullish(), provider: z.string().nullish() }).nullish(),
+});
+type OwnModel = Pick<HermesProfile, "model" | "provider">;
 
 export interface HermesHubOptions extends Omit<
   BotConnectionOptions,
@@ -35,6 +45,8 @@ export class HermesHub {
   private restartingUntil = 0;
   private readonly attaches = new AttachQueue();
   private apiHost: HermesApi | null = null;
+  /** What the Bots that were listed without a model say of it themselves. */
+  private readonly ownModels = new Map<string, { until: number; model: Promise<OwnModel> }>();
 
   constructor(private readonly options: HermesHubOptions) {}
 
@@ -172,6 +184,30 @@ export class HermesHub {
     }
   }
 
+  /**
+   * The row with the model the Bot's own settings name when the listing has none. Hermes lists a
+   * Bot whose settings it once failed to read without a model until that file changes.
+   */
+  private async withModel<Row extends HermesProfile>(row: Row): Promise<Row> {
+    if (row.model) {
+      this.ownModels.delete(row.name);
+      return row;
+    }
+    let known = this.ownModels.get(row.name);
+    if (!known || Date.now() >= known.until) {
+      const model = this.bot("default")
+        .call("profiles.describe", { name: row.name }, describedModel, MODEL_WAIT_MS)
+        .then(
+          ({ model }) =>
+            model?.default ? { model: model.default, provider: model.provider || null } : {},
+          () => ({}),
+        );
+      known = { until: Date.now() + MODEL_ANSWER_MS, model };
+      this.ownModels.set(row.name, known);
+    }
+    return { ...row, ...(await known.model) };
+  }
+
   /** The company Hermes's HTTP API, started on first use and owned by this hub. */
   get api(): HermesApi {
     if (this.closed) throw new Error("The Hermes installation is closed");
@@ -209,9 +245,10 @@ export class HermesHub {
     const { revision, move } = this;
     const listing = await this.list();
     const still = (name: string) => !move || (name !== move.known.profile.name && name !== move.to);
+    const rows = listing.profiles.filter(({ name }) => still(name));
     const home = await verifyHome(
       this.install,
-      { ...listing, profiles: listing.profiles.filter(({ name }) => still(name)) },
+      { ...listing, profiles: await Promise.all(rows.map((row) => this.withModel(row))) },
       expectedNames.filter(still),
     );
     if (move) home.profiles.push(move.known);
