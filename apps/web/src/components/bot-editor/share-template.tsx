@@ -1,5 +1,10 @@
 import type { TemplateSources } from "@helpovi/api/schemas/templates";
-import { useOpenShares, useTemplateShare, useTemplateSources } from "@helpovi/core/queries";
+import {
+  useOpenShares,
+  useOutsideOrigin,
+  useTemplateShare,
+  useTemplateSources,
+} from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui/components/button";
 import { Input } from "@helpovi/ui/components/field";
@@ -63,7 +68,8 @@ function ShareBody({ bot }: { bot: Bot }) {
 function SharePicker({ bot, sources }: { bot: Bot; sources: TemplateSources }) {
   const { t } = useTranslation();
   const hintId = useId();
-  const form = useTemplateShare({ botId: bot.id, sources, origin: SERVER_URL, reviews: true });
+  const { origin } = useOutsideOrigin(SERVER_URL);
+  const form = useTemplateShare({ botId: bot.id, sources, origin, reviews: true });
   const { instructions, skills, routines, picked, link, busy, finds } = form;
   if (finds)
     return (

@@ -42,7 +42,7 @@ export function useTemplateShare({
   const [routines, setRoutines] = useState<ReadonlySet<string>>(
     () => new Set(sources.routines.map((routine) => routine.id)),
   );
-  const [link, setLink] = useState<string | null>(null);
+  const [token, setToken] = useState<string | null>(null);
   const parts = {
     botId,
     language,
@@ -53,8 +53,8 @@ export function useTemplateShare({
   const review = useShareReview();
   const share = useMutation({
     mutationFn: (details: PrivateChoice[]) => client.templates.share({ ...parts, details }),
-    onSuccess: ({ token }) => {
-      setLink(templateLink(origin, token));
+    onSuccess: (made) => {
+      setToken(made.token);
       review.clear();
       void queryClient.invalidateQueries({ queryKey: orpc.templates.shares.key() });
     },
@@ -82,7 +82,7 @@ export function useTemplateShare({
     /** At least one part is picked. */
     picked: instructions || skills.size + routines.size > 0,
     /** The link made, which only this answer carries. */
-    link,
+    link: token === null ? null : templateLink(origin, token),
     busy: share.isPending || review.searching,
     /** Searches the picked parts, and makes the link when there is nothing to ask about. */
     share: () =>

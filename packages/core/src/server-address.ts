@@ -53,14 +53,26 @@ export function isProvenOrigin(origin: string, development: boolean): boolean {
   if (!URL.canParse(origin)) return false;
   const { protocol, hostname } = new URL(origin);
   if (protocol === "https:") return true;
+  return development && protocol === "http:" && isLoopbackHost(hostname);
+}
+
+/** An address that means whichever computer opens it. */
+export function isLoopbackHost(hostname: string): boolean {
   return (
-    development &&
-    protocol === "http:" &&
-    (hostname === "localhost" ||
-      hostname.endsWith(".localhost") ||
-      hostname === "[::1]" ||
-      /^127(?:\.\d+){3}$/.test(hostname))
+    hostname === "localhost" ||
+    hostname.endsWith(".localhost") ||
+    hostname === "[::1]" ||
+    /^127(?:\.\d+){3}$/.test(hostname)
   );
+}
+
+/**
+ * Among a workspace's `addresses`, the https one people reach it at from anywhere: the origin
+ * `here` it is read at when that is one, else the first. Null while it has none.
+ */
+export function outsideAddress(here: string, addresses: readonly string[]): string | null {
+  const outside = addresses.filter((address) => address.startsWith("https://"));
+  return outside.find((address) => new URL(address).origin === here) ?? outside[0] ?? null;
 }
 
 /** An http(s) origin Helpovi may open: https anywhere, http only on the person's own network. */

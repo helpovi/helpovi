@@ -2,16 +2,20 @@ import type { Invitation } from "@helpovi/api/schemas/access";
 import {
   invitationLink,
   type InvitationInput,
+  useAccessStatus,
   useInvitationForm,
   useInvitations,
   useInvitationTime,
   useInvitationWords,
+  useOutsideOrigin,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { hueForBot } from "@helpovi/tokens";
-import { Button } from "@helpovi/ui/components/button";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Field, Input } from "@helpovi/ui/components/field";
 import { Select } from "@helpovi/ui/components/select";
+import { Link } from "@tanstack/react-router";
+import { Globe } from "lucide-react";
 import { useId, useRef, useState } from "react";
 
 import { BotFace } from "@/components/bot-face";
@@ -20,6 +24,7 @@ import { NO_ACCESS, RightsCard } from "@/components/company/bot-access";
 import { ListGroup } from "@/components/settings/list";
 import { useShell } from "@/components/shell/shell-context";
 import { ListSkeleton, LoadError, Notice } from "@/components/states";
+import { SERVER_URL } from "@/lib/server-url";
 
 /** The links made so far: every one for an owner, their own for anyone else who may invite. */
 export function InvitationList() {
@@ -116,10 +121,18 @@ export function InviteSheet({
 function Invite() {
   const { t } = useTranslation();
   const { created, failure, creating, create } = useInvitations();
-  if (created) return <CreatedLink token={created.token} expiresAt={created.expiresAt} />;
+  const place = useOutsideOrigin(SERVER_URL);
+  if (created && !place.isPending)
+    return (
+      <CreatedLink
+        link={invitationLink(place.origin, created.token)}
+        onlyHere={place.onlyHere}
+        expiresAt={created.expiresAt}
+      />
+    );
   return (
     <div className="space-y-3">
-      <InviteForm creating={creating} onCreate={create} />
+      <InviteForm creating={creating || created !== null} onCreate={create} />
       {failure ? <Notice tone="danger">{t(failure)}</Notice> : null}
     </div>
   );
@@ -205,12 +218,21 @@ function InviteForm({
 }
 
 /** The new link, shown once: the server keeps only its hash and cannot show it again. */
-function CreatedLink({ token, expiresAt }: { token: string; expiresAt: Date }) {
+function CreatedLink({
+  link,
+  onlyHere,
+  expiresAt,
+}: {
+  link: string;
+  /** The link opens on this computer alone. */
+  onlyHere: boolean;
+  expiresAt: Date;
+}) {
   const { t } = useTranslation();
+  const { owner } = useAccessStatus();
   const formatTime = useInvitationTime();
   const input = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState(false);
-  const link = invitationLink(window.location.origin, token);
 
   const copy = () => {
     // The clipboard needs a secure context; on a plain-http LAN address the selected text is the fallback.
@@ -229,6 +251,24 @@ function CreatedLink({ token, expiresAt }: { token: string; expiresAt: Date }) {
         {t("invitations.readyTitle")}
       </h3>
       <p className="mt-1 text-subhead text-ink-2">{t("invitations.readyNote")}</p>
+      {onlyHere ? (
+        <Notice
+          id="invitation-only-here"
+          tone="warning"
+          icon={<Globe />}
+          className="mt-3"
+          action={
+            owner ? (
+              <Link to="/settings/remote-access" className={buttonVariants({ size: "sm" })}>
+                {t("assistants.address.setUp")}
+              </Link>
+            ) : null
+          }
+        >
+          {t("invitations.onlyHere")}
+          {owner ? null : <> {t("assistants.address.askOwner")}</>}
+        </Notice>
+      ) : null}
       <Input
         ref={input}
         readOnly

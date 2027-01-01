@@ -1,5 +1,6 @@
 import type { ConnectedAssistant } from "@helpovi/api/schemas/assistants";
 import { useAccessStatus } from "@helpovi/core/queries";
+import { outsideAddress } from "@helpovi/core/server-address";
 import { useTranslation } from "@helpovi/i18n";
 import { Button, buttonVariants, IconButton } from "@helpovi/ui/components/button";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,16 +19,6 @@ export const Route = createFileRoute("/_auth/settings/assistants")({
   component: AssistantsScreen,
 });
 
-const reachable = (address: string) => address.startsWith("https://");
-
-/** The address to give an assistant: the one of the page being read, else one the internet reaches. */
-const addressOf = (addresses: readonly string[]): string | null =>
-  addresses.find((address) => reachable(address) && address.startsWith(`${SERVER_URL}/`)) ??
-  addresses.find(reachable) ??
-  addresses.find((address) => address.startsWith(`${SERVER_URL}/`)) ??
-  addresses[0] ??
-  null;
-
 /**
  * The outside assistants that work in Helpovi as this person: the address to give one, how to
  * connect it, and the connected ones, each ended with one press.
@@ -40,7 +31,7 @@ function AssistantsScreen() {
       <Loaded query={list} failed={t("assistants.loadFailed")}>
         {({ addresses, assistants }) => (
           <>
-            <AddressSection address={addressOf(addresses)} />
+            <AddressSection addresses={addresses} />
             <ListGroup title={t("assistants.steps.title")}>
               <NoteRow title={t("assistants.steps.chatgptTitle")}>
                 {t("assistants.steps.chatgpt")}
@@ -57,11 +48,14 @@ function AssistantsScreen() {
   );
 }
 
-function AddressSection({ address }: { address: string | null }) {
+/** The address to give an assistant: one the internet reaches, else this page's own. */
+function AddressSection({ addresses }: { addresses: readonly string[] }) {
   const { t } = useTranslation();
   const { owner } = useAccessStatus();
   const { copied, copy } = useCopy(t("common.copyFailed"));
-  const outside = address !== null && reachable(address);
+  const outside = outsideAddress(SERVER_URL, addresses);
+  const address =
+    outside ?? addresses.find((each) => each.startsWith(`${SERVER_URL}/`)) ?? addresses[0];
   return (
     <div className="space-y-2">
       {address ? (

@@ -14,6 +14,8 @@ export const invitations = {
   creating: "Creating…",
   readyTitle: "Your invitation link is ready",
   readyNote: "Copy it and send it to the person. It isn’t shown again.",
+  onlyHere:
+    "This link opens only on this computer. Set up remote access before you invite someone, so the link works for them.",
   link: "Invitation link",
   copy: "Copy link",
   copied: "Copied",

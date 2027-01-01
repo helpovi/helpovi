@@ -16,6 +16,8 @@ export const invitations: Catalog["invitations"] = {
   creating: "Oluşturuluyor…",
   readyTitle: "Davet bağlantın hazır",
   readyNote: "Kopyala ve kişiye gönder. Bağlantı bir daha gösterilmez.",
+  onlyHere:
+    "Bu bağlantı yalnızca bu bilgisayarda açılır. Davet ettiğin kişide de çalışması için önce uzaktan erişimi kur.",
   link: "Davet bağlantısı",
   copy: "Bağlantıyı kopyala",
   copied: "Kopyalandı",

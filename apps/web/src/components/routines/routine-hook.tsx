@@ -4,6 +4,7 @@ import {
   useRoutineHook,
   useHookForm,
   useHookTrial,
+  useOutsideOrigin,
   HOOK_SIGNERS,
   privateAddress,
 } from "@helpovi/core/queries";
@@ -22,9 +23,6 @@ import { SERVER_URL } from "@/lib/server-url";
 import { Choices, Field } from "./controls";
 import { HookRules } from "./hook-rules";
 import { RoutineCalls } from "./routine-calls";
-
-/** The full address a service calls: this client's server address with the webhook's path. */
-const addressOf = (path: string) => `${SERVER_URL}${path}`;
 
 /**
  * Starting a routine from a webhook: an address another service (GitHub, a form, a script) calls,
@@ -187,7 +185,8 @@ export function RoutineHookSection({
 function Address({ path }: { path: string }) {
   const { t } = useTranslation();
   const { copied, copy } = useCopy();
-  const address = addressOf(path);
+  // Another service calls from outside, where this page's own address may mean nothing.
+  const address = `${useOutsideOrigin(SERVER_URL).origin}${path}`;
   return (
     <div>
       <div className="flex items-center gap-2 rounded-lg bg-fill-2 py-1 pe-1 ps-3">

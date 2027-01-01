@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { dateFormat, type RosterRow } from "../index.ts";
+import { isLoopbackHost, outsideAddress } from "../server-address.ts";
 import { useApi } from "./api.ts";
 import { errorKey } from "./error-key.ts";
 
@@ -110,6 +111,25 @@ export function useInvitationForm(all: readonly RosterRow[]) {
       }),
       primaryBot: primary || null,
     }),
+  };
+}
+
+/**
+ * The origin a link for someone elsewhere starts with, for a page read at `here`: the workspace's
+ * https address, else the page's own. `onlyHere` says that own one opens on this computer alone.
+ */
+export function useOutsideOrigin(here: string) {
+  const { orpc } = useApi();
+  const list = useQuery({
+    ...orpc.assistants.list.queryOptions(),
+    retry: 1,
+    meta: { ownErrorState: true },
+  });
+  const outside = outsideAddress(here, list.data?.addresses ?? []);
+  return {
+    isPending: list.isPending,
+    origin: outside ? new URL(outside).origin : here,
+    onlyHere: outside === null && isLoopbackHost(new URL(here).hostname),
   };
 }
 

@@ -7,6 +7,7 @@ import {
   useInvitationTime,
   useInvitationWords,
 } from "@helpovi/core/queries";
+import { outsideAddress } from "@helpovi/core/server-address";
 import { useTranslation } from "@helpovi/i18n";
 import { hueForBot } from "@helpovi/tokens";
 import { Button } from "@helpovi/ui-native/components/button";
@@ -194,7 +195,11 @@ function CreatedLink({ token, expiresAt }: { token: string; expiresAt: Date }) {
   const { workspace } = useSession();
   const formatTime = useInvitationTime();
   const { copied, copy } = useCopy();
-  const link = invitationLink(workspace.origin, token);
+  // The person invited is elsewhere, where the address this phone uses at home means nothing.
+  const link = invitationLink(
+    outsideAddress(workspace.origin, workspace.addresses) ?? workspace.origin,
+    token,
+  );
   return (
     <Card>
       <View className="gap-3 p-4">
