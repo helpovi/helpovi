@@ -165,6 +165,7 @@ The person chooses at install, and later in the app's Settings, Remote access (t
 - **Cloudflare Tunnel:** the installer downloads `cloudflared` when it is missing, the person signs in to Cloudflare in the browser (`tunnel login`), and the installer creates or reuses a named tunnel, routes the hostname and runs the connector as a second service. A tunnel made in Cloudflare's dashboard works with its token instead, with no browser on the machine.
 - **Tailscale:** `tailscale serve` gives the tailnet an HTTPS address.
 - **An own domain behind a reverse proxy:** the installer writes Caddy and nginx settings and listens beyond loopback only when the proxy runs on another machine, whose IP address it then asks for and writes to `TRUSTED_PROXIES`.
+- **A tunnel that lost its connection** comes back by itself. `cloudflared` waits longer after each failed try, so after a sleep or a network change the address could stay down for a minute or more. The server asks its outside address every 30 s ([reach.ts](../../../../../packages/api/src/remote-access/reach.ts), `followTunnel`): two answers of 530 in a row (Cloudflare is there, the tunnel is not) restart the tunnel's service, at most once a minute and less often while that does not help. Without internet nothing answers, so nothing restarts. Bots, routines and the desktop app on the server's computer never use the tunnel.
 - **For a first try,** `helpovi tunnel --quick` opens Cloudflare's account-free temporary address until Ctrl+C.
 
 How a change is made and kept safe:

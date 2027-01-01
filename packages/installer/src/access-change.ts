@@ -105,6 +105,23 @@ export async function readAccess(home: string): Promise<AccessOverview | null> {
 export const wakeTunnel = (home: string, log: (line: string) => void): Promise<void> =>
   keepTunnels(layoutOf(serviceHome(home)), log);
 
+/** The address a tunnel that Helpovi runs serves for the installation at `home`; null without one. */
+export function tunnelAddress(home: string): string | null {
+  const layout = layoutOf(home);
+  const state = readInstallation(layout);
+  return state && hasConnector(state.access) && servicesFor(state.service)
+    ? workspaceAddress(layout, state)
+    : null;
+}
+
+/** Starts that tunnel afresh, so it connects now instead of after its own wait. */
+export async function restartTunnel(home: string): Promise<void> {
+  const layout = layoutOf(home);
+  const state = readInstallation(layout);
+  if (state && hasConnector(state.access))
+    await servicesFor(state.service)?.restart("tunnel", layout);
+}
+
 /**
  * Sets up `choice` for the installation at `home` and makes it its way of access; nothing changes
  * when a step fails or `signal` ends the change first. Says every address the server answers at

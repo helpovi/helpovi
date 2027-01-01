@@ -35,6 +35,7 @@ import { FOLDER_PATH_MAX } from "@helpovi/api/schemas/folder-path";
 import { TEMPLATE_ROUTE } from "@helpovi/api/templates/link";
 import { sharedTemplate } from "@helpovi/api/templates/shares";
 import { followOldGateway } from "@helpovi/api/hermes-outlived";
+import { followTunnel } from "@helpovi/api/remote-access/reach";
 import { followReleases } from "@helpovi/api/updates/start";
 import { HELPOVI_VERSION } from "@helpovi/api/version";
 import { trustedOriginsFor } from "@helpovi/auth";
@@ -391,6 +392,7 @@ export async function workspaceApplication(
     let stopVersions: (() => void) | undefined;
     let stopReleases: (() => void) | undefined;
     let stopRenewing: (() => void) | undefined;
+    let stopTunnel: (() => void) | undefined;
 
     return {
       env: ENV,
@@ -435,6 +437,7 @@ export async function workspaceApplication(
           stopBackups = scheduleBackups(ENV.HELPOVI_HOME, log, serverContext);
           stopReleases = followReleases(serverContext, log);
           stopRenewing = followOldGateway(hermes, log);
+          stopTunnel = followTunnel(ENV.HELPOVI_HOME, log);
         }
       },
       async close() {
@@ -446,6 +449,7 @@ export async function workspaceApplication(
         stopBackups?.();
         stopReleases?.();
         stopRenewing?.();
+        stopTunnel?.();
         stopLimiting?.();
         stopVersions?.();
         // Before the notifier, which writes the note for a planned stop.
