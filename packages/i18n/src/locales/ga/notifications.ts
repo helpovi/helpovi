@@ -300,7 +300,8 @@ export const notifications: Translated = {
       off: "Cuireann d’iPhone nó d’iPad in iúl é nuair nach mbíonn Helpovi tar éis freagairt le timpeall 17 nóiméad.",
       on: "Ar siúl. Cuireann d’iPhone nó d’iPad in iúl é tar éis timpeall 17 nóiméad gan freagra.",
       starting: "Ar siúl. Níor ghlac an tseirbhís fógraí an chéad teachtaireacht fós.",
-      noPhone: "Teastaíonn aip Helpovi ar iPhone nó ar iPad chuige seo, agus fógraí ar siúl ansin.",
+      noPhone:
+        "Ní fhaigheann aon iPhone ná iPad de do chuid fógraí nuair atá an aip dúnta, mar sin ní féidir le haon cheann acu tú a chur ar an eolas.",
       missing: "Ní thairgeann an tseirbhís fógraí do iPhone é seo fós.",
       unreachable: "Níl an tseirbhís fógraí do iPhone ag freagairt faoi láthair.",
       sleeps:

@@ -263,7 +263,7 @@ export const notifications: Catalog["notifications"] = {
       on: "Açık. Yaklaşık 17 dakika yanıt gelmezse iPhone’un ya da iPad’in haber verir.",
       starting: "Açık. Bildirim hizmeti ilk mesajı henüz almadı.",
       noPhone:
-        "Bunun için bir iPhone ya da iPad’de Helpovi uygulaması gerekir; orada bildirimler açık olmalı.",
+        "iPhone ve iPad’lerinden hiçbiri uygulama kapalıyken bildirim almıyor, bu yüzden haber veremez.",
       missing: "iPhone bildirim hizmeti bunu henüz sunmuyor.",
       unreachable: "iPhone bildirim hizmeti şu anda yanıt vermiyor.",
       sleeps:

@@ -304,7 +304,8 @@ export const notifications: Translated = {
       off: "يعلمك iPhone أو iPad بذلك عندما لا يرد Helpovi مدة 17 دقيقة تقريبًا.",
       on: "مفعّل. يعلمك iPhone أو iPad بذلك بعد نحو 17 دقيقة بلا رد.",
       starting: "مفعّل. لم تستلم خدمة الإشعارات الرسالة الأولى بعد.",
-      noPhone: "يتطلب هذا تطبيق Helpovi على iPhone أو iPad مع تفعيل الإشعارات فيه.",
+      noPhone:
+        "لا يتلقى أي iPhone أو iPad لديك إشعارات عندما يكون التطبيق مغلقًا، لذلك لا يمكن لأي منها إخبارك.",
       missing: "خدمة الإشعارات لأجهزة iPhone لا توفر هذا بعد.",
       unreachable: "خدمة الإشعارات لأجهزة iPhone لا ترد حاليًا.",
       sleeps:

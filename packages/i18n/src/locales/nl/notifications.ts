@@ -270,7 +270,8 @@ export const notifications: Translated = {
       off: "Je iPhone of iPad meldt het als Helpovi ongeveer 17 minuten niet heeft geantwoord.",
       on: "Aan. Je iPhone of iPad meldt het na ongeveer 17 minuten zonder antwoord.",
       starting: "Aan. De meldingsdienst heeft het eerste bericht nog niet aangenomen.",
-      noPhone: "Hiervoor is de Helpovi-app op een iPhone of iPad nodig, met meldingen daar aan.",
+      noPhone:
+        "Geen van je iPhones of iPads krijgt meldingen terwijl de app gesloten is, dus geen ervan kan je iets laten weten.",
       missing: "De meldingsdienst voor iPhones biedt dit nog niet aan.",
       unreachable: "De meldingsdienst voor iPhones antwoordt nu niet.",
       sleeps:

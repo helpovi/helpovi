@@ -281,7 +281,7 @@ export const notifications: Translated = {
       on: "Ativado. Seu iPhone ou iPad avisa depois de cerca de 17 minutos sem resposta.",
       starting: "Ativado. O serviço de notificações ainda não recebeu a primeira mensagem.",
       noPhone:
-        "Isso exige o app do Helpovi em um iPhone ou iPad, com as notificações ativadas nele.",
+        "Nenhum iPhone ou iPad seu recebe notificações com o app fechado, então nenhum pode avisar você.",
       missing: "O serviço de notificações para iPhone ainda não oferece isso.",
       unreachable: "O serviço de notificações para iPhone não está respondendo agora.",
       sleeps:

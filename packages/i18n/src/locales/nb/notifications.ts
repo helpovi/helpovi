@@ -268,7 +268,8 @@ export const notifications: Translated = {
       off: "iPhonen eller iPaden din sier fra når Helpovi ikke har svart på omtrent 17 minutter.",
       on: "På. iPhonen eller iPaden din sier fra etter omtrent 17 minutter uten svar.",
       starting: "På. Varseltjenesten har ikke tatt imot den første meldingen ennå.",
-      noPhone: "Dette krever Helpovi-appen på en iPhone eller iPad, med varsler slått på der.",
+      noPhone:
+        "Ingen av dine iPhoner eller iPader får varsler mens appen er lukket, så ingen av dem kan si fra til deg.",
       missing: "Varseltjenesten for iPhone tilbyr ikke dette ennå.",
       unreachable: "Varseltjenesten for iPhone svarer ikke akkurat nå.",
       sleeps:

@@ -282,7 +282,8 @@ export const notifications: Translated = {
       off: "Váš iPhone alebo iPad to oznámi, keď Helpovi asi 17 minút neodpovedá.",
       on: "Zapnuté. Váš iPhone alebo iPad to oznámi po približne 17 minútach bez odpovede.",
       starting: "Zapnuté. Služba upozornení ešte neprijala prvú správu.",
-      noPhone: "Treba aplikáciu Helpovi na iPhone alebo iPade so zapnutými upozorneniami.",
+      noPhone:
+        "Žiadny váš iPhone ani iPad nedostáva oznámenia, keď je aplikácia zatvorená, takže vám to žiadny nemôže povedať.",
       missing: "Služba upozornení pre iPhony to zatiaľ neponúka.",
       unreachable: "Služba upozornení pre iPhony teraz neodpovedá.",
       sleeps:

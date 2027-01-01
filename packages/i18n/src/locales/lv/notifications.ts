@@ -269,7 +269,8 @@ export const notifications: Translated = {
       off: "Jūsu iPhone vai iPad to paziņo, kad Helpovi neatbild apmēram 17 minūtes.",
       on: "Ieslēgts. Jūsu iPhone vai iPad to paziņo pēc apmēram 17 minūtēm bez atbildes.",
       starting: "Ieslēgts. Paziņojumu pakalpojums vēl nav saņēmis pirmo ziņu.",
-      noPhone: "Tam vajag lietotni Helpovi ierīcē iPhone vai iPad ar ieslēgtiem paziņojumiem.",
+      noPhone:
+        "Neviens jūsu iPhone vai iPad nesaņem paziņojumus, kad lietotne ir aizvērta, tāpēc neviens nevar jums paziņot.",
       missing: "Paziņojumu pakalpojums iPhone ierīcēm to vēl nepiedāvā.",
       unreachable: "Paziņojumu pakalpojums iPhone ierīcēm pašlaik neatbild.",
       sleeps:

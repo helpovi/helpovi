@@ -287,7 +287,7 @@ export const notifications: Translated = {
       on: "Activat. iPhone-ul sau iPad-ul te anunță după aproximativ 17 minute fără răspuns.",
       starting: "Activat. Serviciul de notificări nu a primit încă primul mesaj.",
       noPhone:
-        "Pentru asta ai nevoie de aplicația Helpovi pe un iPhone sau iPad, cu notificările activate.",
+        "Niciun iPhone sau iPad al tău nu primește notificări când aplicația e închisă, așa că niciunul nu te poate anunța.",
       missing: "Serviciul de notificări pentru iPhone nu oferă încă asta.",
       unreachable: "Serviciul de notificări pentru iPhone nu răspunde momentan.",
       sleeps:

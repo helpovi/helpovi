@@ -249,7 +249,8 @@ export const notifications: Translated = {
       off: "iPhone tàbí iPad rẹ á sọ fún ọ tí Helpovi kò bá dáhùn fún nǹkan bí ìṣẹ́jú 17.",
       on: "Títàn. iPhone tàbí iPad rẹ á sọ fún ọ lẹ́yìn nǹkan bí ìṣẹ́jú 17 láìsí ìdáhùn.",
       starting: "Títàn. Olùpèsè ìfitónilétí kò tíì gba àtẹ̀jíṣẹ́ àkọ́kọ́.",
-      noPhone: "Èyí nílò áàpù Helpovi lórí iPhone tàbí iPad, pẹ̀lú ìfitónilétí ní títàn níbẹ̀.",
+      noPhone:
+        "Kò sí iPhone tàbí iPad rẹ tó ń gba ìfitónilétí nígbà tí áàpù bá wà ní títì, nítorí náà kò sí èyí tó lè sọ fún ọ.",
       missing: "Olùpèsè ìfitónilétí fún iPhone kò tíì ní èyí.",
       unreachable: "Olùpèsè ìfitónilétí fún iPhone kò dáhùn báyìí.",
       sleeps:

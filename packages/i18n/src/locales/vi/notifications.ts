@@ -263,7 +263,8 @@ export const notifications: Translated = {
       off: "iPhone hoặc iPad của bạn sẽ báo khi Helpovi không phản hồi khoảng 17 phút.",
       on: "Đang bật. iPhone hoặc iPad của bạn sẽ báo sau khoảng 17 phút không phản hồi.",
       starting: "Đang bật. Dịch vụ thông báo chưa nhận tin nhắn đầu tiên.",
-      noPhone: "Cần có ứng dụng Helpovi trên iPhone hoặc iPad, và đã bật thông báo ở đó.",
+      noPhone:
+        "Không có iPhone hay iPad nào của bạn nhận được thông báo khi ứng dụng đã đóng, nên không thiết bị nào báo cho bạn được.",
       missing: "Dịch vụ thông báo cho iPhone chưa có tính năng này.",
       unreachable: "Dịch vụ thông báo cho iPhone hiện không phản hồi.",
       sleeps:

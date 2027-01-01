@@ -267,7 +267,8 @@ export const notifications: Translated = {
       off: "Az iPhone-od vagy iPaded szól, ha a Helpovi körülbelül 17 percig nem válaszol.",
       on: "Bekapcsolva. Az iPhone-od vagy iPaded körülbelül 17 percnyi válasz nélküli idő után szól.",
       starting: "Bekapcsolva. Az értesítési szolgáltatás még nem kapta meg az első üzenetet.",
-      noPhone: "Ehhez a Helpovi alkalmazás kell iPhone-on vagy iPaden, bekapcsolt értesítésekkel.",
+      noPhone:
+        "Egyik iPhone-od vagy iPaded sem kap értesítést, amikor az alkalmazás be van zárva, ezért egyik sem tud szólni.",
       missing: "Az iPhone-értesítési szolgáltatás ezt még nem kínálja.",
       unreachable: "Az iPhone-értesítési szolgáltatás most nem válaszol.",
       sleeps:

@@ -258,7 +258,7 @@ export const notifications: Translated = {
       on: "Aktif. iPhone atau iPad Anda memberi tahu setelah sekitar 17 menit tanpa jawaban.",
       starting: "Aktif. Layanan notifikasi belum menerima pesan pertama.",
       noPhone:
-        "Ini memerlukan aplikasi Helpovi di iPhone atau iPad, dengan notifikasi aktif di sana.",
+        "Tidak ada iPhone atau iPad Anda yang menerima notifikasi saat aplikasi ditutup, jadi tidak ada yang bisa memberi tahu Anda.",
       missing: "Layanan notifikasi untuk iPhone belum menyediakan ini.",
       unreachable: "Layanan notifikasi untuk iPhone tidak menjawab saat ini.",
       sleeps:

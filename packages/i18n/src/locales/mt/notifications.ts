@@ -294,7 +294,7 @@ export const notifications: Translated = {
       on: "Mixgħul. L-iPhone jew l-iPad tiegħek jgħidlek wara madwar 17-il minuta mingħajr risposta.",
       starting: "Mixgħul. Is-servizz tan-notifiki għadu ma ħax l-ewwel messaġġ.",
       noPhone:
-        "Għal dan hemm bżonn l-app ta’ Helpovi fuq iPhone jew iPad, bin-notifiki mixgħulin hemm.",
+        "L-ebda iPhone jew iPad tiegħek ma jirċievi notifiki meta l-app tkun magħluqa, u għalhekk l-ebda wieħed ma jista’ jgħarrfek.",
       missing: "Is-servizz tan-notifiki għall-iPhones għadu ma joffrix dan.",
       unreachable: "Is-servizz tan-notifiki għall-iPhones mhux qed jirrispondi bħalissa.",
       sleeps:

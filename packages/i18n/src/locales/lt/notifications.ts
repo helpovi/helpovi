@@ -298,7 +298,7 @@ export const notifications: Translated = {
       on: "Įjungta. Jūsų „iPhone“ ar „iPad“ apie tai praneša maždaug po 17 minučių be atsakymo.",
       starting: "Įjungta. Pranešimų paslauga dar nepriėmė pirmos žinutės.",
       noPhone:
-        "Tam reikia „Helpovi“ programėlės „iPhone“ arba „iPad“ įrenginyje su įjungtais pranešimais.",
+        "Nė vienas jūsų „iPhone“ ar „iPad“ negauna pranešimų, kai programėlė uždaryta, todėl nė vienas negali jums pranešti.",
       missing: "„iPhone“ pranešimų paslauga to dar nesiūlo.",
       unreachable: "„iPhone“ pranešimų paslauga šiuo metu neatsako.",
       sleeps:

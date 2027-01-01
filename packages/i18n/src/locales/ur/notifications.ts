@@ -261,7 +261,8 @@ export const notifications: Translated = {
       off: "جب Helpovi تقریباً 17 منٹ تک جواب نہ دے تو آپ کا iPhone یا iPad بتاتا ہے۔",
       on: "آن ہے۔ تقریباً 17 منٹ جواب نہ ملنے پر آپ کا iPhone یا iPad بتاتا ہے۔",
       starting: "آن ہے۔ اطلاع کی سروس نے ابھی پہلا پیغام نہیں لیا۔",
-      noPhone: "اس کے لیے iPhone یا iPad پر Helpovi ایپ چاہیے جس میں اطلاعات آن ہوں۔",
+      noPhone:
+        "ایپ بند ہونے پر آپ کے کسی iPhone یا iPad پر اطلاعات نہیں آتیں، اس لیے کوئی بھی آپ کو بتا نہیں سکتا۔",
       missing: "iPhone کی اطلاع سروس ابھی یہ سہولت نہیں دیتی۔",
       unreachable: "iPhone کی اطلاع سروس ابھی جواب نہیں دے رہی۔",
       sleeps:

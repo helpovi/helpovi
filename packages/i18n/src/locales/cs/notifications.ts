@@ -294,7 +294,8 @@ export const notifications: Translated = {
       off: "Váš iPhone nebo iPad to oznámí, když Helpovi asi 17 minut neodpovídá.",
       on: "Zapnuto. Váš iPhone nebo iPad to oznámí po zhruba 17 minutách bez odpovědi.",
       starting: "Zapnuto. Služba oznámení ještě nepřijala první zprávu.",
-      noPhone: "Je potřeba aplikace Helpovi na iPhonu nebo iPadu se zapnutými oznámeními.",
+      noPhone:
+        "Žádný váš iPhone ani iPad nedostává oznámení, když je aplikace zavřená, takže vám to žádný nemůže říct.",
       missing: "Služba oznámení pro iPhony to zatím nenabízí.",
       unreachable: "Služba oznámení pro iPhony teď neodpovídá.",
       sleeps:

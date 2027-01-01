@@ -284,7 +284,7 @@ export const notifications: Translated = {
       on: "Uključeno. Vaš iPhone ili iPad to javi posle otprilike 17 minuta bez odgovora.",
       starting: "Uključeno. Usluga obaveštenja još nije primila prvu poruku.",
       noPhone:
-        "Za ovo je potrebna aplikacija Helpovi na iPhone-u ili iPad-u, sa uključenim obaveštenjima.",
+        "Nijedan vaš iPhone ni iPad ne dobija obaveštenja dok je aplikacija zatvorena, pa vam nijedan ne može javiti.",
       missing: "Usluga obaveštenja za iPhone to još ne nudi.",
       unreachable: "Usluga obaveštenja za iPhone trenutno ne odgovara.",
       sleeps:

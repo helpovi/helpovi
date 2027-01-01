@@ -239,7 +239,7 @@ export const notifications: Translated = {
       off: "Helpovi 约 17 分钟没有响应时，你的 iPhone 或 iPad 会提醒你。",
       on: "已开启。约 17 分钟没有响应时，你的 iPhone 或 iPad 会提醒你。",
       starting: "已开启。通知服务还没有接收第一条消息。",
-      noPhone: "需要在 iPhone 或 iPad 上安装 Helpovi 应用，并在其中开启通知。",
+      noPhone: "应用关闭时，你的 iPhone 和 iPad 都收不到通知，因此无法提醒你。",
       missing: "iPhone 通知服务还不支持这项功能。",
       unreachable: "iPhone 通知服务暂时没有响应。",
       sleeps:

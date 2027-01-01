@@ -299,7 +299,7 @@ export const notifications: Translated = {
       on: "Włączone. Twój iPhone lub iPad powie o tym po około 17 minutach bez odpowiedzi.",
       starting: "Włączone. Usługa powiadomień nie przyjęła jeszcze pierwszej wiadomości.",
       noPhone:
-        "Potrzebna jest aplikacja Helpovi na iPhonie lub iPadzie z włączonymi powiadomieniami.",
+        "Żaden twój iPhone ani iPad nie dostaje powiadomień, gdy aplikacja jest zamknięta, więc żaden nie może dać ci znać.",
       missing: "Usługa powiadomień dla iPhone’ów jeszcze tego nie oferuje.",
       unreachable: "Usługa powiadomień dla iPhone’ów teraz nie odpowiada.",
       sleeps:

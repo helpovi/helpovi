@@ -267,7 +267,8 @@ export const notifications: Translated = {
       off: "ה-iPhone או ה-iPad מודיעים כש-Helpovi לא ענה במשך כ-17 דקות.",
       on: "פעיל. ה-iPhone או ה-iPad מודיעים אחרי כ-17 דקות בלי תשובה.",
       starting: "פעיל. שירות ההתראות עדיין לא קיבל את ההודעה הראשונה.",
-      noPhone: "לשם כך נדרשת אפליקציית Helpovi ב-iPhone או ב-iPad, עם התראות פעילות שם.",
+      noPhone:
+        "אף iPhone או iPad שלכם לא מקבל התראות כשהאפליקציה סגורה, ולכן אף אחד מהם לא יכול להודיע לכם.",
       missing: "שירות ההתראות של iPhone עדיין לא מציע את זה.",
       unreachable: "שירות ההתראות של iPhone לא עונה כרגע.",
       sleeps:

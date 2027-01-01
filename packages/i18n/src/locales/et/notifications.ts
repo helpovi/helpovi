@@ -270,7 +270,8 @@ export const notifications: Translated = {
       off: "Sinu iPhone või iPad annab teada, kui Helpovi pole umbes 17 minutit vastanud.",
       on: "Sees. Sinu iPhone või iPad annab teada pärast umbes 17 minutit vastuseta.",
       starting: "Sees. Teavitusteenus pole esimest sõnumit veel vastu võtnud.",
-      noPhone: "Selleks on vaja Helpovi rakendust iPhone’is või iPadis, kus teavitused on sees.",
+      noPhone:
+        "Ükski sinu iPhone ega iPad ei saa teavitusi, kui rakendus on suletud, seega ei saa ükski sulle teada anda.",
       missing: "iPhone’ide teavitusteenus seda veel ei paku.",
       unreachable: "iPhone’ide teavitusteenus praegu ei vasta.",
       sleeps:

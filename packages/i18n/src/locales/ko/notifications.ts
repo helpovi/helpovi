@@ -246,7 +246,7 @@ export const notifications: Translated = {
       off: "Helpovi가 약 17분 동안 응답하지 않으면 iPhone이나 iPad에서 알려 줘요.",
       on: "켜짐. 약 17분 동안 응답이 없으면 iPhone이나 iPad에서 알려 줘요.",
       starting: "켜짐. 알림 서비스가 아직 첫 메시지를 받지 않았어요.",
-      noPhone: "iPhone이나 iPad에 Helpovi 앱이 있고 알림이 켜져 있어야 해요.",
+      noPhone: "앱이 닫혀 있을 때 알림을 받는 iPhone이나 iPad가 없어서 알려 드릴 수 없어요.",
       missing: "iPhone용 알림 서비스가 아직 이 기능을 제공하지 않아요.",
       unreachable: "iPhone용 알림 서비스가 지금 응답하지 않아요.",
       sleeps:

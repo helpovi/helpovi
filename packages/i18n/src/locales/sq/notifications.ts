@@ -265,7 +265,7 @@ export const notifications: Translated = {
       on: "Aktiv. iPhone-i ose iPad-i yt njofton pas rreth 17 minutash pa përgjigje.",
       starting: "Aktiv. Shërbimi i njoftimeve nuk e ka marrë ende mesazhin e parë.",
       noPhone:
-        "Për këtë duhet aplikacioni Helpovi në një iPhone ose iPad, me njoftimet aktive atje.",
+        "Asnjë iPhone ose iPad i yti nuk merr njoftime kur aplikacioni është i mbyllur, ndaj asnjëri nuk mund të të lajmërojë.",
       missing: "Shërbimi i njoftimeve për iPhone nuk e ofron ende këtë.",
       unreachable: "Shërbimi i njoftimeve për iPhone nuk përgjigjet tani.",
       sleeps:

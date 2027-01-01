@@ -276,7 +276,7 @@ export const notifications: Translated = {
       on: "Käytössä. iPhonesi tai iPadisi ilmoittaa noin 17 minuutin vastaamattomuuden jälkeen.",
       starting: "Käytössä. Ilmoituspalvelu ei ole vielä ottanut ensimmäistä viestiä vastaan.",
       noPhone:
-        "Tähän tarvitaan Helpovi-sovellus iPhoneen tai iPadiin ja siellä ilmoitukset käytössä.",
+        "Yksikään iPhonesi tai iPadisi ei saa ilmoituksia, kun sovellus on suljettu, joten mikään niistä ei voi kertoa sinulle.",
       missing: "iPhonejen ilmoituspalvelu ei vielä tarjoa tätä.",
       unreachable: "iPhonejen ilmoituspalvelu ei vastaa juuri nyt.",
       sleeps:

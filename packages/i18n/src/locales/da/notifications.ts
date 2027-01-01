@@ -264,7 +264,8 @@ export const notifications: Translated = {
       off: "Din iPhone eller iPad siger til, når Helpovi ikke har svaret i cirka 17 minutter.",
       on: "Til. Din iPhone eller iPad siger til efter cirka 17 minutter uden svar.",
       starting: "Til. Notifikationstjenesten har ikke taget imod den første besked endnu.",
-      noPhone: "Det kræver Helpovi-appen på en iPhone eller iPad med notifikationer slået til der.",
+      noPhone:
+        "Ingen af dine iPhones eller iPads får notifikationer, mens appen er lukket, så ingen af dem kan give dig besked.",
       missing: "Notifikationstjenesten til iPhone tilbyder ikke dette endnu.",
       unreachable: "Notifikationstjenesten til iPhone svarer ikke lige nu.",
       sleeps:

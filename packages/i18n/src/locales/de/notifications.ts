@@ -273,7 +273,7 @@ export const notifications: Translated = {
       on: "An. Dein iPhone oder iPad meldet es nach etwa 17 Minuten ohne Antwort.",
       starting: "An. Der Benachrichtigungsdienst hat die erste Nachricht noch nicht angenommen.",
       noPhone:
-        "Dafür braucht es die Helpovi-App auf einem iPhone oder iPad, dort mit eingeschalteten Benachrichtigungen.",
+        "Keines deiner iPhones oder iPads bekommt Mitteilungen, während die App geschlossen ist. Deshalb kann dir keines Bescheid geben.",
       missing: "Der Benachrichtigungsdienst für iPhones bietet das noch nicht an.",
       unreachable: "Der Benachrichtigungsdienst für iPhones antwortet gerade nicht.",
       sleeps:

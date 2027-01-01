@@ -263,7 +263,7 @@ export const notifications: Translated = {
       on: "Imewashwa. iPhone au iPad yako itakuambia baada ya takriban dakika 17 bila jibu.",
       starting: "Imewashwa. Huduma ya arifa bado haijapokea ujumbe wa kwanza.",
       noPhone:
-        "Hili linahitaji programu ya Helpovi kwenye iPhone au iPad, na arifa zikiwa zimewashwa humo.",
+        "Hakuna iPhone wala iPad yako inayopokea arifa programu ikiwa imefungwa, kwa hiyo hakuna inayoweza kukuarifu.",
       missing: "Huduma ya arifa za iPhone bado haitoi hili.",
       unreachable: "Huduma ya arifa za iPhone haijibu kwa sasa.",
       sleeps:

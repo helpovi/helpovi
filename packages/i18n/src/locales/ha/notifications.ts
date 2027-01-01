@@ -268,7 +268,8 @@ export const notifications: Translated = {
       off: "iPhone ko iPad ɗinku zai faɗa muku idan Helpovi bai amsa ba kusan minti 17.",
       on: "A kunne. iPhone ko iPad ɗinku zai faɗa muku bayan kusan minti 17 ba amsa.",
       starting: "A kunne. Sabis ɗin sanarwa bai karɓi saƙon farko ba tukuna.",
-      noPhone: "Wannan na buƙatar manhajar Helpovi a iPhone ko iPad, tare da kunna sanarwa a can.",
+      noPhone:
+        "Babu iPhone ko iPad naku da ke samun sanarwa idan manhajar tana rufe, don haka babu wanda zai iya sanar da ku.",
       missing: "Sabis ɗin sanarwa na iPhone bai samar da wannan ba tukuna.",
       unreachable: "Sabis ɗin sanarwa na iPhone ba ya amsawa a yanzu.",
       sleeps:

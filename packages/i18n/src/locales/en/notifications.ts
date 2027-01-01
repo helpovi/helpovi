@@ -259,7 +259,8 @@ export const notifications = {
       off: "Your iPhone or iPad says so once Helpovi hasn’t answered for about 17 minutes.",
       on: "On. Your iPhone or iPad says so after about 17 minutes without an answer.",
       starting: "On. The notification service has not taken the first message yet.",
-      noPhone: "This needs the Helpovi app on an iPhone or iPad, with notifications on there.",
+      noPhone:
+        "None of your iPhones or iPads gets notifications while the app is closed, so none can tell you.",
       missing: "The notification service for iPhones doesn’t offer this yet.",
       unreachable: "The notification service for iPhones doesn’t answer right now.",
       sleeps:

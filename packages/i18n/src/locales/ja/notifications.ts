@@ -254,7 +254,7 @@ export const notifications: Translated = {
       off: "Helpoviが約17分間応答しないと、iPhoneやiPadに通知されます。",
       on: "オンです。約17分間応答がないと、iPhoneやiPadに通知されます。",
       starting: "オンです。通知サービスはまだ最初のメッセージを受け取っていません。",
-      noPhone: "iPhoneかiPadにHelpoviアプリを入れて、通知をオンにする必要があります。",
+      noPhone: "アプリを閉じている間に通知を受け取れるiPhoneやiPadがないため、お知らせできません。",
       missing: "iPhoneの通知サービスは、まだこの機能に対応していません。",
       unreachable: "iPhoneの通知サービスは、現在応答していません。",
       sleeps:

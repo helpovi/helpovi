@@ -270,7 +270,8 @@ export const notifications: Translated = {
       off: "iPhone eða iPad hjá þér lætur vita þegar Helpovi hefur ekki svarað í um 17 mínútur.",
       on: "Kveikt. iPhone eða iPad hjá þér lætur vita eftir um 17 mínútur án svars.",
       starting: "Kveikt. Tilkynningaþjónustan hefur ekki enn tekið við fyrstu skilaboðunum.",
-      noPhone: "Þetta krefst Helpovi-forritsins í iPhone eða iPad með kveikt á tilkynningum þar.",
+      noPhone:
+        "Enginn iPhone eða iPad hjá þér fær tilkynningar þegar forritið er lokað, svo ekkert þeirra getur látið þig vita.",
       missing: "Tilkynningaþjónustan fyrir iPhone býður þetta ekki enn.",
       unreachable: "Tilkynningaþjónustan fyrir iPhone svarar ekki núna.",
       sleeps:
