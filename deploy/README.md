@@ -49,7 +49,7 @@ How people reach Helpovi, chosen at install or later with `helpovi connect`:
 
 `helpovi tunnel --quick` opens a temporary public address until Ctrl+C, without a Cloudflare account, for a first try from a phone.
 
-Other commands include `helpovi status` (and the owner link until the first account exists), `start`, `stop`, `restart`, `logs [-f]`, `update`, `repair` (finds and links Hermes again), `rollback`, `backup`, `restore <file>`, `doctor` (checks and changes nothing), `uninstall [--purge]`. `--home <folder>` runs a second installation beside the first.
+Other commands include `helpovi status` (and the owner link until the first account exists), `start`, `stop`, `restart`, `logs [-f]`, `update`, `repair` (finds and links Hermes again, and starts memory's Honcho when it stopped), `rollback`, `backup`, `restore <file>`, `doctor` (checks and changes nothing), `uninstall [--purge]`. `--home <folder>` runs a second installation beside the first.
 
 ### Move from Novogent 0.1.0
 

@@ -218,6 +218,8 @@ export const memory = {
     notReachable: "No Honcho answered at that address.",
     ownAddress:
       "That is Helpovi’s address, which Honcho is given. Enter the address Honcho itself answers at.",
+    searchFailed:
+      "That Honcho answers, but its search doesn’t work. Check the embedding model it uses, then try again.",
     failed: "Couldn’t turn memory on. Try again.",
     linked: {
       title: "Other computers",
@@ -300,6 +302,39 @@ export const memory = {
         undid: "Last: {{who}} undid a change",
       },
     },
+  },
+  /** Why memory does not work, in the chat and in Settings, and the one thing an owner does about it. */
+  trouble: {
+    keyRefused: "Memory’s service no longer accepts Helpovi’s key.",
+    unreachable: "Memory’s service can’t be reached.",
+    slow: "Memory’s service is taking too long to answer.",
+    failing: "Memory’s service answers with an error.",
+    credit: "The account of memory’s service is out of credit.",
+    stopped: "Memory’s service has stopped on the computer Helpovi runs on.",
+    dockerStopped: "Memory runs in Docker, which isn’t running on Helpovi’s computer.",
+    noModel: "No search model is chosen for memory.",
+    paused: "Memory is paused along with all work.",
+    limit: "Memory is waiting because the workspace reached its budget.",
+    modelCredit: "The service of memory’s search model is out of credit.",
+    modelRefused: "The service of memory’s search model refuses its sign-in or key.",
+    modelFailing: "Memory’s search model isn’t answering.",
+    start: "Start memory again",
+    started: "Memory was started again.",
+    open: {
+      accounts: "Open model accounts",
+      budget: "Open the budget",
+    },
+  },
+  /** Memory answers, but the model that learns from conversations does not. */
+  notLearning: {
+    noModel: "No thinking model is chosen for memory, so it learns nothing new.",
+    paused: "All work is paused, so memory learns nothing new.",
+    limit: "The workspace reached its budget, so memory learns nothing new.",
+    modelCredit:
+      "The service of memory’s thinking model is out of credit, so memory learns nothing new.",
+    modelRefused:
+      "The service of memory’s thinking model refuses its sign-in or key, so memory learns nothing new.",
+    modelFailing: "Memory’s thinking model isn’t answering, so memory learns nothing new.",
   },
   /** Settings, Memory: Honcho set up by Helpovi in Docker on the computer it runs on. */
   host: {

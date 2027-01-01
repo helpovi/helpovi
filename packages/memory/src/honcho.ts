@@ -54,11 +54,17 @@ function neverSent(error: unknown): boolean {
     : false;
 }
 
-/** Whether a failure is Honcho's: no answer, a refused key, a broken server or a body that does not parse. */
+/** A refused key, a plan out of credit, and too many calls: answers that say nothing of the request. */
+const REFUSES_ALL: ReadonlySet<number> = new Set([401, 402, 403, 429]);
+
+/**
+ * Whether a failure is Honcho's: no answer, a refusal of every call, a broken server or a body that
+ * does not parse. A 404 is not: it is how Honcho says that a fact is gone.
+ */
 export const isOutage = (error: unknown): error is HonchoError | HonchoUnreachable =>
   error instanceof HonchoUnreachable ||
   (error instanceof HonchoError &&
-    (error.status === null || error.status === 401 || error.status === 403 || error.status >= 500));
+    (error.status === null || error.status >= 500 || REFUSES_ALL.has(error.status)));
 
 /** One call that fails among others is a slow moment; this many in a row is a Honcho that is down. */
 const SILENT_AFTER = 3;

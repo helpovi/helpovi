@@ -1,5 +1,6 @@
 import type { MemoryServiceStatus } from "@helpovi/api/schemas/memory";
 import {
+  memoryTroubleStep,
   useAccessStatus,
   useApi,
   useLatestChangeText,
@@ -18,7 +19,7 @@ import { Segmented } from "@helpovi/ui-native/components/segmented";
 import { EmptyState, Loaded } from "@helpovi/ui-native/components/states";
 import { Text } from "@helpovi/ui-native/components/text";
 import { Brain, ChevronDown, ChevronUp, Link2, MessagesSquare } from "lucide-react-native";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { View } from "react-native";
 
 import { TextInput } from "@/components/backups/places";
@@ -28,6 +29,7 @@ import { LearnedFacts } from "@/components/memory/learned-facts";
 import { LinkedSpaces } from "@/components/memory/linked-spaces";
 import { MemoryHost } from "@/components/memory/memory-host";
 import { MemoryModels, ModelConnection } from "@/components/memory/memory-models";
+import { MemoryTrouble } from "@/components/memory/memory-trouble";
 import { useKeptNote } from "@/components/memory/turning-on";
 import { useRosterWords } from "@/components/roster/words";
 import { AccessUnread } from "@/components/settings/owner-only";
@@ -61,10 +63,16 @@ export default function MemoryScreen() {
         {(data) =>
           data.on ? (
             <>
-              <MemoryOn data={data} owner={owner} />
+              <MemoryOn
+                data={data}
+                owner={owner}
+                trouble={
+                  <MemoryTrouble service={data} owner={owner} connect={<TurnOn saved={data} />} />
+                }
+              />
               {owner ? (
                 <>
-                  <MemoryModels />
+                  {memoryTroubleStep(data) === "models" ? null : <MemoryModels />}
                   <OutsideConnection saved={data} />
                   <LinkedSpaces />
                 </>
@@ -146,7 +154,15 @@ function OutsideConnection({ saved }: { saved: MemoryServiceStatus }) {
   return useMemoryHostState(saved).outside ? <ModelConnection /> : null;
 }
 
-function MemoryOn({ data, owner }: { data: MemoryServiceStatus; owner: boolean }) {
+function MemoryOn({
+  data,
+  owner,
+  trouble,
+}: {
+  data: MemoryServiceStatus;
+  owner: boolean;
+  trouble: ReactNode;
+}) {
   const { t } = useTranslation();
   const botName = useBotNames();
   const settings = useMemorySettings(data, useKeptNote());
@@ -178,6 +194,7 @@ function MemoryOn({ data, owner }: { data: MemoryServiceStatus; owner: boolean }
           />
         ) : null}
       </ListGroup>
+      {trouble}
       <Holdings />
       {owner ? (
         <>

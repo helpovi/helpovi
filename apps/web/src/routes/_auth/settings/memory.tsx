@@ -1,5 +1,6 @@
 import type { MemoryChange, MemoryServiceStatus } from "@helpovi/api/schemas/memory";
 import {
+  memoryTroubleStep,
   useAccessStatus,
   useLatestChangeText,
   useMemoryHoldings,
@@ -13,6 +14,7 @@ import { Field, Input } from "@helpovi/ui/components/field";
 import { Segmented } from "@helpovi/ui/components/segmented";
 import { createFileRoute } from "@tanstack/react-router";
 import { Brain, Link2, MessagesSquare } from "lucide-react";
+import type { ReactNode } from "react";
 import { toast } from "sonner";
 
 import { ChoiceList } from "@/components/choice-list";
@@ -21,6 +23,7 @@ import { LearnedFacts } from "@/components/memory/learned-facts";
 import { LinkedSpaces } from "@/components/memory/linked-spaces";
 import { MemoryHost } from "@/components/memory/memory-host";
 import { MemoryModels, ModelConnection } from "@/components/memory/memory-models";
+import { MemoryTrouble } from "@/components/memory/memory-trouble";
 import { useKeptNote } from "@/components/memory/turning-on";
 import { useMemoryService } from "@/components/memory/use-memory-service";
 import { useRosterWords } from "@/components/roster/words";
@@ -67,9 +70,19 @@ function MemoryScreen() {
         {(service) =>
           service.on ? (
             <>
-              <MemoryOn data={service} admin={admin} />
+              <MemoryOn
+                data={service}
+                admin={admin}
+                trouble={
+                  <MemoryTrouble
+                    service={service}
+                    owner={admin}
+                    connect={<TurnOn saved={service} />}
+                  />
+                }
+              />
               {unread ? <AccessUnread retry={retry} /> : null}
-              {admin ? <MemoryModels /> : null}
+              {admin && memoryTroubleStep(service) !== "models" ? <MemoryModels /> : null}
               {admin ? <OutsideConnection saved={service} /> : null}
               {admin ? <LinkedSpaces /> : null}
               {me ? (
@@ -128,7 +141,15 @@ function OutsideConnection({ saved }: { saved: MemoryServiceStatus }) {
   return useMemoryHostState(saved).outside ? <ModelConnection /> : null;
 }
 
-function MemoryOn({ data, admin }: { data: MemoryServiceStatus; admin: boolean }) {
+function MemoryOn({
+  data,
+  admin,
+  trouble,
+}: {
+  data: MemoryServiceStatus;
+  admin: boolean;
+  trouble: ReactNode;
+}) {
   const { t } = useTranslation();
   const botName = useBotNames();
   const settings = useMemorySettings(data, useKeptNote());
@@ -175,6 +196,7 @@ function MemoryOn({ data, admin }: { data: MemoryServiceStatus; admin: boolean }
           />
         ) : null}
       </ListGroup>
+      {trouble}
       <Holdings />
       {admin ? (
         <section aria-labelledby="memory-recall" className="space-y-2">

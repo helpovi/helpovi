@@ -100,8 +100,7 @@ export function useMemoryBoxLine(
   botName: string,
   standing: MemoryStanding,
 ): ReactNode | null {
-  const { t } = useTranslation();
-  const line = useMemoryLine(botId, standing);
+  const line = useMemoryLine(botId, botName, standing);
   const opens = useBotRights(botId).may("owner");
   if (!line) return null;
   return (
@@ -111,13 +110,13 @@ export function useMemoryBoxLine(
       onClose={line.close}
       actions={
         opens ? (
-          <Button size="sm" onPress={() => go("/settings/memory")}>
-            {t("chat.above.memory.open")}
+          <Button size="sm" onPress={() => go(line.opens)}>
+            {line.label}
           </Button>
         ) : null
       }
     >
-      {t(`chat.above.memory.${line.kind}`, { name: botName })}
+      {line.text}
     </BoxLine>
   );
 }

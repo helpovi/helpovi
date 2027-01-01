@@ -511,7 +511,7 @@ export async function runMemoryOp(
 ): Promise<Record<string, unknown>> {
   const memory = await memoryOf(options);
   if (!memory) return { context: "" };
-  const silence = memorySilence(options.db);
+  const silence = memorySilence(options);
   try {
     // Neither the cards nor what Honcho learns from a turn depends on a guest being told apart.
     const asks = call.op === "recall" || call.op === "mirror";
@@ -569,7 +569,7 @@ export async function runMemoryOp(
             assistant: call.args.assistant,
           }),
         );
-        silence.brought(botId, call.args.event_id, true);
+        silence.brought(botId, call.args.event_id, "taken");
         return {};
       case "mirror":
         // A note the Bot added to Hermes's built-in memory also becomes a fact of its own memory,
@@ -588,9 +588,11 @@ export async function runMemoryOp(
       if (call.op === "turn" || call.op === "mirror") {
         // The provider brings an event that was not kept again.
         if (error instanceof MemoryUnavailable && !error.unsure) {
-          if (call.op === "turn") silence.brought(botId, call.args.event_id, false);
+          if (call.op === "turn") silence.brought(botId, call.args.event_id, "again");
           return { kept: false };
         }
+        if (error instanceof MemoryUnavailable)
+          silence.brought(botId, call.args.event_id, "unsure");
         throw new ToolRefusal("Memory could not confirm the write.");
       }
       if (call.op === "recall" && error instanceof MemoryUnavailable)

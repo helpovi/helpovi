@@ -104,7 +104,7 @@ function SetUp({ running }: { running: boolean }) {
       ) : null}
       {problem ? (
         <Text size="footnote" tone="danger" accessibilityRole="alert">
-          {t(`memory.host.problems.${problem}`)}
+          {problem}
         </Text>
       ) : null}
       <Button

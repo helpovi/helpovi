@@ -1176,6 +1176,9 @@ export const chat = {
     },
     memory: {
       silent: "Memory is not answering. {{name}} works without it for now.",
+      because: "{{why}} {{name}} works without its memory for now.",
+      unsure:
+        "Memory didn’t confirm some of what was said to {{name}}, so it may not have been saved.",
       lost: "Memory answers again, but some of what was said to {{name}} meanwhile was not saved.",
       open: "Check memory",
     },

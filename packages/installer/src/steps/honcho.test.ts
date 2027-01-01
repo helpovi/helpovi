@@ -13,8 +13,10 @@ import {
 import { Server } from "node:net";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { test, type TestContext } from "node:test";
 
+import { memoryHere } from "../repair.ts";
 import { readEnvFile, writeEnvFile } from "../state.ts";
 import {
   HONCHO_DIMENSIONS,
@@ -28,6 +30,7 @@ import {
   prepareHonchoRestore,
   recoverHonchoRestore,
   setUpHoncho,
+  startHoncho,
 } from "./honcho.ts";
 
 const repository = join(import.meta.dirname, "..", "..", "..", "..");
@@ -217,6 +220,44 @@ test("the admin key goes only to a Honcho whose own container holds the port", a
     setUpHoncho(f.home, setup),
     (error) => error instanceof HonchoError && error.problem === "timeout",
   );
+});
+
+test("a stopped Honcho starts again without a download, and not while a restore decides", async (t) => {
+  const f = restoreFixture(t);
+  await assert.rejects(startHoncho(f.home), HonchoError, "one that never got models stays down");
+  writeEnvFile(f.prior.env, {
+    ...readEnvFile(f.prior.env),
+    HELPOVI_MODEL_ADDRESS: "http://127.0.0.1:15831/memory-model/v1",
+    HELPOVI_MODEL_KEY: "test",
+  });
+  await startHoncho(f.home);
+  const calls = f.calls();
+  assert.ok(calls.some((call) => call.endsWith(" up --detach --remove-orphans --pull never")));
+  assert.ok(calls.every((call) => !call.includes(" pull --quiet")));
+  writeFileSync(f.journal, "{}");
+  await assert.rejects(
+    startHoncho(f.home),
+    (error) => error instanceof HonchoError && error.problem === "database",
+  );
+});
+
+test("repair looks after memory's own Honcho only while memory is on with it", (t) => {
+  const f = restoreFixture(t);
+  writeEnvFile(f.prior.env, {
+    ...readEnvFile(f.prior.env),
+    HELPOVI_MODEL_ADDRESS: "http://127.0.0.1:15831/memory-model/v1",
+    HELPOVI_MODEL_KEY: "test",
+  });
+  const file = join(f.home, "helpovi.db");
+  const database = new DatabaseSync(file);
+  t.after(() => database.close());
+  database.exec("CREATE TABLE memory_service (enabled INTEGER, url TEXT)");
+  const kept = database.prepare("INSERT INTO memory_service VALUES (?, ?)");
+  kept.run(0, "http://127.0.0.1:15846");
+  kept.run(1, "https://honcho.example.com");
+  assert.equal(memoryHere(f.home, file), false);
+  kept.run(1, "http://127.0.0.1:15846");
+  assert.equal(memoryHere(f.home, file), true);
 });
 
 test("a port somebody else took since the last run stops the setup before anything starts", async (t) => {

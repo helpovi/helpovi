@@ -288,7 +288,7 @@ export const botsRouter = {
       const carryOn = carryOnDesk(context);
       const parts = missingPartsDesk(context);
       const claims = claimsDesk(context);
-      const silence = memorySilence(context.db);
+      const silence = memorySilence(context);
       const shared = topic !== null && (await readSharedOne(context.db, topic)) !== null;
       const suggestions = suggestionDesk(context);
       // What the server keeps beside the chat; no Hermes stream carries it.

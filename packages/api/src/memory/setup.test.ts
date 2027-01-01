@@ -27,6 +27,7 @@ import {
   joinMemory,
   MEMORY_BOT,
   MemoryKeyRefused,
+  MemorySearchFailed,
 } from "./setup";
 
 function space(workspace: string) {
@@ -102,6 +103,7 @@ async function fixture(t: TestContext, interrupt = false) {
     const path = new URL(url).pathname;
     if (path.endsWith("/messages") && typeof options.body === "string")
       messages.push({ path, body: JSON.parse(options.body) });
+    if (path.endsWith("/conclusions/query")) return Response.json([]);
     return Response.json({ items: [], page: 1, pages: 1, total: 0 });
   });
   const context = { db, hermes: async () => hub };
@@ -194,10 +196,13 @@ test("memory turns on with the keys this installation's Honcho signed, and not w
   t.after(() => store.close());
   await store.db.insert(user).values({ id: "u1", name: "Deniz", email: "deniz@example.test" });
   let signer = "another program's secret";
+  let searches = false;
   const calls: string[] = [];
   t.mock.method(globalThis, "fetch", async (url: string) => {
     const { pathname, searchParams } = new URL(url);
     calls.push(pathname);
+    if (pathname.endsWith("/conclusions/query"))
+      return searches ? Response.json([]) : new Response("", { status: 500 });
     const workspace = searchParams.get("workspace_id");
     if (pathname !== "/v3/keys" || !workspace)
       return Response.json({ id: "w", items: [], page: 1, pages: 1, total: 0 });
@@ -223,6 +228,9 @@ test("memory turns on with the keys this installation's Honcho signed, and not w
   await assert.rejects(connect(), MemoryKeyRefused);
   assert.equal(await readMemoryRow(store.db), null);
   signer = "our secret";
+  await assert.rejects(connect(), MemorySearchFailed, "keys alone do not make memory work");
+  assert.equal(await readMemoryRow(store.db), null);
+  searches = true;
   await assert.rejects(connect(), /The keys were taken/);
   assert.ok(calls.includes("/v3/keys"));
 });

@@ -1377,8 +1377,10 @@ function applyEvent(state: ChatState, event: ChatEvent, at: number): Omit<ChatSt
           : {}),
       };
     }
-    case "memory":
-      return { ...state, memory: { since: event.since, lost: event.lost } };
+    case "memory": {
+      const { type: _, ...memory } = event;
+      return { ...state, memory };
+    }
     case "without": {
       const { rowId, parts: without } = event;
       const onIts = (turn: LiveTurn) =>

@@ -87,7 +87,8 @@ It is a user service: systemd with `KillMode=process` and linger turned on where
 1. It finds Hermes again from the saved one, updating or installing it as onboard does, and the Node it runs on.
 2. It prepares the home, links and enables the plugin, and brings an existing gateway service of the person's own home up to date with `hermes gateway start`.
 3. It writes the found Hermes and `PATH` into `install.json` and `helpovi.env`, and checks the attach as onboarding does.
-4. It restarts the server when its settings changed, when Hermes answers (a server that attached while Hermes was out keeps its failed connection) or when it does not run.
+4. It starts memory's own Honcho when memory is on with it and its containers are down (`startHoncho`, without a download), and says so when Docker does not run.
+5. It restarts the server when its settings changed, when Hermes answers (a server that attached while Hermes was out keeps its failed connection) or when it does not run.
 
 The desktop app runs it from "This computer's Helpovi" and from its offline page. The server runs the same steps for its owner from Settings, Server (`settings.hermesReach`, `settings.repairHermes`, `@helpovi/installer/repair`): every message streams to the page, a question takes its default, and the server restarts itself afterwards through `restartLater`. A container has no `install.json`, so it offers no repair.
 
@@ -95,7 +96,7 @@ The desktop app runs it from "This computer's Helpovi" and from its offline page
 
 The Honcho step ([steps/honcho.ts](../../../../../packages/installer/src/steps/honcho.ts)) writes `honcho/compose.yaml` (the file [deploy/honcho](../../../../../deploy/honcho/compose.yaml) ships, a test refuses drift) and `honcho/honcho.env` (owner-only: a database password, a JWT secret, the ports beside the server's, 5836 and 5837 for 5831) and pulls the images. A step that fails never stops the installation; Docker missing, stopped or refusing the user is told in words.
 
-Settings, Memory runs the same step from the server (`memory.setUpHere`, `@helpovi/installer/honcho`). It starts the Compose project `helpovi-honcho` (a suffix for another home) with the model route's address and key, waits until its own api container holds the port and answers `/health`, and turns memory on with a key for each of its two workspaces, signed with the secret. `helpovi status` reports whether it runs.
+Settings, Memory runs the same step from the server (`memory.setUpHere`, `@helpovi/installer/honcho`). It starts the Compose project `helpovi-honcho` (a suffix for another home) with the model route's address and key, waits until its own api container holds the port and answers `/health`, and turns memory on with a key for each of its two workspaces, signed with the secret. Where memory is on with this Honcho already, `memory.setUpHere` starts the stopped containers again; the server does so itself when memory went silent because they are down. `helpovi status` reports whether it runs.
 
 ### Uninstall
 

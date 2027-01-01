@@ -40,6 +40,8 @@ import {
   isOwnAddress,
   modelAddress,
   MODEL_ROW,
+  noteModelCall,
+  notLearning,
   recommendedEmbedding,
   routeOf,
   tryEmbeddingModel,
@@ -50,8 +52,8 @@ import { followSetup, memoryHost } from "../memory/host";
 import {
   MEMORY_ROW,
   memoryOf,
-  memorySilentSince,
   ownSpaces,
+  pulseSilentSince,
   readMemoryRow,
   readMemorySpaces,
   verifyMemoryTarget,
@@ -63,8 +65,10 @@ import {
   KEEPER_SOUL,
   MemoryKeyRefused,
   MemoryNotReachable,
+  MemorySearchFailed,
   MemorySpaceConflict,
 } from "../memory/setup";
+import { memorySilence } from "../memory/silence";
 import { aboutCaller, leads, opensMemory } from "../memory/opening";
 import { factsOfNotes, readReplyNotes } from "../memory/traces";
 import {
@@ -346,12 +350,17 @@ export const memoryServiceProcedures = {
       readMemorySpaces(context.db),
     ]);
     const own = ownSpaces(spaces);
+    const on = row?.enabled === true && own !== null;
+    const silent = on
+      ? await memorySilence(context).current(pulseSilentSince(context.db, row))
+      : null;
+    const learns = on && !silent ? await notLearning(context.db) : null;
     const admin = context.person?.superadmin === true;
     const find = (kind: "company" | "private") => spaces.find((space) => space.kind === kind);
     const company = find("company");
     const priv = find("private");
     return {
-      on: row?.enabled === true && own !== null,
+      on,
       url: row && admin ? row.url : null,
       spaces: row
         ? {
@@ -374,7 +383,9 @@ export const memoryServiceProcedures = {
       recallTokens: row?.recallTokens ?? DEFAULT_RECALL_TOKENS,
       teamLearning: row?.teamLearning ?? DEFAULT_TEAM_LEARNING,
       connectedAt: row?.enabled && own ? row.connectedAt.getTime() : null,
-      silentSince: row ? await memorySilentSince(context.db, row, spaces) : null,
+      silentSince: silent?.since ?? null,
+      ...(silent?.cause ? { cause: silent.cause } : {}),
+      ...(learns ? { notLearning: learns } : {}),
     };
   }),
 
@@ -433,8 +444,9 @@ export const memoryServiceProcedures = {
   host: superadminProcedure.output(memoryHostSchema).handler(({ context }) => memoryHost(context)),
 
   /**
-   * Sets memory's Honcho up in Docker on this machine and turns memory on with it, step by step;
-   * a setup already running is followed instead. It goes on when the person leaves.
+   * Sets memory's Honcho up in Docker on this machine and turns memory on with it, step by step,
+   * or starts it again where memory is on with it; a setup already running is followed instead. It
+   * goes on when the person leaves.
    */
   setUpHere: superadminProcedure
     .input(z.object({ keeper: botDraftSchema.pick({ name: true, role: true, hue: true }) }))
@@ -446,6 +458,7 @@ export const memoryServiceProcedures = {
           context,
           turnOn: (honcho) =>
             connectLocalMemory(context, person, honcho, makeKeeper(context, input.keeper)),
+          look: () => memorySilence(context).look(),
         },
         signal,
       );
@@ -466,20 +479,24 @@ export const memoryServiceProcedures = {
       MEMORY_SPACE_CONFLICT: { status: 422 },
       MEMORY_NOT_REACHABLE: { status: 502 },
       MEMORY_OWN_ADDRESS: { status: 422 },
+      MEMORY_SEARCH_FAILED: { status: 502 },
     })
     .handler(async ({ context, input, errors }) => {
       if (isOwnAddress(input.url, context.serverPort)) throw errors.MEMORY_OWN_ADDRESS();
       try {
-        return await connectMemory(
+        const connected = await connectMemory(
           context,
           context.person.id,
           input,
           makeKeeper(context, input.keeper),
         );
+        await memorySilence(context).look();
+        return connected;
       } catch (error) {
         if (error instanceof MemoryKeyRefused) throw errors.MEMORY_KEY_REFUSED();
         if (error instanceof MemorySpaceConflict) throw errors.MEMORY_SPACE_CONFLICT();
         if (error instanceof MemoryNotReachable) throw errors.MEMORY_NOT_REACHABLE();
+        if (error instanceof MemorySearchFailed) throw errors.MEMORY_SEARCH_FAILED();
         throw error;
       }
     }),
@@ -649,6 +666,10 @@ export const memoryServiceProcedures = {
           changedAt: new Date(),
         })
         .where(eq(memoryModelTable.id, MODEL_ROW));
+      for (const kind of ["chat", "embedding"] as const)
+        if (input[kind] !== undefined) noteModelCall(context.db, kind, null);
+      // A search model picked for a silent memory may have been all it lacked.
+      void memorySilence(context).look();
       return modelView(context, await ensureModelRow(context.db));
     }),
 

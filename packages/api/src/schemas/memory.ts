@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { modelChoiceSchema } from "./accounts.ts";
 import { botIdSchema } from "./bots.ts";
+import { memoryCauseSchema, memoryModelCauseSchema } from "./missing-parts.ts";
 import { secret } from "./secret.ts";
 
 /**
@@ -130,6 +131,10 @@ export const memoryServiceSchema = z.object({
   connectedAt: z.number().nullable(),
   /** When the service stopped answering; null while it answers. */
   silentSince: z.number().nullable(),
+  /** Why it does not answer, while it is silent. */
+  cause: memoryCauseSchema.optional(),
+  /** Why memory answers but learns nothing new: its thinking model does not. */
+  notLearning: memoryModelCauseSchema.optional(),
 });
 export type MemoryServiceStatus = z.infer<typeof memoryServiceSchema>;
 
@@ -176,7 +181,12 @@ export const memoryHostStepSchema = z.enum(["check", "download", "start", "wait"
 export const memoryHostSetupSchema = z.discriminatedUnion("state", [
   z.object({ state: z.literal("idle") }),
   z.object({ state: z.literal("running"), step: memoryHostStepSchema }),
-  z.object({ state: z.literal("failed"), problem: memoryHostProblemSchema }),
+  z.object({
+    state: z.literal("failed"),
+    problem: memoryHostProblemSchema,
+    /** Why its first search failed, where Honcho itself runs. */
+    cause: memoryCauseSchema.optional(),
+  }),
 ]);
 export type MemoryHostSetup = z.infer<typeof memoryHostSetupSchema>;
 
@@ -192,7 +202,11 @@ export type MemoryHost = z.infer<typeof memoryHostSchema>;
 /** What a setup reports as it goes; it ends with `done` or `failed`. */
 export const memoryHostEventSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("step"), step: memoryHostStepSchema }),
-  z.object({ type: z.literal("failed"), problem: memoryHostProblemSchema }),
+  z.object({
+    type: z.literal("failed"),
+    problem: memoryHostProblemSchema,
+    cause: memoryCauseSchema.optional(),
+  }),
   /** Memory is on; `failed` names the Bots that kept built-in memory. */
   z.object({ type: z.literal("done"), failed: z.array(botIdSchema) }),
 ]);

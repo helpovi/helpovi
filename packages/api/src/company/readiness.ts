@@ -20,6 +20,7 @@ import { voiceRouter } from "../routers/voice";
 import type { ToolFamily, ToolService } from "../schemas/abilities";
 import { companyMain } from "../schemas/bot-id";
 import type { Bot } from "../schemas/bots";
+import type { MemoryCause } from "../schemas/missing-parts";
 import {
   READINESS_ITEMS,
   type FixInput,
@@ -203,21 +204,76 @@ const NO_DOCKER = new Set(["noDocker", "dockerStopped", "dockerDenied"]);
 const CONNECT =
   "connect a memory service (Honcho) that runs elsewhere, such as its cloud service, a server or Coolify, with memory.connect, which takes its address and keys (references/memory.md)";
 
+const PICK_MODEL = [fix("memory.setModel", "decision")];
+const START = [fix("memory.setUpHere", "none")];
+const CHECK_HONCHO =
+  "Check on the computer it runs on that it runs, and read its log for what fails.";
+
+/** Why memory does not answer, and what sets it right. */
+const MEMORY_TROUBLE: Record<MemoryCause, { words: string; fixes?: ReadinessFix[] }> = {
+  keyRefused: {
+    words: "It refuses Helpovi's key: memory.connect takes a new one.",
+    fixes: [fix("memory.connect", "key")],
+  },
+  unreachable: {
+    words: `Its address does not answer. ${CHECK_HONCHO} memory.connect takes a new address.`,
+    fixes: [fix("memory.connect", "key")],
+  },
+  slow: { words: "It answers too late. It may be starting or busy; Helpovi keeps asking it." },
+  failing: { words: `It answers with an error. ${CHECK_HONCHO}` },
+  credit: { words: "Its service asks for payment: its account is out of credit." },
+  stopped: {
+    words:
+      "Its containers on this server are down. Helpovi starts them itself, and memory.setUpHere starts them at once.",
+    fixes: START,
+  },
+  dockerStopped: {
+    words:
+      "Docker does not run on this server. A Bot whose commands run on this computer starts it, and then runs memory.setUpHere.",
+    fixes: START,
+  },
+  noModel: {
+    words: "No search model is picked for it: memory.setModel picks one.",
+    fixes: PICK_MODEL,
+  },
+  paused: {
+    words:
+      "The company's work is paused, which stops its models as well; budget.resumeAll ends it.",
+    fixes: [fix("budget.resumeAll", "decision")],
+  },
+  limit: {
+    words: "The company reached its budget for this month, which stops its models as well.",
+    fixes: [fix("budget.set", "decision")],
+  },
+  modelCredit: {
+    words: "The service of its search model is out of credit. memory.setModel picks another one.",
+    fixes: PICK_MODEL,
+  },
+  modelRefused: {
+    words:
+      "The service of its search model refuses the sign-in or the key. Connect it again, or pick another model with memory.setModel.",
+    fixes: PICK_MODEL,
+  },
+  modelFailing: {
+    words: "Its search model does not answer. memory.setModel picks another one.",
+    fixes: PICK_MODEL,
+  },
+};
+
 async function memory(reads: Reads): Promise<Shape> {
   const [service, host] = await Promise.all([
     call(memoryRouter.service, undefined, { context: reads.context }),
     memoryHost(reads.context),
   ]);
-  if (service.on && service.silentSince !== null)
+  if (service.on && service.silentSince !== null) {
+    const { words, fixes } = MEMORY_TROUBLE[service.cause ?? "failing"];
     return {
       state: "attention",
       reason: "memorySilent",
-      detail: `Company memory is on, but its memory service (Honcho) has not answered since ${new Date(service.silentSince).toISOString()}, so Bots work without what it holds. ${
-        host.installed
-          ? "It runs in Docker on this server: a Bot whose commands run on this computer checks that Docker and the service's containers run and starts them again."
-          : "It runs elsewhere: check that its address answers and that its key still works."
-      } references/memory.md says how.`,
+      detail: `Company memory is on, but its memory service (Honcho) has not answered since ${new Date(service.silentSince).toISOString()}, so Bots work without what it holds. ${words} references/memory.md says more.`,
+      ...(fixes ? { fixes } : {}),
     };
+  }
   if (service.on)
     return { state: "ready", reason: "memoryOn", detail: "Company memory is on for every Bot." };
   if (host.setup.state === "running")

@@ -8,6 +8,7 @@ import { eq, gte } from "drizzle-orm";
 import { z } from "zod";
 
 import { companyHold } from "../company/meter";
+import type { MemoryModelCause } from "../schemas/missing-parts";
 import { addedUsage, localDay, meteredUsageRow, type MeteredUsageRow } from "../company/usage";
 
 // The models the memory service works with (ADR-026). Honcho's OpenAI client is pointed at
@@ -205,6 +206,61 @@ function keepEmbedded(db: Database, key: string, answer: Promise<Embedded>): voi
   }
 }
 
+/** The last failure of each kind of call since that kind last answered. */
+export interface ModelTrouble {
+  cause: MemoryModelCause;
+  at: number;
+  /** How many calls failed for it in a row. */
+  times: number;
+}
+const troubles = new WeakMap<Database, Map<Kind, ModelTrouble>>();
+
+/** Keeps why a call failed, never what it held; null forgets it, as an answer or a new model does. */
+export function noteModelCall(db: Database, kind: Kind, cause: MemoryModelCause | null): void {
+  const kept = troubles.get(db) ?? new Map<Kind, ModelTrouble>();
+  troubles.set(db, kept);
+  const last = kept.get(kind);
+  if (!cause) kept.delete(kind);
+  else
+    kept.set(kind, {
+      cause,
+      at: Date.now(),
+      times: last?.cause === cause ? last.times + 1 : 1,
+    });
+}
+
+/** What in Helpovi itself keeps a kind of call from its model now. */
+const heldBy = async (db: Database, row: ModelRow, kind: Kind) =>
+  routeOf(row, kind) ? await companyHold(db) : ("noModel" as const);
+
+/** Why Honcho's calls of this kind fail; what ended since without a new call no longer counts. */
+export async function modelTrouble(db: Database, kind: Kind): Promise<ModelTrouble | null> {
+  const known = troubles.get(db)?.get(kind);
+  if (!known) return null;
+  if (known.cause !== "noModel" && known.cause !== "paused" && known.cause !== "limit")
+    return known;
+  const row = await readModelRow(db);
+  return row && (await heldBy(db, row, kind)) === known.cause ? known : null;
+}
+
+/** A model that failed once may have had a slow moment; this many in a row is a model that is down. */
+const DOWN_AFTER = 3;
+
+/** Why memory learns nothing new, or null while its thinking model works. */
+export async function notLearning(db: Database): Promise<MemoryModelCause | null> {
+  const trouble = await modelTrouble(db, "chat");
+  return trouble && (trouble.cause !== "modelFailing" || trouble.times >= DOWN_AFTER)
+    ? trouble.cause
+    : null;
+}
+
+/** The plugin passes the provider's own status on, and answers 409 for a service it cannot sign in to. */
+function causeOf(error: unknown): MemoryModelCause {
+  const status = error instanceof HermesApiError ? error.status : null;
+  if (status === 402) return "modelCredit";
+  return status === 401 || status === 403 || status === 409 ? "modelRefused" : "modelFailing";
+}
+
 /** The plugin's refusal in the status an OpenAI client acts on: retry a limit, report the rest. */
 function refused(error: unknown): Response {
   if (!(error instanceof HermesApiError)) throw error;
@@ -277,15 +333,16 @@ export async function handleMemoryModelCall(
   if (!row || !bearer || !sameKey(bearer, row.key))
     return failure(401, "The memory model key is missing or out of date.", "authentication_error");
   const route = routeOf(row, options.kind);
+  const held = await heldBy(options.db, row, options.kind);
+  if (held) noteModelCall(options.db, options.kind, held);
   if (!route)
     return failure(
       503,
       `No ${options.kind} model is picked for memory in Helpovi.`,
       "server_error",
     );
-  const hold = await companyHold(options.db);
-  if (hold === "paused") return failure(503, "Company work is paused.", "server_error");
-  if (hold === "limit") return failure(429, "The company reached its budget.", "rate_limit_error");
+  if (held === "paused") return failure(503, "Company work is paused.", "server_error");
+  if (held === "limit") return failure(429, "The company reached its budget.", "rate_limit_error");
   const json: unknown = await request.json().catch(() => null);
   const hub = await options.hermes();
 
@@ -308,6 +365,7 @@ export async function handleMemoryModelCall(
         });
       if (key && !before) keepEmbedded(options.db, key, call);
       const { embeddings, usage } = await call;
+      if (!before) noteModelCall(options.db, "embedding", null);
       // The call that was made counts its tokens once; an answer given again cost nothing.
       if (!before) await recordModelUsage(options.db, "embedding", route, usage);
       const tokens = before ? 0 : usage.input_tokens;
@@ -318,6 +376,7 @@ export async function handleMemoryModelCall(
         usage: { prompt_tokens: tokens, total_tokens: tokens },
       });
     } catch (error) {
+      noteModelCall(options.db, "embedding", causeOf(error));
       return refused(error);
     }
   }
@@ -327,11 +386,13 @@ export async function handleMemoryModelCall(
   const { stream, stream_options: streamOptions, ...rest } = body.data;
   try {
     const { completion, usage } = await memoryModel.chat(hub.api, route, rest);
+    noteModelCall(options.db, "chat", null);
     await recordModelUsage(options.db, "chat", route, usage);
     return stream
       ? asStream(completion, streamOptions?.include_usage === true)
       : Response.json(completion);
   } catch (error) {
+    noteModelCall(options.db, "chat", causeOf(error));
     return refused(error);
   }
 }

@@ -299,7 +299,8 @@ export const ACTION_LINES: {
       service: "Read whether the company's memory service is on and which Bot keeps it.",
       summary: "Read how much memory holds for the company, its teams, people and Bots.",
       host: "Read whether the memory service can run on this machine.",
-      setUpHere: "Set the company memory service up on this machine and turn it on.",
+      setUpHere:
+        "Set the company memory service up on this machine and turn it on, or start it again when it stopped.",
       connect: "Connect a memory service (Honcho) that runs at an address.",
       addLinkedSpace: "Link another computer's memory, to read it here.",
       removeLinkedSpace: "Stop reading a linked memory.",

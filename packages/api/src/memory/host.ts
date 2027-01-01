@@ -7,7 +7,9 @@ import {
   honchoInstalled,
   honchoSupported,
   setUpHoncho,
+  startHoncho,
   type DockerState,
+  type HonchoStep,
 } from "@helpovi/installer/honcho";
 
 import type { Context } from "../context";
@@ -18,8 +20,9 @@ import type {
   MemoryHostSetup,
 } from "../schemas/memory";
 import { streamFrom } from "../live/stream";
-import { ensureModelRow, modelAddress, routeOf } from "./model";
-import { ownSpaces, readMemoryRow, readMemorySpaces } from "./runtime";
+import { ensureModelRow, modelAddress, modelTrouble, routeOf } from "./model";
+import { isLocal, ownSpaces, readMemoryRow, readMemorySpaces } from "./runtime";
+import { MemorySearchFailed } from "./setup";
 
 // Memory's Honcho run by Helpovi itself, in Docker on the server's machine: the server's side of
 // the installer's Honcho step (`@helpovi/installer/honcho`), as `helpovi onboard` runs it too.
@@ -67,10 +70,41 @@ export interface HostSetupInput {
     /** What that Honcho signs its keys with. */
     secret: string;
   }) => Promise<{ failed: string[] }>;
+  /** Asks memory again once its Honcho was started. */
+  look: () => Promise<void>;
 }
 
-/** Sets Honcho up and turns memory on, telling each step; it ends with `done` or `failed`. */
-async function runSetup({ context, turnOn }: HostSetupInput, tell: Listener): Promise<void> {
+/** Containers that do not stay up are not started over and over. */
+const WAKE_EVERY_MS = 10 * 60_000;
+const woken = new WeakMap<Database, number>();
+
+/**
+ * Starts memory's own Honcho when its containers are down, and asks memory again when it answers.
+ * At most once in `WAKE_EVERY_MS`, and never beside a setup, which starts it itself.
+ */
+export async function wakeHoncho(
+  db: Database,
+  home: string,
+  look: () => Promise<void>,
+): Promise<void> {
+  const last = woken.get(db);
+  if (hosts.get(db)?.setup.state === "running") return;
+  if (last !== undefined && Date.now() - last < WAKE_EVERY_MS) return;
+  woken.set(db, Date.now());
+  try {
+    await startHoncho(home);
+    await look();
+  } catch (error) {
+    // @allow-console
+    console.error("Starting memory again failed:", error instanceof Error ? error.message : error);
+  }
+}
+
+/**
+ * Sets Honcho up and turns memory on, telling each step; it ends with `done` or `failed`. Where
+ * memory is on with this Honcho already, it starts it again.
+ */
+async function runSetup({ context, turnOn, look }: HostSetupInput, tell: Listener): Promise<void> {
   const home = context.installation;
   let connecting = false;
   try {
@@ -80,16 +114,26 @@ async function runSetup({ context, turnOn }: HostSetupInput, tell: Listener): Pr
       readMemoryRow(context.db),
       readMemorySpaces(context.db),
     ]);
-    if (serviceRow?.enabled && ownSpaces(spaces))
-      return tell({ type: "failed", problem: "memoryOn" });
+    const on = serviceRow?.enabled && ownSpaces(spaces);
+    if (on && !isLocal(home, serviceRow)) return tell({ type: "failed", problem: "memoryOn" });
     const row = await ensureModelRow(context.db);
+    const step = (now: HonchoStep) => tell({ type: "step", step: now });
+    const model = { address: modelAddress(context.serverPort), key: row.key };
+    const serverPort = context.serverPort ?? 5731;
+    if (on) {
+      try {
+        await startHoncho(home, step);
+      } catch (error) {
+        // Docker may have been cleaned of the images, which a setup downloads again.
+        if (!(error instanceof HonchoError) || error.problem !== "start") throw error;
+        await setUpHoncho(home, { serverPort, model, step });
+      }
+      await look();
+      return tell({ type: "done", failed: [] });
+    }
     if (!routeOf(row, "chat") || !routeOf(row, "embedding"))
       return tell({ type: "failed", problem: "noModels" });
-    const honcho = await setUpHoncho(home, {
-      serverPort: context.serverPort ?? 5731,
-      model: { address: modelAddress(context.serverPort), key: row.key },
-      step: (step) => tell({ type: "step", step }),
-    });
+    const honcho = await setUpHoncho(home, { serverPort, model, step });
     if (!honcho) return tell({ type: "failed", problem: "failed" });
     connecting = true;
     tell({ type: "step", step: "connect" });
@@ -107,6 +151,9 @@ async function runSetup({ context, turnOn }: HostSetupInput, tell: Listener): Pr
           : connecting
             ? "connect"
             : "failed",
+      ...(error instanceof MemorySearchFailed
+        ? { cause: (await modelTrouble(context.db, "embedding"))?.cause ?? "failing" }
+        : {}),
     });
   }
 }
@@ -128,8 +175,10 @@ export async function* followSetup(
     else {
       const tell: Listener = (event) => {
         if (event.type === "step") host.setup = { state: "running", step: event.step };
-        else if (event.type === "failed") host.setup = { state: "failed", problem: event.problem };
-        else host.setup = { state: "idle" };
+        else if (event.type === "failed") {
+          const { type: _, ...failed } = event;
+          host.setup = { state: "failed", ...failed };
+        } else host.setup = { state: "idle" };
         for (const receive of host.listeners) receive(event);
       };
       // Marked running before the first await, so a second caller follows this setup.

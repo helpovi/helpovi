@@ -110,6 +110,7 @@ export * from "./memory.ts";
 export * from "./memory-learned.ts";
 export * from "./memory-shares.ts";
 export * from "./memory-setup.ts";
+export * from "./memory-trouble.ts";
 export * from "./menu.ts";
 export * from "./messaging.ts";
 export * from "./messaging-rules.ts";

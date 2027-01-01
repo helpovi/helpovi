@@ -26,6 +26,8 @@ import {
   PRIVATE_SPACE,
   readMemoryRow,
   readMemorySpaces,
+  SEARCH_LOOK_MS,
+  trySearch,
   writeMemoryFile,
 } from "./runtime";
 
@@ -78,6 +80,11 @@ export class MemoryKeyRefused extends Error {
 
 export class MemorySpaceConflict extends Error {
   override name = "MemorySpaceConflict";
+}
+
+/** Honcho takes the key and answers, but not a search, without which no Bot recalls anything. */
+export class MemorySearchFailed extends Error {
+  override name = "MemorySearchFailed";
 }
 
 /** Saved rosters identify failed changes. Only verified bindings receive a provider command. */
@@ -162,7 +169,7 @@ export interface ConnectInput {
   private: WorkspaceInput;
 }
 
-/** Checks that a key is a workspace-scoped key for `workspace` and that Honcho accepts it. */
+/** Checks that a key is a workspace-scoped key for `workspace`, and that Honcho takes it and searches. */
 async function checkSpace(url: string, workspace: string, key: string): Promise<void> {
   try {
     await checkWorkspaceKey({ url, key }, workspace, { timeoutMs: 10_000 });
@@ -170,6 +177,11 @@ async function checkSpace(url: string, workspace: string, key: string): Promise<
     if (error instanceof HonchoError && (error.status === 401 || error.status === 403))
       throw new MemoryKeyRefused(`Not a workspace key for ${workspace}`, { cause: error });
     throw new MemoryNotReachable("Honcho did not answer as a Honcho", { cause: error });
+  }
+  try {
+    await trySearch(new Honcho({ url, key }, workspace, { timeoutMs: SEARCH_LOOK_MS }));
+  } catch (error) {
+    throw new MemorySearchFailed("Honcho does not answer a search", { cause: error });
   }
 }
 
@@ -336,7 +348,12 @@ export async function connectLocalMemory(
       makeKeeper,
     );
   } catch (error) {
-    if (error instanceof MemoryKeyRefused || error instanceof MemoryNotReachable) throw error;
+    if (
+      error instanceof MemoryKeyRefused ||
+      error instanceof MemoryNotReachable ||
+      error instanceof MemorySearchFailed
+    )
+      throw error;
     if (error instanceof HonchoError && (error.status === 401 || error.status === 403))
       throw new MemoryKeyRefused("Honcho refused the admin key", { cause: error });
     if (error instanceof HonchoError || error instanceof HonchoUnreachable)

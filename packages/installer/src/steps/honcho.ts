@@ -447,14 +447,30 @@ export async function setUpHoncho(
   const pulled = await compose(target, ["pull", "--quiet"], 30 * 60_000);
   if (!pulled.ok) throw new HonchoError("download", "Could not download Honcho");
   if (!setup.model) return null;
-  setup.step?.("start");
-  const started = await compose(target, ["up", "--detach", "--remove-orphans"], 5 * 60_000);
-  if (!started.ok) throw new HonchoError("start", "Could not start Honcho");
-  setup.step?.("wait");
+  await bringUp(target, [], setup.step);
   const url = `http://127.0.0.1:${settings.HONCHO_PORT}`;
-  if (!(await waitForHealth(target, 5 * 60_000)))
-    throw new HonchoError("timeout", `Honcho did not answer on ${url}`);
   return { url, adminKey: honchoAdminKey(settings.HONCHO_JWT_SECRET ?? "") };
+}
+
+/** Starts the project's containers and waits until its own Honcho answers. */
+async function bringUp(target: Project, more: readonly string[], step?: HonchoSetup["step"]) {
+  step?.("start");
+  const up = ["up", "--detach", "--remove-orphans", ...more];
+  if (!(await compose(target, up, 5 * 60_000)).ok)
+    throw new HonchoError("start", "Could not start Honcho");
+  step?.("wait");
+  if (!(await waitForHealth(target, 5 * 60_000)))
+    throw new HonchoError("timeout", "Honcho did not answer");
+}
+
+/** Starts a Honcho that was set up here and stopped, as it was, without downloading anything. */
+export async function startHoncho(home: string, step?: HonchoSetup["step"]): Promise<void> {
+  await requireDocker();
+  // A restore stops the containers itself and decides which project runs afterwards.
+  if (existsSync(journalFile(home)))
+    throw new HonchoError("database", "A restore of Honcho is under way");
+  if (!honchoStarted(home)) throw new HonchoError("start", "Honcho was never started here");
+  await bringUp(project(home), ["--pull", "never"], step);
 }
 
 /**

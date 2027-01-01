@@ -115,6 +115,22 @@ test("the calls of one recall that time out together are one slow moment", async
   assert.ok(pulse.silentSince, "three recalls in a row are an outage");
 });
 
+test("a Honcho out of credit or refusing the pace is down, and a fact that is gone is not", async () => {
+  for (const [status, down] of [
+    [402, true],
+    [429, true],
+    [404, false],
+  ] as const) {
+    const pulse = new HonchoPulse();
+    const honcho = new Honcho({ url: "http://honcho", key: "k" }, "w", {
+      pulse,
+      fetch: async () => new Response("", { status }),
+    });
+    for (let call = 0; call < 3; call++) await assert.rejects(honcho.check());
+    assert.equal(pulse.silentSince !== null, down, `status ${status}`);
+  }
+});
+
 test("a call that left nothing behind is tried twice, and one that may have is not", async () => {
   const pulse = new HonchoPulse();
   let calls = 0;

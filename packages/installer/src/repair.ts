@@ -1,4 +1,5 @@
 import { mkdirSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
 
 import { waitForServer } from "./finish";
 import { sharedHermesWarning } from "./impact";
@@ -9,6 +10,14 @@ import { writeHermesEnv } from "./server-env";
 import { securePrivate, writeState, type HermesChoice, type InstallState } from "./state";
 import { currentRoot } from "./steps/app";
 import { readyHome, refreshGatewayService, reportGateway } from "./steps/hermes";
+import {
+  detectDocker,
+  honchoAddress,
+  HonchoError,
+  honchoRunning,
+  honchoStarted,
+  startHoncho,
+} from "./steps/honcho";
 import { settleNode } from "./steps/node";
 import { serverService, servicesFor } from "./steps/service";
 import { Stop, type Ui } from "./ui";
@@ -22,12 +31,45 @@ export interface RepairResult {
   restart: boolean;
 }
 
+/** Whether memory is on with the Honcho kept in `home`; one turned off or run elsewhere is not. */
+export function memoryHere(home: string, databaseFile: string): boolean {
+  if (!honchoStarted(home)) return false;
+  const database = new DatabaseSync(databaseFile, { readOnly: true });
+  try {
+    return (
+      database
+        .prepare("SELECT 1 FROM memory_service WHERE enabled = 1 AND url = ?")
+        .get(honchoAddress(home)) !== undefined
+    );
+  } finally {
+    database.close();
+  }
+}
+
+/** Starts memory's Honcho again when it stopped; what keeps it down is told, never thrown. */
+async function wakeMemory(ui: Ui, home: string, databaseFile: string): Promise<void> {
+  const { t } = ui;
+  try {
+    if (!memoryHere(home, databaseFile)) return;
+    if ((await detectDocker()) === "ready" && (await honchoRunning(home)) !== false) return;
+    await ui.task(
+      t("repair.memory"),
+      () => startHoncho(home),
+      () => t("repair.memoryStarted"),
+    );
+  } catch (error) {
+    const problem = error instanceof HonchoError ? error.problem : "start";
+    ui.warn(t("repair.memoryFailed", { reason: t(`memory.problems.${problem}`) }));
+  }
+}
+
 /**
  * `helpovi repair`: finds this installation's Hermes again and puts back what the server needs to
  * reach it: a usable Hermes (Hermes's own update or installer when there is none), the Node
  * launcher, the Hermes home, Helpovi's plugin, an existing gateway service brought up to date
- * with the installed Hermes, the server's settings, and a tunnel that stopped. Every step is one `onboard` runs and leaves
- * what is already right as it is; the company's data, address and Hermes home stay. With `restart`
+ * with the installed Hermes, the server's settings, a tunnel that stopped, and
+ * memory's own Honcho when its containers are down. Every step is one `onboard` runs and leaves what
+ * is already right as it is; the company's data, address and Hermes home stay. With `restart`
  * the server restarts here when its settings changed, Hermes answers or it does not run; without it
  * (the server repairing itself) the result says whether it must.
  */
@@ -96,6 +138,7 @@ export async function repair(
     const reachable = await reportGateway(ui, choice);
     // The company's address can be dead while the server and Hermes are well.
     await keepTunnels(layout, (line) => ui.warn(line));
+    await wakeMemory(ui, home, layout.database);
 
     // A server that attached while Hermes was out keeps its failed connection, so it starts afresh
     // once Hermes answers; new settings need a start as well.

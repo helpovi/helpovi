@@ -113,7 +113,7 @@ export function missingPartsDesk({ db, hermes, installations }: CompanySource): 
       if (reply.op !== "states") throw new BindingError("mismatch");
       return reply.states;
     },
-    memoryMissed: (botId, since) => memorySilence(db).missed(botId, since),
+    memoryMissed: (botId, since) => memorySilence({ db }).missed(botId, since),
   });
   desks.set(db, desk);
   return desk;

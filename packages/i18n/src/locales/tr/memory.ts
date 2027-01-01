@@ -214,6 +214,8 @@ export const memory: Catalog["memory"] = {
     notReachable: "Bu adreste yanıt veren bir Honcho yok.",
     ownAddress:
       "Bu, Honcho’ya verilen Helpovi adresi. Honcho’nun kendisinin yanıt verdiği adresi gir.",
+    searchFailed:
+      "Bu Honcho cevap veriyor ama araması çalışmıyor. Kullandığı embedding modeline bak ve yeniden dene.",
     failed: "Bellek açılamadı. Yeniden dene.",
     linked: {
       title: "Diğer bilgisayarlar",
@@ -295,6 +297,38 @@ export const memory: Catalog["memory"] = {
         undid: "Son: {{who}} bir değişikliği geri aldı",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Belleğin servisi Helpovi’nin anahtarını artık kabul etmiyor.",
+    unreachable: "Belleğin servisine ulaşılamıyor.",
+    slow: "Belleğin servisi çok geç cevap veriyor.",
+    failing: "Belleğin servisi hatayla cevap veriyor.",
+    credit: "Belleğin servisindeki hesabın bakiyesi bitti.",
+    stopped: "Belleğin servisi, Helpovi’nin çalıştığı bilgisayarda durmuş.",
+    dockerStopped: "Bellek Docker’da çalışır ve Helpovi’nin bilgisayarında Docker çalışmıyor.",
+    noModel: "Bellek için arama modeli seçilmemiş.",
+    paused: "Tüm iş duraklatıldığı için bellek de duruyor.",
+    limit: "Çalışma alanı bütçesine ulaştığı için bellek bekliyor.",
+    modelCredit: "Belleğin arama modelinin servisinde bakiye bitti.",
+    modelRefused: "Belleğin arama modelinin servisi girişi ya da anahtarı reddediyor.",
+    modelFailing: "Belleğin arama modeli cevap vermiyor.",
+    start: "Belleği yeniden başlat",
+    started: "Bellek yeniden başlatıldı.",
+    open: {
+      accounts: "Model hesaplarını aç",
+      budget: "Bütçeyi aç",
+    },
+  },
+  notLearning: {
+    noModel: "Bellek için düşünme modeli seçilmemiş, bu yüzden yeni bir şey öğrenmiyor.",
+    paused: "Tüm iş duraklatıldığı için bellek yeni bir şey öğrenmiyor.",
+    limit: "Çalışma alanı bütçesine ulaştığı için bellek yeni bir şey öğrenmiyor.",
+    modelCredit:
+      "Belleğin düşünme modelinin servisinde bakiye bitti, bu yüzden bellek yeni bir şey öğrenmiyor.",
+    modelRefused:
+      "Belleğin düşünme modelinin servisi girişi ya da anahtarı reddediyor, bu yüzden bellek yeni bir şey öğrenmiyor.",
+    modelFailing:
+      "Belleğin düşünme modeli cevap vermiyor, bu yüzden bellek yeni bir şey öğrenmiyor.",
   },
   /** Settings, Memory: Honcho set up by Helpovi in Docker on the computer it runs on. */
   host: {

@@ -1170,6 +1170,9 @@ export const chat: Catalog["chat"] = {
     },
     memory: {
       silent: "Bellek cevap vermiyor. {{name}} şimdilik onsuz çalışıyor.",
+      because: "{{why}} {{name}} şimdilik belleği olmadan çalışıyor.",
+      unsure:
+        "Bellek, {{name}} ile konuşulanların bir kısmını kaydettiğini doğrulamadı. Kaydedilmemiş olabilir.",
       lost: "Bellek yeniden cevap veriyor ama bu arada {{name}} ile konuşulanların bir kısmı kaydedilemedi.",
       open: "Belleğe bak",
     },

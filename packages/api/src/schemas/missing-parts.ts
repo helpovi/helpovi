@@ -10,12 +10,43 @@ export const missingPartSchema = z.object({
 });
 export type MissingPart = z.infer<typeof missingPartSchema>;
 
+/** Why a model Honcho calls through Helpovi does not answer it; `modelFailing` is any other reason. */
+export const memoryModelCauseSchema = z.enum([
+  "noModel",
+  "paused",
+  "limit",
+  "modelCredit",
+  "modelRefused",
+  "modelFailing",
+]);
+export type MemoryModelCause = z.infer<typeof memoryModelCauseSchema>;
+
+/**
+ * Why the company's memory does not answer: its Honcho refuses the key, is out of reach, takes too
+ * long, answers with errors, or asks for payment; the containers Helpovi runs it in are down, or
+ * their Docker is; or its search model does not answer.
+ */
+export const memoryCauseSchema = z.enum([
+  "keyRefused",
+  "unreachable",
+  "slow",
+  "failing",
+  "credit",
+  "stopped",
+  "dockerStopped",
+  ...memoryModelCauseSchema.options,
+]);
+export type MemoryCause = z.infer<typeof memoryCauseSchema>;
+
 /**
  * How the company's memory stands for one Bot's chats: `since` when it stopped answering, null while
- * it answers, and `lost` when something said to the Bot during such a silence was given up unsaved.
+ * it answers, with its `cause`, and `lost` when something said to the Bot was given up unsaved, or
+ * with `unsure` when memory never said whether it kept it.
  */
 export const memoryStandingSchema = z.object({
   since: z.number().nullable(),
+  cause: memoryCauseSchema.optional(),
   lost: z.number().nullable(),
+  unsure: z.literal(true).optional(),
 });
 export type MemoryStanding = z.infer<typeof memoryStandingSchema>;

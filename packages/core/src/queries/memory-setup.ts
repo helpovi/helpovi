@@ -4,6 +4,7 @@ import type {
   EmbeddingModels,
   MemoryHostProblem,
 } from "@helpovi/api/schemas/memory";
+import type { MemoryCause } from "@helpovi/api/schemas/missing-parts";
 import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -53,15 +54,17 @@ export function useMemoryModel() {
 
 type HostRun =
   | { step: "check" | "download" | "start" | "wait" | "connect" }
-  | { problem: MemoryHostProblem }
+  | { problem: MemoryHostProblem; cause?: MemoryCause | undefined }
   | null;
 
 /**
- * Setting Honcho up on the server's machine and turning memory on with it. `running` is a setup
+ * Setting Honcho up on the server's machine and turning memory on with it, or starting it again
+ * where memory is on with it already. `running` is a setup
  * started before this page opened, which it follows again; `onTurnedOn` gets the Bots the change
  * did not reach.
  */
 export function useMemoryHostSetup(running: boolean, onTurnedOn: (failed: string[]) => void) {
+  const { t } = useTranslation();
   const { client } = useApi();
   const queryClient = useQueryClient();
   const keeper = useKeeperDraft();
@@ -76,7 +79,7 @@ export function useMemoryHostSetup(running: boolean, onTurnedOn: (failed: string
     try {
       for await (const event of await client.memory.setUpHere({ keeper: keeper() })) {
         if (event.type === "step") setRun({ step: event.step });
-        else if (event.type === "failed") setRun({ problem: event.problem });
+        else if (event.type === "failed") setRun({ problem: event.problem, cause: event.cause });
         else {
           setRun(null);
           onTurnedOn(event.failed);
@@ -96,9 +99,17 @@ export function useMemoryHostSetup(running: boolean, onTurnedOn: (failed: string
 
   const ready = Boolean(model.data?.chat && model.data.embedding);
   const step = run && "step" in run ? run.step : null;
+  const stopped = run && "problem" in run ? run : null;
   return {
     step,
-    problem: run && "problem" in run ? run.problem : null,
+    problem: stopped
+      ? [
+          stopped.cause ? t(`memory.trouble.${stopped.cause}`) : null,
+          t(`memory.host.problems.${stopped.problem}`),
+        ]
+          .filter((words) => words !== null)
+          .join(" ")
+      : null,
     ready: ready && step === null,
     needsModels: !ready && !model.isPending,
     start: () => void follow(),

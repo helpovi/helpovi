@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 
 import { budgetRule, COMPANY_BUDGET } from "@helpovi/db/schema/budget";
-import { memoryModel as memoryModelTable } from "@helpovi/db/schema/memory";
+import {
+  memoryModel as memoryModelTable,
+  memoryService,
+  memorySpace,
+} from "@helpovi/db/schema/memory";
 import { createTestDatabase, type TestDatabase } from "@helpovi/db/testing";
 import { HermesApiError, type HermesApiRequest } from "@helpovi/hermes";
 import { HONCHO_DIMENSIONS } from "@helpovi/installer/honcho";
@@ -14,8 +18,10 @@ import {
   MEMORY_CHAT_ROUTE,
   MEMORY_EMBEDDINGS_ROUTE,
   memoryUsageOver,
+  notLearning,
   tryEmbeddingModel,
 } from "./model";
+import { MEMORY_ROW, memoryCause } from "./runtime";
 
 let store: TestDatabase;
 beforeEach(() => {
@@ -143,6 +149,88 @@ test("memory checks the company pause and company limit before making a model ca
   for (let i = 0; i < 3; i++) assert.equal((await ask()).status, 200);
   assert.equal((await ask()).status, 429);
   assert.equal(fake.calls.length, 3);
+});
+
+test("a silent memory names what stopped its models, until they answer or the cause ends", async (t) => {
+  const { db } = store;
+  const { key } = await ensureModelRow(db);
+  await db.update(memoryModelTable).set({
+    chatService: "custom",
+    chatModel: "gpt-test",
+    embeddingService: "openrouter",
+    embeddingModel: "qwen",
+  });
+  await db
+    .insert(memoryService)
+    .values({ id: MEMORY_ROW, enabled: true, url: "http://honcho.test", recallTokens: 1200 });
+  await db.insert(memorySpace).values(
+    (["company", "private"] as const).map((kind) => ({
+      id: kind,
+      serviceId: MEMORY_ROW,
+      kind,
+      workspace: kind,
+      key: "key",
+    })),
+  );
+  let answer: () => never = () => {
+    throw new HermesApiError("refused", 402);
+  };
+  const ask = (kind: "chat" | "embedding", body: object) =>
+    handleMemoryModelCall(
+      new Request("http://127.0.0.1:5731/", {
+        method: "POST",
+        headers: { authorization: `Bearer ${key}` },
+        body: JSON.stringify(body),
+      }),
+      {
+        kind,
+        remote: "127.0.0.1",
+        db,
+        hermes: async () => ({ api: { request: async () => answer() } }),
+      },
+    );
+  // Honcho embeds the words of a search through Helpovi and answers 500 when that fails.
+  let honcho = async () => {
+    await ask("embedding", { input: "Helpovi memory" });
+    return new Response("", { status: 500 });
+  };
+  t.mock.method(globalThis, "fetch", () => honcho());
+  assert.equal(await memoryCause(db, undefined), "modelCredit");
+  const system = { kind: "system", id: null } as const;
+  await recordPause(db, system, true, Date.now());
+  assert.equal(await memoryCause(db, undefined), "paused");
+  await ask("chat", { messages: [{ role: "user", content: "x" }] });
+  assert.equal(await notLearning(db), "paused");
+  await recordPause(db, system, false, Date.now());
+  assert.equal(await notLearning(db), null, "a pause that ended stops nothing");
+
+  answer = () => {
+    throw new HermesApiError("busy", 503);
+  };
+  for (const expected of [null, null, "modelFailing"]) {
+    await ask("chat", { messages: [{ role: "user", content: "x" }] });
+    assert.equal(await notLearning(db), expected ?? null);
+  }
+  const honest = fakeHermes();
+  await handleMemoryModelCall(call(key), {
+    kind: "chat",
+    remote: "127.0.0.1",
+    db,
+    hermes: honest.hermes,
+  });
+  assert.equal(await notLearning(db), null);
+
+  for (const [status, cause] of [
+    [401, "keyRefused"],
+    [402, "credit"],
+    [404, "failing"],
+    [429, "slow"],
+  ] as const) {
+    honcho = async () => new Response("", { status });
+    assert.equal(await memoryCause(db, undefined), cause);
+  }
+  honcho = async () => Response.json([]);
+  assert.equal(await memoryCause(db, undefined), null);
 });
 
 test("a search model is kept only when it answers at Honcho's vector size", async () => {

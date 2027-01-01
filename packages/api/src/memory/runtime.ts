@@ -4,10 +4,12 @@ import { openAccount } from "@helpovi/auth/people";
 import { user } from "@helpovi/db/schema/auth";
 import { memoryService, memorySpace } from "@helpovi/db/schema/memory";
 import { company, fromMessagingApp, type HermesHub } from "@helpovi/hermes";
+import { detectDocker, honchoAddress, honchoRunning } from "@helpovi/installer/honcho";
 import {
   Honcho,
+  HonchoError,
   HonchoPulse,
-  isOutage,
+  HonchoUnreachable,
   MemoryService,
   peerOf,
   sessionOf,
@@ -30,7 +32,9 @@ import {
   teamsUnder,
 } from "../company/organization";
 import type { Context } from "../context";
+import type { MemoryCause } from "../schemas/missing-parts";
 import { endedFrom } from "./ends";
+import { modelTrouble } from "./model";
 import { refuseBotWrite } from "./writes";
 
 // The installation's memory while the server runs (ADR-026): the connection row, the service built
@@ -155,59 +159,72 @@ function pulseOf(db: Pick<Database, "select">, url: string): HonchoPulse {
   return pulse;
 }
 
-/** A page waits this long to learn whether a Honcho that was silent answers again. */
-const LOOK_MS = 3_000;
-
-/** When memory stopped answering, or null; one that was silent is asked again first. */
-export async function memorySilentSince(
-  db: Pick<Database, "select">,
-  row: MemoryRow,
-  spaces: MemorySpaceRow[],
-): Promise<number | null> {
-  const own = ownSpaces(spaces);
-  const pulse = pulseOf(db, row.url);
-  if (!row.enabled || !own || pulse.silentSince === null) return null;
-  await askAgain(db, row, own.private);
-  return pulse.silentSince;
-}
-
-/** Whether the Honcho of the private space answers a small question now. */
-const askAgain = (
-  db: Pick<Database, "select">,
-  row: MemoryRow,
-  space: MemorySpaceRow,
-): Promise<boolean> =>
-  new Honcho({ url: row.url, key: space.key }, space.workspace, {
-    timeoutMs: LOOK_MS,
-    pulse: pulseOf(db, row.url),
-  })
-    .check()
-    .then(
-      () => true,
-      () => false,
-    );
+/** The calls to memory's Honcho have failed in a row since then; null while they are answered. */
+export const pulseSilentSince = (db: Pick<Database, "select">, row: MemoryRow): number | null =>
+  pulseOf(db, row.url).silentSince;
 
 /** A search embeds its words first, which a cold or busy model may take several seconds for. */
-const SEARCH_LOOK_MS = 10_000;
+export const SEARCH_LOOK_MS = 10_000;
+
+/** One small search as a recall makes it: a Honcho whose search model fails still lists its peers. */
+export async function trySearch(honcho: Honcho): Promise<void> {
+  const peer = peerOf({ kind: "company" });
+  await honcho.queryConclusions({
+    query: "Helpovi memory",
+    topK: 1,
+    observer: peer,
+    observed: peer,
+  });
+}
 
 /**
- * Whether memory answers a search now, as a recall needs it: a Honcho whose embedding model fails
- * still lists its peers. Memory that is off is not silent, so it counts as answering.
+ * Why memory does not answer a search now, or null when it does. Memory that is off is not silent.
+ * `home` is the installation folder, whose own Honcho can be looked at in Docker.
  */
-export async function memoryAnswers(db: Pick<Database, "select">): Promise<boolean> {
+export async function memoryCause(
+  db: Database,
+  home: string | undefined,
+): Promise<MemoryCause | null> {
   const [row, spaces] = await Promise.all([readMemoryRow(db), readMemorySpaces(db)]);
   const own = ownSpaces(spaces);
-  if (!row?.enabled || !own) return true;
-  const peer = peerOf({ kind: "company" });
-  return new Honcho({ url: row.url, key: own.company.key }, own.company.workspace, {
-    timeoutMs: SEARCH_LOOK_MS,
-    pulse: pulseOf(db, row.url),
-  })
-    .queryConclusions({ query: "Helpovi memory", topK: 1, observer: peer, observed: peer })
-    .then(
-      () => true,
-      (error: unknown) => !isOutage(error),
+  if (!row?.enabled || !own) return null;
+  const asked = Date.now();
+  try {
+    await trySearch(
+      new Honcho({ url: row.url, key: own.company.key }, own.company.workspace, {
+        timeoutMs: SEARCH_LOOK_MS,
+        pulse: pulseOf(db, row.url),
+      }),
     );
+    return null;
+  } catch (error) {
+    return causeOf(error, { db, asked, home: isLocal(home, row) ? home : undefined });
+  }
+}
+
+/** Whether memory's Honcho is the one Helpovi runs in `home`. */
+export const isLocal = (home: string | undefined, row: MemoryRow): boolean =>
+  home !== undefined && honchoAddress(home) === row.url;
+
+async function causeOf(
+  error: unknown,
+  { db, asked, home }: { db: Database; asked: number; home: string | undefined },
+): Promise<MemoryCause> {
+  const status = error instanceof HonchoError ? error.status : null;
+  if (status === 401 || status === 403) return "keyRefused";
+  if (status === 402) return "credit";
+  // Honcho answers 500 for any failure of its models, or tries them for longer than this waits.
+  const model = await modelTrouble(db, "embedding");
+  if (model && model.at >= asked) return model.cause;
+  if (status === 429) return "slow";
+  if (!(error instanceof HonchoUnreachable)) return "failing";
+  if (home) {
+    const docker = await detectDocker();
+    if (docker === "stopped" || docker === "missing") return "dockerStopped";
+    if (docker === "ready" && (await honchoRunning(home)) === false) return "stopped";
+  }
+  const late = error.cause instanceof Error && error.cause.name === "TimeoutError";
+  return late || home ? "slow" : "unreachable";
 }
 
 /**

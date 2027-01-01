@@ -99,7 +99,7 @@ function SetUp({ running }: { running: boolean }) {
       ) : null}
       {problem ? (
         <p role="alert" className="text-footnote text-pretty text-danger">
-          {t(`memory.host.problems.${problem}`)}
+          {problem}
         </p>
       ) : null}
       <Button

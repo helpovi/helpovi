@@ -31,6 +31,7 @@ import { isMemoryReview, REVIEW_PROMPT } from "./review";
 import { refuseReviewForget } from "./review-limit";
 import { recordMemoryWrite } from "./writes";
 import { MEMORY_ROW, memoryOf } from "./runtime";
+import { memorySilence } from "./silence";
 
 // Whose words a turn carries, as Hermes and the records say it, decides which memory it may write.
 
@@ -133,6 +134,26 @@ const save = (
     { id, title },
     behind,
   );
+
+test("a turn memory never confirmed is told as maybe unsaved, once its time ran out", async (t) => {
+  await store.db.update(memoryService).set({ memoryBot: null });
+  sessions = [{ id: "s1", source: "cli" }];
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    if (new URL(url).pathname.endsWith("/messages"))
+      throw new DOMException("Timed out", "TimeoutError");
+    return Response.json({ id: "p", items: [], total: 0, page: 1, pages: 1 });
+  });
+  const args = {
+    user: "We ship on Fridays.",
+    assistant: "Noted.",
+    author: null,
+    event_id: randomUUID(),
+  };
+  await assert.rejects(runMemoryOp(server(), ada, { op: "turn", args }, "s1", turn()), ToolRefusal);
+  const { lost, unsure } = memorySilence(server()).standing(ada);
+  assert.ok(lost);
+  assert.equal(unsure, true);
+});
 
 test("a person's turn recalls before its message is stored and is kept under their name after it ended", async (t) => {
   await testPerson(store.db, "olga", { owner: true });

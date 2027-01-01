@@ -16,7 +16,11 @@ test("memory setup progress and the last failure belong to one workspace", async
   const run = (context: HostSetupInput["context"]) =>
     Array.fromAsync(
       followSetup(
-        { context, turnOn: async () => assert.fail("No installation to connect") },
+        {
+          context,
+          turnOn: async () => assert.fail("No installation to connect"),
+          look: async () => assert.fail("Nothing was started"),
+        },
         undefined,
       ),
     );

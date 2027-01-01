@@ -172,13 +172,20 @@ export function useLatestChangeText(botName: NameOfBot) {
   };
 }
 
-type Problem = "keyRefused" | "notReachable" | "ownAddress" | "conflict" | "failed";
+type Problem =
+  | "keyRefused"
+  | "notReachable"
+  | "ownAddress"
+  | "conflict"
+  | "searchFailed"
+  | "failed";
 
 const PROBLEMS = {
   MEMORY_KEY_REFUSED: "keyRefused",
   MEMORY_SPACE_CONFLICT: "conflict",
   MEMORY_NOT_REACHABLE: "notReachable",
   MEMORY_OWN_ADDRESS: "ownAddress",
+  MEMORY_SEARCH_FAILED: "searchFailed",
 } as const satisfies Record<string, Problem>;
 
 const isProblem = (code: string): code is keyof typeof PROBLEMS => Object.hasOwn(PROBLEMS, code);
@@ -262,7 +269,8 @@ export function useMemoryTurnOn(saved: MemoryServiceStatus, { keptNote, turnedOn
     keyProblem,
     companyKeyHint: keyHint(companyKept),
     privateKeyHint: keyHint(privateKept),
-    failure: problem === "failed" ? t("memory.setup.failed") : null,
+    failure:
+      problem === "failed" || problem === "searchFailed" ? t(`memory.setup.${problem}`) : null,
     ready,
     busy,
     submit: () => void submit(),

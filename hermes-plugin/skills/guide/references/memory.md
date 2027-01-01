@@ -126,9 +126,9 @@ The two workspaces and their keys come from one command inside the `honcho` cont
 
 ### When it stops answering
 
-`memorySilent` in `setup.readiness`, or a recall that says a memory did not answer, means the service is down or slow. A search that comes back empty then proves nothing, so say what you could not look up.
+`memorySilent` in `setup.readiness`, or a recall that says a memory did not answer, means the service does not work. The readiness detail names the cause and the action that settles it. A search that comes back empty then proves nothing, so say what you could not look up.
 
-- **On this computer.** With a terminal here, see that Docker runs, list the containers whose name holds `honcho` with `docker ps -a`, read the log of one that stopped and start it again. Never remove a container or a volume: the memory is in them.
+- **On this computer.** Helpovi starts stopped containers again by itself, and `memory.setUpHere` with a `keeper` does it at once. When that fails and you have a terminal here, see that Docker runs, list the containers whose name holds `honcho` with `docker ps -a`, read the log of one that stopped and start it again. Never remove a container or a volume: the memory is in them.
 - **Elsewhere.** Its address has to answer and its key has to be valid. A new key goes in with `memory.connect`.
 
 What was said while it was down for longer than about ten minutes is not in it. Save what matters with `memory_save` once it is back.
