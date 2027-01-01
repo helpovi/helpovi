@@ -154,7 +154,7 @@ export const desktop: Translated = {
     connect: "Se connecter",
     connecting: "Connexion…",
     back: "Retour : {{host}}",
-    hint: "La personne qui a installé Helpovi connaît l’adresse. C’est celle que vous ouvrez dans un navigateur.",
+    hint: "Un propriétaire de l’espace de travail connaît l’adresse. C’est celle que vous ouvrez dans un navigateur.",
     invalid: "Saisissez une adresse web, par exemple helpovi.example.com.",
     insecure:
       "Utilisez l’adresse en https. Une adresse en http ne fonctionne que sur votre propre réseau.",

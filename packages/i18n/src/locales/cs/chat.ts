@@ -1240,6 +1240,8 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Paměť neodpovídá. {{name}} zatím pracuje bez ní.",
+      because: "{{why}} {{name}} zatím pracuje bez paměti.",
+      unsure: "Paměť nepotvrdila část konverzace s Botem {{name}}, takže se možná neuložila.",
       lost: "Paměť už zase odpovídá, ale část toho, co mezitím slyšel Bot {{name}}, se neuložila.",
       open: "Zkontrolovat paměť",
     },

@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Nastavte Botům počítače",
     body: "Každý Bot dostane na serveru vlastní malou plochu, asi 200 MB, instaluje se jen jednou. Pak můžete sledovat, jak Boti pracují, a převzít ovládání, když vás potřebují.",
-    member:
-      "{{name}} zatím počítač nemá. Přidat ho na této stránce může ten, kdo nainstaloval Helpovi.",
+    member: "{{name}} zatím počítač nemá. Přidat ho na této stránce může vlastník.",
     whatTitle: "Co se nainstaluje",
     what: "Virtuální obrazovka a lehká plocha (TigerVNC a Xfce) ze správce balíčků serveru. Dokud počítač některého Bota nezapnete, nic neběží.",
     start: "Nastavit",

@@ -460,6 +460,10 @@ export const files: Translated = {
     partial:
       "Einige Bot-Chats konnten nicht gelesen werden, deshalb fehlen hier vielleicht Dateien.",
     loadError: "Die von Bots übergebenen Dateien konnten nicht gelesen werden.",
+    search: "Nach Namen suchen",
+    bot: "Bot",
+    anyBot: "Alle Bots",
+    noMatch: "Keine passende Datei gefunden.",
     by: "Von {{bot}}",
   },
   versions: {

@@ -79,7 +79,7 @@ export const abilities: Translated = {
     installFailed: "インストールできませんでした。もう一度お試しください。",
     blocked: "Hermesが危険な内容を見つけたため、インストールできません。",
     ownerOnly:
-      "スキルをインストールすると、ほかの人が書いたファイルが追加されます。そのため、インストールできるのはHelpoviをセットアップした人だけです。",
+      "スキルをインストールすると、ほかの人が書いたファイルが追加されます。そのため、インストールできるのはオーナーだけです。",
     trust: {
       builtin: "Hermesに付属",
       trusted: "信頼できる提供元",
@@ -104,7 +104,7 @@ export const abilities: Translated = {
       "まだプラグインはありません。Hermesのカタログにあるプラグインを追加すると、{{name}}が使えるツールが増えます。",
     open: "プラグインを探す",
     ownerOnly:
-      "プラグインはサーバー上で独自のコードを実行します。そのため、オンとオフを切り替えられるのはHelpoviをセットアップした人だけです。",
+      "プラグインはサーバー上で独自のコードを実行します。そのため、オンとオフを切り替えられるのはオーナーだけです。",
     changeFailed: "{{plugin}}を変更できませんでした。もう一度お試しください。",
     removed: "インストール後に、Hermesのカタログから削除されました",
     fromGit: "カタログではなく、独自のアドレスからインストール",
@@ -170,7 +170,7 @@ export const abilities: Translated = {
       refused: "Hermesがインストールしませんでした: {{reason}}",
       tooNew: "このサーバーのHermesより新しいバージョンが必要です。",
       ownerOnly:
-        "プラグインはほかの人が書いたコードを実行します。そのため、インストールできるのはHelpoviをセットアップした人だけです。",
+        "プラグインはほかの人が書いたコードを実行します。そのため、インストールできるのはオーナーだけです。",
       tier: {
         official: "Hermesが作成",
         verified: "Hermesが確認済み",
@@ -229,8 +229,7 @@ export const abilities: Translated = {
     shared: "内容は1つだけです。変更すると、使っているすべてのボットに反映されます。",
     sharedByOwner:
       "使っているすべてのボットで同じ内容のため、変更できるのはワークスペースのオーナーだけです。自分のボットでのオンとオフは切り替えられます。",
-    ownerOnly:
-      "ほかの人が書いたスキルのため、ほかのボットでオンにできるのはHelpoviをセットアップした人だけです。",
+    ownerOnly: "ほかの人が書いたスキルのため、ほかのボットでオンにできるのはオーナーだけです。",
   },
   skill: {
     content: "内容",
@@ -265,8 +264,7 @@ export const abilities: Translated = {
     blocked: "このボットのコンピューターではまだ使えません",
     setUp: "セットアップ",
     setUpInModels: "「モデル」でセットアップ",
-    ownerOnly:
-      "サーバーにプログラムをインストールするため、オンにできるのはHelpoviをセットアップした人だけです。",
+    ownerOnly: "サーバーにプログラムをインストールするため、オンにできるのはオーナーだけです。",
     settingUp: "{{name}}で{{tool}}を準備しています。数分かかることがあります。",
     changeFailed: "{{tool}}を変更できませんでした。もう一度お試しください。",
     detail: "{{tool}}: {{toolset}}（{{tools}}）",
@@ -299,8 +297,7 @@ export const abilities: Translated = {
     turnOn: "{{name}}で{{tool}}をオンにする",
     save: "保存",
     saving: "保存中…",
-    ownerOnly:
-      "キーを使うと費用がかかることがあるため、サービスを接続できるのはHelpoviをセットアップした人だけです。",
+    ownerOnly: "キーを使うと費用がかかることがあるため、サービスを接続できるのはオーナーだけです。",
     refused: "Hermesが受け付けなかった値があります。確認して、もう一度お試しください。",
     failed: "セットアップできませんでした。もう一度お試しください。",
     stillNeeds: "{{service}}のキーがまだ必要です。",

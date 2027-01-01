@@ -198,7 +198,7 @@ export const memory: Translated = {
     offSteps:
       "Veldu fyrst líkön fyrir minnið og settu það svo upp á þessari tölvu eða notaðu Honcho sem þú keyrir nú þegar.",
     ownHoncho: "Nota Honcho sem þú keyrir nú þegar",
-    offNotAdmin: "Slökkt er á minni. Sá sem setti Helpovi upp getur kveikt á því hér.",
+    offNotAdmin: "Slökkt er á minni. Eigandi getur kveikt á því hér.",
     connect: "Kveikja",
     address: "Veffang Honcho",
     addressHint: "Þar sem Honcho svarar, til dæmis https://honcho.example.com.",
@@ -224,6 +224,8 @@ export const memory: Translated = {
     notReachable: "Ekkert Honcho svaraði á þessu veffangi.",
     ownAddress:
       "Þetta er veffangið sem Helpovi gefur Honcho upp. Sláðu inn veffangið þar sem Honcho sjálft svarar.",
+    searchFailed:
+      "Þetta Honcho svarar en leitin í því virkar ekki. Athugaðu greypingarlíkanið sem það notar og reyndu aftur.",
     failed: "Ekki tókst að kveikja á minni. Reyndu aftur.",
     linked: {
       title: "Aðrar tölvur",
@@ -316,6 +318,37 @@ export const memory: Translated = {
         undid: "Síðast: {{who}} afturkallaði breytingu",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Minnisþjónustan tekur ekki lengur við lykli Helpovi.",
+    unreachable: "Ekkert samband við minnisþjónustuna.",
+    slow: "Minnisþjónustan er of lengi að svara.",
+    failing: "Minnisþjónustan svarar með villu.",
+    credit: "Inneignin á reikningnum hjá minnisþjónustunni er uppurin.",
+    stopped: "Minnisþjónustan hefur stöðvast í tölvunni sem Helpovi keyrir á.",
+    dockerStopped: "Minnið keyrir í Docker og Docker er ekki í gangi í tölvu Helpovi.",
+    noModel: "Ekkert leitarlíkan hefur verið valið fyrir minnið.",
+    paused: "Minnið er í hléi eins og öll vinna.",
+    limit: "Minnið bíður því fjárheimild vinnusvæðisins er uppurin.",
+    modelCredit: "Inneignin hjá þjónustu leitarlíkansins fyrir minnið er uppurin.",
+    modelRefused: "Þjónusta leitarlíkansins fyrir minnið hafnar innskráningunni eða lyklinum.",
+    modelFailing: "Leitarlíkan minnisins svarar ekki.",
+    start: "Endurræsa minnið",
+    started: "Minnið var endurræst.",
+    open: {
+      accounts: "Opna reikninga líkana",
+      budget: "Opna fjárheimildina",
+    },
+  },
+  notLearning: {
+    noModel: "Ekkert hugsunarlíkan hefur verið valið fyrir minnið og því lærir það ekkert nýtt.",
+    paused: "Öll vinna er í hléi og því lærir minnið ekkert nýtt.",
+    limit: "Fjárheimild vinnusvæðisins er uppurin og því lærir minnið ekkert nýtt.",
+    modelCredit:
+      "Inneignin hjá þjónustu hugsunarlíkansins er uppurin og því lærir minnið ekkert nýtt.",
+    modelRefused:
+      "Þjónusta hugsunarlíkansins hafnar innskráningunni eða lyklinum og því lærir minnið ekkert nýtt.",
+    modelFailing: "Hugsunarlíkan minnisins svarar ekki og því lærir minnið ekkert nýtt.",
   },
   host: {
     title: "Minni á þessari tölvu",

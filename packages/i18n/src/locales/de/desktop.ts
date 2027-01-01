@@ -152,7 +152,7 @@ export const desktop: Translated = {
     connect: "Verbinden",
     connecting: "Wird verbunden…",
     back: "Zurück zu {{host}}",
-    hint: "Die Adresse kennt die Person, die Helpovi eingerichtet hat. Es ist dieselbe, die du im Browser öffnest.",
+    hint: "Die Adresse kennt ein Admin des Workspace. Es ist dieselbe, die du im Browser öffnest.",
     invalid: "Gib eine Webadresse wie helpovi.example.com ein.",
     insecure: "Verwende die https-Adresse. Einfaches http geht nur in deinem eigenen Netzwerk.",
     unreachable: "Unter {{host}} antwortet niemand. Prüfe die Adresse und deine Verbindung.",

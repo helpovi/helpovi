@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "Imeshindwa kuusakinisha. Jaribu tena.",
     blocked: "Hermes imepata kitu cha hatari ndani yake, kwa hiyo hauwezi kusakinishwa.",
     ownerOnly:
-      "Ni mtu aliyesakinisha Helpovi pekee anayeweza kusakinisha ujuzi, kwa sababu huongeza faili zilizoandikwa na wengine.",
+      "Ni mmiliki pekee anayeweza kusakinisha ujuzi, kwa sababu huongeza faili zilizoandikwa na wengine.",
     trust: {
       builtin: "Huja na Hermes",
       trusted: "Kutoka chanzo kinachoaminika",
@@ -105,7 +105,7 @@ export const abilities: Translated = {
     empty: "Bado hakuna plugin. Plugin kutoka katalogi ya Hermes humpa {{name}} zana mpya.",
     open: "Tafuta plugin",
     ownerOnly:
-      "Ni mtu aliyesakinisha Helpovi pekee anayeweza kuwasha au kuzima plugin, kwa sababu huendesha msimbo wake kwenye seva.",
+      "Ni mmiliki pekee anayeweza kuwasha au kuzima plugin, kwa sababu huendesha msimbo wake kwenye seva.",
     changeFailed: "Imeshindwa kubadilisha {{plugin}}. Jaribu tena.",
     removed: "Iliondolewa kwenye katalogi ya Hermes baada ya kusakinishwa",
     fromGit: "Ilisakinishwa kutoka anwani yake, si kwenye katalogi",
@@ -172,7 +172,7 @@ export const abilities: Translated = {
       refused: "Hermes haikuisakinisha: {{reason}}",
       tooNew: "Inahitaji toleo jipya zaidi la Hermes kuliko la seva hii.",
       ownerOnly:
-        "Ni mtu aliyesakinisha Helpovi pekee anayeweza kusakinisha plugin, kwa sababu huendesha msimbo ulioandikwa na wengine.",
+        "Ni mmiliki pekee anayeweza kusakinisha plugin, kwa sababu huendesha msimbo ulioandikwa na wengine.",
       tier: {
         official: "Imetengenezwa na Hermes",
         verified: "Imekaguliwa na Hermes",
@@ -235,7 +235,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Ni maandishi mamoja kwa kila Bot anayeutumia, kwa hiyo ni mmiliki wa eneo hili la kazi pekee anayeyabadilisha. Bado unaweza kuuwasha au kuuzima kwa Bot wako.",
     ownerOnly:
-      "Ni mtu aliyesakinisha Helpovi pekee anayeweza kuuwasha kwa Bot zaidi, kwa sababu uliandikwa na wengine.",
+      "Ni mmiliki pekee anayeweza kuuwasha kwa Bot zaidi, kwa sababu uliandikwa na wengine.",
   },
   skill: {
     content: "Unachosema",
@@ -270,8 +270,7 @@ export const abilities: Translated = {
     blocked: "Bado haifanyi kazi kwenye kompyuta ya Bot huyu",
     setUp: "Iweke",
     setUpInModels: "Iweke kwenye Modeli",
-    ownerOnly:
-      "Ni mtu aliyesakinisha Helpovi pekee anayeweza kuiwasha, kwa sababu husakinisha programu kwenye seva.",
+    ownerOnly: "Ni mmiliki pekee anayeweza kuiwasha, kwa sababu husakinisha programu kwenye seva.",
     settingUp: "{{name}} anaandaa {{tool}}. Inaweza kuchukua dakika chache.",
     changeFailed: "Imeshindwa kubadilisha {{tool}}. Jaribu tena.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -307,7 +306,7 @@ export const abilities: Translated = {
     save: "Hifadhi",
     saving: "Inahifadhi…",
     ownerOnly:
-      "Ni mtu aliyesakinisha Helpovi pekee anayeweza kuunganisha huduma, kwa sababu kutumia funguo zake kunaweza kugharimu pesa.",
+      "Ni mmiliki pekee anayeweza kuunganisha huduma, kwa sababu kutumia funguo zake kunaweza kugharimu pesa.",
     refused:
       "Hermes haikukubali mojawapo ya ulivyoandika. Hakikisha ni sahihi, kisha ujaribu tena.",
     failed: "Imeshindwa kuiweka. Jaribu tena.",

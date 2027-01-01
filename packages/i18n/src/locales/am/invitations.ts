@@ -16,6 +16,7 @@ export const invitations: Translated = {
   creating: "በመፍጠር ላይ…",
   readyTitle: "የግብዣ ሊንክዎ ዝግጁ ነው",
   readyNote: "ይቅዱትና ለሚጋብዙት ሰው ይላኩ። እንደገና አይታይም።",
+  onlyHere: "ይህ ሊንክ የሚከፈተው በዚህ ኮምፒውተር ላይ ብቻ ነው። ሊንኩ ለሚጋብዙት ሰውም እንዲሠራ ከመጋበዝዎ በፊት የርቀት መዳረሻን ያዋቅሩ።",
   link: "የግብዣ ሊንክ",
   copy: "ሊንኩን ቅዳ",
   copied: "ተቀድቷል",

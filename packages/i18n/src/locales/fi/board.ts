@@ -22,6 +22,11 @@ export const board: Translated = {
   all: "Kaikki",
   byColumn: "Sarake",
   laneEmpty: "{{column}}, tyhjä",
+  kept: {
+    line: "Aiemmin kirjoittamasi teksti on tallessa.",
+    clash: "Joku muu muutti samaa kohtaa sillä välin. Jos tallennat, sinun versiosi jää voimaan.",
+    discard: "Hylkää",
+  },
   search: {
     label: "Hae tehtävistä",
     close: "Sulje haku",

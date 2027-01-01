@@ -153,7 +153,7 @@ export const voice: Translated = {
     saved: "Vocea s-a salvat pentru {{name}} · {{voice}}",
     savedAll: "Vocea s-a salvat pentru toți Boții · {{voice}}",
     hello: "Bună, sunt {{name}}. Așa sună vocea mea.",
-    member: "Vocea o alege persoana care a instalat Helpovi.",
+    member: "Vocea o alege un proprietar.",
     loadError:
       "Setările de voce nu se pot citi. Verifică dacă Hermes rulează, apoi încearcă din nou.",
   },

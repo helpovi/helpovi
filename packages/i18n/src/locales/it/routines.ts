@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Routine",
   botIntro: "Quello che {{name}} fa in autonomia a orari stabiliti. I risultati arrivano in chat.",
   allIntro: "Tutto quello che i tuoi Bot fanno da soli",
+  find: {
+    label: "Cerca routine",
+    noMatch: "Nessuna routine corrisponde.",
+    clear: "Rimuovi filtri",
+  },
   count_one: "{{count}} routine",
   count_many: "{{count}} di routine",
   count_other: "{{count}} routine",

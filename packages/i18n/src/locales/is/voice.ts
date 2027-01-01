@@ -148,7 +148,7 @@ export const voice: Translated = {
     saved: "Rödd vistuð: {{name}} · {{voice}}",
     savedAll: "Rödd vistuð fyrir alla Botta · {{voice}}",
     hello: "Hæ, ég heiti {{name}}. Svona hljóma ég.",
-    member: "Sá sem setti Helpovi upp velur röddina.",
+    member: "Eigandi velur röddina.",
     loadError:
       "Ekki er hægt að lesa raddstillingarnar. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
   },

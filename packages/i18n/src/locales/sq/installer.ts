@@ -656,6 +656,9 @@ export const installer: Translated = {
     gatewayFailed: "Shërbimi i gateway-it të Hermes nuk u nis",
     noGatewayService:
       "Kjo dosje e Hermes nuk ka shërbim gateway-i; gateway-in e nis serveri i Helpovi",
+    memory: "Po niset përsëri kujtesa",
+    memoryStarted: "Kujtesa po punon përsëri",
+    memoryFailed: "Kujtesa nuk u nis. {{reason}}",
     done: "U riparua: Helpovi lidhet me Hermes.",
     notDone: "Helpovi ende nuk lidhet dot me Hermes; shkakun e tregon mesazhi nga Hermes më sipër.",
     stopped: "Riparimi u ndal.",

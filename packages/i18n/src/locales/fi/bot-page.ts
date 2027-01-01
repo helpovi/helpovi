@@ -61,6 +61,8 @@ export const botPage: Translated = {
     title: "Ulkonäkö ja käytös",
     save: "Tallenna muutokset",
     discard: "Hylkää",
+    overtaken:
+      "Joku muu muutti samaa kohtaa sillä välin. Jos tallennat, sinun versiosi jää voimaan. Jos valitset ”Hylkää”, näet toisen version.",
   },
   initiative: {
     title: "Mitä se ottaa esiin",

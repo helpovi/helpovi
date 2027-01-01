@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Impossible de charger les modèles pour le moment. Vérifiez qu’Hermes fonctionne, puis réessayez.",
-  readOnly: "Seule la personne qui a installé Helpovi peut modifier les modèles et les services.",
+  readOnly: "Seul un propriétaire peut modifier les modèles et les services.",
   defaultTitle: "Modèle par défaut",
   defaultNone: "Aucun pour le moment",
   defaultFooter:

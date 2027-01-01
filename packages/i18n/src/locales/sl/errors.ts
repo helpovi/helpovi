@@ -1,8 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed:
-    "Za nov račun potrebujete vabilo. Za povezavo prosite osebo, ki je namestila Helpovi.",
+  signUpClosed: "Za nov račun potrebujete vabilo. Za povezavo prosite lastnika delovnega prostora.",
   invitationInvalid:
     "Ta povezava z vabilom ne deluje. Preverite, ali ste jo kopirali v celoti, ali prosite za novo.",
   invitationExpired: "To vabilo je poteklo. Prosite za novo povezavo.",

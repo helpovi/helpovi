@@ -148,7 +148,7 @@ export const voice: Translated = {
     saved: "Hääl salvestatud: {{name}} · {{voice}}",
     savedAll: "Hääl salvestatud kõigile Bottidele · {{voice}}",
     hello: "Tere, mina olen {{name}}. Selline on minu hääl.",
-    member: "Hääle valib Helpovi seadistaja.",
+    member: "Hääle valib omanik.",
     loadError: "Hääle seadeid ei saa laadida. Kontrolli, kas Hermes töötab, ja proovi uuesti.",
   },
 };

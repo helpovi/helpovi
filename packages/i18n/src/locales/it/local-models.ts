@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Esegui un modello sul computer che stai configurando. È privato e gratuito, anche se più lento di gran parte dei servizi online.",
   loadError: "Hermes non risponde al momento. Controlla che sia in esecuzione e riprova.",
   unsupported: "Questa versione di Hermes non può eseguire modelli su questo computer.",
-  readOnly: "Può modificare questi modelli solo chi ha installato Helpovi.",
+  readOnly: "Può modificare questi modelli solo un proprietario.",
   empty: "Hermes non ha modelli da proporre per questo computer.",
   machine: "Questo computer",
   graphics: "Scheda grafica",

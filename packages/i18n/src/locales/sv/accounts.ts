@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Det går inte att ladda modellerna just nu. Kontrollera att Hermes är igång och försök igen.",
-  readOnly: "Bara den som installerade Helpovi kan ändra modeller och tjänster.",
+  readOnly: "Bara en ägare kan ändra modeller och tjänster.",
   defaultTitle: "Standardmodell",
   defaultNone: "Ingen än",
   defaultFooter:

@@ -668,6 +668,9 @@ export const installer: Translated = {
     gatewayFailed: "De achtergrondservice voor de gateway van Hermes is niet gestart",
     noGatewayService:
       "Geen achtergrondservice voor de gateway in deze Hermes-map; de server van Helpovi start de gateway",
+    memory: "Het geheugen opnieuw starten",
+    memoryStarted: "Het geheugen draait weer",
+    memoryFailed: "Het geheugen is niet gestart. {{reason}}",
     done: "Hersteld: Helpovi bereikt Hermes.",
     notDone:
       "Helpovi kan Hermes nog steeds niet bereiken; de oorzaak staat hierboven in de melding van Hermes.",

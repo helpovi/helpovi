@@ -84,7 +84,7 @@ export const abilities: Translated = {
     installFailed: "Nie udało się jej zainstalować. Spróbuj ponownie.",
     blocked: "Hermes znalazł w niej coś niebezpiecznego, więc nie można jej zainstalować.",
     ownerOnly:
-      "Umiejętności może instalować tylko osoba, która zainstalowała Helpovi, bo zawierają pliki napisane przez innych.",
+      "Umiejętności może instalować tylko właściciel, bo zawierają pliki napisane przez innych.",
     trust: {
       builtin: "Wbudowana w Hermesa",
       trusted: "Z zaufanego źródła",
@@ -109,7 +109,7 @@ export const abilities: Translated = {
       "Nie ma jeszcze wtyczek. Dzięki wtyczkom z katalogu Hermesa {{name}} zyska nowe narzędzia.",
     open: "Znajdź wtyczki",
     ownerOnly:
-      "Wtyczki może włączać i wyłączać tylko osoba, która zainstalowała Helpovi, bo uruchamiają na serwerze własny kod.",
+      "Wtyczki może włączać i wyłączać tylko właściciel, bo uruchamiają na serwerze własny kod.",
     changeFailed: "Nie udało się zmienić wtyczki {{plugin}}. Spróbuj ponownie.",
     removed: "Wycofana z katalogu Hermesa po zainstalowaniu",
     fromGit: "Zainstalowana z własnego adresu, nie z katalogu",
@@ -180,7 +180,7 @@ export const abilities: Translated = {
       refused: "Hermes jej nie zainstalował: {{reason}}",
       tooNew: "Wymaga nowszego Hermesa niż ten na serwerze.",
       ownerOnly:
-        "Wtyczki może instalować tylko osoba, która zainstalowała Helpovi, bo uruchamiają kod napisany przez innych.",
+        "Wtyczki może instalować tylko właściciel, bo uruchamiają kod napisany przez innych.",
       tier: {
         official: "Od twórców Hermesa",
         verified: "Sprawdzona przez Hermesa",
@@ -240,8 +240,7 @@ export const abilities: Translated = {
     shared: "To jeden wspólny tekst: zmiana trafia do każdego Bota, który z niego korzysta.",
     sharedByOwner:
       "To jeden tekst dla wszystkich Botów, które z niego korzystają, więc zmienia go tylko właściciel tego obszaru roboczego. Nadal możesz włączać i wyłączać tę umiejętność u swoich Botów.",
-    ownerOnly:
-      "Włączyć ją kolejnym Botom może tylko osoba, która zainstalowała Helpovi, bo napisał ją ktoś inny.",
+    ownerOnly: "Włączyć ją kolejnym Botom może tylko właściciel, bo napisał ją ktoś inny.",
   },
   skill: {
     content: "Treść",
@@ -279,8 +278,7 @@ export const abilities: Translated = {
     blocked: "Jeszcze nie działa na komputerze tego Bota",
     setUp: "Skonfiguruj",
     setUpInModels: "Skonfiguruj w Modelach",
-    ownerOnly:
-      "Może to włączyć tylko osoba, która zainstalowała Helpovi, bo wymaga to instalacji programu na serwerze.",
+    ownerOnly: "Może to włączyć tylko właściciel, bo wymaga to instalacji programu na serwerze.",
     settingUp: "{{name}} przygotowuje narzędzie: {{tool}}. To może potrwać kilka minut.",
     changeFailed: "Nie udało się zmienić narzędzia „{{tool}}”. Spróbuj ponownie.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -315,8 +313,7 @@ export const abilities: Translated = {
     turnOn: "Włącz Botowi {{name}}: {{tool}}",
     save: "Zapisz",
     saving: "Zapisywanie…",
-    ownerOnly:
-      "Usługę może połączyć tylko osoba, która zainstalowała Helpovi, bo korzystanie z kluczy może kosztować.",
+    ownerOnly: "Usługę może połączyć tylko właściciel, bo korzystanie z kluczy może kosztować.",
     refused: "Hermes nie przyjął jednej z wartości. Sprawdź ją i spróbuj ponownie.",
     failed: "Konfiguracja się nie powiodła. Spróbuj ponownie.",
     stillNeeds: "{{service}} nadal wymaga kluczy.",

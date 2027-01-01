@@ -75,6 +75,8 @@ export const botPage: Translated = {
     title: "Wygląd i zachowanie",
     save: "Zapisz zmiany",
     discard: "Odrzuć",
+    overtaken:
+      "W międzyczasie ktoś zmienił to samo miejsce. Jeśli zapiszesz, zostanie twoja wersja. Jeśli odrzucisz zmiany, zobaczysz tamtą.",
   },
   initiative: {
     title: "Co sam zgłasza",

@@ -1150,6 +1150,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Memori tidak menjawab. Untuk sementara {{name}} bekerja tanpanya.",
+      because: "{{why}} Untuk sementara {{name}} bekerja tanpa memori.",
+      unsure:
+        "Memori belum mengonfirmasi sebagian yang disampaikan kepada {{name}}, jadi mungkin belum tersimpan.",
       lost: "Memori menjawab lagi, tetapi sebagian yang disampaikan kepada {{name}} selama itu tidak tersimpan.",
       open: "Periksa memori",
     },

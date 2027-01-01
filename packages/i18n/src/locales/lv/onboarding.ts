@@ -125,7 +125,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Darbvietu vēl iestata",
-    body: "Cilvēks, kurš instalēja Helpovi, vēl nav pabeidzis. Kad viss būs gatavs, šī lapa turpinās pati.",
+    body: "Īpašnieks vēl iestata darbvietu. Kad viss būs gatavs, šī lapa turpinās pati.",
     model: "Vēl jāsavieno modelis, ko Boti izmantos.",
     bot: "Galvenais Bots vēl gatavojas.",
     lookAround: "Tomēr apskatīties",

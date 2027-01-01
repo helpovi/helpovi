@@ -17,7 +17,7 @@ export const settings: Translated = {
     failed: "Parandamine jäi pooleli. Proovi uuesti.",
     notInstalled: "See server ei kuulu paigaldusse, mida Helpovi saaks parandada.",
   },
-  readOnly: "Seda saab muuta ainult Helpovi seadistaja.",
+  readOnly: "Seda saab muuta ainult omanik.",
   mainBot: {
     fallback: "Põhibot",
   },
@@ -34,8 +34,22 @@ export const settings: Translated = {
     backups: "Varundamine",
     memory: "Mälu",
     server: "Server",
+    changes: "Muudatuste logi",
     deleted: "Kustutatud",
     about: "Teave",
+  },
+  groups: {
+    you: "Sina",
+    workspace: "Tööruum ja Botid",
+    server: "Server ja juurdepääs",
+  },
+  search: {
+    label: "Otsi seadeid",
+    results: "Leitud seaded",
+    found_one: "Leiti {{count}} seade",
+    found_other: "Leiti {{count}} seadet",
+    none: "Sobivaid seadeid ei leitud. Proovi mõnda teist sõna.",
+    everywhere: "Otsi kogu Helpovist",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -164,6 +178,9 @@ export const settings: Translated = {
       title: "Varunda tööruumi ajakava järgi",
       body: "Iga varukoopia krüpteeritakse taastevõtmega, mis on ainult sinu käes. Ilma selleta ei ava varukoopiat keegi, ka mitte Helpovi.",
       start: "Lülita varundamine sisse",
+      bodyKept:
+        "Varundamine jätkub taastevõtmega, mille varem salvestasid. Kui sul seda enam pole, loo uus.",
+      resume: "Lülita sisse salvestatud võtmega",
     },
     key: {
       title: "Sinu taastevõti",
@@ -179,7 +196,9 @@ export const settings: Translated = {
       saved: "Salvestasin taastevõtme",
       turnOn: "Lülita varundamine sisse",
       useNew: "Kasuta uut võtit",
+      cancel: "Loobu",
       failed: "Võtit ei õnnestunud luua. Proovi uuesti.",
+      gone: "Pärast seda on loodud teine taastevõti, seega varukoopiad seda võtit ei kasuta. Loo uus võti ja salvesta see.",
     },
     status: {
       title: "Olek",
@@ -246,6 +265,8 @@ export const settings: Translated = {
       sixHours: "Iga 6 tunni järel",
       hourly: "Iga tunni järel",
       weekly: "Pühapäeviti kell 04:00",
+      custom: "Kohandatud",
+      clock: "Serveri kella järgi ({{zone}}).",
       label: "Cron-avaldis",
       hint: "Minut, tund, kuupäev, kuu ja nädalapäev serveri kella järgi ({{zone}}).",
       next: "Järgmised: {{runs}}.",
@@ -306,6 +327,18 @@ export const settings: Translated = {
       newKeyHint: "Kui keegi teine võis senist võtit näha",
     },
     turnOff: "Lülita varundamine välja",
+    turnedOff: "Varundamine on väljas",
+    undo: "Võta tagasi",
+    saved: "Varundamise seaded salvestatud",
+    row: {
+      failed: "Viimane ebaõnnestus",
+      copyFailed: "Kopeerimine ebaõnnestus",
+    },
+    tell: {
+      title: "Varundamine ei tööta",
+      copyTitle: "Varukoopiaid ei kopeerita",
+      body: "{{why}} Helpovi proovib järgmisel plaanitud ajal uuesti. Vaata, mida on vaja: [Seaded > Varundamine](/settings/backups).",
+    },
     restore: {
       title: "Taastamine",
       footer:
@@ -418,6 +451,22 @@ export const settings: Translated = {
       "Kuidas telefonid ja teised arvutid selle Helpovini jõuavad, olgu kodus, kontoris või mujal.",
     now: "Praegu",
     alsoAt: "Avaneb ka siin: {{addresses}}.",
+    reach: {
+      checking: "Aadressi kontrollimine",
+      open: "Aadress avaneb",
+      silent: "Aadress ei avane",
+      silentWith: {
+        cloudflare:
+          "Helpovi proovis tunnelit taaskäivitada. Kontrolli selle arvuti internetiühendust ja domeeni oma Cloudflare’i kontol.",
+        cloudflareToken:
+          "Kontrolli Cloudflare’i juhtpaneelil, kas tunnel on ühendatud ja kas selle public hostname viitab sellele arvutile.",
+        tailscale: "Kontrolli, kas Tailscale on selles arvutis ühendatud.",
+        proxy: "Kontrolli, kas puhverserver töötab ja edastab selle aadressi Helpovile.",
+        local: "Aadress avaneb ainult selles arvutis.",
+        lan: "Aadress avaneb ainult sama võrgu seadmetes.",
+      },
+      again: "Kontrolli uuesti",
+    },
     choose: "Vali uus viis",
     kinds: {
       local: "Ainult see arvuti",
@@ -798,6 +847,8 @@ export const settings: Translated = {
       ordinary: "Uus versioon",
     },
     when: "Installib end ise, kui sinu Botid on pooleliolevad tööd lõpetanud. Kõige varem: {{from}}. Hiljemalt: {{latest}}.",
+    whenQuiet:
+      "Installib end ise, kui keegi Helpovit ei kasuta ja sinu Botid on pooleliolevad tööd lõpetanud. Kõige varem: {{from}}. Hiljemalt: {{latest}}.",
     postponed:
       "Edasi lükatud, installib end hiljem ise. Kõige varem: {{from}}. Hiljemalt: {{latest}}.",
     hold: {
@@ -843,9 +894,9 @@ export const settings: Translated = {
       update: "Eelmine versioon töötab edasi.",
       interrupted: "Installimine katkes, eelmine versioon töötab edasi.",
     },
-    automatic: "Installi turvauuendused automaatselt",
+    automatic: "Installi uuendused automaatselt",
     automaticHint:
-      "Saad enne ja pärast iga uuendust sõnumi. Muud uuendused ootavad, kuni need ise installid.",
+      "Helpovi valmistab uued versioonid ette taustal ja läheb neile üle siis, kui keegi seda ei kasuta. Enne ja pärast turvauuendust saad sõnumi.",
     automaticFailed: "Seda ei õnnestunud muuta. Proovi uuesti.",
     tell: {
       willTitle: "Helpovi {{version}} parandab turvaprobleemi",
@@ -963,6 +1014,30 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      quietUpdates: {
+        title: "Uuendused installivad end ise",
+        body: "Uued versioonid installitakse nüüd siis, kui keegi Helpovit ei kasuta ja ükski Bot ei tööta. Sina ei pea midagi tegema. Omanik saab selle välja lülitada.",
+      },
+      worksLocally: {
+        title: "Helpovi enda arvutis katkestusi pole",
+        body: "Töölauarakendus ei vaja seal enam välist ühendust. Brauseris pakutakse seal võimalust avada sama leht ühe vajutusega ilma selleta.",
+      },
+      everyDevice: {
+        title: "Teavitused jõuavad kõigisse sinu seadmetesse",
+        body: "Sinu telefon, brauserid ja töölauarakendus saavad nüüd samad uudised korraga. Kui teavitus kohale ei jõua, saadetakse see uuesti.",
+      },
+      findSettings: {
+        title: "Leia iga seade",
+        body: "Seaded on jaotatud kolme ossa ja nende kohal olev otsing avab otsitava kohe õiges kohas.",
+      },
+      keptForms: {
+        title: "Pooleli jäänud tekst jääb alles",
+        body: "Sulge uus ülesanne, rutiin või kommentaar poole pealt ja see ootab sind, kui tagasi tuled, kuni rakendus on avatud.",
+      },
+      openSource: {
+        title: "Helpovi on avatud lähtekoodiga",
+        body: "Litsents on nüüd Apache 2.0, seega võid Helpovit kasutada, muuta ja jagada, ka oma ettevõttes.",
+      },
       remoteBack: {
         title: "Kaugjuurdepääs taastub ise",
         body: "Kui ühendus, mille kaudu Helpovi mujalt avaneb, katkeb, käivitub see ise uuesti. Ka parandamine taastab selle.",

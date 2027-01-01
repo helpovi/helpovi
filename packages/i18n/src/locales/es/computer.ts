@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Configura computadoras para tus Bots",
     body: "Cada Bot tiene su propio escritorio ligero en el servidor. Son unos 200 MB y se instala una sola vez. Después puedes verlos trabajar y tomar el control cuando te necesiten.",
-    member:
-      "{{name}} aún no tiene computadora. La persona que instaló Helpovi puede agregarla desde esta página.",
+    member: "{{name}} aún no tiene computadora. Un propietario puede agregarla desde esta página.",
     whatTitle: "Qué se instala",
     what: "Una pantalla virtual y un escritorio ligero (TigerVNC y Xfce), desde el gestor de paquetes del propio servidor. No se ejecuta nada hasta que se enciende la computadora de un Bot.",
     start: "Configurar",

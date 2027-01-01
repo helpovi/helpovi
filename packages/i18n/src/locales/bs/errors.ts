@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Za novi račun treba pozivnica. Zatražite link od osobe koja je postavila Helpovi.",
+  signUpClosed: "Za novi račun treba pozivnica. Zatražite link od vlasnika radnog prostora.",
   invitationInvalid:
     "Ovaj link pozivnice ne radi. Provjerite jeste li ga kopirali cijelog ili zatražite novi.",
   invitationExpired: "Ova pozivnica je istekla. Zatražite novi link.",

@@ -17,6 +17,8 @@ export const invitations: Translated = {
   creating: "Membuat…",
   readyTitle: "Tautan undangan sudah siap",
   readyNote: "Salin dan kirim ke orangnya. Tautan ini tidak akan ditampilkan lagi.",
+  onlyHere:
+    "Tautan ini hanya terbuka di komputer ini. Siapkan akses jarak jauh sebelum mengundang orang, agar tautannya juga terbuka di perangkat mereka.",
   link: "Tautan undangan",
   copy: "Salin tautan",
   copied: "Disalin",

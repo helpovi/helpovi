@@ -122,7 +122,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Je werkruimte wordt nog ingesteld",
-    body: "Degene die Helpovi heeft geïnstalleerd, is nog niet klaar. Daarna gaat deze pagina vanzelf verder.",
+    body: "Een eigenaar is de werkruimte nog aan het instellen. Daarna gaat deze pagina vanzelf verder.",
     model: "Nog nodig: een model waarmee de Bots kunnen nadenken.",
     bot: "De hoofdbot wordt nog klaargezet.",
     lookAround: "Toch alvast rondkijken",

@@ -5,6 +5,11 @@ export const routines: Translated = {
   botIntro:
     "O que {{name}} faz por conta própria, com hora marcada. Os resultados chegam à conversa.",
   allIntro: "Tudo o que os teus Bots fazem por conta própria",
+  find: {
+    label: "Pesquisar rotinas",
+    noMatch: "Nenhuma rotina corresponde.",
+    clear: "Limpar filtros",
+  },
   count_one: "{{count}} rotina",
   count_many: "{{count}} de rotinas",
   count_other: "{{count}} rotinas",

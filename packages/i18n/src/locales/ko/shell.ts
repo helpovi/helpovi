@@ -28,6 +28,8 @@ export const shell: Translated = {
     count_other: "확인할 일 {{count}}건",
     waiting: "확인 필요",
     waitingNone: "더 확인할 일이 없어요.",
+    next_other: "다음({{count}}개 남음)",
+    gone: "이제 확인하지 않아도 돼요.",
     request: {
       title: "{{person}}님이 {{name}}에게 메시지를 보내려고 해요",
       ifAllowed: "허용하면",
@@ -288,6 +290,16 @@ export const shell: Translated = {
   columns: {
     hide: "사이드바 숨기기",
     show: "사이드바 보이기",
+  },
+  thisComputer: {
+    offer: "Helpovi가 이 컴퓨터에서 실행 중이에요. 여기서 바로 열면 인터넷이 없어도 쓸 수 있어요.",
+    open: "여기서 열기",
+    later: "나중에",
+    opened: "새 탭에서 Helpovi를 열었어요. 이 탭은 닫아도 돼요.",
+    failed: "열리지 않았어요. Helpovi가 다른 컴퓨터에서 실행 중일 수 있어요.",
+    done: "확인",
+    expired: "이 링크는 더 이상 쓸 수 없어요",
+    goOn: "Helpovi 열기",
   },
   withKeys: "{{label}} ({{keys}})",
 };

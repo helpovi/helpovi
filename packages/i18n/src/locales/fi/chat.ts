@@ -1180,6 +1180,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Muisti ei vastaa. {{name}} työskentelee nyt ilman sitä.",
+      because: "{{why}} {{name}} työskentelee nyt ilman muistia.",
+      unsure:
+        "Muisti ei vahvistanut kaikkea, mitä {{name}}-botille kerrottiin, joten osa ei ehkä tallentunut.",
       lost: "Muisti vastaa taas, mutta osa siitä, mitä sillä välin kerrottiin Botille {{name}}, ei tallentunut.",
       open: "Tarkista muisti",
     },

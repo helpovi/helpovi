@@ -63,6 +63,8 @@ export const botPage: Translated = {
     title: "Útlit og hegðun",
     save: "Vista breytingar",
     discard: "Fleygja",
+    overtaken:
+      "Einhver annar breytti sama hluta á meðan. Ef þú vistar kemur þín útgáfa í staðinn. Ef þú velur „Fleygja“ sérðu hina útgáfuna.",
   },
   initiative: {
     title: "Það sem Bottinn bendir á",

@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Loomine…",
   readyTitle: "Sinu kutselink on valmis",
   readyNote: "Kopeeri see ja saada inimesele. Uuesti seda ei näidata.",
+  onlyHere:
+    "See link avaneb ainult selles arvutis. Seadista enne kellegi kutsumist kaugjuurdepääs, siis töötab link ka kutsutul.",
   link: "Kutselink",
   copy: "Kopeeri link",
   copied: "Kopeeritud",

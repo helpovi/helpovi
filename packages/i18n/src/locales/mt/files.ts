@@ -515,6 +515,10 @@ export const files: Translated = {
     partial:
       "Iċ-chats ta’ xi Bots ma nqrawx, u għalhekk jistgħu jkunu neqsin xi fajls minn din il-lista.",
     loadError: "Il-fajls mingħand il-Bots ma llowdjawx.",
+    search: "Fittex skont l-isem",
+    bot: "Bot",
+    anyBot: "Kull Bot",
+    noMatch: "Ma nstab l-ebda fajl.",
     by: "Mingħand {{bot}}",
   },
   versions: {

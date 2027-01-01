@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "כדי לפתוח חשבון חדש צריך הזמנה. בקשו קישור ממי שהתקין את Helpovi.",
+  signUpClosed: "כדי לפתוח חשבון חדש צריך הזמנה. בקשו קישור מאחד הבעלים של סביבת העבודה.",
   invitationInvalid: "קישור ההזמנה הזה לא עובד. ודאו שהעתקתם את כולו, או בקשו קישור חדש.",
   invitationExpired: "תוקף ההזמנה הזאת פג. בקשו קישור חדש.",
   invitationUsed: "כבר השתמשו בהזמנה הזאת. בקשו קישור חדש.",

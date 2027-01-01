@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "الروتينات",
   botIntro: "ما يفعله البوت {{name}} تلقائيًا وفق جدول. تصل النتائج إلى المحادثة.",
   allIntro: "كل ما تفعله البوتات تلقائيًا",
+  find: {
+    label: "البحث في الروتينات",
+    noMatch: "لا توجد روتينات مطابقة.",
+    clear: "مسح عوامل التصفية",
+  },
   count_zero: "لا روتينات",
   count_one: "روتين واحد",
   count_two: "روتينان",

@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Shiga",
   signOut: "Fita",
   welcomeBack: "Barka da dawowa",
-  signInHint: "Ba ku da asusu? Ku nemi link ɗin gayyata daga wanda ya kafa Helpovi.",
+  signInHint: "Ba ku da asusu? Ku nemi link ɗin gayyata daga mai mallakar wurin aiki.",
   ownerTitle: "Kafa Helpovi",
   ownerIntro: "Ku ne na farko a nan. Kuna iya kula da wannan wurin aiki ku kuma gayyaci wasu.",
   dataMissing:

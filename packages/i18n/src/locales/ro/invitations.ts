@@ -17,6 +17,8 @@ export const invitations: Translated = {
   creating: "Se creează…",
   readyTitle: "Linkul de invitație este gata",
   readyNote: "Copiază-l și trimite-l persoanei. Nu se mai afișează.",
+  onlyHere:
+    "Acest link se deschide doar pe acest computer. Configurează accesul la distanță înainte să inviți pe cineva, ca linkul să funcționeze și pentru persoana respectivă.",
   link: "Link de invitație",
   copy: "Copiază linkul",
   copied: "Copiat",

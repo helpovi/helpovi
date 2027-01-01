@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Përdor një model direkt në kompjuterin që po konfiguron. Është privat dhe falas, por më i ngadaltë se shumica e shërbimeve në internet.",
   loadError: "Hermes nuk përgjigjet tani. Kontrollo nëse po punon, pastaj provo përsëri.",
   unsupported: "Ky version i Hermes nuk përdor dot modele në këtë kompjuter.",
-  readOnly: "Këto modele mund t’i ndryshojë vetëm personi që instaloi Helpovi.",
+  readOnly: "Këto modele mund t’i ndryshojë vetëm një pronar.",
   empty: "Hermes nuk ka modele për këtë kompjuter.",
   machine: "Ky kompjuter",
   graphics: "Karta grafike",

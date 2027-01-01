@@ -1208,6 +1208,7 @@ export const company: Translated = {
       undo: "Cofnij",
       failed: "Nie udało się zapisać ceny. Spróbuj ponownie.",
       footer: "Stała kwota obok wydatków powyżej. Żaden budżet jej nie liczy.",
+      only: "Używaj tylko tego, co obejmują plany",
     },
     limits: {
       measure: "Co ograniczyć",
@@ -1703,6 +1704,15 @@ export const company: Translated = {
   changes: {
     title: "Historia zmian",
     noneHere: "Nie ma tu jeszcze zmian.",
+    kinds: "Rodzaj zmiany",
+    kind: {
+      all: "Wszystkie",
+      settings: "Zasady i ustawienia",
+      money: "Pieniądze",
+      work: "Praca",
+      people: "Osoby i dostęp",
+    },
+    noneOfKind: "Nie ma jeszcze zmian tego rodzaju.",
     intro: "Zmiany w działaniu obszaru roboczego i ich autorzy. Najnowszą zmianę możesz cofnąć.",
     loadError:
       "Teraz nie można wczytać historii zmian. Sprawdź, czy serwer działa, i spróbuj ponownie.",
@@ -1967,8 +1977,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} ogranicza pracę Botów do ich własnego komputera",
     ownComputerOff: "{{name}} znów pozwala Botom pracować na innych komputerach",
     helpoviUpdate: {
-      automaticOn: "{{name}} włącza automatyczne aktualizacje zabezpieczeń Helpovi",
-      automaticOff: "{{name}} wyłącza automatyczne aktualizacje zabezpieczeń Helpovi",
+      automaticOn: "{{name}} włącza automatyczne aktualizacje Helpovi",
+      automaticOff: "{{name}} wyłącza automatyczne aktualizacje Helpovi",
       postponed: "{{name}} odkłada instalację Helpovi {{version}}",
       asked: "{{name}} rozpoczyna instalację Helpovi {{version}}",
       installed: "Zainstalowano Helpovi {{version}} w miejsce wersji {{from}}",

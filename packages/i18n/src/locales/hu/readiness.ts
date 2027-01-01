@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "Beállítás befejezése {{main}} Bottal",
   draft:
     "Fejezd be a Helpovi beállítását: nézd meg, mennyire áll készen a telepítés, állítsd be, amit tudsz, és mondd el, mi az, amit csak én tudok megtenni.",
+  server: {
+    ask: "{{name}} megkérése",
+    background:
+      "Az üzenetküldők és a rutinok leálltak a Hermesben. Indítsd el őket újra, és mondd el, miért álltak le.",
+    plugin: "A helpovi bővítmény ki van kapcsolva a Hermesben. Kapcsold be, és szólj, ha működik.",
+  },
   failed: "Most nem állapítható meg, mennyire áll készen a telepítés.",
   allSet: "Minden be van állítva, amit be kell állítani.",
   todo_one: "{{count}} teendő",

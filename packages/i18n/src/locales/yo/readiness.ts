@@ -7,6 +7,13 @@ export const readiness: Translated = {
   ask: "Ní kí {{main}} parí ìṣètò",
   draft:
     "Parí ìṣètò Helpovi: wo ibi tó dé, ṣètò ohun tí o bá lè ṣe, kí o sì sọ fún mi ohun tí èmi nìkan lè ṣe.",
+  server: {
+    ask: "Bi {{name}}",
+    background:
+      "Ìfọ̀rọ̀ránṣẹ́ àti iṣẹ́ déédéé ti dúró nínú Hermes. Tún wọn bẹ̀rẹ̀, kí o sì sọ ìdí tí wọ́n fi dúró fún mi.",
+    plugin:
+      "Nínú Hermes, plugin helpovi wà ní pípa. Tan án, kí o sì fi tó mi létí tó bá ti ń ṣiṣẹ́.",
+  },
   failed: "Kò ṣeé mọ ibi tí ìṣètò dé báyìí.",
   allSet: "Gbogbo ohun tó nílò ìṣètò ti ṣe tán.",
   todo_other: "{{count}} ló kù láti ṣe",

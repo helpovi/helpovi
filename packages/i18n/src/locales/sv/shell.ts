@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} saker väntar på dig",
     waiting: "Väntar på dig",
     waitingNone: "Inget annat väntar på dig.",
+    next_one: "Nästa ({{count}} kvar)",
+    next_other: "Nästa ({{count}} kvar)",
+    gone: "Det här väntar inte längre på dig.",
     request: {
       title: "{{person}} vill skriva till {{name}}",
       ifAllowed: "Om du tillåter det",
@@ -306,6 +309,17 @@ export const shell: Translated = {
   columns: {
     hide: "Dölj sidofälten",
     show: "Visa sidofälten",
+  },
+  thisComputer: {
+    offer:
+      "Helpovi är igång på den här datorn. Öppna det här, så fungerar det också utan internet.",
+    open: "Öppna här",
+    later: "Inte nu",
+    opened: "Helpovi är öppet i en ny flik. Du kan stänga den här.",
+    failed: "Det gick inte att öppna. Helpovi kanske är igång på en annan dator.",
+    done: "OK",
+    expired: "Länken är inte längre giltig",
+    goOn: "Öppna Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

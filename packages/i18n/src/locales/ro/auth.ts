@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Conectează-te",
   signOut: "Deconectează-te",
   welcomeBack: "Bine ai revenit",
-  signInHint: "Nu ai cont? Cere un link de invitație de la persoana care a instalat Helpovi.",
+  signInHint: "Nu ai cont? Cere un link de invitație de la un proprietar al spațiului de lucru.",
   ownerTitle: "Configurează Helpovi",
   ownerIntro:
     "Ești prima persoană de aici. Poți administra acest spațiu de lucru și poți invita alți oameni.",

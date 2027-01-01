@@ -199,7 +199,7 @@ export const memory: Translated = {
     offSteps:
       "Don kunna ta, ku zaɓi models na ƙwaƙwalwa, sannan ku kafa ta a wannan kwamfutar, ko ku yi amfani da Honcho da kuka riga kuka kunna.",
     ownHoncho: "Yi amfani da Honcho da kuke da shi",
-    offNotAdmin: "Ƙwaƙwalwa na kashe. Wanda ya kafa Helpovi zai iya kunna ta a nan.",
+    offNotAdmin: "Ƙwaƙwalwa na kashe. Mai mallaka na iya kunna ta a nan.",
     connect: "Kunna",
     address: "Adireshin Honcho",
     addressHint: "Inda Honcho ɗinku ke amsawa, kamar https://honcho.example.com.",
@@ -226,6 +226,8 @@ export const memory: Translated = {
     notReachable: "Babu Honcho da ya amsa a wannan adireshin.",
     ownAddress:
       "Wannan adireshin Helpovi ne, wanda ake ba Honcho. Ku shigar da adireshin da Honcho kansa ke amsawa.",
+    searchFailed:
+      "Wannan Honcho na amsawa, amma bincikensa ba ya aiki. Ku duba model na embedding da yake amfani da shi, sannan ku sake gwadawa.",
     failed: "An kasa kunna ƙwaƙwalwa. Ku sake gwadawa.",
     linked: {
       title: "Sauran kwamfutoci",
@@ -319,6 +321,37 @@ export const memory: Translated = {
         undid: "Na ƙarshe: {{who}}, an warware canji",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Sabis na ƙwaƙwalwa ya daina karɓar mabuɗin Helpovi.",
+    unreachable: "An kasa haɗuwa da sabis na ƙwaƙwalwa.",
+    slow: "Sabis na ƙwaƙwalwa na ɗaukar lokaci da yawa kafin ya amsa.",
+    failing: "Sabis na ƙwaƙwalwa na amsawa da saƙon kuskure.",
+    credit: "Kuɗin da ke asusun sabis na ƙwaƙwalwa ya ƙare.",
+    stopped: "Sabis na ƙwaƙwalwa ya tsaya a kwamfutar da Helpovi ke aiki.",
+    dockerStopped: "Ƙwaƙwalwa na aiki a cikin Docker, amma Docker ba ya aiki a kwamfutar Helpovi.",
+    noModel: "Ba a zaɓi model na bincike don ƙwaƙwalwa ba.",
+    paused: "An dakatar da ƙwaƙwalwa tare da duk aiki.",
+    limit: "Ƙwaƙwalwa na jira saboda kasafin kuɗin wurin aiki ya ƙare.",
+    modelCredit: "Kuɗi ya ƙare a sabis na model ɗin bincike na ƙwaƙwalwa.",
+    modelRefused: "Sabis na model ɗin bincike na ƙwaƙwalwa ya ƙi bayanan shiga ko mabuɗi.",
+    modelFailing: "Model na bincike na ƙwaƙwalwa ba ya amsawa.",
+    start: "Sake kunna ƙwaƙwalwa",
+    started: "An sake kunna ƙwaƙwalwa.",
+    open: {
+      accounts: "Buɗe asusun models",
+      budget: "Buɗe kasafin kuɗi",
+    },
+  },
+  notLearning: {
+    noModel: "Ba a zaɓi model na tunani don ƙwaƙwalwa ba, don haka ba ta koyon sabon abu.",
+    paused: "An dakatar da duk aiki, don haka ƙwaƙwalwa ba ta koyon sabon abu.",
+    limit: "Kasafin kuɗin wurin aiki ya ƙare, don haka ƙwaƙwalwa ba ta koyon sabon abu.",
+    modelCredit:
+      "Kuɗi ya ƙare a sabis na model ɗin tunani na ƙwaƙwalwa, don haka ba ta koyon sabon abu.",
+    modelRefused:
+      "Sabis na model ɗin tunani na ƙwaƙwalwa ya ƙi bayanan shiga ko mabuɗi, don haka ba ta koyon sabon abu.",
+    modelFailing: "Model na tunani na ƙwaƙwalwa ba ya amsawa, don haka ba ta koyon sabon abu.",
   },
   host: {
     title: "Ƙwaƙwalwa a wannan kwamfutar",

@@ -7,6 +7,13 @@ export const readiness: Translated = {
   ask: "Palu Botil {{main}} seadistamine lõpetada",
   draft:
     "Vii Helpovi seadistamine lõpuni: vaata, mis on juba valmis, seadista ise, mida saad, ja ütle, mida saan teha ainult mina.",
+  server: {
+    ask: "Küsi Botilt {{name}}",
+    background:
+      "Sõnumirakendused ja rutiinid Hermeses enam ei tööta. Käivita need uuesti ja ütle, miks need seisma jäid.",
+    plugin:
+      "Lisandmoodul helpovi on Hermeses väljas. Lülita see sisse ja anna teada, kui see töötab.",
+  },
   failed: "Praegu ei saa vaadata, kui kaugel seadistamine on.",
   allSet: "Kõik vajalik on seadistatud.",
   todo_one: "{{count}} tegemata",

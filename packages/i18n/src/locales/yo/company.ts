@@ -1052,6 +1052,7 @@ export const company: Translated = {
       undo: "Dá padà",
       failed: "Iye owó náà kò ṣeé fi pamọ́. Tún gbìyànjú.",
       footer: "Iye tí kì í yí padà lẹ́gbẹ̀ẹ́ ìnáwó tó wà lókè. Kò sí ìṣúná tó ń kà á.",
+      only: "Lo ohun tó wà nínú ètò ìsanwó nìkan",
     },
     limits: {
       measure: "Ohun tó máa ní ààlà",
@@ -1507,6 +1508,15 @@ export const company: Translated = {
   changes: {
     title: "Àkọsílẹ̀ àyípadà",
     noneHere: "Kò tíì sí àyípadà níbí.",
+    kinds: "Irú àyípadà",
+    kind: {
+      all: "Gbogbo rẹ̀",
+      settings: "Òfin àti ààtò",
+      money: "Owó",
+      work: "Iṣẹ́",
+      people: "Èèyàn àti àyè",
+    },
+    noneOfKind: "Kò tíì sí irú àyípadà yìí.",
     intro: "Àyípadà sí bí ibi iṣẹ́ rẹ ṣe ń ṣiṣẹ́ àti ẹni tó ṣe é. O lè dá èyí tó kẹ́yìn padà.",
     loadError: "Àkọsílẹ̀ àyípadà kò ṣí báyìí. Rí i dájú pé sáfà ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
     empty: "Kò tíì sí àyípadà. Àyípadà sí ìlànà ìṣàkóso, ìṣúná, àfojúsùn àti àtẹ ikọ̀ máa hàn níbí.",
@@ -1737,8 +1747,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} ní kí Bot máa ṣiṣẹ́ lórí kọ̀ǹpútà tiwọn nìkan",
     ownComputerOff: "{{name}} tún gba Bot láàyè láti máa ṣiṣẹ́ lórí kọ̀ǹpútà mìíràn",
     helpoviUpdate: {
-      automaticOn: "{{name}} ní kí ìmúdójúìwọ̀n ààbò Helpovi máa wọ ẹ̀rọ fúnra rẹ̀",
-      automaticOff: "{{name}} kò jẹ́ kí ìmúdójúìwọ̀n ààbò Helpovi máa wọ ẹ̀rọ fúnra rẹ̀ mọ́",
+      automaticOn: "{{name}} ní kí ìmúdójúìwọ̀n Helpovi máa wọ ẹ̀rọ fúnra rẹ̀",
+      automaticOff: "{{name}} kò jẹ́ kí ìmúdójúìwọ̀n Helpovi máa wọ ẹ̀rọ fúnra rẹ̀ mọ́",
       postponed: "{{name}} sún Helpovi {{version}} síwájú",
       asked: "{{name}} bẹ̀rẹ̀ sí í fi Helpovi {{version}} sórí ẹ̀rọ",
       installed: "Helpovi {{version}} ti rọ́pò {{from}}",

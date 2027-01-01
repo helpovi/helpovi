@@ -209,7 +209,7 @@ export const memory: Translated = {
     offSteps:
       "Izberite modele za spomin, nato ga nastavite na tem računalniku ali uporabite Honcho, ki že deluje pri vas.",
     ownHoncho: "Uporabi svoj Honcho",
-    offNotAdmin: "Spomin je izklopljen. Tukaj ga lahko vklopi oseba, ki je namestila Helpovi.",
+    offNotAdmin: "Spomin je izklopljen. Tukaj ga lahko vklopi lastnik.",
     connect: "Vklopi",
     address: "Naslov Honcha",
     addressHint: "Naslov, na katerem se odziva vaš Honcho, na primer https://honcho.example.com.",
@@ -235,6 +235,8 @@ export const memory: Translated = {
     notReachable: "Na tem naslovu se Honcho ne odziva.",
     ownAddress:
       "To je naslov Helpovija, ki ga dobi Honcho. Vnesite naslov, na katerem se odziva sam Honcho.",
+    searchFailed:
+      "Ta Honcho se odziva, vendar njegovo iskanje ne deluje. Preverite, kateri model za vektorske vložitve uporablja, in poskusite znova.",
     failed: "Spomina ni bilo mogoče vklopiti. Poskusite znova.",
     linked: {
       title: "Drugi računalniki",
@@ -338,6 +340,38 @@ export const memory: Translated = {
         undid: "Zadnje, {{who}}: sprememba razveljavljena",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Storitev spomina ne sprejema več Helpovijevega ključa.",
+    unreachable: "Storitev spomina ni dosegljiva.",
+    slow: "Storitev spomina se odziva prepočasi.",
+    failing: "Storitev spomina vrača napako.",
+    credit: "Na računu pri storitvi spomina je zmanjkalo dobroimetja.",
+    stopped: "Storitev spomina se je ustavila na računalniku, na katerem deluje Helpovi.",
+    dockerStopped: "Spomin deluje v Dockerju, ta pa na računalniku s Helpovijem ni zagnan.",
+    noModel: "Za spomin ni izbran model za iskanje.",
+    paused: "Spomin je začasno ustavljen skupaj z vsem delom.",
+    limit: "Spomin čaka, ker je delovni prostor dosegel svoj proračun.",
+    modelCredit: "Pri storitvi z modelom za iskanje po spominu je zmanjkalo dobroimetja.",
+    modelRefused: "Storitev z modelom za iskanje po spominu zavrača prijavo ali ključ.",
+    modelFailing: "Model za iskanje po spominu se ne odziva.",
+    start: "Znova zaženi spomin",
+    started: "Spomin je znova zagnan.",
+    open: {
+      accounts: "Odpri račune modelov",
+      budget: "Odpri proračun",
+    },
+  },
+  notLearning: {
+    noModel: "Za spomin ni izbran model za razmišljanje, zato se ne uči ničesar novega.",
+    paused: "Vse delo je začasno ustavljeno, zato se spomin ne uči ničesar novega.",
+    limit: "Delovni prostor je dosegel svoj proračun, zato se spomin ne uči ničesar novega.",
+    modelCredit:
+      "Pri storitvi z modelom za razmišljanje v spominu je zmanjkalo dobroimetja, zato se spomin ne uči ničesar novega.",
+    modelRefused:
+      "Storitev z modelom za razmišljanje v spominu zavrača prijavo ali ključ, zato se spomin ne uči ničesar novega.",
+    modelFailing:
+      "Model za razmišljanje v spominu se ne odziva, zato se spomin ne uči ničesar novega.",
   },
   host: {
     title: "Spomin na tem računalniku",

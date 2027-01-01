@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Iṣẹ́ déédéé",
   botIntro: "Ohun tí {{name}} ń dá ṣe ní àkókò tí a yàn. Àbájáde máa ń wọlé sínú ìtàkùrọ̀sọ.",
   allIntro: "Gbogbo ohun tí àwọn Bot rẹ ń dá ṣe",
+  find: {
+    label: "Wá iṣẹ́ déédéé",
+    noMatch: "Kò sí iṣẹ́ déédéé tó bá a mu.",
+    clear: "Mú asẹ́ kúrò",
+  },
   count_other: "iṣẹ́ déédéé {{count}}",
   onCount: "{{count}} wà ní títàn",
   showOnCalendar: "Fi hàn lórí kàlẹ́ńdà",

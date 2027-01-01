@@ -205,7 +205,7 @@ export const memory: Translated = {
     offSteps:
       "Ca să o activezi, alege modelele memoriei, apoi configureaz-o pe acest computer sau folosește un Honcho pe care îl ai deja.",
     ownHoncho: "Folosește un Honcho pe care îl ai deja",
-    offNotAdmin: "Memoria este dezactivată. O poate activa aici persoana care a instalat Helpovi.",
+    offNotAdmin: "Memoria este dezactivată. O poate activa aici un proprietar.",
     connect: "Activează",
     address: "Adresa Honcho",
     addressHint: "Unde răspunde Honcho, de exemplu https://honcho.example.com.",
@@ -231,6 +231,8 @@ export const memory: Translated = {
     notReachable: "Niciun Honcho nu răspunde la această adresă.",
     ownAddress:
       "Aceasta este adresa Helpovi, cea pe care o primește Honcho. Scrie adresa la care răspunde chiar Honcho.",
+    searchFailed:
+      "Acest Honcho răspunde, dar căutarea lui nu funcționează. Verifică modelul de embedding pe care îl folosește, apoi încearcă din nou.",
     failed: "Nu s-a putut activa memoria. Încearcă din nou.",
     linked: {
       title: "Alte computere",
@@ -330,6 +332,37 @@ export const memory: Translated = {
         undid: "Ultima: {{who}} a anulat o modificare",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Serviciul memoriei nu mai acceptă cheia Helpovi.",
+    unreachable: "Serviciul memoriei nu răspunde.",
+    slow: "Serviciului memoriei îi ia prea mult să răspundă.",
+    failing: "Serviciul memoriei răspunde cu o eroare.",
+    credit: "Contul de la serviciul memoriei a rămas fără credit.",
+    stopped: "Serviciul memoriei s-a oprit pe computerul pe care rulează Helpovi.",
+    dockerStopped: "Memoria rulează în Docker, care nu este pornit pe computerul Helpovi.",
+    noModel: "Nu este ales niciun model de căutare pentru memorie.",
+    paused: "Memoria este pe pauză, la fel ca toată munca.",
+    limit: "Memoria așteaptă pentru că bugetul spațiului de lucru este epuizat.",
+    modelCredit: "Serviciul modelului de căutare al memoriei a rămas fără credit.",
+    modelRefused: "Serviciul modelului de căutare al memoriei refuză conectarea sau cheia.",
+    modelFailing: "Modelul de căutare al memoriei nu răspunde.",
+    start: "Repornește memoria",
+    started: "Memoria a fost repornită.",
+    open: {
+      accounts: "Deschide conturile de modele",
+      budget: "Deschide bugetul",
+    },
+  },
+  notLearning: {
+    noModel: "Nu este ales niciun model de gândire pentru memorie, așa că nu învață nimic nou.",
+    paused: "Toată munca este pe pauză, așa că memoria nu învață nimic nou.",
+    limit: "Bugetul spațiului de lucru este epuizat, așa că memoria nu învață nimic nou.",
+    modelCredit:
+      "Serviciul modelului de gândire al memoriei a rămas fără credit, așa că memoria nu învață nimic nou.",
+    modelRefused:
+      "Serviciul modelului de gândire al memoriei refuză conectarea sau cheia, așa că memoria nu învață nimic nou.",
+    modelFailing: "Modelul de gândire al memoriei nu răspunde, așa că memoria nu învață nimic nou.",
   },
   host: {
     title: "Memorie pe acest computer",

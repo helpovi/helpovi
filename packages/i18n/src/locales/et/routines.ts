@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutiinid",
   botIntro: "Mida {{name}} teeb ajakava järgi ise. Tulemused jõuavad vestlusse.",
   allIntro: "Kõik, mida sinu Botid ise teevad",
+  find: {
+    label: "Otsi rutiine",
+    noMatch: "Sobivaid rutiine ei leitud.",
+    clear: "Tühjenda filtrid",
+  },
   count_one: "{{count}} rutiin",
   count_other: "{{count}} rutiini",
   onCount: "{{count}} sees",

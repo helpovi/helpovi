@@ -7,6 +7,11 @@ export const readiness: Translated = {
   ask: "{{main}}에게 나머지 설정 맡기기",
   draft:
     "Helpovi 초기 설정을 마무리해 줘. 얼마나 준비됐는지 확인하고, 할 수 있는 건 설정하고, 나만 할 수 있는 일은 알려 줘.",
+  server: {
+    ask: "{{name}}에게 묻기",
+    background: "Hermes에서 메신저와 루틴이 멈췄어. 다시 시작하고 왜 멈췄는지 알려 줘.",
+    plugin: "Hermes에서 helpovi 플러그인이 꺼져 있어. 플러그인을 켜고 작동하면 알려 줘.",
+  },
   failed: "지금은 준비 상태를 확인할 수 없어요.",
   allSet: "필요한 설정을 모두 마쳤어요.",
   todo_other: "할 일 {{count}}개",

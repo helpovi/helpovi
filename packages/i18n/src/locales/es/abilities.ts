@@ -84,7 +84,7 @@ export const abilities: Translated = {
     installFailed: "No se pudo instalar. Inténtalo de nuevo.",
     blocked: "Hermes encontró algo peligroso, así que no se puede instalar.",
     ownerOnly:
-      "Solo la persona que instaló Helpovi puede instalar habilidades, porque agregan archivos escritos por terceros.",
+      "Solo un propietario puede instalar habilidades, porque agregan archivos escritos por terceros.",
     trust: {
       builtin: "Incluida en Hermes",
       trusted: "De una fuente de confianza",
@@ -108,7 +108,7 @@ export const abilities: Translated = {
     empty: "Aún no hay plugins. Los del catálogo de Hermes le dan nuevas herramientas a {{name}}.",
     open: "Buscar plugins",
     ownerOnly:
-      "Solo la persona que instaló Helpovi puede activar o desactivar plugins, porque ejecutan su propio código en el servidor.",
+      "Solo un propietario puede activar o desactivar plugins, porque ejecutan su propio código en el servidor.",
     changeFailed: "No se pudo cambiar {{plugin}}. Inténtalo de nuevo.",
     removed: "Retirado del catálogo de Hermes después de instalarse",
     fromGit: "Instalado desde su propia dirección, no desde el catálogo",
@@ -177,7 +177,7 @@ export const abilities: Translated = {
       refused: "Hermes no instaló el plugin: {{reason}}",
       tooNew: "Necesita una versión de Hermes más reciente que la de este servidor.",
       ownerOnly:
-        "Solo la persona que instaló Helpovi puede instalar plugins, porque ejecutan código escrito por terceros.",
+        "Solo un propietario puede instalar plugins, porque ejecutan código escrito por terceros.",
       tier: {
         official: "Creado por Hermes",
         verified: "Revisado por Hermes",
@@ -240,8 +240,7 @@ export const abilities: Translated = {
     shared: "Es un solo texto: cualquier cambio llega a todos los Bots que la usan.",
     sharedByOwner:
       "Es un solo texto para todos los Bots que la usan, así que solo puede cambiarlo un propietario de este espacio de trabajo. Tú puedes activarla o desactivarla en tus Bots.",
-    ownerOnly:
-      "Solo la persona que instaló Helpovi puede activarla en más Bots, porque la escribieron terceros.",
+    ownerOnly: "Solo un propietario puede activarla en más Bots, porque la escribieron terceros.",
   },
   skill: {
     content: "Qué dice",
@@ -278,8 +277,7 @@ export const abilities: Translated = {
     blocked: "Todavía no funciona en la computadora de este Bot",
     setUp: "Configurar",
     setUpInModels: "Configurar en Modelos",
-    ownerOnly:
-      "Solo la persona que instaló Helpovi puede activarla, porque instala un programa en el servidor.",
+    ownerOnly: "Solo un propietario puede activarla, porque instala un programa en el servidor.",
     settingUp: "{{name}} está preparando la herramienta {{tool}}. Puede tardar unos minutos.",
     changeFailed: "No se pudo cambiar la herramienta {{tool}}. Inténtalo de nuevo.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -315,7 +313,7 @@ export const abilities: Translated = {
     save: "Guardar",
     saving: "Guardando…",
     ownerOnly:
-      "Solo la persona que instaló Helpovi puede conectar un servicio, porque usar sus claves puede tener un costo.",
+      "Solo un propietario puede conectar un servicio, porque usar sus claves puede tener un costo.",
     refused: "Hermes no aceptó uno de los valores. Revísalo e inténtalo de nuevo.",
     failed: "No se pudo configurar. Inténtalo de nuevo.",
     stillNeeds: "A {{service}} aún le faltan sus claves.",

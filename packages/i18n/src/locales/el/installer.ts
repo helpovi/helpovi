@@ -680,6 +680,9 @@ export const installer: Translated = {
     gatewayFailed: "Η υπηρεσία του gateway του Hermes δεν ξεκίνησε",
     noGatewayService:
       "Αυτός ο φάκελος του Hermes δεν έχει υπηρεσία gateway. Το gateway το ξεκινάει ο διακομιστής του Helpovi",
+    memory: "Επανεκκίνηση της μνήμης",
+    memoryStarted: "Η μνήμη λειτουργεί ξανά",
+    memoryFailed: "Η μνήμη δεν ξεκίνησε. {{reason}}",
     done: "Η σύνδεση του Helpovi με το Hermes επιδιορθώθηκε.",
     notDone:
       "Το Hermes ακόμα δεν απαντά στο Helpovi. Την αιτία θα τη βρείτε παραπάνω, στο μήνυμα από το Hermes.",

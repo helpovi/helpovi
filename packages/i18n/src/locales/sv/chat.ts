@@ -1174,6 +1174,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Minnet svarar inte. {{name}} jobbar utan det så länge.",
+      because: "{{why}} {{name}} jobbar utan minne så länge.",
+      unsure:
+        "Minnet har inte bekräftat allt som sagts till {{name}}, så en del kanske inte har sparats.",
       lost: "Minnet svarar igen, men en del av det som sagts till {{name}} under tiden sparades inte.",
       open: "Kontrollera minnet",
     },

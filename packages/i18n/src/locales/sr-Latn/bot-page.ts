@@ -64,6 +64,8 @@ export const botPage: Translated = {
     title: "Izgled i ponašanje",
     save: "Sačuvaj promene",
     discard: "Odbaci",
+    overtaken:
+      "Neko je u međuvremenu promenio isti deo. Ako sačuvate, ostaje vaša verzija. Ako odbacite promene, videćete tuđu.",
   },
   initiative: {
     title: "Šta sam predlaže",

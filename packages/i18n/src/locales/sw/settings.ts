@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "Urekebishaji ulisimama kabla ya kukamilika. Jaribu tena.",
     notInstalled: "Seva hii haitumii usakinishaji ambao Helpovi inaweza kurekebisha.",
   },
-  readOnly: "Ni mtu aliyesakinisha Helpovi pekee anayeweza kubadilisha hili.",
+  readOnly: "Ni mmiliki pekee anayeweza kubadilisha hili.",
   mainBot: {
     fallback: "Bot wako mkuu",
   },
@@ -33,8 +33,22 @@ export const settings: Translated = {
     backups: "Nakala rudufu",
     memory: "Kumbukumbu",
     server: "Seva",
+    changes: "Historia ya mabadiliko",
     deleted: "Vilivyofutwa",
     about: "Kuhusu",
+  },
+  groups: {
+    you: "Wewe",
+    workspace: "Eneo la kazi na Bot",
+    server: "Seva na ufikiaji",
+  },
+  search: {
+    label: "Tafuta kwenye mipangilio",
+    results: "Mipangilio iliyopatikana",
+    found_one: "Mpangilio {{count}} umepatikana",
+    found_other: "Mipangilio {{count}} imepatikana",
+    none: "Hakuna mpangilio unaolingana. Jaribu neno lingine.",
+    everywhere: "Tafuta kwenye Helpovi yote",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -164,6 +178,9 @@ export const settings: Translated = {
       title: "Hifadhi nakala ya eneo la kazi kwa ratiba",
       body: "Kila nakala rudufu husimbwa kwa ufunguo wa kurejesha data unaokaa nawe pekee. Bila ufunguo huo hakuna anayeweza kufungua nakala, hata Helpovi.",
       start: "Washa nakala rudufu",
+      bodyKept:
+        "Nakala rudufu zitaendelea kwa ufunguo wa kurejesha data uliohifadhi awali. Kama huna tena ufunguo huo, tengeneza mpya.",
+      resume: "Washa kwa ufunguo uliohifadhiwa",
     },
     key: {
       title: "Ufunguo wako wa kurejesha data",
@@ -179,7 +196,9 @@ export const settings: Translated = {
       saved: "Nimehifadhi ufunguo wa kurejesha data",
       turnOn: "Washa nakala rudufu",
       useNew: "Tumia ufunguo mpya",
+      cancel: "Ghairi",
       failed: "Imeshindwa kutengeneza ufunguo. Jaribu tena.",
+      gone: "Ufunguo mwingine wa kurejesha data ulitengenezwa baada ya huu, kwa hiyo nakala rudufu hazitumii huu. Tengeneza ufunguo mpya na uuhifadhi.",
     },
     status: {
       title: "Hali",
@@ -249,6 +268,8 @@ export const settings: Translated = {
       sixHours: "Kila baada ya saa 6",
       hourly: "Kila saa",
       weekly: "Kila Jumapili saa 04:00",
+      custom: "Ratiba yako",
+      clock: "Kwa saa ya seva ({{zone}}).",
       label: "Ratiba ya cron",
       hint: "Dakika, saa, siku ya mwezi, mwezi na siku ya wiki, kwa saa ya seva ({{zone}}).",
       next: "Zinazofuata: {{runs}}.",
@@ -309,6 +330,18 @@ export const settings: Translated = {
       newKeyHint: "Ikiwa huenda mtu mwingine ameuona ufunguo wa sasa",
     },
     turnOff: "Zima nakala rudufu",
+    turnedOff: "Nakala rudufu zimezimwa",
+    undo: "Tendua",
+    saved: "Mipangilio ya nakala rudufu imehifadhiwa",
+    row: {
+      failed: "Nakala rudufu ya mwisho imeshindwa",
+      copyFailed: "Kunakili kwa mwisho kumeshindwa",
+    },
+    tell: {
+      title: "Nakala rudufu hazitengenezwi",
+      copyTitle: "Nakala rudufu hazinakiliwi",
+      body: "{{why}} Helpovi itajaribu tena wakati unaofuata kwenye ratiba. Angalia kinachohitajika kwenye [Mipangilio > Nakala rudufu](/settings/backups).",
+    },
     restore: {
       title: "Kurejesha",
       footer:
@@ -423,6 +456,22 @@ export const settings: Translated = {
       "Jinsi simu na kompyuta nyingine zinavyoifikia Helpovi hii, ukiwa nyumbani, ofisini au popote.",
     now: "Sasa",
     alsoAt: "Hufunguka pia kwenye {{addresses}}.",
+    reach: {
+      checking: "Inaangalia kama inafunguka",
+      open: "Inafunguka",
+      silent: "Haifunguki",
+      silentWith: {
+        cloudflare:
+          "Helpovi imejaribu kuanzisha tunnel upya. Angalia intaneti ya kompyuta hii na kikoa kwenye akaunti yako ya Cloudflare.",
+        cloudflareToken:
+          "Hakikisha kwenye dashibodi ya Cloudflare kuwa tunnel imeunganishwa na public hostname yake inaelekeza kwenye kompyuta hii.",
+        tailscale: "Hakikisha Tailscale imeunganishwa kwenye kompyuta hii.",
+        proxy: "Hakikisha proxy inafanya kazi na inapitisha anwani hii kwa Helpovi.",
+        local: "Hufunguka kwenye kompyuta hii pekee.",
+        lan: "Hufunguka kwenye vifaa vilivyo kwenye mtandao huu pekee.",
+      },
+      again: "Angalia tena",
+    },
     choose: "Badilisha iwe",
     kinds: {
       local: "Kompyuta hii pekee",
@@ -812,6 +861,8 @@ export const settings: Translated = {
       ordinary: "Toleo jipya",
     },
     when: "Litajisakinisha lenyewe baada ya {{from}}, Bot wako wakimaliza wanachofanya. Mwisho kabisa: {{latest}}.",
+    whenQuiet:
+      "Litajisakinisha lenyewe baada ya {{from}}, wakati hakuna anayetumia Helpovi na Bot wako wamemaliza wanachofanya. Mwisho kabisa: {{latest}}.",
     postponed:
       "Limeahirishwa hadi {{from}}. Baada ya hapo litajisakinisha lenyewe. Mwisho kabisa: {{latest}}.",
     hold: {
@@ -858,9 +909,9 @@ export const settings: Translated = {
       update: "Toleo la awali bado linafanya kazi.",
       interrupted: "Usakinishaji ulikatizwa, na toleo la awali bado linafanya kazi.",
     },
-    automatic: "Sakinisha masasisho ya usalama kiotomatiki",
+    automatic: "Sakinisha masasisho kiotomatiki",
     automaticHint:
-      "Utapata ujumbe kabla na baada ya kila sasisho. Masasisho mengine husubiri hadi uyasakinishe.",
+      "Helpovi huandaa matoleo mapya chinichini na kuhamia toleo jipya wakati hakuna anayeitumia. Utapata ujumbe kabla na baada ya sasisho la usalama.",
     automaticFailed: "Imeshindwa kubadilisha mpangilio huu. Jaribu tena.",
     tell: {
       willTitle: "Helpovi {{version}} inarekebisha tatizo la usalama",
@@ -980,6 +1031,30 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      quietUpdates: {
+        title: "Masasisho hujisakinisha yenyewe",
+        body: "Matoleo mapya sasa husakinishwa wakati hakuna anayetumia Helpovi wala Bot aliye kazini, bila hatua za kufuata. Mmiliki anaweza kuzima hili.",
+      },
+      worksLocally: {
+        title: "Hakuna kukatizwa kwenye kompyuta ya Helpovi yenyewe",
+        body: "Programu ya kompyuta hapo haihitaji tena muunganisho wa nje. Kwenye kivinjari utapewa nafasi ya kufungua ukurasa huohuo bila muunganisho huo, kwa mbofyo mmoja.",
+      },
+      everyDevice: {
+        title: "Arifa hufika kwenye vifaa vyako vyote",
+        body: "Simu, vivinjari na programu yako ya kompyuta sasa hupata habari ileile kwa pamoja, na arifa isiyofika hutumwa tena.",
+      },
+      findSettings: {
+        title: "Pata mpangilio wowote",
+        body: "Mipangilio iko katika vikundi vitatu, na utafutaji ulio juu yake hufungua ule unaoutaka, mahali pake hasa.",
+      },
+      keptForms: {
+        title: "Ulichoanza kuandika hubaki",
+        body: "Funga kazi mpya, utaratibu au maoni kabla ya kumaliza, na utayakuta ukirudi, mradi programu iko wazi.",
+      },
+      openSource: {
+        title: "Helpovi ni programu huria",
+        body: "Leseni yake sasa ni Apache 2.0, kwa hiyo unaweza kuitumia, kuibadilisha na kuishiriki, hata kwa biashara yako.",
+      },
       remoteBack: {
         title: "Ufikiaji wa mbali hurudi wenyewe",
         body: "Muunganisho unaofungua Helpovi kutoka mahali pengine ukisimama, huanza tena wenyewe. Kurekebisha pia huurudisha.",

@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Settu upp tölvur fyrir Bottana þína",
     body: "Hver Botti fær sitt eigið litla skjáborð á netþjóninum, um 200 MB sem eru sett upp einu sinni. Eftir það geturðu fylgst með þeim vinna og tekið við þegar þeir þurfa á þér að halda.",
-    member:
-      "{{name}} hefur enga tölvu enn. Sá sem setti Helpovi upp getur bætt henni við á þessari síðu.",
+    member: "{{name}} hefur enga tölvu enn. Eigandi getur bætt henni við á þessari síðu.",
     whatTitle: "Hvað er sett upp",
     what: "Sýndarskjár og létt skjáborð (TigerVNC og Xfce) úr pakkastjóra netþjónsins. Ekkert keyrir fyrr en kveikt er á tölvu Botta.",
     start: "Setja upp",

@@ -85,8 +85,7 @@ export const abilities: Translated = {
     installedFor: "Nainštalované. {{name}} ju môže použiť už v ďalšej správe.",
     installFailed: "Nepodarilo sa ju nainštalovať. Skúste to znova.",
     blocked: "Hermes v nej našiel niečo nebezpečné, preto sa nedá nainštalovať.",
-    ownerOnly:
-      "Zručnosti môže inštalovať iba ten, kto nainštaloval Helpovi, lebo pridávajú súbory od cudzích autorov.",
+    ownerOnly: "Zručnosti môže inštalovať iba vlastník, lebo pridávajú súbory od cudzích autorov.",
     trust: {
       builtin: "Súčasť Hermesu",
       trusted: "Z dôveryhodného zdroja",
@@ -109,8 +108,7 @@ export const abilities: Translated = {
     loadFailed: "Doplnky sa teraz nedajú načítať.",
     empty: "Zatiaľ žiadne doplnky. Z doplnkov v katalógu Hermesu získa {{name}} nové nástroje.",
     open: "Nájsť doplnky",
-    ownerOnly:
-      "Zapínať a vypínať doplnky môže iba ten, kto nainštaloval Helpovi, lebo na serveri spúšťajú vlastný kód.",
+    ownerOnly: "Zapínať a vypínať doplnky môže iba vlastník, lebo na serveri spúšťajú vlastný kód.",
     changeFailed: "Nepodarilo sa zmeniť doplnok {{plugin}}. Skúste to znova.",
     removed: "Po inštalácii ho z katalógu Hermesu vyradili",
     fromGit: "Nainštalovaný z vlastnej adresy, nie z katalógu",
@@ -179,8 +177,7 @@ export const abilities: Translated = {
         "Nepodarilo sa ho nainštalovať. Hermes ho možno po kontrole odmietol alebo zlyhalo sťahovanie.",
       refused: "Hermes ho nenainštaloval: {{reason}}",
       tooNew: "Potrebuje novší Hermes, než beží na tomto serveri.",
-      ownerOnly:
-        "Doplnky môže inštalovať iba ten, kto nainštaloval Helpovi, lebo spúšťajú kód od cudzích autorov.",
+      ownerOnly: "Doplnky môže inštalovať iba vlastník, lebo spúšťajú kód od cudzích autorov.",
       tier: {
         official: "Od tvorcov Hermesu",
         verified: "Skontrolované Hermesom",
@@ -240,8 +237,7 @@ export const abilities: Translated = {
     shared: "Text je spoločný: zmena sa prejaví u každého Bota, ktorý ju používa.",
     sharedByOwner:
       "Text je spoločný pre všetky Boty, ktoré ju používajú, preto ho mení iba vlastník tohto pracovného priestoru. Svojim Botom ju stále môžete zapnúť alebo vypnúť.",
-    ownerOnly:
-      "Ďalším Botom ju môže zapnúť iba ten, kto nainštaloval Helpovi, lebo ju napísal niekto cudzí.",
+    ownerOnly: "Ďalším Botom ju môže zapnúť iba vlastník, lebo ju napísal niekto cudzí.",
   },
   skill: {
     content: "Obsah",
@@ -278,8 +274,7 @@ export const abilities: Translated = {
     blocked: "Na počítači tohto Bota zatiaľ nefunguje",
     setUp: "Nastaviť",
     setUpInModels: "Nastaviť v Modeloch",
-    ownerOnly:
-      "Zapnúť to môže iba ten, kto nainštaloval Helpovi, lebo sa tým na server nainštaluje program.",
+    ownerOnly: "Zapnúť to môže iba vlastník, lebo sa tým na server nainštaluje program.",
     settingUp: "{{name}} si pripravuje nástroj {{tool}}. Môže to trvať niekoľko minút.",
     changeFailed: "Nepodarilo sa zmeniť nástroj {{tool}}. Skúste to znova.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -313,8 +308,7 @@ export const abilities: Translated = {
     turnOn: "Zapnúť nástroj {{tool}} pre Bota {{name}}",
     save: "Uložiť",
     saving: "Ukladá sa…",
-    ownerOnly:
-      "Službu môže pripojiť iba ten, kto nainštaloval Helpovi, lebo používanie jej kľúčov môže stáť peniaze.",
+    ownerOnly: "Službu môže pripojiť iba vlastník, lebo používanie jej kľúčov môže stáť peniaze.",
     refused: "Hermes jednu z hodnôt neprijal. Skontrolujte ju a skúste to znova.",
     failed: "Nepodarilo sa ho nastaviť. Skúste to znova.",
     stillNeeds: "Službe {{service}} ešte chýbajú kľúče.",

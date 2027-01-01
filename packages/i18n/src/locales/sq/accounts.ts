@@ -9,7 +9,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Modelet nuk ngarkohen dot tani. Kontrollo nëse Hermes po punon, pastaj provo përsëri.",
-  readOnly: "Modelet dhe shërbimet i ndryshon vetëm personi që instaloi Helpovi.",
+  readOnly: "Modelet dhe shërbimet i ndryshon vetëm një pronar.",
   defaultTitle: "Modeli i parazgjedhur",
   defaultNone: "Ende asnjë",
   defaultFooter:

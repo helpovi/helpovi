@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutinos",
   botIntro: "Ką {{name}} daro savarankiškai pagal tvarkaraštį. Rezultatai atsiranda pokalbyje.",
   allIntro: "Viskas, ką Botai daro savarankiškai",
+  find: {
+    label: "Ieškoti rutinų",
+    noMatch: "Tokių rutinų nėra.",
+    clear: "Išvalyti filtrus",
+  },
   count_one: "{{count}} rutina",
   count_few: "{{count}} rutinos",
   count_many: "{{count}} rutinos",

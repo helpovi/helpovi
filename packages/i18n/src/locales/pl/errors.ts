@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Nowe konto wymaga zaproszenia. Poproś o link osobę, która zainstalowała Helpovi.",
+  signUpClosed: "Nowe konto wymaga zaproszenia. Poproś o link właściciela obszaru roboczego.",
   invitationInvalid:
     "Ten link z zaproszeniem nie działa. Sprawdź, czy jest skopiowany w całości, albo poproś o nowy.",
   invitationExpired: "To zaproszenie wygasło. Poproś o nowy link.",

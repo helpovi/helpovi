@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "Minta {{main}} menyelesaikan penyiapan",
   draft:
     "Selesaikan penyiapan Helpovi: periksa seberapa siap instalasinya, siapkan semua yang bisa kamu siapkan, lalu beri tahu saya apa saja yang hanya bisa saya lakukan.",
+  server: {
+    ask: "Tanya {{name}}",
+    background:
+      "Aplikasi pesan dan rutinitas berhenti berjalan di Hermes. Jalankan lagi dan beri tahu saya kenapa berhenti.",
+    plugin: "Plugin helpovi nonaktif di Hermes. Aktifkan dan beri tahu saya saat sudah berfungsi.",
+  },
   failed: "Saat ini kesiapan instalasi tidak bisa dibaca.",
   allSet: "Semua yang perlu disiapkan sudah siap.",
   todo_other: "{{count}} perlu dikerjakan",

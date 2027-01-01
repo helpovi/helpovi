@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "Bed {{main}} gøre opsætningen færdig",
   draft:
     "Gør opsætningen af Helpovi færdig: Tjek, hvor langt installationen er, sæt det op, du kan, og fortæl mig, hvad kun jeg kan gøre.",
+  server: {
+    ask: "Spørg {{name}}",
+    background:
+      "Beskedapps og rutiner kører ikke længere i Hermes. Start dem igen, og fortæl mig, hvorfor de stoppede.",
+    plugin: "Pluginet helpovi er slået fra i Hermes. Slå det til, og sig til, når det virker.",
+  },
   failed: "Det kan ikke ses lige nu, hvor langt installationen er.",
   allSet: "Alt, der skal sættes op, er sat op.",
   todo_one: "{{count}} mangler",

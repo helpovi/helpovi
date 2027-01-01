@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Issettja kompjuters għall-Bots tiegħek",
     body: "Kull Bot jingħata desktop żgħir tiegħu fuq is-server, madwar 200 MB, installat darba biss. Imbagħad tista’ ssegwihom jaħdmu u tieħu l-kontroll meta jkollhom bżonnok.",
     member:
-      "Għad m’hemmx kompjuter għal {{name}}. Jista’ jżidu minn din il-paġna min installa Helpovi.",
+      "Għad m’hemmx kompjuter għal {{name}}. Jista’ jżidu minn din il-paġna wieħed mis-sidien.",
     whatTitle: "X’jiġi installat",
     what: "Skrin virtwali u desktop ħafif (TigerVNC u Xfce) mill-package manager tas-server stess. Ma jaħdem xejn qabel ma jinxtegħel il-kompjuter ta’ xi Bot.",
     start: "Issettja",

@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Ana ƙirƙira…",
   readyTitle: "Link ɗin gayyatarku ya shirya",
   readyNote: "Ku kwafa ku aika wa mutumin. Ba za a sake nuna shi ba.",
+  onlyHere:
+    "Wannan link ɗin na buɗewa a wannan kwamfutar ne kaɗai. Ku kafa shiga daga nesa kafin ku gayyaci wani, domin link ɗin ya yi musu aiki.",
   link: "Link ɗin gayyata",
   copy: "Kwafa link",
   copied: "An kwafa",

@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Wọlé",
   signOut: "Jáde",
   welcomeBack: "Káàbọ̀ padà",
-  signInHint: "Ṣé ẹni tuntun ni ọ́? Gba líǹkì ìwé ìpè lọ́wọ́ ẹni tó ṣètò Helpovi.",
+  signInHint: "Ṣé ẹni tuntun ni ọ́? Gba líǹkì ìwé ìpè lọ́wọ́ olùdarí ibi iṣẹ́ náà.",
   ownerTitle: "Ṣètò Helpovi",
   ownerIntro: "Ìwọ lẹni àkọ́kọ́ níbí. O lè ṣàkóso ibi iṣẹ́ yìí, kí o sì pe àwọn mìíràn wá.",
   dataMissing:

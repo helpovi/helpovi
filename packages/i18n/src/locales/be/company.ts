@@ -1213,6 +1213,7 @@ export const company: Translated = {
       undo: "Адмяніць",
       failed: "Не ўдалося захаваць цану. Паспрабуйце яшчэ раз.",
       footer: "Сталая сума апроч выдаткаў вышэй. Ніводзін бюджэт яе не лічыць.",
+      only: "Працаваць толькі ў межах тарыфаў",
     },
     limits: {
       measure: "Што абмежаваць",
@@ -1705,6 +1706,15 @@ export const company: Translated = {
   changes: {
     title: "Журнал змен",
     noneHere: "Змен тут пакуль няма.",
+    kinds: "Від змены",
+    kind: {
+      all: "Усе",
+      settings: "Правілы і налады",
+      money: "Грошы",
+      work: "Праца",
+      people: "Людзі і доступ",
+    },
+    noneOfKind: "Такіх змен пакуль няма.",
     intro: "Што змянілася ў працы прасторы і хто гэта зрабіў. Апошнюю змену можна адмяніць.",
     loadError:
       "Зараз не ўдаецца загрузіць журнал змен. Праверце, ці працуе сервер, і паспрабуйце яшчэ раз.",
@@ -1973,8 +1983,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}}: Боты цяпер працуюць толькі на сваім камп’ютары",
     ownComputerOff: "{{name}}: Ботам зноў дазволена працаваць на іншых камп’ютарах",
     helpoviUpdate: {
-      automaticOn: "{{name}}: уключаны аўтаматычныя абнаўленні бяспекі Helpovi",
-      automaticOff: "{{name}}: выключаны аўтаматычныя абнаўленні бяспекі Helpovi",
+      automaticOn: "{{name}}: уключаны аўтаматычныя абнаўленні Helpovi",
+      automaticOff: "{{name}}: выключаны аўтаматычныя абнаўленні Helpovi",
       postponed: "{{name}}: адкладзена абнаўленне да Helpovi {{version}}",
       asked: "{{name}}: пачата ўсталёўка Helpovi {{version}}",
       installed: "Helpovi {{version}} усталяваны замест версіі {{from}}",

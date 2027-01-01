@@ -78,8 +78,7 @@ export const abilities: Translated = {
     installedFor: "설치했어요. {{name}} 봇이 다음 메시지부터 쓸 수 있어요.",
     installFailed: "설치하지 못했어요. 다시 시도해 주세요.",
     blocked: "Hermes가 위험한 내용을 발견해서 설치할 수 없어요.",
-    ownerOnly:
-      "다른 사람이 만든 파일이 추가되기 때문에 Helpovi를 설치한 사람만 노하우를 설치할 수 있어요.",
+    ownerOnly: "다른 사람이 만든 파일이 추가되기 때문에 소유자만 노하우를 설치할 수 있어요.",
     trust: {
       builtin: "Hermes 내장",
       trusted: "신뢰할 수 있는 출처",
@@ -103,8 +102,7 @@ export const abilities: Translated = {
     empty:
       "아직 플러그인이 없어요. Hermes 카탈로그의 플러그인을 설치하면 {{name}} 봇에 새 도구가 생겨요.",
     open: "플러그인 찾기",
-    ownerOnly:
-      "플러그인은 서버에서 자체 코드를 실행하기 때문에 Helpovi를 설치한 사람만 켜거나 끌 수 있어요.",
+    ownerOnly: "플러그인은 서버에서 자체 코드를 실행하기 때문에 소유자만 켜거나 끌 수 있어요.",
     changeFailed: "{{plugin}} 플러그인을 변경하지 못했어요. 다시 시도해 주세요.",
     removed: "설치한 뒤 Hermes 카탈로그에서 빠짐",
     fromGit: "카탈로그가 아닌 자체 주소에서 설치됨",
@@ -168,8 +166,7 @@ export const abilities: Translated = {
         "설치하지 못했어요. Hermes가 확인한 뒤 거부했거나 다운로드에 실패했을 수 있어요.",
       refused: "Hermes가 설치하지 않았어요: {{reason}}",
       tooNew: "이 서버에 있는 것보다 새로운 버전의 Hermes가 필요해요.",
-      ownerOnly:
-        "다른 사람이 만든 코드를 실행하기 때문에 Helpovi를 설치한 사람만 플러그인을 설치할 수 있어요.",
+      ownerOnly: "다른 사람이 만든 코드를 실행하기 때문에 소유자만 플러그인을 설치할 수 있어요.",
       tier: {
         official: "Hermes 제작",
         verified: "Hermes 확인",
@@ -229,7 +226,7 @@ export const abilities: Translated = {
     shared: "글 하나를 함께 써요. 변경하면 쓰는 봇 모두에 적용돼요.",
     sharedByOwner:
       "쓰는 봇이 모두 같은 글을 보기 때문에 워크스페이스 소유자만 변경할 수 있어요. 내 봇에서 켜거나 끄는 것은 할 수 있어요.",
-    ownerOnly: "다른 사람이 만든 노하우라서 Helpovi를 설치한 사람만 다른 봇에서 켤 수 있어요.",
+    ownerOnly: "다른 사람이 만든 노하우라서 소유자만 다른 봇에서 켤 수 있어요.",
   },
   skill: {
     content: "내용",
@@ -264,7 +261,7 @@ export const abilities: Translated = {
     blocked: "이 봇의 컴퓨터에서는 아직 쓸 수 없어요",
     setUp: "설정하기",
     setUpInModels: "모델 페이지에서 설정하기",
-    ownerOnly: "서버에 프로그램을 설치하기 때문에 Helpovi를 설치한 사람만 켤 수 있어요.",
+    ownerOnly: "서버에 프로그램을 설치하기 때문에 소유자만 켤 수 있어요.",
     settingUp: "{{name}} 봇이 {{tool}} 도구를 준비하고 있어요. 몇 분 걸릴 수 있어요.",
     changeFailed: "{{tool}} 도구를 변경하지 못했어요. 다시 시도해 주세요.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -297,7 +294,7 @@ export const abilities: Translated = {
     turnOn: "{{name}} 봇에서 {{tool}} 켜기",
     save: "저장",
     saving: "저장 중…",
-    ownerOnly: "키를 쓰면 비용이 들 수 있어서 Helpovi를 설치한 사람만 서비스를 연결할 수 있어요.",
+    ownerOnly: "키를 쓰면 비용이 들 수 있어서 소유자만 서비스를 연결할 수 있어요.",
     refused: "Hermes가 입력한 값 중 하나를 받아들이지 않았어요. 확인하고 다시 시도해 주세요.",
     failed: "설정하지 못했어요. 다시 시도해 주세요.",
     stillNeeds: "{{service}} 키가 아직 필요해요.",

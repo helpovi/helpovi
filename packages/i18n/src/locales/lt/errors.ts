@@ -1,8 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed:
-    "Naujai paskyrai reikia kvietimo. Nuorodos paprašykite žmogaus, kuris įdiegė „Helpovi“.",
+  signUpClosed: "Naujai paskyrai reikia kvietimo. Nuorodos paprašykite darbo erdvės savininko.",
   invitationInvalid:
     "Ši kvietimo nuoroda neveikia. Patikrinkite, ar nukopijavote ją visą, arba paprašykite naujos.",
   invitationExpired: "Šis kvietimas nebegalioja. Paprašykite naujos nuorodos.",

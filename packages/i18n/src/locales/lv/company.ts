@@ -1163,6 +1163,7 @@ export const company: Translated = {
       undo: "Atsaukt",
       failed: "Neizdevās saglabāt cenu. Mēģiniet vēlreiz.",
       footer: "Fiksēta summa blakus augstāk redzamajiem izdevumiem. Neviens budžets to neieskaita.",
+      only: "Izmantot tikai to, ko sedz abonementi",
     },
     limits: {
       measure: "Ko ierobežot",
@@ -1640,6 +1641,15 @@ export const company: Translated = {
   changes: {
     title: "Izmaiņu vēsture",
     noneHere: "Šeit izmaiņu vēl nav.",
+    kinds: "Izmaiņu veids",
+    kind: {
+      all: "Visas",
+      settings: "Noteikumi un iestatījumi",
+      money: "Nauda",
+      work: "Darbs",
+      people: "Cilvēki un piekļuve",
+    },
+    noneOfKind: "Šādu izmaiņu vēl nav.",
     intro: "Kas mainīts darbvietas darbībā un kas to darīja. Pēdējo izmaiņu var atsaukt.",
     loadError:
       "Pašlaik nevar ielādēt izmaiņu vēsturi. Pārbaudiet, vai serveris darbojas, un mēģiniet vēlreiz.",
@@ -1898,8 +1908,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} noteica, ka Boti strādā tikai savā datorā",
     ownComputerOff: "{{name}} atkal atļāva Botiem strādāt citos datoros",
     helpoviUpdate: {
-      automaticOn: "{{name}} ieslēdza automātiskos Helpovi drošības atjauninājumus",
-      automaticOff: "{{name}} izslēdza automātiskos Helpovi drošības atjauninājumus",
+      automaticOn: "{{name}} ieslēdza automātiskos Helpovi atjauninājumus",
+      automaticOff: "{{name}} izslēdza automātiskos Helpovi atjauninājumus",
       postponed: "{{name}} atlika Helpovi {{version}} instalēšanu",
       asked: "{{name}} sāka instalēt Helpovi {{version}}",
       installed: "Helpovi {{version}} instalēts versijas {{from}} vietā",

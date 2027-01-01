@@ -83,7 +83,7 @@ export const abilities: Translated = {
     installFailed: "Nu s-a putut instala. Încearcă din nou.",
     blocked: "Hermes a găsit în ea ceva periculos, așa că nu poate fi instalată.",
     ownerOnly:
-      "Doar persoana care a instalat Helpovi poate instala competențe, pentru că adaugă fișiere scrise de alții.",
+      "Doar un proprietar poate instala competențe, pentru că adaugă fișiere scrise de alții.",
     trust: {
       builtin: "Vine cu Hermes",
       trusted: "Dintr-o sursă de încredere",
@@ -108,7 +108,7 @@ export const abilities: Translated = {
       "Niciun plugin încă. Pluginurile din catalogul Hermes îi aduc instrumente noi Botului {{name}}.",
     open: "Găsește pluginuri",
     ownerOnly:
-      "Doar persoana care a instalat Helpovi poate activa sau dezactiva pluginuri, pentru că acestea rulează pe server propriul cod.",
+      "Doar un proprietar poate activa sau dezactiva pluginuri, pentru că acestea rulează pe server propriul cod.",
     changeFailed: "Nu s-a putut modifica {{plugin}}. Încearcă din nou.",
     removed: "Scos din catalogul Hermes după instalare",
     fromGit: "Instalat de la adresa lui, nu din catalog",
@@ -176,7 +176,7 @@ export const abilities: Translated = {
       refused: "Hermes nu a instalat pluginul: {{reason}}",
       tooNew: "Are nevoie de o versiune Hermes mai nouă decât cea de pe acest server.",
       ownerOnly:
-        "Doar persoana care a instalat Helpovi poate instala pluginuri, pentru că acestea rulează cod scris de alții.",
+        "Doar un proprietar poate instala pluginuri, pentru că acestea rulează cod scris de alții.",
       tier: {
         official: "Făcut de Hermes",
         verified: "Verificat de Hermes",
@@ -238,7 +238,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Textul este unul singur pentru toți Boții care o folosesc, așa că îl modifică doar un proprietar al spațiului de lucru. Pentru Boții tăi o poți în continuare activa sau dezactiva.",
     ownerOnly:
-      "Doar persoana care a instalat Helpovi o poate activa pentru mai mulți Boți, pentru că a fost scrisă de alții.",
+      "Doar un proprietar o poate activa pentru mai mulți Boți, pentru că a fost scrisă de alții.",
   },
   skill: {
     content: "Ce scrie în ea",
@@ -275,8 +275,7 @@ export const abilities: Translated = {
     blocked: "Nu funcționează încă pe computerul acestui Bot",
     setUp: "Configurează",
     setUpInModels: "Configurează în Modele",
-    ownerOnly:
-      "Doar persoana care a instalat Helpovi îl poate activa, pentru că instalează un program pe server.",
+    ownerOnly: "Doar un proprietar îl poate activa, pentru că instalează un program pe server.",
     settingUp: "{{name}} pregătește instrumentul {{tool}}. Poate dura câteva minute.",
     changeFailed: "Nu s-a putut modifica instrumentul {{tool}}. Încearcă din nou.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -311,7 +310,7 @@ export const abilities: Translated = {
     save: "Salvează",
     saving: "Se salvează…",
     ownerOnly:
-      "Doar persoana care a instalat Helpovi poate conecta un serviciu, pentru că folosirea cheilor poate costa bani.",
+      "Doar un proprietar poate conecta un serviciu, pentru că folosirea cheilor poate costa bani.",
     refused: "Hermes nu a acceptat una dintre valori. Verific-o și încearcă din nou.",
     failed: "Nu s-a putut configura. Încearcă din nou.",
     stillNeeds: "{{service}} are încă nevoie de chei.",

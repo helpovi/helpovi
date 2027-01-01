@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} bruger denne model, og nye Bots på denne computer starter med den.",
   },
   loadError: "Modellerne kan ikke hentes lige nu. Tjek, at Hermes kører, og prøv igen.",
-  readOnly: "Kun den, der har installeret Helpovi, kan ændre modeller og tjenester.",
+  readOnly: "Kun en ejer kan ændre modeller og tjenester.",
   defaultTitle: "Standardmodel",
   defaultNone: "Ingen endnu",
   defaultFooter:

@@ -9,7 +9,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Imeshindwa kupakia modeli kwa sasa. Hakikisha Hermes inafanya kazi, kisha ujaribu tena.",
-  readOnly: "Ni mtu aliyesakinisha Helpovi pekee anayeweza kubadilisha modeli na huduma.",
+  readOnly: "Ni mmiliki pekee anayeweza kubadilisha modeli na huduma.",
   defaultTitle: "Modeli chaguomsingi",
   defaultNone: "Bado hakuna",
   defaultFooter:

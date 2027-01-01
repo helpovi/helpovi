@@ -1208,6 +1208,7 @@ export const company: Translated = {
       undo: "Отменить",
       failed: "Не удалось сохранить цену. Попробуйте ещё раз.",
       footer: "Постоянная сумма рядом с расходами выше. Ни один бюджет её не считает.",
+      only: "Работать только в пределах тарифов",
     },
     limits: {
       measure: "Что ограничить",
@@ -1701,6 +1702,15 @@ export const company: Translated = {
   changes: {
     title: "История изменений",
     noneHere: "Здесь пока нет изменений.",
+    kinds: "Вид изменения",
+    kind: {
+      all: "Все",
+      settings: "Правила и настройки",
+      money: "Деньги",
+      work: "Работа",
+      people: "Люди и доступ",
+    },
+    noneOfKind: "Таких изменений пока нет.",
     intro: "Что и кем изменено в работе пространства. Последнее изменение можно отменить.",
     loadError:
       "Сейчас не удаётся загрузить историю изменений. Проверьте, запущен ли сервер, и попробуйте ещё раз.",
@@ -1973,8 +1983,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}}: боты теперь работают только на своём компьютере",
     ownComputerOff: "{{name}}: ботам снова можно работать на других компьютерах",
     helpoviUpdate: {
-      automaticOn: "{{name}}: включены автоматические обновления безопасности Helpovi",
-      automaticOff: "{{name}}: выключены автоматические обновления безопасности Helpovi",
+      automaticOn: "{{name}}: включены автоматические обновления Helpovi",
+      automaticOff: "{{name}}: выключены автоматические обновления Helpovi",
       postponed: "{{name}}: отложена установка Helpovi {{version}}",
       asked: "{{name}}: начата установка Helpovi {{version}}",
       installed: "Helpovi {{version}} установлен вместо версии {{from}}",

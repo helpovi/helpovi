@@ -655,6 +655,9 @@ export const installer: Translated = {
     gatewayFailed: "Hermesのゲートウェイサービスが起動しませんでした",
     noGatewayService:
       "このHermesホームにはゲートウェイサービスがありません。Helpoviのサーバーがゲートウェイを起動します",
+    memory: "メモリを再起動中",
+    memoryStarted: "メモリが再び動作しています",
+    memoryFailed: "メモリを起動できませんでした。{{reason}}",
     done: "修復しました。HelpoviからHermesに接続できます。",
     notDone:
       "まだHelpoviからHermesに接続できません。原因は、上のHermesからのメッセージを確認してください。",

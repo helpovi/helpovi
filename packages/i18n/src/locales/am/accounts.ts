@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} የሚያስበው በዚህ ሞዴል ነው፤ በዚህ ኮምፒውተር ላይ ያሉ አዲስ ቦቶችም በእሱ ይጀምራሉ።",
   },
   loadError: "አሁን ሞዴሎቹን መጫን አልተቻለም። Hermes እየሠራ መሆኑን ያረጋግጡና እንደገና ይሞክሩ።",
-  readOnly: "ሞዴሎችን እና አገልግሎቶችን መቀየር የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
+  readOnly: "ሞዴሎችን እና አገልግሎቶችን መቀየር የሚችሉት ባለቤቶች ብቻ ናቸው።",
   defaultTitle: "ነባሪ ሞዴል",
   defaultNone: "እስካሁን የለም",
   defaultFooter:

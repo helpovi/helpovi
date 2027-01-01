@@ -1,8 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed:
-    "برای ساخت حساب جدید دعوت‌نامه لازم است. از کسی که Helpovi را راه‌اندازی کرده لینک بخواهید.",
+  signUpClosed: "برای ساخت حساب جدید دعوت‌نامه لازم است. از یکی از مالکان فضای کاری لینک بخواهید.",
   invitationInvalid:
     "این لینک دعوت کار نمی‌کند. مطمئن شوید آن را کامل کپی کرده‌اید یا لینک جدیدی بخواهید.",
   invitationExpired: "این دعوت‌نامه منقضی شده است. لینک جدیدی بخواهید.",

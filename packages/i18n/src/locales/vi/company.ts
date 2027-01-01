@@ -1107,6 +1107,7 @@ export const company: Translated = {
       undo: "Hoàn tác",
       failed: "Không lưu được giá. Hãy thử lại.",
       footer: "Khoản cố định bên cạnh chi tiêu ở trên. Không ngân sách nào tính khoản này.",
+      only: "Chỉ dùng dịch vụ có trong gói",
     },
     limits: {
       measure: "Giới hạn cái gì",
@@ -1572,6 +1573,15 @@ export const company: Translated = {
   changes: {
     title: "Nhật ký thay đổi",
     noneHere: "Ở đây chưa có thay đổi nào.",
+    kinds: "Loại thay đổi",
+    kind: {
+      all: "Tất cả",
+      settings: "Quy tắc và cài đặt",
+      money: "Tiền",
+      work: "Công việc",
+      people: "Thành viên và quyền truy cập",
+    },
+    noneOfKind: "Chưa có thay đổi nào thuộc loại này.",
     intro:
       "Những thay đổi trong cách không gian làm việc vận hành và ai đã thực hiện. Bạn có thể hoàn tác thay đổi gần nhất.",
     loadError:
@@ -1824,8 +1834,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} đã đặt quy tắc mỗi Bot chỉ làm việc trên máy tính của chính Bot đó",
     ownComputerOff: "{{name}} đã cho phép Bot làm việc trên máy tính khác trở lại",
     helpoviUpdate: {
-      automaticOn: "{{name}} đã bật tự động cập nhật bảo mật cho Helpovi",
-      automaticOff: "{{name}} đã tắt tự động cập nhật bảo mật cho Helpovi",
+      automaticOn: "{{name}} đã bật tự động cập nhật Helpovi",
+      automaticOff: "{{name}} đã tắt tự động cập nhật Helpovi",
       postponed: "{{name}} đã hoãn cài đặt Helpovi {{version}}",
       asked: "{{name}} đã bắt đầu cài đặt Helpovi {{version}}",
       installed: "Đã cài đặt Helpovi {{version}} thay cho phiên bản {{from}}",

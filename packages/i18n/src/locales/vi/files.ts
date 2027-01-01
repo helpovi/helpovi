@@ -435,6 +435,10 @@ export const files: Translated = {
     empty: "Chưa có Bot nào bàn giao tệp.",
     partial: "Không đọc được đoạn chat của một số Bot nên danh sách này có thể thiếu tệp.",
     loadError: "Không đọc được những tệp Bot đã bàn giao.",
+    search: "Tìm theo tên",
+    bot: "Bot",
+    anyBot: "Mọi Bot",
+    noMatch: "Không có tệp nào khớp.",
     by: "Từ {{bot}}",
   },
   versions: {

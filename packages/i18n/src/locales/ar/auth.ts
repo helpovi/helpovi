@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "تسجيل الدخول",
   signOut: "تسجيل الخروج",
   welcomeBack: "مرحبًا بعودتك",
-  signInHint: "ليس لديك حساب؟ اطلب رابط دعوة ممن أعدّ Helpovi.",
+  signInHint: "ليس لديك حساب؟ اطلب رابط دعوة من أحد مالكي مساحة العمل.",
   ownerTitle: "إعداد Helpovi",
   ownerIntro: "أنت أول من يصل إلى هنا. يمكنك إدارة مساحة العمل هذه ودعوة آخرين إليها.",
   dataMissing:

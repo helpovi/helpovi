@@ -121,7 +121,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Eneo lako la kazi bado linaandaliwa",
-    body: "Mtu aliyesakinisha Helpovi bado hajamaliza. Akimaliza, ukurasa huu utaendelea wenyewe.",
+    body: "Mmiliki bado anaandaa eneo la kazi. Akimaliza, ukurasa huu utaendelea wenyewe.",
     model: "Kilichobaki: modeli ya Bot kufikiria nayo.",
     bot: "Bot mkuu bado anaandaliwa.",
     lookAround: "Angalia tu kwa sasa",

@@ -7,7 +7,7 @@ export const localModels: Translated = {
   loadError:
     "Hiện không kết nối được với Hermes. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
   unsupported: "Phiên bản Hermes này không chạy được mô hình trên máy tính này.",
-  readOnly: "Chỉ người thiết lập Helpovi mới thay đổi được các mô hình này.",
+  readOnly: "Chỉ chủ sở hữu mới thay đổi được các mô hình này.",
   empty: "Hermes chưa có mô hình nào cho máy tính này.",
   machine: "Máy tính này",
   graphics: "Card đồ họa",

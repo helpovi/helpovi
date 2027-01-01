@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Taratibu",
   botIntro: "Anachofanya {{name}} mwenyewe kwa ratiba. Matokeo huja kwenye gumzo.",
   allIntro: "Kila kitu ambacho Bot wako hufanya wenyewe",
+  find: {
+    label: "Tafuta taratibu",
+    noMatch: "Hakuna utaratibu unaolingana.",
+    clear: "Ondoa vichujio",
+  },
   count_one: "Utaratibu {{count}}",
   count_other: "Taratibu {{count}}",
   onCount_one: "{{count}} umewashwa",

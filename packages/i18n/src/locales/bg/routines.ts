@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Рутини",
   botIntro: "Какво прави {{name}} самостоятелно, по график. Резултатите идват в чата.",
   allIntro: "Всичко, което ботовете правят самостоятелно",
+  find: {
+    label: "Търсене в рутините",
+    noMatch: "Няма такава рутина.",
+    clear: "Изчисти филтрите",
+  },
   count_one: "{{count}} рутина",
   count_other: "{{count}} рутини",
   onCount: "Включени: {{count}}",

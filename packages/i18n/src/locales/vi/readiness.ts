@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "Nhờ {{main}} thiết lập nốt",
   draft:
     "Thiết lập nốt Helpovi cho tôi: kiểm tra xem bản cài đặt đã sẵn sàng đến đâu, làm những gì bạn làm được và cho tôi biết việc nào chỉ tôi mới làm được.",
+  server: {
+    ask: "Hỏi {{name}}",
+    background:
+      "Tính năng nhắn tin và việc định kỳ trong Hermes đã dừng. Khởi động lại rồi cho tôi biết vì sao chúng dừng.",
+    plugin: "Plugin helpovi trong Hermes đang tắt. Bật lên rồi báo cho tôi khi plugin hoạt động.",
+  },
   failed: "Hiện không đọc được mức độ sẵn sàng của bản cài đặt.",
   allSet: "Mọi thứ cần thiết lập đều đã xong.",
   todo_one: "{{count}} việc cần làm",

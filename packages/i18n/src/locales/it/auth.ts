@@ -4,7 +4,8 @@ export const auth: Translated = {
   signIn: "Accedi",
   signOut: "Esci",
   welcomeBack: "Che bello rivederti",
-  signInHint: "È la prima volta? Chiedi un link di invito a chi ha installato Helpovi.",
+  signInHint:
+    "È la prima volta? Chiedi un link di invito a un proprietario dello spazio di lavoro.",
   ownerTitle: "Configura Helpovi",
   ownerIntro:
     "Qui non c’è ancora nessun altro. Puoi gestire questo spazio di lavoro e invitare altre persone.",

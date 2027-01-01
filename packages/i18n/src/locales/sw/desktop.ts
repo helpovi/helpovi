@@ -149,7 +149,7 @@ export const desktop: Translated = {
     connect: "Unganisha",
     connecting: "Inaunganisha…",
     back: "Rudi kwenye {{host}}",
-    hint: "Mtu aliyesakinisha Helpovi anayo anwani. Ni ileile unayofungua kwenye kivinjari.",
+    hint: "Mmiliki wa eneo la kazi anayo anwani. Ni ileile unayofungua kwenye kivinjari.",
     invalid: "Weka anwani ya tovuti kama helpovi.example.com.",
     insecure: "Tumia anwani ya https. Anwani ya http hufanya kazi kwenye mtandao wako mwenyewe tu.",
     unreachable: "Hakuna kinachojibu kwenye {{host}}. Angalia anwani na intaneti yako.",

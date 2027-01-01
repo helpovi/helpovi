@@ -667,6 +667,9 @@ export const installer: Translated = {
     gatewayFailed: "Serviciul gateway-ului Hermes nu a pornit",
     noGatewayService:
       "Acest folder Hermes nu are serviciu pentru gateway; gateway-ul este pornit de serverul Helpovi",
+    memory: "Se repornește memoria",
+    memoryStarted: "Memoria rulează din nou",
+    memoryFailed: "Memoria nu a pornit. {{reason}}",
     done: "Reparat: Helpovi ajunge la Hermes.",
     notDone: "Helpovi tot nu ajunge la Hermes; mesajul de la Hermes de mai sus arată cauza.",
     stopped: "Repararea s-a oprit.",

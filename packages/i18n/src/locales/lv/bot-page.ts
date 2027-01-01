@@ -69,6 +69,8 @@ export const botPage: Translated = {
     title: "Izskats un uzvedība",
     save: "Saglabāt izmaiņas",
     discard: "Atmest",
+    overtaken:
+      "Pa to laiku kāds mainīja to pašu vietu. „Saglabāt izmaiņas” atstāj jūsu variantu, „Atmest” parāda otru.",
   },
   initiative: {
     title: "Ko Bots ierosina pats",

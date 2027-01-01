@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Logga in",
   signOut: "Logga ut",
   welcomeBack: "Välkommen tillbaka",
-  signInHint: "Ny här? Be den som installerade Helpovi om en inbjudningslänk.",
+  signInHint: "Ny här? Be en ägare av arbetsytan om en inbjudningslänk.",
   ownerTitle: "Kom igång med Helpovi",
   ownerIntro: "Du är först på plats. Du kan sköta arbetsytan och bjuda in andra.",
   dataMissing:

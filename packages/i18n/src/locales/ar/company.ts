@@ -1280,6 +1280,7 @@ export const company: Translated = {
       undo: "تراجع",
       failed: "تعذّر حفظ السعر. حاول مرة أخرى.",
       footer: "مبلغ ثابت إلى جانب الإنفاق أعلاه. لا تحتسبه أي ميزانية.",
+      only: "الاكتفاء بما تشمله الاشتراكات",
     },
     limits: {
       measure: "ما يُحدَّد",
@@ -1770,6 +1771,15 @@ export const company: Translated = {
   changes: {
     title: "سجل التغييرات",
     noneHere: "لا توجد تغييرات هنا بعد.",
+    kinds: "نوع التغيير",
+    kind: {
+      all: "الكل",
+      settings: "القواعد والإعدادات",
+      money: "المال",
+      work: "العمل",
+      people: "الأشخاص والصلاحيات",
+    },
+    noneOfKind: "لا توجد تغييرات من هذا النوع بعد.",
     intro: "التغييرات في طريقة عمل مساحة العمل ومن أجراها. يمكنك التراجع عن آخر تغيير.",
     loadError: "يتعذّر تحميل سجل التغييرات حاليًا. تأكّد من أن الخادم يعمل، ثم حاول مرة أخرى.",
     empty:
@@ -2047,8 +2057,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}}: إلزام البوتات بالعمل على كمبيوترها فقط",
     ownComputerOff: "{{name}}: السماح للبوتات بالعمل على أجهزة كمبيوتر أخرى من جديد",
     helpoviUpdate: {
-      automaticOn: "{{name}}: تفعيل التحديثات الأمنية التلقائية لـ Helpovi",
-      automaticOff: "{{name}}: إيقاف التحديثات الأمنية التلقائية لـ Helpovi",
+      automaticOn: "{{name}}: تفعيل التحديثات التلقائية لـ Helpovi",
+      automaticOff: "{{name}}: إيقاف التحديثات التلقائية لـ Helpovi",
       postponed: "{{name}}: تأجيل تحديث Helpovi {{version}}",
       asked: "{{name}}: بدء تثبيت Helpovi {{version}}",
       installed: "تم تثبيت Helpovi {{version}} بدلًا من الإصدار {{from}}",

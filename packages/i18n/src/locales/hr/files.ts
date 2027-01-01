@@ -472,6 +472,10 @@ export const files: Translated = {
     empty: "Još nijedan Bot nije predao datoteku.",
     partial: "Razgovori nekih Botova ne mogu se pročitati pa na popisu možda nedostaju datoteke.",
     loadError: "Predane datoteke ne mogu se učitati.",
+    search: "Pretraži po nazivu",
+    bot: "Bot",
+    anyBot: "Svi Botovi",
+    noMatch: "Nijedna datoteka ne odgovara.",
     by: "Šalje: {{bot}}",
   },
   versions: {

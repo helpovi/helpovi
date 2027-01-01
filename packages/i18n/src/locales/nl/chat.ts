@@ -1185,6 +1185,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Het geheugen antwoordt niet. {{name}} werkt voorlopig zonder.",
+      because: "{{why}} {{name}} werkt voorlopig zonder geheugen.",
+      unsure:
+        "Het geheugen heeft niet alles bevestigd wat tegen {{name}} is gezegd. Misschien is een deel niet opgeslagen.",
       lost: "Het geheugen antwoordt weer, maar een deel van wat intussen tegen {{name}} is gezegd, is niet opgeslagen.",
       open: "Geheugen controleren",
     },

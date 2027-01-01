@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "루틴",
   botIntro: "{{name}} 봇이 일정에 맞춰 알아서 하는 일이에요. 결과는 채팅으로 와요.",
   allIntro: "봇이 알아서 하는 모든 일",
+  find: {
+    label: "루틴 검색",
+    noMatch: "일치하는 루틴이 없어요.",
+    clear: "필터 지우기",
+  },
   count_other: "루틴 {{count}}개",
   onCount: "{{count}}개 켜짐",
   showOnCalendar: "캘린더에서 보기",

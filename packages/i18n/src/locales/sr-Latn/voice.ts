@@ -146,7 +146,7 @@ export const voice: Translated = {
     saved: "Glas za Bota {{name}} je sačuvan · {{voice}}",
     savedAll: "Glas za sve Botove je sačuvan · {{voice}}",
     hello: "Zdravo, ja sam {{name}}. Ovako zvučim.",
-    member: "Glas bira osoba koja je podesila Helpovi.",
+    member: "Glas bira vlasnik.",
     loadError: "Podešavanja glasa nisu učitana. Proverite da li Hermes radi i pokušajte ponovo.",
   },
 };

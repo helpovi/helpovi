@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Kafa kwamfutoci don Bots ɗinku",
     body: "Kowane Bot zai sami ƙaramar kwamfutarsa a server, kusan 200 MB, wadda ake girkawa sau ɗaya. Sannan za ku iya kallon aikinsu, ku karɓi ragama idan suna buƙatar ku.",
     member:
-      "Bot {{name}} ba shi da kwamfuta tukuna. Wanda ya kafa Helpovi zai iya ƙara ta daga wannan shafin.",
+      "Bot {{name}} ba shi da kwamfuta tukuna. Mai mallaka na iya ƙara ta daga wannan shafin.",
     whatTitle: "Abin da za a girka",
     what: "Sikirin na kwaikwayo da desktop mai sauƙi (TigerVNC da Xfce) daga package manager na server ɗin kansa. Babu abin da zai fara aiki sai an kunna kwamfutar wani Bot.",
     start: "Kafa",

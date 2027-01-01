@@ -1212,6 +1212,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Memorija ne odgovara. {{name}} za sada radi bez nje.",
+      because: "{{why}} {{name}} zasad radi bez memorije.",
+      unsure:
+        "Memorija nije potvrdila dio razgovora s Botom {{name}}, pa taj dio možda nije sačuvan.",
       lost: "Memorija ponovo odgovara, ali dio onoga što je u međuvremenu rečeno Botu {{name}} nije sačuvan.",
       open: "Provjeri memoriju",
     },

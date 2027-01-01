@@ -687,6 +687,9 @@ export const installer: Translated = {
     gatewayFailed: "Le service de la passerelle d’Hermes n’a pas démarré",
     noGatewayService:
       "Ce dossier Hermes n’a pas de service de passerelle ; c’est le serveur de Helpovi qui démarre la passerelle",
+    memory: "Redémarrage de la mémoire",
+    memoryStarted: "La mémoire fonctionne de nouveau",
+    memoryFailed: "La mémoire n’a pas démarré. {{reason}}",
     done: "Réparation terminée : Helpovi communique avec Hermes.",
     notDone:
       "Helpovi n’arrive toujours pas à joindre Hermes ; la réponse d’Hermes ci-dessus en donne la cause.",

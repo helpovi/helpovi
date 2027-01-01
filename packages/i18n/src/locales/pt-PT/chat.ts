@@ -1215,6 +1215,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "A memória não está a responder. Por agora, {{name}} trabalha sem ela.",
+      because: "{{why}} Por agora, {{name}} trabalha sem a sua memória.",
+      unsure:
+        "A memória não confirmou parte do que foi dito a {{name}}, por isso pode não ter sido guardada.",
       lost: "A memória voltou a responder, mas parte do que foi dito a {{name}} entretanto não foi guardado.",
       open: "Verificar memória",
     },

@@ -28,6 +28,8 @@ export const shell: Translated = {
     count_other: "有 {{count}} 件事等你处理",
     waiting: "等你处理",
     waitingNone: "没有其他事情等你处理。",
+    next_other: "下一个（还剩 {{count}} 个）",
+    gone: "这件事已经不需要你处理了。",
     request: {
       title: "{{person}} 想给 {{name}} 发消息",
       ifAllowed: "如果允许",
@@ -285,6 +287,16 @@ export const shell: Translated = {
   columns: {
     hide: "隐藏侧边栏",
     show: "显示侧边栏",
+  },
+  thisComputer: {
+    offer: "Helpovi 就在这台电脑上运行。在这里直接打开，没有网络也能用。",
+    open: "在这里打开",
+    later: "暂不",
+    opened: "已在新标签页中打开 Helpovi，可以关闭这个标签页了。",
+    failed: "没有打开。Helpovi 可能运行在另一台电脑上。",
+    done: "知道了",
+    expired: "这个链接已失效",
+    goOn: "打开 Helpovi",
   },
   withKeys: "{{label}}（{{keys}}）",
 };

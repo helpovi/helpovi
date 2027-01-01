@@ -672,6 +672,9 @@ export const installer: Translated = {
     gatewayFailed: "Служба шлюза Hermes не запустилась",
     noGatewayService:
       "В этой папке Hermes нет службы шлюза; запуском шлюза занимается сервер Helpovi",
+    memory: "Повторный запуск памяти",
+    memoryStarted: "Память снова работает",
+    memoryFailed: "Память не запустилась. {{reason}}",
     done: "Исправлено: связь с Hermes есть.",
     notDone: "У Helpovi всё ещё нет связи с Hermes; причина указана выше, в сообщении от Hermes.",
     stopped: "Исправление остановлено.",

@@ -19,7 +19,7 @@ export const computer: Translated = {
   setup: {
     title: "为 Bot 设置电脑",
     body: "每个 Bot 在服务器上都有一个自己的小桌面，约 200 MB，只需安装一次。之后你可以看着它们工作，需要你时随时接管。",
-    member: "{{name}} 还没有电脑。安装 Helpovi 的人可以在这个页面添加。",
+    member: "{{name}} 还没有电脑。所有者可以在这个页面添加。",
     whatTitle: "会安装什么",
     what: "通过服务器自带的包管理器安装虚拟屏幕和轻量桌面（TigerVNC 和 Xfce）。在开启某个 Bot 的电脑之前，这些程序都不会运行。",
     start: "设置",

@@ -686,6 +686,9 @@ export const installer: Translated = {
     gatewayFailed: "Níor thosaigh seirbhís gheata Hermes",
     noGatewayService:
       "Níl seirbhís gheata san fhillteán Hermes seo; tosaíonn freastalaí Helpovi an geata",
+    memory: "An chuimhne á hatosú",
+    memoryStarted: "Tá an chuimhne ag rith arís",
+    memoryFailed: "Níor thosaigh an chuimhne. {{reason}}",
     done: "Deisithe: tá Hermes ag freagairt Helpovi.",
     notDone: "Níl Hermes ag freagairt Helpovi fós; tá an chúis sa teachtaireacht ó Hermes thuas.",
     stopped: "Stopadh an deisiú.",

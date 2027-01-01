@@ -193,7 +193,7 @@ export const memory: Translated = {
     offSteps:
       "Untuk mengaktifkannya, pilih model memori, lalu siapkan memori di komputer ini atau pakai Honcho yang sudah Anda jalankan.",
     ownHoncho: "Pakai Honcho yang sudah berjalan",
-    offNotAdmin: "Memori nonaktif. Orang yang menyiapkan Helpovi bisa mengaktifkannya di sini.",
+    offNotAdmin: "Memori nonaktif. Pemilik bisa mengaktifkannya di sini.",
     connect: "Aktifkan",
     address: "Alamat Honcho",
     addressHint: "Alamat tempat Honcho Anda menjawab, misalnya https://honcho.example.com.",
@@ -219,6 +219,8 @@ export const memory: Translated = {
     notReachable: "Tidak ada Honcho yang menjawab di alamat itu.",
     ownAddress:
       "Itu alamat Helpovi yang diberikan kepada Honcho. Masukkan alamat tempat Honcho sendiri menjawab.",
+    searchFailed:
+      "Honcho itu menjawab, tetapi pencariannya tidak berfungsi. Periksa model embedding yang dipakainya, lalu coba lagi.",
     failed: "Gagal mengaktifkan memori. Coba lagi.",
     linked: {
       title: "Komputer lain",
@@ -305,6 +307,37 @@ export const memory: Translated = {
         undid: "Terakhir: {{who}} mengurungkan perubahan",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Layanan memori tidak lagi menerima kunci Helpovi.",
+    unreachable: "Layanan memori tidak bisa dijangkau.",
+    slow: "Layanan memori terlalu lama menjawab.",
+    failing: "Layanan memori menjawab dengan kesalahan.",
+    credit: "Kredit akun di layanan memori sudah habis.",
+    stopped: "Layanan memori berhenti di komputer tempat Helpovi berjalan.",
+    dockerStopped: "Memori berjalan di Docker, tetapi Docker tidak berjalan di komputer Helpovi.",
+    noModel: "Model pencarian untuk memori belum dipilih.",
+    paused: "Memori dijeda karena semua pekerjaan dijeda.",
+    limit: "Memori menunggu karena ruang kerja sudah mencapai batas anggaran.",
+    modelCredit: "Kredit di layanan model pencarian memori sudah habis.",
+    modelRefused: "Layanan model pencarian memori menolak login atau kuncinya.",
+    modelFailing: "Model pencarian memori tidak menjawab.",
+    start: "Mulai ulang memori",
+    started: "Memori dimulai ulang.",
+    open: {
+      accounts: "Buka akun model",
+      budget: "Buka anggaran",
+    },
+  },
+  notLearning: {
+    noModel: "Model berpikir untuk memori belum dipilih, jadi memori tidak mempelajari hal baru.",
+    paused: "Semua pekerjaan dijeda, jadi memori tidak mempelajari hal baru.",
+    limit: "Ruang kerja sudah mencapai batas anggaran, jadi memori tidak mempelajari hal baru.",
+    modelCredit:
+      "Kredit di layanan model berpikir memori sudah habis, jadi memori tidak mempelajari hal baru.",
+    modelRefused:
+      "Layanan model berpikir memori menolak login atau kuncinya, jadi memori tidak mempelajari hal baru.",
+    modelFailing: "Model berpikir memori tidak menjawab, jadi memori tidak mempelajari hal baru.",
   },
   host: {
     title: "Memori di komputer ini",

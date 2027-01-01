@@ -26,6 +26,11 @@ export const board: Translated = {
   all: "الكل",
   byColumn: "العمود",
   laneEmpty: "{{column}}، فارغ",
+  kept: {
+    line: "ما كتبته سابقًا ما زال هنا.",
+    clash: "غيّر شخص آخر الجزء نفسه في الأثناء. إذا حفظت، يحلّ ما كتبته محلّه.",
+    discard: "تجاهل",
+  },
   search: {
     label: "البحث في المهام",
     close: "إغلاق البحث",

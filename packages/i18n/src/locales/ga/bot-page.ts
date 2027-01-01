@@ -74,6 +74,8 @@ export const botPage: Translated = {
     title: "Cuma agus iompar",
     save: "Sábháil na hathruithe",
     discard: "Ná sábháil",
+    overtaken:
+      "D’athraigh duine éigin eile an chuid chéanna idir an dá linn. Le “Sábháil”, rachaidh do leagan féin ina áit. Le “Ná sábháil”, feicfidh tú an leagan eile.",
   },
   initiative: {
     title: "Cad a tharraingíonn sé anuas",

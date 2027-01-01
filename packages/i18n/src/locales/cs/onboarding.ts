@@ -132,7 +132,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Váš pracovní prostor se ještě připravuje",
-    body: "Ten, kdo nainstaloval Helpovi, ještě nastavení nedokončil. Až bude hotové, tato stránka bude sama pokračovat.",
+    body: "Vlastník pracovní prostor ještě nastavuje. Až bude hotovo, tato stránka bude sama pokračovat.",
     model: "Ještě chybí model, který budou Boti používat.",
     bot: "Hlavní Bot se ještě připravuje.",
     lookAround: "Přesto se rozhlédnout",

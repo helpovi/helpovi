@@ -4,8 +4,7 @@ export const auth: Translated = {
   signIn: "Prisijungti",
   signOut: "Atsijungti",
   welcomeBack: "Sveiki sugrįžę",
-  signInHint:
-    "Esate čia pirmą kartą? Paprašykite kvietimo nuorodos žmogaus, kuris įdiegė „Helpovi“.",
+  signInHint: "Esate čia pirmą kartą? Paprašykite kvietimo nuorodos darbo erdvės savininko.",
   ownerTitle: "Nustatykite „Helpovi“",
   ownerIntro: "Jūs čia pirmas žmogus. Galite tvarkyti šią darbo erdvę ir kviesti kitus.",
   dataMissing:

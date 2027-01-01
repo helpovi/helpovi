@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutinitas",
   botIntro: "Yang dikerjakan {{name}} sendiri sesuai jadwal. Hasilnya masuk ke chat.",
   allIntro: "Semua yang dikerjakan Bot Anda dengan sendirinya",
+  find: {
+    label: "Cari rutinitas",
+    noMatch: "Tidak ada rutinitas yang cocok.",
+    clear: "Hapus filter",
+  },
   count_other: "{{count}} rutinitas",
   onCount: "{{count}} aktif",
   showOnCalendar: "Tampilkan di kalender",

@@ -497,6 +497,10 @@ export const files: Translated = {
     empty: "Żaden Bot nie przekazał jeszcze pliku.",
     partial: "Nie udało się odczytać czatów niektórych Botów, więc na liście może brakować plików.",
     loadError: "Nie udało się odczytać plików przekazanych przez Boty.",
+    search: "Szukaj po nazwie",
+    bot: "Bot",
+    anyBot: "Wszystkie Boty",
+    noMatch: "Żaden plik nie pasuje.",
     by: "Od Bota {{bot}}",
   },
   versions: {

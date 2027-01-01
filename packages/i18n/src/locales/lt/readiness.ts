@@ -6,6 +6,12 @@ export const readiness: Translated = {
   ask: "Tegul sąranką užbaigia {{main}}",
   draft:
     "Užbaik „Helpovi“ sąranką: patikrink, kas jau paruošta, nustatyk, ką gali, ir pasakyk, ką galiu padaryti tik aš.",
+  server: {
+    ask: "Paprašyti Boto {{name}}",
+    background:
+      "„Hermes“ žinučių programėlės ir rutinos nustojo veikti. Paleisk jas iš naujo ir pasakyk, kodėl jos sustojo.",
+    plugin: "„Hermes“ papildinys helpovi išjungtas. Įjunk jį ir pasakyk, kai veiks.",
+  },
   failed: "Šiuo metu nepavyksta patikrinti, kas jau paruošta.",
   allSet: "Viskas, ką reikėjo nustatyti, nustatyta.",
   todo_one: "Liko atlikti: {{count}}",

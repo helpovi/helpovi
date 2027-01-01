@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} εκκρεμότητες σάς περιμένουν",
     waiting: "Σας περιμένουν",
     waitingNone: "Δεν εκκρεμεί κάτι άλλο από εσάς.",
+    next_one: "Επόμενη (απομένει {{count}})",
+    next_other: "Επόμενη (απομένουν {{count}})",
+    gone: "Αυτό δεν σας περιμένει πια.",
     request: {
       title: "{{person}} θέλει να στείλει μήνυμα στο Bot {{name}}",
       ifAllowed: "Αν το επιτρέψετε",
@@ -310,6 +313,17 @@ export const shell: Translated = {
   columns: {
     hide: "Απόκρυψη πλαϊνών στηλών",
     show: "Εμφάνιση πλαϊνών στηλών",
+  },
+  thisComputer: {
+    offer:
+      "Το Helpovi λειτουργεί σε αυτόν τον υπολογιστή. Ανοίξτε το εδώ και θα δουλεύει και χωρίς διαδίκτυο.",
+    open: "Άνοιγμα εδώ",
+    later: "Όχι τώρα",
+    opened: "Το Helpovi άνοιξε σε νέα καρτέλα. Μπορείτε να κλείσετε αυτήν.",
+    failed: "Δεν άνοιξε. Ίσως το Helpovi λειτουργεί σε άλλον υπολογιστή.",
+    done: "OK",
+    expired: "Αυτός ο σύνδεσμος δεν ισχύει πια",
+    goOn: "Άνοιγμα Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

@@ -155,7 +155,7 @@ export const desktop: Translated = {
     connect: "Ikkonnettja",
     connecting: "Qed jikkonnettja…",
     back: "Lura għal {{host}}",
-    hint: "L-indirizz jafu min installa Helpovi. Huwa dak li tiftaħ fil-browser.",
+    hint: "L-indirizz jafu wieħed mis-sidien tal-ispazju tax-xogħol. Huwa dak li tiftaħ fil-browser.",
     invalid: "Daħħal indirizz tal-web bħal helpovi.example.com.",
     insecure: "Uża l-indirizz https. Http waħdu jaħdem biss fuq in-netwerk tiegħek.",
     unreachable: "{{host}} mhux qed jirrispondi. Ara l-indirizz u l-konnessjoni.",

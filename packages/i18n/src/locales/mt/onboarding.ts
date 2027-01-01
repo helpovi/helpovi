@@ -136,7 +136,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "L-ispazju tax-xogħol għadu qed jitlesta",
-    body: "Min installa Helpovi għadu ma lestiex. Din il-paġna tkompli waħedha meta jlesti.",
+    body: "Wieħed mis-sidien għadu qed jissettja l-ispazju tax-xogħol. Din il-paġna tkompli waħedha meta jlesti.",
     model: "Għad jonqos: mudell biex il-Bots jaħsbu bih.",
     bot: "Il-Bot prinċipali għadu qed jitlesta.",
     lookAround: "Agħti daqqa t’għajn xorta waħda",

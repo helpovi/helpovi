@@ -1110,6 +1110,7 @@ export const company: Translated = {
       undo: "Võta tagasi",
       failed: "Hinda ei õnnestunud salvestada. Proovi uuesti.",
       footer: "Kindel summa ülalolevate kulude kõrval. Ükski eelarve seda ei arvesta.",
+      only: "Kasuta ainult tellimustega kaetut",
     },
     limits: {
       measure: "Mida piirata",
@@ -1574,6 +1575,15 @@ export const company: Translated = {
   changes: {
     title: "Muudatuste logi",
     noneHere: "Siin pole veel muudatusi.",
+    kinds: "Muudatuse liik",
+    kind: {
+      all: "Kõik",
+      settings: "Reeglid ja seaded",
+      money: "Raha",
+      work: "Töö",
+      people: "Inimesed ja juurdepääs",
+    },
+    noneOfKind: "Seda liiki muudatusi veel pole.",
     intro:
       "Mida tööruumi töökorralduses on muudetud ja kes seda tegi. Viimase muudatuse saad tagasi võtta.",
     loadError:
@@ -1824,8 +1834,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} määras, et Botid töötavad ainult oma arvutis",
     ownComputerOff: "{{name}} lubas Bottidel jälle teistes arvutites töötada",
     helpoviUpdate: {
-      automaticOn: "{{name}} lülitas sisse Helpovi automaatsed turvauuendused",
-      automaticOff: "{{name}} lülitas välja Helpovi automaatsed turvauuendused",
+      automaticOn: "{{name}} lülitas sisse Helpovi automaatsed uuendused",
+      automaticOff: "{{name}} lülitas välja Helpovi automaatsed uuendused",
       postponed: "{{name}} lükkas edasi Helpovi uuenduse {{version}}",
       asked: "{{name}} alustas Helpovi {{version}} installimist",
       installed: "Helpovi {{version}} installiti versiooni {{from}} asemele",

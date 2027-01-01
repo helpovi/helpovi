@@ -56,6 +56,7 @@ export const botPage: Translated = {
     title: "形象和行为",
     save: "保存更改",
     discard: "放弃",
+    overtaken: "这期间有人修改了同一处。点“保存更改”会换成你的内容，点“放弃”会显示对方的内容。",
   },
   initiative: {
     title: "它主动提出的内容",

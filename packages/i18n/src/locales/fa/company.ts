@@ -1094,6 +1094,7 @@ export const company: Translated = {
       undo: "واگرد",
       failed: "قیمت ذخیره نشد. دوباره امتحان کنید.",
       footer: "مبلغی ثابت در کنار هزینهٔ بالا. در هیچ بودجه‌ای شمرده نمی‌شود.",
+      only: "فقط آنچه اشتراک‌ها پوشش می‌دهند",
     },
     limits: {
       measure: "چه چیزی محدود شود",
@@ -1554,6 +1555,15 @@ export const company: Translated = {
   changes: {
     title: "تاریخچهٔ تغییرات",
     noneHere: "هنوز تغییری اینجا نیست.",
+    kinds: "نوع تغییر",
+    kind: {
+      all: "همه",
+      settings: "قواعد و تنظیمات",
+      money: "پول",
+      work: "کارها",
+      people: "افراد و دسترسی",
+    },
+    noneOfKind: "هنوز تغییری از این نوع نیست.",
     intro:
       "تغییراتی که در روش کار فضای کاری داده شده و اینکه چه کسی انجامشان داده. آخرین تغییر را می‌توانید واگرد کنید.",
     loadError:
@@ -1795,8 +1805,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} کار ربات‌ها را به کامپیوتر خودشان محدود کرد",
     ownComputerOff: "{{name}} دوباره اجازه داد ربات‌ها روی کامپیوترهای دیگر کار کنند",
     helpoviUpdate: {
-      automaticOn: "{{name}} نصب خودکار به‌روزرسانی‌های امنیتی Helpovi را روشن کرد",
-      automaticOff: "{{name}} نصب خودکار به‌روزرسانی‌های امنیتی Helpovi را خاموش کرد",
+      automaticOn: "{{name}} به‌روزرسانی خودکار Helpovi را روشن کرد",
+      automaticOff: "{{name}} به‌روزرسانی خودکار Helpovi را خاموش کرد",
       postponed: "{{name}} نصب Helpovi {{version}} را به تعویق انداخت",
       asked: "{{name}} نصب Helpovi {{version}} را شروع کرد",
       installed: "Helpovi {{version}} به‌جای نسخهٔ {{from}} نصب شد",

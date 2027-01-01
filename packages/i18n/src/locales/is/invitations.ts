@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Býr til…",
   readyTitle: "Boðstengillinn er tilbúinn",
   readyNote: "Afritaðu hann og sendu viðkomandi. Hann birtist ekki aftur.",
+  onlyHere:
+    "Þessi tengill opnast aðeins í þessari tölvu. Settu upp fjaraðgang áður en þú býður einhverjum svo að tengillinn virki líka þar.",
   link: "Boðstengill",
   copy: "Afrita tengil",
   copied: "Afritað",

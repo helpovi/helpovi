@@ -150,7 +150,7 @@ export const desktop: Translated = {
     connect: "Collegati",
     connecting: "Connessione…",
     back: "Torna a {{host}}",
-    hint: "Chiedi l’indirizzo a chi ha installato Helpovi. È lo stesso che apri nel browser.",
+    hint: "Chiedi l’indirizzo a un proprietario dello spazio di lavoro. È lo stesso che apri nel browser.",
     invalid: "Inserisci un indirizzo web, per esempio helpovi.example.com.",
     insecure: "Usa l’indirizzo https. Il semplice http funziona solo nella tua rete.",
     unreachable: "{{host}} non risponde. Controlla l’indirizzo e la connessione.",

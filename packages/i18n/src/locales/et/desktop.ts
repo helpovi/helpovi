@@ -146,7 +146,7 @@ export const desktop: Translated = {
     connect: "Ühenda",
     connecting: "Ühendamine…",
     back: "Tagasi: {{host}}",
-    hint: "Aadressi teab Helpovi seadistaja. See on sama, mille avad brauseris.",
+    hint: "Aadressi teab tööruumi omanik. See on sama, mille avad brauseris.",
     invalid: "Sisesta veebiaadress, näiteks helpovi.example.com.",
     insecure: "Kasuta https-aadressi. Tavaline http töötab ainult sinu enda võrgus.",
     unreachable: "Aadressilt {{host}} ei tule vastust. Kontrolli aadressi ja ühendust.",

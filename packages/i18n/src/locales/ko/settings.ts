@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "복구가 도중에 중단됐어요. 다시 시도해 주세요.",
     notInstalled: "이 서버는 Helpovi가 복구할 수 있는 방식으로 설치되지 않았어요.",
   },
-  readOnly: "Helpovi를 설치한 사람만 변경할 수 있어요.",
+  readOnly: "소유자만 변경할 수 있어요.",
   mainBot: {
     fallback: "메인 봇",
   },
@@ -33,8 +33,21 @@ export const settings: Translated = {
     backups: "백업",
     memory: "메모리",
     server: "서버",
+    changes: "변경 기록",
     deleted: "삭제됨",
     about: "정보",
+  },
+  groups: {
+    you: "나",
+    workspace: "워크스페이스와 봇",
+    server: "서버와 접속",
+  },
+  search: {
+    label: "설정 검색",
+    results: "찾은 설정",
+    found_other: "설정 {{count}}개를 찾았어요",
+    none: "일치하는 설정이 없어요. 다른 단어로 찾아보세요.",
+    everywhere: "Helpovi 전체에서 검색",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -161,6 +174,8 @@ export const settings: Translated = {
       title: "워크스페이스를 정기적으로 백업하기",
       body: "모든 백업은 나만 가지고 있는 복구 키로 암호화돼요. 키가 없으면 Helpovi를 포함해 누구도 백업을 열 수 없어요.",
       start: "백업 켜기",
+      bodyKept: "전에 저장한 복구 키로 백업을 계속해요. 그 키가 더 이상 없다면 새로 만드세요.",
+      resume: "저장한 키로 켜기",
     },
     key: {
       title: "내 복구 키",
@@ -176,7 +191,9 @@ export const settings: Translated = {
       saved: "복구 키를 저장했어요",
       turnOn: "백업 켜기",
       useNew: "새 키 사용",
+      cancel: "취소",
       failed: "키를 만들지 못했어요. 다시 시도해 주세요.",
+      gone: "이 키 다음에 다른 복구 키를 만들어서 백업에 이 키를 쓰지 않아요. 새 키를 만들어 저장하세요.",
     },
     status: {
       title: "상태",
@@ -242,6 +259,8 @@ export const settings: Translated = {
       sixHours: "6시간마다",
       hourly: "1시간마다",
       weekly: "매주 일요일 오전 4:00",
+      custom: "직접 설정",
+      clock: "서버 시간 기준이에요({{zone}}).",
       label: "cron 표현식",
       hint: "분, 시, 일, 월, 요일 순서로 쓰고 서버 시간({{zone}})을 따라요.",
       next: "다음: {{runs}}.",
@@ -301,6 +320,18 @@ export const settings: Translated = {
       newKeyHint: "다른 사람이 키를 봤을 수 있을 때 쓰세요",
     },
     turnOff: "백업 끄기",
+    turnedOff: "백업 꺼짐",
+    undo: "실행 취소",
+    saved: "백업 설정을 저장했어요",
+    row: {
+      failed: "마지막 백업 실패",
+      copyFailed: "마지막 복사 실패",
+    },
+    tell: {
+      title: "백업이 안 되고 있어요",
+      copyTitle: "백업이 복사되지 않고 있어요",
+      body: "{{why}} Helpovi가 다음 예정 시각에 다시 시도해요. 무엇이 필요한지 [설정 > 백업](/settings/backups)에서 확인하세요.",
+    },
     restore: {
       title: "복원",
       footer:
@@ -408,6 +439,22 @@ export const settings: Translated = {
     intro: "집, 사무실이나 밖에서 휴대폰과 다른 컴퓨터로 이 Helpovi에 접속하는 방법이에요.",
     now: "현재",
     alsoAt: "다른 접속 주소: {{addresses}}.",
+    reach: {
+      checking: "열리는지 확인 중",
+      open: "열려요",
+      silent: "열리지 않아요",
+      silentWith: {
+        cloudflare:
+          "Helpovi가 터널을 다시 시작해 봤어요. 이 컴퓨터의 인터넷 연결과 Cloudflare 계정의 도메인을 확인하세요.",
+        cloudflareToken:
+          "Cloudflare 대시보드에서 터널이 연결되어 있는지, 공개 호스트 이름이 이 컴퓨터를 가리키는지 확인하세요.",
+        tailscale: "이 컴퓨터에서 Tailscale이 연결되어 있는지 확인하세요.",
+        proxy: "프록시가 실행 중이고 이 주소를 Helpovi로 전달하는지 확인하세요.",
+        local: "이 컴퓨터에서만 열려요.",
+        lan: "같은 네트워크의 기기에서만 열려요.",
+      },
+      again: "다시 확인",
+    },
     choose: "변경할 방식",
     kinds: {
       local: "이 컴퓨터에서만",
@@ -781,6 +828,8 @@ export const settings: Translated = {
       ordinary: "새 버전",
     },
     when: "{{from}} 이후에 봇이 하던 일을 마치면 자동으로 설치돼요. 늦어도 {{latest}}까지는 설치돼요.",
+    whenQuiet:
+      "{{from}} 이후에 아무도 Helpovi를 쓰지 않고 봇이 하던 일을 마치면 자동으로 설치돼요. 늦어도 {{latest}}까지는 설치돼요.",
     postponed:
       "{{from}}까지 미뤘어요. 그 뒤에 자동으로 설치되고, 늦어도 {{latest}}까지는 설치돼요.",
     hold: {
@@ -823,9 +872,9 @@ export const settings: Translated = {
       update: "이전 버전이 계속 실행되고 있어요.",
       interrupted: "설치가 중간에 끊겼고 이전 버전이 계속 실행되고 있어요.",
     },
-    automatic: "보안 업데이트 자동 설치",
+    automatic: "업데이트 자동 설치",
     automaticHint:
-      "설치하기 전과 후에 메시지로 알려 줘요. 다른 업데이트는 직접 설치할 때까지 기다려요.",
+      "Helpovi가 새 버전을 백그라운드에서 준비하고 아무도 쓰지 않을 때 바꿔요. 보안 업데이트 전과 후에는 메시지로 알려 줘요.",
     automaticFailed: "변경하지 못했어요. 다시 시도해 주세요.",
     tell: {
       willTitle: "보안 문제를 해결한 Helpovi {{version}} 업데이트가 나왔어요",
@@ -943,6 +992,30 @@ export const settings: Translated = {
     done: "확인",
     open: "열기",
     notes: {
+      quietUpdates: {
+        title: "업데이트가 저절로 설치돼요",
+        body: "이제 아무도 Helpovi를 쓰지 않고 일하는 봇도 없을 때 새 버전이 설치돼요. 따로 할 일은 없어요. 소유자가 끌 수 있어요.",
+      },
+      worksLocally: {
+        title: "Helpovi가 있는 컴퓨터에서는 끊기지 않아요",
+        body: "그 컴퓨터의 데스크톱 앱은 이제 외부 연결이 없어도 돼요. 브라우저에서도 외부 연결 없이 같은 페이지를 한 번에 열 수 있게 안내해요.",
+      },
+      everyDevice: {
+        title: "알림이 모든 기기에 와요",
+        body: "이제 휴대폰, 브라우저, 데스크톱 앱이 같은 소식을 함께 받아요. 전달되지 못한 알림은 다시 보내요.",
+      },
+      findSettings: {
+        title: "어떤 설정이든 찾으세요",
+        body: "설정을 세 그룹으로 나눴어요. 위쪽 검색에서 찾는 설정을 바로 그 자리에서 열 수 있어요.",
+      },
+      keptForms: {
+        title: "쓰던 내용이 그대로 남아요",
+        body: "새 작업, 루틴, 댓글을 쓰다가 닫아도 앱이 열려 있는 동안에는 돌아왔을 때 그대로 있어요.",
+      },
+      openSource: {
+        title: "Helpovi가 오픈 소스가 됐어요",
+        body: "이제 라이선스가 Apache 2.0이에요. 사업용으로도 쓰고, 고치고, 공유할 수 있어요.",
+      },
       remoteBack: {
         title: "원격 접속이 저절로 복구돼요",
         body: "다른 곳에서 Helpovi를 여는 연결이 멈추면 저절로 다시 시작돼요. 복구를 실행해도 다시 연결돼요.",

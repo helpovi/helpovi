@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} asja ootab sind",
     waiting: "Ootab sind",
     waitingNone: "Rohkem miski sind ei oota.",
+    next_one: "Järgmine ({{count}} jäänud)",
+    next_other: "Järgmine ({{count}} jäänud)",
+    gone: "See ei oota sind enam.",
     request: {
       title: "{{person}} tahab kirjutada Botile {{name}}",
       ifAllowed: "Kui lubad",
@@ -305,6 +308,16 @@ export const shell: Translated = {
   columns: {
     hide: "Peida külgribad",
     show: "Näita külgribasid",
+  },
+  thisComputer: {
+    offer: "Helpovi töötab selles arvutis. Ava see siin, siis töötab see ka ilma internetita.",
+    open: "Ava siin",
+    later: "Mitte praegu",
+    opened: "Helpovi on avatud uuel vahekaardil. Selle vahekaardi võid sulgeda.",
+    failed: "Helpovi ei avanenud. Võib-olla töötab see teises arvutis.",
+    done: "OK",
+    expired: "See link enam ei kehti",
+    goOn: "Ava Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

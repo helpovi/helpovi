@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "یہ {{name}} کا ماڈل ہے، اور اس کمپیوٹر کے نئے بوٹس بھی اسی سے شروع ہوتے ہیں۔",
   },
   loadError: "ابھی ماڈلز لوڈ نہیں ہو پا رہے۔ دیکھ لیں کہ Hermes چل رہا ہے، پھر دوبارہ کوشش کریں۔",
-  readOnly: "ماڈلز اور سروسز صرف وہی شخص بدل سکتا ہے جس نے Helpovi سیٹ اپ کیا۔",
+  readOnly: "ماڈلز اور سروسز صرف مالکان بدل سکتے ہیں۔",
   defaultTitle: "ڈیفالٹ ماڈل",
   defaultNone: "ابھی کوئی نہیں",
   defaultFooter:

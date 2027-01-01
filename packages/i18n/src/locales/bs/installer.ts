@@ -661,6 +661,9 @@ export const installer: Translated = {
     gatewayFailed: "Usluga Hermesovog gatewaya se nije pokrenula",
     noGatewayService:
       "U ovom Hermesovom folderu nema usluge za gateway; pokreće ga server Helpovija",
+    memory: "Ponovno pokretanje memorije",
+    memoryStarted: "Memorija ponovo radi",
+    memoryFailed: "Memorija se nije pokrenula. {{reason}}",
     done: "Popravljeno: Helpovi je povezan s Hermesom.",
     notDone: "Hermes i dalje nije dostupan Helpoviju; uzrok je naveden gore, u poruci Hermesa.",
     stopped: "Popravka je zaustavljena.",

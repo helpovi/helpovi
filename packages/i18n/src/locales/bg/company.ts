@@ -1119,6 +1119,7 @@ export const company: Translated = {
       undo: "Отмени",
       failed: "Цената не се запази. Опитайте отново.",
       footer: "Фиксирана сума наред с разходите по-горе. Никой бюджет не я брои.",
+      only: "Използвай само включеното в плановете",
     },
     limits: {
       measure: "Какво да се ограничи",
@@ -1591,6 +1592,15 @@ export const company: Translated = {
   changes: {
     title: "История на промените",
     noneHere: "Тук още няма промени.",
+    kinds: "Вид промяна",
+    kind: {
+      all: "Всички",
+      settings: "Правила и настройки",
+      money: "Пари",
+      work: "Работа",
+      people: "Хора и достъп",
+    },
+    noneOfKind: "Още няма такива промени.",
     intro:
       "Промените в работата на пространството и кой ги е направил. Можете да отмените последната.",
     loadError:
@@ -1841,8 +1851,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} ограничи ботовете да работят само на собствения си компютър",
     ownComputerOff: "{{name}} отново разреши на ботовете да работят и на други компютри",
     helpoviUpdate: {
-      automaticOn: "{{name}} включи автоматичните актуализации за сигурност на Helpovi",
-      automaticOff: "{{name}} изключи автоматичните актуализации за сигурност на Helpovi",
+      automaticOn: "{{name}} включи автоматичните актуализации на Helpovi",
+      automaticOff: "{{name}} изключи автоматичните актуализации на Helpovi",
       postponed: "{{name}} отложи инсталирането на Helpovi {{version}}",
       asked: "{{name}} започна инсталирането на Helpovi {{version}}",
       installed: "Helpovi {{version}} е инсталиран на мястото на {{from}}",

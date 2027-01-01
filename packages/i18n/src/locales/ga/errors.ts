@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Teastaíonn cuireadh chun cuntas nua a oscailt. Iarr nasc ar an duine a shuiteáil Helpovi.",
+    "Teastaíonn cuireadh chun cuntas nua a oscailt. Iarr nasc ar úinéir an spáis oibre.",
   invitationInvalid:
     "Ní oibríonn an nasc cuiridh seo. Féach ar chóipeáil tú é ina iomláine, nó iarr ceann nua.",
   invitationExpired: "Chuaigh an cuireadh seo as feidhm. Iarr nasc nua.",

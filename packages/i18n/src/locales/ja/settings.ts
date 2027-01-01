@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "修復が途中で止まりました。もう一度お試しください。",
     notInstalled: "このサーバーは、Helpoviが修復できる方法でインストールされていません。",
   },
-  readOnly: "変更できるのは、Helpoviをセットアップした人だけです。",
+  readOnly: "変更できるのはオーナーだけです。",
   mainBot: {
     fallback: "メインボット",
   },
@@ -33,8 +33,21 @@ export const settings: Translated = {
     backups: "バックアップ",
     memory: "メモリ",
     server: "サーバー",
+    changes: "変更履歴",
     deleted: "削除済み",
     about: "Helpoviについて",
+  },
+  groups: {
+    you: "自分",
+    workspace: "ワークスペースとボット",
+    server: "サーバーとアクセス",
+  },
+  search: {
+    label: "設定を検索",
+    results: "見つかった設定",
+    found_other: "{{count}}件の設定が見つかりました",
+    none: "一致する設定はありません。別の言葉でお試しください。",
+    everywhere: "Helpovi全体を検索",
   },
   frame: {
     person: "{{name}}、{{title}}",
@@ -162,6 +175,9 @@ export const settings: Translated = {
       title: "ワークスペースを定期的にバックアップ",
       body: "バックアップは、自分だけが持つ復旧キーで暗号化されます。キーがなければ、Helpoviを含め誰もバックアップを開けません。",
       start: "バックアップをオンにする",
+      bodyKept:
+        "バックアップには、以前保存した復旧キーが引き続き使われます。もう手元にない場合は、新しいキーを作成してください。",
+      resume: "保存したキーでオンにする",
     },
     key: {
       title: "復旧キー",
@@ -177,7 +193,9 @@ export const settings: Translated = {
       saved: "復旧キーを保存しました",
       turnOn: "バックアップをオンにする",
       useNew: "新しいキーを使用",
+      cancel: "キャンセル",
       failed: "キーを作成できませんでした。もう一度お試しください。",
+      gone: "このあとに別の復旧キーが作成されたため、このキーはバックアップに使われていません。新しいキーを作成して保存してください。",
     },
     status: {
       title: "状態",
@@ -245,6 +263,8 @@ export const settings: Translated = {
       sixHours: "6時間ごと",
       hourly: "1時間ごと",
       weekly: "毎週日曜日 4:00",
+      custom: "カスタム",
+      clock: "サーバーのタイムゾーン（{{zone}}）の時刻です。",
       label: "cron式",
       hint: "分、時、日、月、曜日の順に指定します。時刻はサーバーのタイムゾーン（{{zone}}）に従います。",
       next: "次回: {{runs}}。",
@@ -305,6 +325,18 @@ export const settings: Translated = {
       newKeyHint: "今のキーをほかの人に見られた可能性があるとき",
     },
     turnOff: "バックアップをオフにする",
+    turnedOff: "バックアップをオフにしました",
+    undo: "元に戻す",
+    saved: "バックアップの設定を保存しました",
+    row: {
+      failed: "前回のバックアップに失敗",
+      copyFailed: "前回のコピーに失敗",
+    },
+    tell: {
+      title: "バックアップできていません",
+      copyTitle: "バックアップをコピーできていません",
+      body: "{{why}}次の予定時刻にもう一度試します。必要な対応は[設定 > バックアップ](/settings/backups)で確認できます。",
+    },
     restore: {
       title: "復元",
       footer:
@@ -417,6 +449,22 @@ export const settings: Translated = {
       "自宅、職場、外出先のスマートフォンやほかのコンピューターから、このHelpoviに接続する方法です。",
     now: "現在",
     alsoAt: "次のアドレスでも開けます: {{addresses}}。",
+    reach: {
+      checking: "開けるか確認中",
+      open: "開けます",
+      silent: "開けません",
+      silentWith: {
+        cloudflare:
+          "Helpoviがトンネルの再起動を試みました。このコンピューターのインターネット接続と、Cloudflareアカウントのドメインを確認してください。",
+        cloudflareToken:
+          "Cloudflareのダッシュボードで、トンネルが接続されていることと、Public Hostnameがこのコンピューターを指していることを確認してください。",
+        tailscale: "このコンピューターでTailscaleが接続されているか確認してください。",
+        proxy: "プロキシが動作中で、このアドレスをHelpoviに転送しているか確認してください。",
+        local: "このコンピューターからしか開けません。",
+        lan: "同じネットワークのデバイスからしか開けません。",
+      },
+      again: "もう一度確認",
+    },
     choose: "変更先",
     kinds: {
       local: "このコンピューターのみ",
@@ -806,6 +854,8 @@ export const settings: Translated = {
       ordinary: "新しいバージョン",
     },
     when: "{{from}}以降、ボットの作業が終わりしだい、自動でインストールされます。遅くとも{{latest}}までにインストールされます。",
+    whenQuiet:
+      "{{from}}以降、誰もHelpoviを使っておらず、ボットの作業も終わっているときに、自動でインストールされます。遅くとも{{latest}}までにインストールされます。",
     postponed:
       "{{from}}まで延期しました。その後、遅くとも{{latest}}までに自動でインストールされます。",
     hold: {
@@ -850,9 +900,9 @@ export const settings: Translated = {
       update: "前のバージョンのまま動いています。",
       interrupted: "途中で中断されたため、前のバージョンのまま動いています。",
     },
-    automatic: "セキュリティアップデートを自動でインストール",
+    automatic: "アップデートを自動でインストール",
     automaticHint:
-      "インストールの前後にメッセージでお知らせします。ほかのアップデートは、自分でインストールするまで適用されません。",
+      "新しいバージョンをバックグラウンドで準備し、誰も使っていないときに切り替えます。セキュリティアップデートの前後にはメッセージでお知らせします。",
     automaticFailed: "変更できませんでした。もう一度お試しください。",
     tell: {
       willTitle: "Helpovi {{version}}でセキュリティの問題が修正されます",
@@ -968,6 +1018,30 @@ export const settings: Translated = {
     done: "OK",
     open: "開く",
     notes: {
+      quietUpdates: {
+        title: "アップデートを自動でインストール",
+        body: "誰もHelpoviを使っておらず、ボットも作業していないときに、新しいバージョンがインストールされるようになりました。操作は不要です。オーナーはオフにできます。",
+      },
+      worksLocally: {
+        title: "Helpoviのコンピューターでは途切れずに使えます",
+        body: "Helpoviが動いているコンピューターのデスクトップアプリは、外部との接続が不要になりました。ブラウザでも、外部を通さずに同じページをワンクリックで開けます。",
+      },
+      everyDevice: {
+        title: "すべてのデバイスに通知が届きます",
+        body: "スマートフォン、ブラウザ、デスクトップアプリに同じ通知が同時に届くようになりました。届かなかった通知は再送されます。",
+      },
+      findSettings: {
+        title: "どの設定もすぐに見つかります",
+        body: "設定が3つのグループにまとまりました。上の検索から、探している設定の場所を直接開けます。",
+      },
+      keptForms: {
+        title: "書きかけの内容が残ります",
+        body: "新しいタスク、ルーティン、コメントを途中で閉じても、アプリを開いている間は、戻ったときに続きから書けます。",
+      },
+      openSource: {
+        title: "Helpoviがオープンソースになりました",
+        body: "ライセンスがApache 2.0になりました。仕事での利用も含めて、自由に使用、変更、共有できます。",
+      },
       remoteBack: {
         title: "リモートアクセスが自動で復旧します",
         body: "外出先などからHelpoviを開くための接続が止まっても、自動で再開します。修復でも元に戻ります。",

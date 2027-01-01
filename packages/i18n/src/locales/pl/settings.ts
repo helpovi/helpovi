@@ -17,7 +17,7 @@ export const settings: Translated = {
     failed: "Naprawa zatrzymała się przed końcem. Spróbuj ponownie.",
     notInstalled: "Ten serwer nie działa z instalacji, którą Helpovi może naprawić.",
   },
-  readOnly: "Może to zmienić tylko osoba, która zainstalowała Helpovi.",
+  readOnly: "Może to zmienić tylko właściciel.",
   mainBot: {
     fallback: "Główny Bot",
   },
@@ -34,8 +34,24 @@ export const settings: Translated = {
     backups: "Kopie zapasowe",
     memory: "Pamięć",
     server: "Serwer",
+    changes: "Historia zmian",
     deleted: "Usunięte",
     about: "Informacje",
+  },
+  groups: {
+    you: "Ty",
+    workspace: "Obszar roboczy i Boty",
+    server: "Serwer i dostęp",
+  },
+  search: {
+    label: "Szukaj w ustawieniach",
+    results: "Znalezione ustawienia",
+    found_one: "Znaleziono {{count}} ustawienie",
+    found_few: "Znaleziono {{count}} ustawienia",
+    found_many: "Znaleziono {{count}} ustawień",
+    found_other: "Znaleziono {{count}} ustawienia",
+    none: "Żadne ustawienie nie pasuje. Spróbuj innego słowa.",
+    everywhere: "Szukaj w całym Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -170,6 +186,9 @@ export const settings: Translated = {
       title: "Twórz kopie zapasowe według harmonogramu",
       body: "Każda kopia jest zaszyfrowana kluczem odzyskiwania, który masz tylko ty. Bez niego nikt jej nie otworzy, nawet Helpovi.",
       start: "Włącz kopie zapasowe",
+      bodyKept:
+        "Kopie będą dalej używać zapisanego wcześniej klucza odzyskiwania. Jeśli już go nie masz, utwórz nowy.",
+      resume: "Włącz z zapisanym kluczem",
     },
     key: {
       title: "Twój klucz odzyskiwania",
@@ -185,7 +204,9 @@ export const settings: Translated = {
       saved: "Klucz odzyskiwania jest zapisany",
       turnOn: "Włącz kopie zapasowe",
       useNew: "Użyj nowego klucza",
+      cancel: "Anuluj",
       failed: "Nie udało się utworzyć klucza. Spróbuj ponownie.",
+      gone: "Po tym kluczu odzyskiwania powstał następny i to jego używają kopie zapasowe. Utwórz nowy klucz i go zapisz.",
     },
     status: {
       title: "Stan",
@@ -258,6 +279,8 @@ export const settings: Translated = {
       sixHours: "Co 6 godzin",
       hourly: "Co godzinę",
       weekly: "W niedziele o 04:00",
+      custom: "Własny",
+      clock: "Według zegara serwera ({{zone}}).",
       label: "Wyrażenie cron",
       hint: "Minuta, godzina, dzień miesiąca, miesiąc i dzień tygodnia według zegara serwera ({{zone}}).",
       next: "Następne: {{runs}}.",
@@ -317,6 +340,18 @@ export const settings: Translated = {
       newKeyHint: "Gdy obecny klucz mógł zobaczyć ktoś inny",
     },
     turnOff: "Wyłącz kopie zapasowe",
+    turnedOff: "Kopie zapasowe są wyłączone",
+    undo: "Cofnij",
+    saved: "Zapisano ustawienia kopii zapasowych",
+    row: {
+      failed: "Ostatnia kopia się nie udała",
+      copyFailed: "Ostatnie kopiowanie się nie udało",
+    },
+    tell: {
+      title: "Kopie zapasowe nie powstają",
+      copyTitle: "Kopie zapasowe nie są kopiowane",
+      body: "{{why}} Helpovi spróbuje ponownie o następnej zaplanowanej porze. Zobacz, czego potrzeba: [Ustawienia > Kopie zapasowe](/settings/backups).",
+    },
     restore: {
       title: "Przywracanie",
       footer:
@@ -429,6 +464,22 @@ export const settings: Translated = {
       "Jak telefony i inne komputery łączą się z tą instalacją Helpovi: w domu, w biurze i wszędzie indziej.",
     now: "Teraz",
     alsoAt: "Działa też pod adresami: {{addresses}}.",
+    reach: {
+      checking: "Sprawdzanie, czy się otwiera",
+      open: "Otwiera się",
+      silent: "Nie otwiera się",
+      silentWith: {
+        cloudflare:
+          "Helpovi spróbowało ponownie uruchomić tunel. Sprawdź połączenie tego komputera z internetem i domenę na koncie Cloudflare.",
+        cloudflareToken:
+          "Sprawdź w panelu Cloudflare, czy tunel jest połączony, a jego publiczna nazwa hosta wskazuje ten komputer.",
+        tailscale: "Sprawdź, czy Tailscale jest połączony na tym komputerze.",
+        proxy: "Sprawdź, czy proxy działa i przekazuje ten adres do Helpovi.",
+        local: "Otwiera się tylko na tym komputerze.",
+        lan: "Otwiera się tylko na urządzeniach w tej samej sieci.",
+      },
+      again: "Sprawdź ponownie",
+    },
     choose: "Zmień na",
     kinds: {
       local: "Tylko ten komputer",
@@ -822,6 +873,8 @@ export const settings: Translated = {
       ordinary: "Nowa wersja",
     },
     when: "Ta wersja zainstaluje się sama, gdy twoje Boty skończą pracę. Najwcześniej: {{from}}. Najpóźniej: {{latest}}.",
+    whenQuiet:
+      "Ta wersja zainstaluje się sama, gdy nikt nie będzie używać Helpovi, a twoje Boty skończą pracę. Najwcześniej: {{from}}. Najpóźniej: {{latest}}.",
     postponed:
       "Instalacja odłożona. Ta wersja zainstaluje się potem sama. Najwcześniej: {{from}}. Najpóźniej: {{latest}}.",
     hold: {
@@ -866,9 +919,9 @@ export const settings: Translated = {
       update: "Nadal działa poprzednia wersja.",
       interrupted: "Instalacja się urwała i nadal działa poprzednia wersja.",
     },
-    automatic: "Instaluj aktualizacje zabezpieczeń automatycznie",
+    automatic: "Instaluj aktualizacje automatycznie",
     automaticHint:
-      "Przed każdą z nich i po niej dostaniesz wiadomość. Inne aktualizacje czekają, aż je zainstalujesz.",
+      "Helpovi przygotowuje nowe wersje w tle i przełącza się na nie, gdy nikt go nie używa. Przed aktualizacją zabezpieczeń i po niej dostaniesz wiadomość.",
     automaticFailed: "Nie udało się tego zmienić. Spróbuj ponownie.",
     tell: {
       willTitle: "Helpovi {{version}} usuwa lukę w zabezpieczeniach",
@@ -996,6 +1049,30 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otwórz",
     notes: {
+      quietUpdates: {
+        title: "Aktualizacje instalują się same",
+        body: "Nowe wersje instalują się teraz, gdy nikt nie używa Helpovi i żaden Bot nie pracuje. Nie musisz nic robić. Właściciel może to wyłączyć.",
+      },
+      worksLocally: {
+        title: "Bez przerw na komputerze, na którym działa Helpovi",
+        body: "Aplikacja na tym komputerze nie potrzebuje już połączenia zewnętrznego. W przeglądarce otworzysz tam tę samą stronę bez niego, jednym kliknięciem.",
+      },
+      everyDevice: {
+        title: "Powiadomienia na wszystkich twoich urządzeniach",
+        body: "Telefon, przeglądarki i aplikacja na komputer dostają teraz te same powiadomienia jednocześnie. Gdy któreś nie dotrze, Helpovi wyśle je jeszcze raz.",
+      },
+      findSettings: {
+        title: "Znajdź każde ustawienie",
+        body: "Ustawienia są w trzech grupach, a wyszukiwanie nad nimi otwiera to, o które ci chodzi, dokładnie w jego miejscu.",
+      },
+      keptForms: {
+        title: "Zaczęty tekst nie znika",
+        body: "Zamknij w połowie nowe zadanie, rutynę lub komentarz, a po powrocie nadal tam będą, dopóki aplikacja jest otwarta.",
+      },
+      openSource: {
+        title: "Helpovi ma otwarty kod źródłowy",
+        body: "Helpovi ma teraz licencję Apache 2.0, więc wolno go używać, zmieniać je i udostępniać, także w firmie.",
+      },
       remoteBack: {
         title: "Dostęp zdalny wraca sam",
         body: "Jeśli połączenie, przez które Helpovi otwiera się z innych miejsc, się zatrzyma, samo uruchomi się ponownie. Przywraca je też naprawa.",

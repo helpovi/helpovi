@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Izveido…",
   readyTitle: "Uzaicinājuma saite ir gatava",
   readyNote: "Nokopējiet to un nosūtiet šim cilvēkam. Vēlreiz to nerādīs.",
+  onlyHere:
+    "Šī saite atveras tikai šajā datorā. Lai tā darbotos arī cilvēkam, kuru uzaicināt, vispirms iestatiet attālo piekļuvi.",
   link: "Uzaicinājuma saite",
   copy: "Kopēt saiti",
   copied: "Nokopēta",

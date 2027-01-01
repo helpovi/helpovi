@@ -83,7 +83,7 @@ export const abilities: Translated = {
     blocked:
       "Hermes hat darin etwas Gefährliches gefunden, deshalb lässt sich der Skill nicht installieren.",
     ownerOnly:
-      "Skills kann nur die Person installieren, die Helpovi eingerichtet hat, denn dabei kommen Dateien von anderen auf den Server.",
+      "Skills kann nur ein Admin installieren, denn dabei kommen Dateien von anderen auf den Server.",
     trust: {
       builtin: "Von Hermes mitgeliefert",
       trusted: "Aus vertrauenswürdiger Quelle",
@@ -108,7 +108,7 @@ export const abilities: Translated = {
       "Noch keine Plugins. Mit Plugins aus dem Katalog von Hermes bekommt {{name}} neue Tools.",
     open: "Plugins finden",
     ownerOnly:
-      "Plugins kann nur die Person ein- und ausschalten, die Helpovi eingerichtet hat, denn sie führen eigenen Code auf dem Server aus.",
+      "Plugins kann nur ein Admin ein- und ausschalten, denn sie führen eigenen Code auf dem Server aus.",
     changeFailed: "{{plugin}} konnte nicht geändert werden. Versuch es noch einmal.",
     removed: "Seit der Installation aus dem Katalog von Hermes genommen",
     fromGit: "Über die eigene Adresse installiert, nicht aus dem Katalog",
@@ -174,8 +174,7 @@ export const abilities: Translated = {
         "Die Installation hat nicht geklappt. Vielleicht hat Hermes das Plugin nach der Prüfung abgelehnt, oder der Download ist fehlgeschlagen.",
       refused: "Hermes hat es nicht installiert: {{reason}}",
       tooNew: "Das Plugin braucht eine neuere Version von Hermes als die auf diesem Server.",
-      ownerOnly:
-        "Plugins kann nur die Person installieren, die Helpovi eingerichtet hat, denn sie führen Code von anderen aus.",
+      ownerOnly: "Plugins kann nur ein Admin installieren, denn sie führen Code von anderen aus.",
       tier: {
         official: "Von Hermes entwickelt",
         verified: "Von Hermes geprüft",
@@ -239,8 +238,7 @@ export const abilities: Translated = {
     shared: "Es ist ein gemeinsamer Text: Eine Änderung gilt für alle Bots, die ihn nutzen.",
     sharedByOwner:
       "Alle Bots, die ihn nutzen, teilen sich einen Text, deshalb können ihn nur Admins dieses Workspace ändern. Für deine Bots kannst du ihn trotzdem ein- und ausschalten.",
-    ownerOnly:
-      "Für weitere Bots kann ihn nur die Person einschalten, die Helpovi eingerichtet hat, denn er stammt von anderen.",
+    ownerOnly: "Für weitere Bots kann ihn nur ein Admin einschalten, denn er stammt von anderen.",
   },
   skill: {
     content: "Was darin steht",
@@ -278,7 +276,7 @@ export const abilities: Translated = {
     setUp: "Einrichten",
     setUpInModels: "Unter „Modelle“ einrichten",
     ownerOnly:
-      "Das kann nur die Person einschalten, die Helpovi eingerichtet hat, denn dabei wird ein Programm auf dem Server installiert.",
+      "Das kann nur ein Admin einschalten, denn dabei wird ein Programm auf dem Server installiert.",
     settingUp: "{{name}} bereitet {{tool}} vor. Das kann ein paar Minuten dauern.",
     changeFailed: "{{tool}} konnte nicht geändert werden. Versuch es noch einmal.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -315,7 +313,7 @@ export const abilities: Translated = {
     save: "Speichern",
     saving: "Wird gespeichert…",
     ownerOnly:
-      "Dienste kann nur die Person verbinden, die Helpovi eingerichtet hat, denn über ihre Schlüssel können Kosten entstehen.",
+      "Dienste kann nur ein Admin verbinden, denn über ihre Schlüssel können Kosten entstehen.",
     refused: "Hermes hat einen der Werte nicht angenommen. Prüfe ihn und versuch es noch einmal.",
     failed: "Die Einrichtung hat nicht geklappt. Versuch es noch einmal.",
     stillNeeds: "Für {{service}} fehlen noch die Schlüssel.",

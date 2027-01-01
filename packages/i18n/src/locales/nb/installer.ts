@@ -660,6 +660,9 @@ export const installer: Translated = {
     gatewayFailed: "Gatewaytjenesten til Hermes startet ikke",
     noGatewayService:
       "Ingen gatewaytjeneste i denne Hermes-mappen; Helpovis server starter gatewayen",
+    memory: "Starter minnet på nytt",
+    memoryStarted: "Minnet kjører igjen",
+    memoryFailed: "Minnet startet ikke. {{reason}}",
     done: "Reparert: Helpovi har kontakt med Hermes.",
     notDone: "Helpovi får fortsatt ikke kontakt med Hermes; svaret fra Hermes over viser årsaken.",
     stopped: "Reparasjonen er stoppet.",

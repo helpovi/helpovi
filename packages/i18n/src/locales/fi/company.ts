@@ -1122,6 +1122,7 @@ export const company: Translated = {
       undo: "Kumoa",
       failed: "Hintaa ei voitu tallentaa. Yritä uudelleen.",
       footer: "Kiinteä summa yllä olevien kulujen lisäksi. Mikään budjetti ei laske sitä mukaan.",
+      only: "Käytä vain tilauksiin kuuluvaa",
     },
     limits: {
       measure: "Mitä rajoitetaan",
@@ -1594,6 +1595,15 @@ export const company: Translated = {
   changes: {
     title: "Muutoshistoria",
     noneHere: "Täällä ei ole vielä muutoksia.",
+    kinds: "Muutoksen tyyppi",
+    kind: {
+      all: "Kaikki",
+      settings: "Säännöt ja asetukset",
+      money: "Raha",
+      work: "Työ",
+      people: "Ihmiset ja käyttöoikeudet",
+    },
+    noneOfKind: "Ei vielä tällaisia muutoksia.",
     intro: "Muutokset työtilan toimintaan ja niiden tekijät. Voit kumota viimeisimmän muutoksen.",
     loadError:
       "Muutoshistoriaa ei voi ladata juuri nyt. Tarkista, että palvelin on käynnissä, ja yritä uudelleen.",
@@ -1841,8 +1851,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} rajasi Bottien työn niiden omille tietokoneille",
     ownComputerOff: "{{name}} salli Bottien työskennellä taas muillakin tietokoneilla",
     helpoviUpdate: {
-      automaticOn: "{{name}} otti käyttöön Helpovin automaattiset tietoturvapäivitykset",
-      automaticOff: "{{name}} poisti käytöstä Helpovin automaattiset tietoturvapäivitykset",
+      automaticOn: "{{name}} otti käyttöön Helpovin automaattiset päivitykset",
+      automaticOff: "{{name}} poisti käytöstä Helpovin automaattiset päivitykset",
       postponed: "{{name}} lykkäsi päivitystä versioon Helpovi {{version}}",
       asked: "{{name}} aloitti Helpovin version {{version}} asennuksen",
       installed: "Helpovi {{version}} asennettiin version {{from}} tilalle",

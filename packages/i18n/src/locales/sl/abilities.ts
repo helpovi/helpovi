@@ -85,7 +85,7 @@ export const abilities: Translated = {
     installFailed: "Namestitev ni uspela. Poskusite znova.",
     blocked: "Hermes je v veščini našel nekaj nevarnega, zato je ni mogoče namestiti.",
     ownerOnly:
-      "Veščine lahko namesti samo oseba, ki je namestila Helpovi, ker se z njimi dodajo datoteke, ki so jih napisali drugi.",
+      "Veščine lahko namesti samo lastnik, ker se z njimi dodajo datoteke, ki so jih napisali drugi.",
     trust: {
       builtin: "Priloženo Hermesu",
       trusted: "Iz zaupanja vrednega vira",
@@ -109,7 +109,7 @@ export const abilities: Translated = {
     empty: "Ni še vtičnikov. Z vtičniki iz Hermesovega kataloga {{name}} dobi nova orodja.",
     open: "Poišči vtičnike",
     ownerOnly:
-      "Vtičnike lahko vklopi ali izklopi samo oseba, ki je namestila Helpovi, ker na strežniku izvajajo svojo kodo.",
+      "Vtičnike lahko vklopi ali izklopi samo lastnik, ker na strežniku izvajajo svojo kodo.",
     changeFailed: "Vtičnika {{plugin}} ni bilo mogoče spremeniti. Poskusite znova.",
     removed: "Po namestitvi umaknjen iz Hermesovega kataloga",
     fromGit: "Nameščen s svojega naslova, ne iz kataloga",
@@ -179,8 +179,7 @@ export const abilities: Translated = {
         "Namestitev ni uspela. Morda ga je Hermes po preverjanju zavrnil ali pa prenos ni uspel.",
       refused: "Hermes ga ni namestil: {{reason}}",
       tooNew: "Potrebuje novejši Hermes, kot je na tem strežniku.",
-      ownerOnly:
-        "Vtičnike lahko namesti samo oseba, ki je namestila Helpovi, ker izvajajo kodo, ki so jo napisali drugi.",
+      ownerOnly: "Vtičnike lahko namesti samo lastnik, ker izvajajo kodo, ki so jo napisali drugi.",
       tier: {
         official: "Delo ekipe Hermes",
         verified: "Preverjen v Hermesu",
@@ -240,8 +239,7 @@ export const abilities: Translated = {
     shared: "Besedilo je eno samo: sprememba velja za vsakega Bota, ki ga uporablja.",
     sharedByOwner:
       "Vsi Boti uporabljajo isto besedilo, zato ga lahko spremeni samo lastnik delovnega prostora. Za svoje Bote jo lahko še vedno vklopite ali izklopite.",
-    ownerOnly:
-      "Za več Botov jo lahko vklopi samo oseba, ki je namestila Helpovi, ker so jo napisali drugi.",
+    ownerOnly: "Za več Botov jo lahko vklopi samo lastnik, ker so jo napisali drugi.",
   },
   skill: {
     content: "Kaj piše v njej",
@@ -279,8 +277,7 @@ export const abilities: Translated = {
     blocked: "Na računalniku tega Bota še ne deluje",
     setUp: "Nastavi",
     setUpInModels: "Nastavi v Modelih",
-    ownerOnly:
-      "To lahko vklopi samo oseba, ki je namestila Helpovi, ker se na strežnik namesti program.",
+    ownerOnly: "To lahko vklopi samo lastnik, ker se na strežnik namesti program.",
     settingUp: "{{name}} pripravlja orodje »{{tool}}«. To lahko traja nekaj minut.",
     changeFailed: "Orodja »{{tool}}« ni bilo mogoče spremeniti. Poskusite znova.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -315,8 +312,7 @@ export const abilities: Translated = {
     turnOn: "Vklopi orodje »{{tool}}« za Bota {{name}}",
     save: "Shrani",
     saving: "Shranjevanje…",
-    ownerOnly:
-      "Storitev lahko poveže samo oseba, ki je namestila Helpovi, ker lahko uporaba njenih ključev kaj stane.",
+    ownerOnly: "Storitev lahko poveže samo lastnik, ker lahko uporaba njenih ključev kaj stane.",
     refused: "Hermes ene od vrednosti ni sprejel. Preverite jo in poskusite znova.",
     failed: "Nastavitev ni uspela. Poskusite znova.",
     stillNeeds: "{{service}} še potrebuje ključe.",

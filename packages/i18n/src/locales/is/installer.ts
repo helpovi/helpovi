@@ -651,6 +651,9 @@ export const installer: Translated = {
     gatewayStarted: "Gáttarþjónusta Hermes er uppfærð og í gangi",
     gatewayFailed: "Gáttarþjónusta Hermes ræstist ekki",
     noGatewayService: "Engin gáttarþjónusta í þessari Hermes-möppu; netþjónn Helpovi ræsir gáttina",
+    memory: "Endurræsir minnið",
+    memoryStarted: "Minnið er aftur í gangi",
+    memoryFailed: "Minnið ræstist ekki. {{reason}}",
     done: "Lagað: Helpovi er í sambandi við Hermes.",
     notDone:
       "Helpovi nær enn ekki sambandi við Hermes; ástæðan er í svarinu frá Hermes hér að ofan.",

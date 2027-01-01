@@ -1115,6 +1115,7 @@ export const company: Translated = {
       undo: "Visszavonás",
       failed: "Az árat nem sikerült menteni. Próbáld újra.",
       footer: "Fix összeg a fenti költés mellett. Egyik költségkeret sem számolja.",
+      only: "Csak az előfizetések keretein belül",
     },
     limits: {
       measure: "Mit korlátozzon",
@@ -1583,6 +1584,15 @@ export const company: Translated = {
   changes: {
     title: "Változásnapló",
     noneHere: "Itt még nem volt módosítás.",
+    kinds: "A módosítás fajtája",
+    kind: {
+      all: "Összes",
+      settings: "Szabályok és beállítások",
+      money: "Pénz",
+      work: "Munka",
+      people: "Emberek és hozzáférés",
+    },
+    noneOfKind: "Ilyen módosítás még nincs.",
     intro:
       "Mi változott a munkaterület működésében, és ki módosította. A legutóbbi módosítást visszavonhatod.",
     loadError:
@@ -1838,8 +1848,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} beállította, hogy a Botok csak a saját számítógépükön dolgozzanak",
     ownComputerOff: "{{name}} újra engedélyezte, hogy a Botok más számítógépeken is dolgozzanak",
     helpoviUpdate: {
-      automaticOn: "{{name}} bekapcsolta a Helpovi automatikus biztonsági frissítéseit",
-      automaticOff: "{{name}} kikapcsolta a Helpovi automatikus biztonsági frissítéseit",
+      automaticOn: "{{name}} bekapcsolta a Helpovi automatikus frissítéseit",
+      automaticOff: "{{name}} kikapcsolta a Helpovi automatikus frissítéseit",
       postponed: "{{name}} elhalasztotta a Helpovi {{version}} telepítését",
       asked: "{{name}} elindította a Helpovi {{version}} telepítését",
       installed: "A Helpovi frissült: {{from}} helyett {{version}}",

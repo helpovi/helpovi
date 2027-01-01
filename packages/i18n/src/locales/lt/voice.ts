@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Balsas išsaugotas · {{name}} · {{voice}}",
     savedAll: "Balsas išsaugotas visiems Botams · {{voice}}",
     hello: "Sveiki, aš {{name}}. Štai toks mano balsas.",
-    member: "Balsą renkasi „Helpovi“ įdiegęs žmogus.",
+    member: "Balsą renkasi savininkas.",
     loadError:
       "Nepavyksta įkelti balso nustatymų. Patikrinkite, ar „Hermes“ veikia, ir bandykite dar kartą.",
   },

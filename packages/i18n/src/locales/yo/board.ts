@@ -21,6 +21,12 @@ export const board: Translated = {
   all: "Gbogbo rẹ̀",
   byColumn: "Òpó",
   laneEmpty: "{{column}}, ó ṣófo",
+  kept: {
+    line: "Ohun tí o kọ tẹ́lẹ̀ ṣì wà níbí.",
+    clash:
+      "Ẹnì kan ti yí apá yìí kan náà padà láàárín ìgbà náà. Tí o bá fi í pamọ́, tìrẹ máa rọ́pò rẹ̀.",
+    discard: "Dà á nù",
+  },
   search: {
     label: "Wá iṣẹ́",
     close: "Pa àwárí dé",

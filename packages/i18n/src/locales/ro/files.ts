@@ -476,6 +476,10 @@ export const files: Translated = {
     empty: "Niciun Bot nu a livrat încă vreun fișier.",
     partial: "Conversațiile unor Boți nu s-au putut citi, așa că din listă pot lipsi fișiere.",
     loadError: "Nu s-au putut citi fișierele livrate de Boți.",
+    search: "Caută după nume",
+    bot: "Bot",
+    anyBot: "Toți Boții",
+    noMatch: "Niciun fișier găsit.",
     by: "De la {{bot}}",
   },
   versions: {

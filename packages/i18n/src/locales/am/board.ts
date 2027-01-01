@@ -23,6 +23,11 @@ export const board: Translated = {
   all: "ሁሉም",
   byColumn: "ዓምድ",
   laneEmpty: "{{column}}፣ ባዶ",
+  kept: {
+    line: "ቀደም ሲል የጻፉት አሁንም እዚህ አለ።",
+    clash: "በመካከሉ ሌላ ሰው ይህንኑ ክፍል ቀይሯል። ካስቀመጡ የእርስዎ ይተካዋል።",
+    discard: "ለውጦችን ተው",
+  },
   search: {
     label: "ተግባራትን ፈልግ",
     close: "ፍለጋውን ዝጋ",

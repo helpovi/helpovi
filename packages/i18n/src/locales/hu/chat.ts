@@ -1180,6 +1180,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "A memória nem válaszol. {{name}} egyelőre nélküle dolgozik.",
+      because: "{{why}} {{name}} egyelőre a memóriája nélkül dolgozik.",
+      unsure:
+        "A memória nem igazolta vissza mindazt, ami {{name}} Bottal elhangzott, ezért egy része talán nem lett elmentve.",
       lost: "A memória újra válaszol, de a közben {{name}} Botnak mondottak egy része nem lett elmentve.",
       open: "Memória ellenőrzése",
     },

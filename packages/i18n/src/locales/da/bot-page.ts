@@ -61,6 +61,8 @@ export const botPage: Translated = {
     title: "Udseende og adfærd",
     save: "Gem ændringer",
     discard: "Forkast",
+    overtaken:
+      "En anden har ændret det samme i mellemtiden. Hvis du gemmer, erstatter din version den andens. Med “Forkast” ser du den andens.",
   },
   initiative: {
     title: "Det, den selv tager op",

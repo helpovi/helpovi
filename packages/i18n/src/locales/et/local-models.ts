@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Käivita mudel arvutis, mida seadistad. See on privaatne ja tasuta, kuid aeglasem kui enamik võrguteenuseid.",
   loadError: "Hermesega ei saa praegu ühendust. Kontrolli, kas see töötab, ja proovi uuesti.",
   unsupported: "See Hermese versioon ei saa mudeleid selles arvutis käivitada.",
-  readOnly: "Neid mudeleid saab muuta ainult Helpovi seadistaja.",
+  readOnly: "Neid mudeleid saab muuta ainult omanik.",
   empty: "Hermesel pole selle arvuti jaoks ühtegi mudelit pakkuda.",
   machine: "See arvuti",
   graphics: "Graafikakaart",

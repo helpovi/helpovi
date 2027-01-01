@@ -82,8 +82,7 @@ export const abilities: Translated = {
     installedFor: "Instalirano. {{name}} to može koristiti od sljedeće poruke.",
     installFailed: "Vještina nije instalirana. Pokušajte ponovno.",
     blocked: "Hermes je u njoj pronašao nešto opasno pa se ne može instalirati.",
-    ownerOnly:
-      "Vještine može instalirati samo osoba koja je postavila Helpovi jer dodaju datoteke koje su napisali drugi.",
+    ownerOnly: "Vještine može instalirati samo vlasnik jer dodaju datoteke koje su napisali drugi.",
     trust: {
       builtin: "Dolazi s Hermesom",
       trusted: "Iz pouzdanog izvora",
@@ -107,7 +106,7 @@ export const abilities: Translated = {
     empty: "Još nema dodataka. Uz dodatke iz Hermesova kataloga {{name}} dobiva nove alate.",
     open: "Pronađi dodatke",
     ownerOnly:
-      "Dodatke može uključiti ili isključiti samo osoba koja je postavila Helpovi jer izvršavaju vlastiti kod na poslužitelju.",
+      "Dodatke može uključiti ili isključiti samo vlasnik jer izvršavaju vlastiti kod na poslužitelju.",
     changeFailed: "Dodatak {{plugin}} nije promijenjen. Pokušajte ponovno.",
     removed: "Nakon instalacije uklonjen iz Hermesova kataloga",
     fromGit: "Instaliran s vlastite adrese, ne iz kataloga",
@@ -175,8 +174,7 @@ export const abilities: Translated = {
         "Dodatak nije instaliran. Hermes ga je možda odbio nakon provjere ili preuzimanje nije uspjelo.",
       refused: "Hermes ga nije instalirao: {{reason}}",
       tooNew: "Treba noviji Hermes od onoga na ovom poslužitelju.",
-      ownerOnly:
-        "Dodatke može instalirati samo osoba koja je postavila Helpovi jer izvršavaju kod koji su napisali drugi.",
+      ownerOnly: "Dodatke može instalirati samo vlasnik jer izvršavaju kod koji su napisali drugi.",
       tier: {
         official: "Izradio Hermes",
         verified: "Provjerio Hermes",
@@ -237,8 +235,7 @@ export const abilities: Translated = {
     shared: "Tekst je jedan: promjena stiže svakom Botu koji ga koristi.",
     sharedByOwner:
       "Tekst je isti za svakog Bota koji ga koristi pa ga mijenja samo vlasnik ovog radnog prostora. Svojim je Botovima i dalje možete uključiti ili isključiti.",
-    ownerOnly:
-      "Ovo drugim Botovima može uključiti samo osoba koja je postavila Helpovi jer su ga napisali drugi.",
+    ownerOnly: "Ovo drugim Botovima može uključiti samo vlasnik jer su ga napisali drugi.",
   },
   skill: {
     content: "Sadržaj",
@@ -275,8 +272,7 @@ export const abilities: Translated = {
     blocked: "Još ne radi na računalu ovog Bota",
     setUp: "Postavi",
     setUpInModels: "Postavi na stranici „Modeli”",
-    ownerOnly:
-      "Ovo može uključiti samo osoba koja je postavila Helpovi jer instalira program na poslužitelj.",
+    ownerOnly: "Ovo može uključiti samo vlasnik jer instalira program na poslužitelj.",
     settingUp: "{{name}} priprema alat {{tool}}. To može potrajati nekoliko minuta.",
     changeFailed: "Alat {{tool}} nije promijenjen. Pokušajte ponovno.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -311,7 +307,7 @@ export const abilities: Translated = {
     save: "Spremi",
     saving: "Spremanje…",
     ownerOnly:
-      "Uslugu može povezati samo osoba koja je postavila Helpovi jer se korištenje njezinih ključeva može naplaćivati.",
+      "Uslugu može povezati samo vlasnik jer se korištenje njezinih ključeva može naplaćivati.",
     refused: "Hermes nije prihvatio jednu vrijednost. Provjerite je pa pokušajte ponovno.",
     failed: "Alat nije postavljen. Pokušajte ponovno.",
     stillNeeds: "{{service}} još treba svoje ključeve.",

@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "설정 중인 컴퓨터에서 모델을 직접 실행해요. 내용이 밖으로 나가지 않고 무료지만, 대부분의 온라인 서비스보다 느려요.",
   loadError: "지금은 Hermes에 연결할 수 없어요. 실행 중인지 확인하고 다시 시도해 주세요.",
   unsupported: "이 버전의 Hermes는 이 컴퓨터에서 모델을 실행할 수 없어요.",
-  readOnly: "Helpovi를 설치한 사람만 이 모델을 변경할 수 있어요.",
+  readOnly: "소유자만 이 모델을 변경할 수 있어요.",
   empty: "이 컴퓨터에서 쓸 수 있는 모델이 Hermes에 없어요.",
   machine: "이 컴퓨터",
   graphics: "그래픽 카드",

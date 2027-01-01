@@ -145,7 +145,7 @@ export const desktop: Translated = {
     connect: "Hubungkan",
     connecting: "Menghubungkan…",
     back: "Kembali ke {{host}}",
-    hint: "Orang yang menyiapkan Helpovi tahu alamatnya. Alamat ini sama dengan yang Anda buka di browser.",
+    hint: "Pemilik ruang kerja tahu alamatnya. Alamat ini sama dengan yang Anda buka di browser.",
     invalid: "Masukkan alamat web seperti helpovi.example.com.",
     insecure: "Pakai alamat https. Alamat http biasa hanya berfungsi di jaringan Anda sendiri.",
     unreachable: "Tidak ada respons dari {{host}}. Periksa alamat dan koneksi Anda.",

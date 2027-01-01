@@ -199,7 +199,7 @@ export const memory: Translated = {
     offSteps:
       "Ili kuiwasha, chagua modeli za kumbukumbu, kisha uiandae kwenye kompyuta hii, au utumie Honcho uliyo nayo tayari.",
     ownHoncho: "Tumia Honcho uliyo nayo tayari",
-    offNotAdmin: "Kumbukumbu imezimwa. Mtu aliyesakinisha Helpovi anaweza kuiwasha hapa.",
+    offNotAdmin: "Kumbukumbu imezimwa. Mmiliki anaweza kuiwasha hapa.",
     connect: "Washa",
     address: "Anwani ya Honcho",
     addressHint: "Mahali Honcho yako inapojibu, kama https://honcho.example.com.",
@@ -224,6 +224,8 @@ export const memory: Translated = {
     notReachable: "Hakuna Honcho iliyojibu kwenye anwani hiyo.",
     ownAddress:
       "Hiyo ni anwani ya Helpovi, ambayo Honcho hupewa. Andika anwani ambako Honcho yenyewe hujibu.",
+    searchFailed:
+      "Honcho hiyo inajibu, lakini utafutaji wake haufanyi kazi. Angalia modeli ya embedding inayotumia, kisha ujaribu tena.",
     failed: "Imeshindwa kuwasha kumbukumbu. Jaribu tena.",
     linked: {
       title: "Kompyuta nyingine",
@@ -317,6 +319,40 @@ export const memory: Translated = {
         undid: "La mwisho: {{who}} alitendua badiliko",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Huduma ya kumbukumbu haikubali tena ufunguo wa Helpovi.",
+    unreachable: "Imeshindwa kufikia huduma ya kumbukumbu.",
+    slow: "Huduma ya kumbukumbu inachelewa mno kujibu.",
+    failing: "Huduma ya kumbukumbu inajibu kwa hitilafu.",
+    credit: "Salio la akaunti ya huduma ya kumbukumbu limekwisha.",
+    stopped: "Huduma ya kumbukumbu imesimama kwenye kompyuta inayoendesha Helpovi.",
+    dockerStopped:
+      "Kumbukumbu hufanya kazi ndani ya Docker, na Docker haifanyi kazi sasa kwenye kompyuta ya Helpovi.",
+    noModel: "Hakuna modeli ya kutafuta iliyochaguliwa kwa ajili ya kumbukumbu.",
+    paused: "Kumbukumbu imesitishwa pamoja na kazi zote.",
+    limit: "Kumbukumbu inasubiri kwa sababu eneo la kazi limefikia bajeti yake.",
+    modelCredit: "Salio limekwisha kwenye huduma ya modeli ya kutafuta ya kumbukumbu.",
+    modelRefused: "Huduma ya modeli ya kutafuta ya kumbukumbu inakataa kuingia au ufunguo.",
+    modelFailing: "Modeli ya kutafuta ya kumbukumbu haijibu.",
+    start: "Anzisha upya kumbukumbu",
+    started: "Kumbukumbu imeanzishwa upya.",
+    open: {
+      accounts: "Fungua akaunti za modeli",
+      budget: "Fungua bajeti",
+    },
+  },
+  notLearning: {
+    noModel:
+      "Hakuna modeli ya kufikiria iliyochaguliwa kwa ajili ya kumbukumbu, kwa hiyo haijifunzi lolote jipya.",
+    paused: "Kazi zote zimesitishwa, kwa hiyo kumbukumbu haijifunzi lolote jipya.",
+    limit: "Eneo la kazi limefikia bajeti yake, kwa hiyo kumbukumbu haijifunzi lolote jipya.",
+    modelCredit:
+      "Salio limekwisha kwenye huduma ya modeli ya kufikiria ya kumbukumbu, kwa hiyo kumbukumbu haijifunzi lolote jipya.",
+    modelRefused:
+      "Huduma ya modeli ya kufikiria ya kumbukumbu inakataa kuingia au ufunguo, kwa hiyo kumbukumbu haijifunzi lolote jipya.",
+    modelFailing:
+      "Modeli ya kufikiria ya kumbukumbu haijibu, kwa hiyo kumbukumbu haijifunzi lolote jipya.",
   },
   host: {
     title: "Kumbukumbu kwenye kompyuta hii",

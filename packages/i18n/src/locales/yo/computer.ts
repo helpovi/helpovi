@@ -19,7 +19,7 @@ export const computer: Translated = {
   setup: {
     title: "Ṣètò kọ̀ǹpútà fún àwọn Bot rẹ",
     body: "Bot kọ̀ọ̀kan máa ní desktop kékeré tirẹ̀ lórí sáfà, bíi 200 MB, ẹ̀ẹ̀kan péré la máa fi sórí ẹ̀rọ. Lẹ́yìn náà, wàá lè máa wo bí wọ́n ṣe ń ṣiṣẹ́, kí o sì gba ìṣàkóso nígbà tí wọ́n bá nílò rẹ.",
-    member: "{{name}} kò tíì ní kọ̀ǹpútà. Ẹni tó ṣètò Helpovi lè fi í kún un láti ojú ìwé yìí.",
+    member: "{{name}} kò tíì ní kọ̀ǹpútà. Olùdarí kan lè fi í kún un láti ojú ìwé yìí.",
     whatTitle: "Ohun tó máa wọ sáfà",
     what: "Ojú ẹ̀rọ àfarawé àti desktop fẹ́ẹ́rẹ́ (TigerVNC àti Xfce) láti ọ̀dọ̀ package manager sáfà náà fúnra rẹ̀. Kò sí ohun tó máa ṣiṣẹ́ títí kọ̀ǹpútà Bot kan á fi wà ní títàn.",
     start: "Ṣètò",

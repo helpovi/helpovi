@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Til að stofna reikning þarf boð. Biddu þann sem setti Helpovi upp um tengil.",
+  signUpClosed: "Til að stofna reikning þarf boð. Biddu eiganda vinnusvæðisins um tengil.",
   invitationInvalid:
     "Þessi boðstengill virkar ekki. Athugaðu hvort þú afritaðir hann allan eða biddu um nýjan.",
   invitationExpired: "Þetta boð er útrunnið. Biddu um nýjan tengil.",

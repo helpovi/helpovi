@@ -17,6 +17,8 @@ export const invitations: Translated = {
   creating: "Kuriama…",
   readyTitle: "Kvietimo nuoroda paruošta",
   readyNote: "Nukopijuokite ją ir nusiųskite žmogui. Daugiau ji nebus rodoma.",
+  onlyHere:
+    "Ši nuoroda atsidaro tik šiame kompiuteryje. Kad ji veiktų ir pakviestam žmogui, pirma nustatykite nuotolinę prieigą.",
   link: "Kvietimo nuoroda",
   copy: "Kopijuoti nuorodą",
   copied: "Nukopijuota",

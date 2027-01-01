@@ -153,7 +153,7 @@ export const voice: Translated = {
     saved: "Sábháladh an guth: {{name}} · {{voice}}",
     savedAll: "Sábháladh an guth do gach Bot · {{voice}}",
     hello: "Haigh, is mise {{name}}. Seo é mo ghuth.",
-    member: "Is é an duine a shuiteáil Helpovi a roghnaíonn an guth.",
+    member: "Is é úinéir a roghnaíonn an guth.",
     loadError:
       "Ní féidir na socruithe gutha a léamh. Féach an bhfuil Hermes ag rith agus bain triail eile as.",
   },

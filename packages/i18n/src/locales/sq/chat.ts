@@ -1173,6 +1173,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Kujtesa nuk po përgjigjet. Tani për tani {{name}} punon pa të.",
+      because: "{{why}} Për momentin {{name}} punon pa kujtesën e vet.",
+      unsure:
+        "Kujtesa nuk konfirmoi një pjesë të bisedës me {{name}}, prandaj ajo mund të mos jetë ruajtur.",
       lost: "Kujtesa përgjigjet përsëri, por nuk u ruajt një pjesë e asaj që ndërkohë iu tha Botit {{name}}.",
       open: "Kontrollo kujtesën",
     },

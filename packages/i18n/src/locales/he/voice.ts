@@ -143,7 +143,7 @@ export const voice: Translated = {
     saved: "הקול נשמר עבור {{name}} · {{voice}}",
     savedAll: "הקול נשמר לכל הבוטים · {{voice}}",
     hello: "היי, אני {{name}}. ככה נשמע הקול שלי.",
-    member: "מי שהתקין את Helpovi בוחר את הקול.",
+    member: "הבעלים בוחרים את הקול.",
     loadError: "אי אפשר לקרוא את הגדרות הקול. ודאו ש-Hermes פועל ונסו שוב.",
   },
 };

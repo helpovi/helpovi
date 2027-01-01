@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Modelele nu se pot încărca momentan. Verifică dacă Hermes rulează, apoi încearcă din nou.",
-  readOnly: "Doar persoana care a instalat Helpovi poate modifica modelele și serviciile.",
+  readOnly: "Doar un proprietar poate modifica modelele și serviciile.",
   defaultTitle: "Model implicit",
   defaultNone: "Încă niciunul",
   defaultFooter:

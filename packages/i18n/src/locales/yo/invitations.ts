@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Ń ṣẹ̀dá rẹ̀…",
   readyTitle: "Líǹkì ìwé ìpè rẹ ti ṣe tán",
   readyNote: "Ṣàdàkọ rẹ̀, kí o sì fi ránṣẹ́ sí ẹni náà. Kò ní hàn mọ́ lẹ́yìn èyí.",
+  onlyHere:
+    "Orí kọ̀ǹpútà yìí nìkan ni líǹkì yìí ti lè ṣí. Ṣètò ìwọlé láti òkèèrè kí o tó pe ẹnikẹ́ni, kí líǹkì náà lè ṣí fún ẹni náà.",
   link: "Líǹkì ìwé ìpè",
   copy: "Ṣàdàkọ líǹkì",
   copied: "Ti ṣàdàkọ",

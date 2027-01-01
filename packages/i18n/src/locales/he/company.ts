@@ -1133,6 +1133,7 @@ export const company: Translated = {
       undo: "ביטול הפעולה",
       failed: "המחיר לא נשמר. נסו שוב.",
       footer: "סכום קבוע ליד ההוצאות שלמעלה. אף תקציב לא סופר אותו.",
+      only: "שימוש רק במה שמינוי מכסה",
     },
     limits: {
       measure: "מה להגביל",
@@ -1602,6 +1603,15 @@ export const company: Translated = {
   changes: {
     title: "היסטוריית השינויים",
     noneHere: "אין כאן עדיין שינויים.",
+    kinds: "סוג השינוי",
+    kind: {
+      all: "הכול",
+      settings: "כללים והגדרות",
+      money: "כסף",
+      work: "עבודה",
+      people: "אנשים וגישה",
+    },
+    noneOfKind: "אין עדיין שינויים מהסוג הזה.",
     intro: "מה השתנה באופן שבו סביבת העבודה פועלת, ומי שינה. אפשר לבטל את השינוי האחרון.",
     loadError: "אי אפשר לטעון את היסטוריית השינויים כרגע. ודאו שהשרת פועל ונסו שוב.",
     empty:
@@ -1849,8 +1859,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}}: הגבלת הבוטים לעבודה במחשב שלהם בלבד",
     ownComputerOff: "{{name}}: ביטול ההגבלה של הבוטים לעבודה במחשב שלהם בלבד",
     helpoviUpdate: {
-      automaticOn: "{{name}}: הפעלת עדכוני האבטחה האוטומטיים של Helpovi",
-      automaticOff: "{{name}}: כיבוי עדכוני האבטחה האוטומטיים של Helpovi",
+      automaticOn: "{{name}}: הפעלת העדכונים האוטומטיים של Helpovi",
+      automaticOff: "{{name}}: כיבוי העדכונים האוטומטיים של Helpovi",
       postponed: "{{name}}: דחיית העדכון ל-Helpovi {{version}}",
       asked: "{{name}}: התחלת ההתקנה של Helpovi {{version}}",
       installed: "Helpovi עודכן מגרסה {{from}} לגרסה {{version}}",

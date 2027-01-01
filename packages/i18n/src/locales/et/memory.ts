@@ -198,7 +198,7 @@ export const memory: Translated = {
     offSteps:
       "Sisselülitamiseks vali mälu mudelid ja seadista siis mälu selles arvutis või kasuta Honchot, mis sul juba töötab.",
     ownHoncho: "Kasuta oma töötavat Honchot",
-    offNotAdmin: "Mälu on väljas. Helpovi seadistaja saab selle siin sisse lülitada.",
+    offNotAdmin: "Mälu on väljas. Omanik saab selle siin sisse lülitada.",
     connect: "Lülita sisse",
     address: "Honcho aadress",
     addressHint: "Aadress, kus sinu Honcho vastab, näiteks https://honcho.example.com.",
@@ -223,6 +223,8 @@ export const memory: Translated = {
     notReachable: "Sellel aadressil ei vastanud ükski Honcho.",
     ownAddress:
       "See on Helpovi aadress, mis antakse Honchole. Sisesta aadress, kus vastab Honcho ise.",
+    searchFailed:
+      "See Honcho vastab, kuid selle otsing ei tööta. Kontrolli, millist embedding-mudelit see kasutab, ja proovi uuesti.",
     failed: "Mälu ei õnnestunud sisse lülitada. Proovi uuesti.",
     linked: {
       title: "Teised arvutid",
@@ -314,6 +316,36 @@ export const memory: Translated = {
         undid: "Viimane: {{who}} võttis muudatuse tagasi",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Mäluteenus ei võta Helpovi võtit enam vastu.",
+    unreachable: "Mäluteenusega ei saa ühendust.",
+    slow: "Mäluteenus vastab liiga aeglaselt.",
+    failing: "Mäluteenus vastab veaga.",
+    credit: "Mäluteenuse kontol on krediit otsas.",
+    stopped: "Mäluteenus on seisma jäänud arvutis, kus Helpovi töötab.",
+    dockerStopped: "Mälu töötab Dockeris, kuid Docker ei tööta praegu Helpovi arvutis.",
+    noModel: "Mälule pole otsingumudelit valitud.",
+    paused: "Mälu on pausil koos kogu tööga.",
+    limit: "Mälu ootab, sest tööruumi eelarve limiit on täis.",
+    modelCredit: "Mälu otsingumudeli teenuses on krediit otsas.",
+    modelRefused: "Mälu otsingumudeli teenus ei võta sisselogimist või võtit vastu.",
+    modelFailing: "Mälu otsingumudel ei vasta.",
+    start: "Taaskäivita mälu",
+    started: "Mälu taaskäivitatud",
+    open: {
+      accounts: "Ava mudelite kontod",
+      budget: "Ava eelarve",
+    },
+  },
+  notLearning: {
+    noModel: "Mälule pole mõtlemismudelit valitud, seega ei õpi see midagi uut.",
+    paused: "Kogu töö on pausil, seega ei õpi mälu midagi uut.",
+    limit: "Tööruumi eelarve limiit on täis, seega ei õpi mälu midagi uut.",
+    modelCredit: "Mälu mõtlemismudeli teenuses on krediit otsas, seega ei õpi mälu midagi uut.",
+    modelRefused:
+      "Mälu mõtlemismudeli teenus ei võta sisselogimist või võtit vastu, seega ei õpi mälu midagi uut.",
+    modelFailing: "Mälu mõtlemismudel ei vasta, seega ei õpi mälu midagi uut.",
   },
   host: {
     title: "Mälu selles arvutis",

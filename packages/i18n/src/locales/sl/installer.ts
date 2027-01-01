@@ -669,6 +669,9 @@ export const installer: Translated = {
     gatewayStarted: "Storitev Hermesovega prehoda je posodobljena in deluje",
     gatewayFailed: "Storitev Hermesovega prehoda se ni zagnala",
     noGatewayService: "V tej mapi Hermesa ni storitve prehoda; prehod zažene strežnik Helpovija",
+    memory: "Vnovični zagon spomina",
+    memoryStarted: "Spomin spet deluje",
+    memoryFailed: "Spomin se ni zagnal. {{reason}}",
     done: "Popravljeno: Helpovi je povezan s Hermesom.",
     notDone:
       "Helpovi se še vedno ne more povezati s Hermesom; vzrok je v zgornjem sporočilu Hermesa.",

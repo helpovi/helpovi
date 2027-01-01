@@ -22,6 +22,11 @@ export const board: Translated = {
   all: "Összes",
   byColumn: "Oszlop",
   laneEmpty: "{{column}}, üres",
+  kept: {
+    line: "Megmaradt, amit korábban írtál.",
+    clash: "Közben valaki más is módosította ugyanezt. Ha mented, a tiéd marad meg.",
+    discard: "Elvetés",
+  },
   search: {
     label: "Keresés a feladatok között",
     close: "Keresés bezárása",

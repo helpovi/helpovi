@@ -147,7 +147,7 @@ export const voice: Translated = {
     saved: "Sauti ya {{name}} imehifadhiwa · {{voice}}",
     savedAll: "Sauti ya kila Bot imehifadhiwa · {{voice}}",
     hello: "Hujambo, mimi ni {{name}}. Hivi ndivyo ninavyosikika.",
-    member: "Mtu aliyesakinisha Helpovi ndiye anayechagua sauti.",
+    member: "Mmiliki ndiye anayechagua sauti.",
     loadError:
       "Imeshindwa kusoma mipangilio ya sauti. Hakikisha Hermes inafanya kazi, kisha ujaribu tena.",
   },

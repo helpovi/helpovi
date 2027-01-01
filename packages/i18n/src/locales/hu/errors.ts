@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Új fiókhoz meghívó kell. Kérj linket attól, aki a Helpovit telepítette.",
+  signUpClosed: "Új fiókhoz meghívó kell. Kérj linket a munkaterület egyik tulajdonosától.",
   invitationInvalid:
     "Ez a meghívólink nem működik. Ellenőrizd, hogy az egészet kimásoltad-e, vagy kérj újat.",
   invitationExpired: "Ez a meghívó lejárt. Kérj új linket.",

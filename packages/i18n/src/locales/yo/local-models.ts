@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Lo módẹ́lì lórí kọ̀ǹpútà tí ò ń ṣètò. Ó wà lọ́dọ̀ rẹ nìkan, ọ̀fẹ́ sì ni, àmọ́ ó lọ́ra ju ọ̀pọ̀ olùpèsè orí ayélujára lọ.",
   loadError: "Hermes kò ṣeé kàn sí báyìí. Rí i dájú pé ó ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
   unsupported: "Ẹ̀yà Hermes yìí kò lè lo módẹ́lì lórí kọ̀ǹpútà yìí.",
-  readOnly: "Ẹni tó ṣètò Helpovi nìkan ló lè yí àwọn módẹ́lì yìí padà.",
+  readOnly: "Olùdarí nìkan ló lè yí àwọn módẹ́lì yìí padà.",
   empty: "Hermes kò ní módẹ́lì fún kọ̀ǹpútà yìí.",
   machine: "Kọ̀ǹpútà yìí",
   graphics: "Káàdì àwòrán (GPU)",

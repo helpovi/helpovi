@@ -21,6 +21,11 @@ export const board: Translated = {
   all: "すべて",
   byColumn: "列",
   laneEmpty: "{{column}}、タスクなし",
+  kept: {
+    line: "前に入力した内容が残っています。",
+    clash: "その間に、ほかの人が同じ箇所を変更しました。保存すると、自分の内容に置き換わります。",
+    discard: "破棄",
+  },
   search: {
     label: "タスクを検索",
     close: "検索を閉じる",

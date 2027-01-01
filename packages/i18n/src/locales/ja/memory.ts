@@ -192,7 +192,7 @@ export const memory: Translated = {
     offSteps:
       "オンにするには、メモリのモデルを選んでから、このコンピューターにメモリをセットアップするか、すでに運用しているHonchoを使ってください。",
     ownHoncho: "運用中のHonchoを使う",
-    offNotAdmin: "メモリはオフです。Helpoviをセットアップした人が、ここでオンにできます。",
+    offNotAdmin: "メモリはオフです。オーナーがここでオンにできます。",
     connect: "オンにする",
     address: "Honchoのアドレス",
     addressHint: "Honchoに接続できるアドレスです。例: https://honcho.example.com",
@@ -218,6 +218,8 @@ export const memory: Translated = {
     notReachable: "このアドレスからHonchoの応答がありません。",
     ownAddress:
       "これは、Honchoに設定するHelpoviのアドレスです。Honcho自体のアドレスを入力してください。",
+    searchFailed:
+      "このHonchoは応答していますが、検索が動作しません。使用している埋め込みモデルを確認して、もう一度お試しください。",
     failed: "メモリをオンにできませんでした。もう一度お試しください。",
     linked: {
       title: "ほかのコンピューター",
@@ -304,6 +306,38 @@ export const memory: Translated = {
         undid: "最新: {{who}}が変更を元に戻しました",
       },
     },
+  },
+  trouble: {
+    keyRefused: "メモリのサービスが、Helpoviのキーを受け付けなくなりました。",
+    unreachable: "メモリのサービスに接続できません。",
+    slow: "メモリのサービスの応答に時間がかかりすぎています。",
+    failing: "メモリのサービスがエラーを返しています。",
+    credit: "メモリのサービスのアカウントに、クレジットが残っていません。",
+    stopped: "Helpoviが動いているコンピューターで、メモリのサービスが停止しています。",
+    dockerStopped:
+      "メモリはDockerで動きますが、HelpoviのコンピューターでDockerが起動していません。",
+    noModel: "メモリの検索モデルが選ばれていません。",
+    paused: "すべての仕事を一時停止しているため、メモリも止まっています。",
+    limit: "ワークスペースが予算の上限に達したため、メモリは待機しています。",
+    modelCredit: "メモリの検索モデルのサービスに、クレジットが残っていません。",
+    modelRefused: "メモリの検索モデルのサービスが、ログインまたはキーを受け付けません。",
+    modelFailing: "メモリの検索モデルが応答していません。",
+    start: "メモリを再起動",
+    started: "メモリを再起動しました。",
+    open: {
+      accounts: "モデルのアカウントを開く",
+      budget: "予算を開く",
+    },
+  },
+  notLearning: {
+    noModel: "メモリの思考モデルが選ばれていないため、新しいことを覚えません。",
+    paused: "すべての仕事を一時停止しているため、メモリは新しいことを覚えません。",
+    limit: "ワークスペースが予算の上限に達したため、メモリは新しいことを覚えません。",
+    modelCredit:
+      "メモリの思考モデルのサービスにクレジットが残っていないため、メモリは新しいことを覚えません。",
+    modelRefused:
+      "メモリの思考モデルのサービスがログインまたはキーを受け付けないため、メモリは新しいことを覚えません。",
+    modelFailing: "メモリの思考モデルが応答していないため、メモリは新しいことを覚えません。",
   },
   host: {
     title: "このコンピューターのメモリ",

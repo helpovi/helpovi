@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Bejelentkezés",
   signOut: "Kijelentkezés",
   welcomeBack: "Üdv újra itt",
-  signInHint: "Még nincs fiókod? Kérj meghívólinket attól, aki a Helpovit telepítette.",
+  signInHint: "Még nincs fiókod? Kérj meghívólinket a munkaterület egyik tulajdonosától.",
   ownerTitle: "A Helpovi beállítása",
   ownerIntro: "Te vagy itt az első. Te kezeled ezt a munkaterületet, és másokat is meghívhatsz.",
   dataMissing:

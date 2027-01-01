@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Uuteen tiliin tarvitaan kutsu. Pyydä linkki Helpovin asentajalta.",
+  signUpClosed: "Uuteen tiliin tarvitaan kutsu. Pyydä linkki työtilan omistajalta.",
   invitationInvalid: "Kutsulinkki ei toimi. Tarkista, että kopioit sen kokonaan, tai pyydä uusi.",
   invitationExpired: "Kutsu on vanhentunut. Pyydä uusi linkki.",
   invitationUsed: "Kutsu on jo käytetty. Pyydä uusi linkki.",

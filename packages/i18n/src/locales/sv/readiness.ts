@@ -6,6 +6,12 @@ export const readiness: Translated = {
   ask: "Be {{main}} göra klart allt",
   draft:
     "Gör klart Helpovi: kontrollera hur långt installationen har kommit, ställ in det du kan och berätta vad bara jag kan göra.",
+  server: {
+    ask: "Fråga {{name}}",
+    background:
+      "Meddelandeappar och rutiner har slutat köras i Hermes. Starta dem igen och berätta varför de stannade.",
+    plugin: "Tillägget helpovi är avstängt i Hermes. Slå på det och säg till när det fungerar.",
+  },
   failed: "Det går inte att se hur långt installationen har kommit just nu.",
   allSet: "Allt som behövde ställas in är klart.",
   todo_one: "{{count}} sak att göra",

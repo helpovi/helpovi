@@ -486,6 +486,10 @@ export const files: Translated = {
     partial:
       "Klepetov nekaterih Botov ni bilo mogoče prebrati, zato na seznamu morda manjkajo datoteke.",
     loadError: "Predanih datotek ni bilo mogoče prebrati.",
+    search: "Iskanje po imenu",
+    bot: "Bot",
+    anyBot: "Vsi Boti",
+    noMatch: "Ni zadetkov med datotekami.",
     by: "Od Bota {{bot}}",
   },
   versions: {

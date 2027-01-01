@@ -23,6 +23,11 @@ export const board: Translated = {
   all: "Kõik",
   byColumn: "Veerg",
   laneEmpty: "{{column}}, tühi",
+  kept: {
+    line: "Varem kirjutatu on alles.",
+    clash: "Keegi teine muutis vahepeal sama kohta. Kui salvestad, jääb kehtima sinu versioon.",
+    discard: "Loobu tekstist",
+  },
   search: {
     label: "Otsi ülesandeid",
     close: "Sulge otsing",

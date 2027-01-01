@@ -472,6 +472,10 @@ export const files: Translated = {
     empty: "Neviens Bots vēl nav nodevis failu.",
     partial: "Dažu Botu čatus neizdevās nolasīt, tāpēc sarakstā var trūkt failu.",
     loadError: "Neizdevās nolasīt Botu nodotos failus.",
+    search: "Meklēt pēc nosaukuma",
+    bot: "Bots",
+    anyBot: "Visi Boti",
+    noMatch: "Šādu failu nav.",
     by: "Nodeva {{bot}}",
   },
   versions: {

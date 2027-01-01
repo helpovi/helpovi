@@ -63,6 +63,8 @@ export const botPage: Translated = {
     title: "Välimus ja käitumine",
     save: "Salvesta muudatused",
     discard: "Loobu",
+    overtaken:
+      "Keegi teine muutis vahepeal sama kohta. Kui salvestad, jääb kehtima sinu versioon. Kui valid „Loobu“, näed teise inimese oma.",
   },
   initiative: {
     title: "Mida ta ise esile toob",

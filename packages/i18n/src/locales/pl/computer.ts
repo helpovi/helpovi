@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Skonfiguruj komputery dla Botów",
     body: "Każdy Bot dostaje na serwerze własny niewielki pulpit. Zajmuje on około 200 MB i instaluje się tylko raz. Potem możesz patrzeć, jak Boty pracują, i przejmować sterowanie, gdy cię potrzebują.",
-    member:
-      "{{name}} nie ma jeszcze komputera. Może go dodać na tej stronie osoba, która zainstalowała Helpovi.",
+    member: "{{name}} nie ma jeszcze komputera. Może go dodać na tej stronie właściciel.",
     whatTitle: "Co zostanie zainstalowane",
     what: "Wirtualny ekran i lekki pulpit (TigerVNC i Xfce) z menedżera pakietów serwera. Nic nie działa, dopóki komputer Bota jest wyłączony.",
     start: "Skonfiguruj",

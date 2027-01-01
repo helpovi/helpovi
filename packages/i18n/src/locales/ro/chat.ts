@@ -1218,6 +1218,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Memoria nu răspunde. {{name}} lucrează deocamdată fără ea.",
+      because: "{{why}} {{name}} lucrează deocamdată fără memorie.",
+      unsure:
+        "Memoria nu a confirmat o parte din ce i s-a spus Botului {{name}}, așa că poate nu s-a salvat.",
       lost: "Memoria răspunde din nou, dar o parte din ce i s-a spus între timp Botului {{name}} nu s-a salvat.",
       open: "Verifică memoria",
     },

@@ -211,7 +211,7 @@ export const memory: Translated = {
     offSteps:
       "Żeby ją włączyć, wybierz modele pamięci, a potem skonfiguruj pamięć na tym komputerze albo użyj Honcho, które już u ciebie działa.",
     ownHoncho: "Użyj własnego Honcho",
-    offNotAdmin: "Pamięć jest wyłączona. Może ją tu włączyć osoba, która zainstalowała Helpovi.",
+    offNotAdmin: "Pamięć jest wyłączona. Może ją tu włączyć właściciel.",
     connect: "Włącz",
     address: "Adres Honcho",
     addressHint:
@@ -238,6 +238,8 @@ export const memory: Translated = {
     notReachable: "Pod tym adresem nie odpowiada żadne Honcho.",
     ownAddress:
       "To adres Helpovi, który podaje się w Honcho. Wpisz adres, pod którym odpowiada samo Honcho.",
+    searchFailed:
+      "To Honcho odpowiada, ale jego wyszukiwanie nie działa. Sprawdź, jakiego modelu embeddingów używa, i spróbuj ponownie.",
     failed: "Nie udało się włączyć pamięci. Spróbuj ponownie.",
     linked: {
       title: "Inne komputery",
@@ -341,6 +343,38 @@ export const memory: Translated = {
         undid: "Ostatnio: {{who}} cofa zmianę",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Usługa pamięci nie przyjmuje już klucza Helpovi.",
+    unreachable: "Brak połączenia z usługą pamięci.",
+    slow: "Usługa pamięci zbyt długo nie odpowiada.",
+    failing: "Usługa pamięci odpowiada błędem.",
+    credit: "Na koncie w usłudze pamięci skończyły się środki.",
+    stopped: "Usługa pamięci zatrzymała się na komputerze, na którym działa Helpovi.",
+    dockerStopped:
+      "Pamięć działa w Dockerze, a Docker nie jest uruchomiony na komputerze z Helpovi.",
+    noModel: "Nie wybrano modelu wyszukiwania dla pamięci.",
+    paused: "Pamięć jest wstrzymana razem z całą pracą.",
+    limit: "Pamięć czeka, bo obszar roboczy ma wykorzystany budżet.",
+    modelCredit: "W usłudze modelu wyszukiwania pamięci skończyły się środki.",
+    modelRefused: "Usługa modelu wyszukiwania pamięci odrzuca logowanie lub klucz.",
+    modelFailing: "Model wyszukiwania pamięci nie odpowiada.",
+    start: "Uruchom pamięć ponownie",
+    started: "Uruchomiono pamięć ponownie.",
+    open: {
+      accounts: "Otwórz konta modeli",
+      budget: "Otwórz budżet",
+    },
+  },
+  notLearning: {
+    noModel: "Nie wybrano modelu myślenia dla pamięci, więc nie uczy się ona niczego nowego.",
+    paused: "Cała praca jest wstrzymana, więc pamięć nie uczy się niczego nowego.",
+    limit: "Obszar roboczy ma wykorzystany budżet, więc pamięć nie uczy się niczego nowego.",
+    modelCredit:
+      "W usłudze modelu myślenia pamięci skończyły się środki, więc pamięć nie uczy się niczego nowego.",
+    modelRefused:
+      "Usługa modelu myślenia pamięci odrzuca logowanie lub klucz, więc pamięć nie uczy się niczego nowego.",
+    modelFailing: "Model myślenia pamięci nie odpowiada, więc pamięć nie uczy się niczego nowego.",
   },
   host: {
     title: "Pamięć na tym komputerze",

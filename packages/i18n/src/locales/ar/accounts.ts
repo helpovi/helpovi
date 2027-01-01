@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "يستخدم البوت {{name}} هذا النموذج، وتبدأ به البوتات الجديدة على هذا الكمبيوتر.",
   },
   loadError: "يتعذّر تحميل النماذج حاليًا. تأكّد من أن Hermes يعمل، ثم حاول مرة أخرى.",
-  readOnly: "تغيير النماذج والخدمات متاح فقط لمن أعدّ Helpovi.",
+  readOnly: "تغيير النماذج والخدمات متاح للمالكين فقط.",
   defaultTitle: "النموذج الافتراضي",
   defaultNone: "لا يوجد بعد",
   defaultFooter:

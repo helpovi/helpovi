@@ -21,6 +21,11 @@ export const board: Translated = {
   all: "全部",
   byColumn: "列",
   laneEmpty: "{{column}}，暂无任务",
+  kept: {
+    line: "你之前写的内容还在。",
+    clash: "这期间有人修改了同一处。保存后会换成你的内容。",
+    discard: "放弃",
+  },
   search: {
     label: "搜索任务",
     close: "关闭搜索",

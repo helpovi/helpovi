@@ -1121,6 +1121,7 @@ export const company: Translated = {
       failed: "An kasa ajiye farashin. Ku sake gwadawa.",
       footer:
         "Tsayayyen adadi ne bayan kuɗin da aka kashe a sama. Babu kasafin kuɗin da ke ƙirga shi.",
+      only: "Yi amfani da abin da tsarin biya ya ƙunsa kaɗai",
     },
     limits: {
       measure: "Abin da za a iyakance",
@@ -1589,6 +1590,15 @@ export const company: Translated = {
   changes: {
     title: "Tarihin canje-canje",
     noneHere: "Babu canje-canje a nan tukuna.",
+    kinds: "Nau’in canji",
+    kind: {
+      all: "Duka",
+      settings: "Ƙa’idoji da saituna",
+      money: "Kuɗi",
+      work: "Aiki",
+      people: "Mutane da damar shiga",
+    },
+    noneOfKind: "Babu canje-canje irin wannan tukuna.",
     intro:
       "Canje-canjen yadda wurin aikinku ke tafiya da waɗanda suka yi su. Kuna iya warware canjin ƙarshe.",
     loadError:
@@ -1832,8 +1842,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}}: an saita kowane Bot ya yi aiki a kwamfutarsa kaɗai",
     ownComputerOff: "{{name}}: an sake barin Bots su yi aiki a wasu kwamfutoci",
     helpoviUpdate: {
-      automaticOn: "{{name}}: an kunna sabuntawar tsaro ta atomatik ta Helpovi",
-      automaticOff: "{{name}}: an kashe sabuntawar tsaro ta atomatik ta Helpovi",
+      automaticOn: "{{name}}: an kunna sabuntawa ta atomatik ta Helpovi",
+      automaticOff: "{{name}}: an kashe sabuntawa ta atomatik ta Helpovi",
       postponed: "{{name}}: an jinkirta girka Helpovi {{version}}",
       asked: "{{name}}: an fara girka Helpovi {{version}}",
       installed: "An girka Helpovi {{version}} a maimakon {{from}}",

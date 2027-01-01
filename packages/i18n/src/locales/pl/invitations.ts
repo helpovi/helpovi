@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Tworzenie…",
   readyTitle: "Link z zaproszeniem jest gotowy",
   readyNote: "Skopiuj go i wyślij tej osobie. Nie pojawi się drugi raz.",
+  onlyHere:
+    "Ten link otwiera się tylko na tym komputerze. Zanim kogoś zaprosisz, skonfiguruj dostęp zdalny, żeby link działał też u tej osoby.",
   link: "Link z zaproszeniem",
   copy: "Kopiuj link",
   copied: "Skopiowano",

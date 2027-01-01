@@ -1,8 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed:
-    "Jaunam kontam vajadzīgs uzaicinājums. Palūdziet saiti cilvēkam, kurš instalēja Helpovi.",
+  signUpClosed: "Jaunam kontam vajadzīgs uzaicinājums. Palūdziet saiti darbvietas īpašniekam.",
   invitationInvalid:
     "Šī uzaicinājuma saite nedarbojas. Pārbaudiet, vai nokopējāt to visu, vai palūdziet jaunu.",
   invitationExpired: "Šī uzaicinājuma derīgums beidzies. Palūdziet jaunu saiti.",

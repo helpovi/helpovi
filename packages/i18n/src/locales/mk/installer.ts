@@ -662,6 +662,9 @@ export const installer: Translated = {
     gatewayFailed: "Услугата за мрежниот премин на Hermes не се стартува",
     noGatewayService:
       "Во оваа папка на Hermes нема услуга за мрежниот премин. Го стартува серверот на Helpovi",
+    memory: "Меморијата се стартува повторно",
+    memoryStarted: "Меморијата повторно работи",
+    memoryFailed: "Стартувањето на меморијата не успеа. {{reason}}",
     done: "Поправено: Helpovi има врска со Hermes.",
     notDone: "Helpovi сѐ уште нема врска со Hermes. Причината е во пораката од Hermes погоре.",
     stopped: "Поправањето е запрено.",

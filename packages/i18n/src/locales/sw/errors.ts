@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Ili kufungua akaunti mpya unahitaji mwaliko. Mwombe mtu aliyesakinisha Helpovi akupe kiungo.",
+    "Ili kufungua akaunti mpya unahitaji mwaliko. Mwombe mmiliki wa eneo la kazi akupe kiungo.",
   invitationInvalid:
     "Kiungo hiki cha mwaliko hakifanyi kazi. Hakikisha umekinakili chote, au omba kingine.",
   invitationExpired: "Muda wa mwaliko huu umekwisha. Omba kiungo kipya.",

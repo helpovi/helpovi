@@ -112,7 +112,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "工作区还在设置中",
-    body: "安装 Helpovi 的人还没有完成设置。完成后，这个页面会自动继续。",
+    body: "所有者还在设置工作区。完成后，这个页面会自动继续。",
     model: "还差一步：为 Bot 连接用来思考的模型。",
     bot: "主 Bot 还在准备中。",
     lookAround: "先四处看看",

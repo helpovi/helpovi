@@ -149,7 +149,7 @@ export const voice: Translated = {
     saved: "Stem opgeslagen voor {{name}} · {{voice}}",
     savedAll: "Stem opgeslagen voor alle Bots · {{voice}}",
     hello: "Hoi, ik ben {{name}}. Zo klink ik.",
-    member: "Degene die Helpovi heeft geïnstalleerd, kiest de stem.",
+    member: "Een eigenaar kiest de stem.",
     loadError:
       "De spraakinstellingen laden lukt nu niet. Controleer of Hermes draait en probeer het opnieuw.",
   },

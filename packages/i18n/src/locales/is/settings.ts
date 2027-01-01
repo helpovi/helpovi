@@ -17,7 +17,7 @@ export const settings: Translated = {
     failed: "Viðgerðin stöðvaðist áður en henni lauk. Reyndu aftur.",
     notInstalled: "Þessi netþjónn keyrir ekki úr uppsetningu sem Helpovi getur lagað.",
   },
-  readOnly: "Aðeins sá sem setti Helpovi upp getur breytt þessu.",
+  readOnly: "Aðeins eigandi getur breytt þessu.",
   mainBot: {
     fallback: "Aðalbottinn þinn",
   },
@@ -34,8 +34,22 @@ export const settings: Translated = {
     backups: "Öryggisafrit",
     memory: "Minni",
     server: "Netþjónn",
+    changes: "Breytingasaga",
     deleted: "Eytt",
     about: "Um Helpovi",
+  },
+  groups: {
+    you: "Þú",
+    workspace: "Vinnusvæði og Bottar",
+    server: "Netþjónn og aðgangur",
+  },
+  search: {
+    label: "Leita í stillingum",
+    results: "Stillingar sem fundust",
+    found_one: "{{count}} stilling fannst",
+    found_other: "{{count}} stillingar fundust",
+    none: "Engin stilling fannst. Prófaðu annað orð.",
+    everywhere: "Leita í öllu Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -165,6 +179,9 @@ export const settings: Translated = {
       title: "Regluleg öryggisafrit af vinnusvæðinu",
       body: "Hvert afrit er dulkóðað með endurheimtarlykli sem aðeins þú geymir. Án lykilsins getur enginn opnað afritið, ekki einu sinni Helpovi.",
       start: "Kveikja á öryggisafritum",
+      bodyKept:
+        "Öryggisafritun heldur áfram með endurheimtarlyklinum sem þú geymdir áður. Ef þú átt hann ekki lengur skaltu búa til nýjan.",
+      resume: "Kveikja með geymda lyklinum",
     },
     key: {
       title: "Endurheimtarlykillinn þinn",
@@ -180,7 +197,9 @@ export const settings: Translated = {
       saved: "Ég hef geymt endurheimtarlykilinn",
       turnOn: "Kveikja á öryggisafritum",
       useNew: "Nota nýja lykilinn",
+      cancel: "Hætta við",
       failed: "Ekki tókst að búa til lykil. Reyndu aftur.",
+      gone: "Annar endurheimtarlykill var búinn til á eftir þessum og því nota öryggisafritin ekki þennan. Búðu til nýjan lykil og geymdu hann.",
     },
     status: {
       title: "Staða",
@@ -247,6 +266,8 @@ export const settings: Translated = {
       sixHours: "Á 6 klst. fresti",
       hourly: "Á klukkutíma fresti",
       weekly: "Á sunnudögum kl. 04:00",
+      custom: "Sérsniðið",
+      clock: "Eftir klukku netþjónsins ({{zone}}).",
       label: "Cron-segð",
       hint: "Mínúta, klukkustund, dagur mánaðar, mánuður og vikudagur eftir klukku netþjónsins ({{zone}}).",
       next: "Næst: {{runs}}.",
@@ -306,6 +327,18 @@ export const settings: Translated = {
       newKeyHint: "Ef einhver annar gæti hafa séð lykilinn",
     },
     turnOff: "Slökkva á öryggisafritum",
+    turnedOff: "Slökkt er á öryggisafritum",
+    undo: "Afturkalla",
+    saved: "Stillingar öryggisafrita vistaðar",
+    row: {
+      failed: "Síðasta afrit mistókst",
+      copyFailed: "Afritun á annan stað mistókst",
+    },
+    tell: {
+      title: "Ekki tekst að taka öryggisafrit",
+      copyTitle: "Öryggisafrit afritast ekki á annan stað",
+      body: "{{why}} Helpovi reynir aftur á næsta tíma samkvæmt áætlun. Sjáðu hvað vantar undir [Stillingar > Öryggisafrit](/settings/backups).",
+    },
     restore: {
       title: "Endurheimt",
       footer:
@@ -415,6 +448,22 @@ export const settings: Translated = {
       "Hvernig símar og aðrar tölvur ná sambandi við þetta Helpovi, heima, á skrifstofunni eða hvar sem er.",
     now: "Núna",
     alsoAt: "Svarar líka á {{addresses}}.",
+    reach: {
+      checking: "Athugar hvort veffangið opnast",
+      open: "Veffangið opnast",
+      silent: "Veffangið opnast ekki",
+      silentWith: {
+        cloudflare:
+          "Helpovi reyndi að endurræsa göngin. Athugaðu nettengingu þessarar tölvu og lénið á Cloudflare-reikningnum þínum.",
+        cloudflareToken:
+          "Athugaðu í stjórnborði Cloudflare hvort göngin séu tengd og hvort „public hostname“ þeirra vísi á þessa tölvu.",
+        tailscale: "Athugaðu hvort Tailscale sé tengt í þessari tölvu.",
+        proxy: "Athugaðu hvort proxy-þjónninn sé í gangi og vísi þessu veffangi áfram á Helpovi.",
+        local: "Veffangið opnast aðeins í þessari tölvu.",
+        lan: "Veffangið opnast aðeins í tækjum á sama neti.",
+      },
+      again: "Athuga aftur",
+    },
     choose: "Breyta í",
     kinds: {
       local: "Aðeins þessi tölva",
@@ -795,6 +844,8 @@ export const settings: Translated = {
       ordinary: "Ný útgáfa",
     },
     when: "Uppfærslan er sett upp sjálfkrafa þegar Bottarnir þínir hafa lokið því sem þeir eru að gera. Í fyrsta lagi: {{from}}. Í síðasta lagi: {{latest}}.",
+    whenQuiet:
+      "Uppfærslan er sett upp sjálfkrafa þegar enginn er að nota Helpovi og Bottarnir þínir hafa lokið því sem þeir eru að gera. Í fyrsta lagi: {{from}}. Í síðasta lagi: {{latest}}.",
     postponed:
       "Uppfærslunni var frestað. Hún verður sett upp sjálfkrafa. Í fyrsta lagi: {{from}}. Í síðasta lagi: {{latest}}.",
     hold: {
@@ -839,9 +890,9 @@ export const settings: Translated = {
       update: "Fyrri útgáfa keyrir áfram.",
       interrupted: "Uppsetningin rofnaði og fyrri útgáfa keyrir áfram.",
     },
-    automatic: "Setja öryggisuppfærslur upp sjálfkrafa",
+    automatic: "Setja uppfærslur upp sjálfkrafa",
     automaticHint:
-      "Þú færð skilaboð fyrir og eftir hverja uppfærslu. Aðrar uppfærslur bíða þar til þú setur þær upp.",
+      "Helpovi undirbýr nýjar útgáfur í bakgrunni og skiptir yfir þegar enginn er að nota það. Þú færð skilaboð fyrir og eftir öryggisuppfærslu.",
     automaticFailed: "Ekki tókst að breyta þessu. Reyndu aftur.",
     tell: {
       willTitle: "Helpovi {{version}} lagar öryggisgalla",
@@ -959,6 +1010,30 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      quietUpdates: {
+        title: "Uppfærslur eru settar upp sjálfkrafa",
+        body: "Nýjar útgáfur eru nú settar upp þegar enginn notar Helpovi og enginn Botti er að vinna. Þú þarft ekkert að gera. Eigandi getur slökkt á þessu.",
+      },
+      worksLocally: {
+        title: "Engin truflun í tölvu Helpovi",
+        body: "Tölvuforritið þar þarf ekki lengur tenginguna að utan. Í vafra þar býðst þér að opna sömu síðu án hennar með einum smelli.",
+      },
+      everyDevice: {
+        title: "Tilkynningar berast í öll tækin þín",
+        body: "Síminn, vafrarnir og tölvuforritið fá nú sömu fréttir samtímis. Ef tilkynning kemst ekki til skila er hún send aftur.",
+      },
+      findSettings: {
+        title: "Finndu hvaða stillingu sem er",
+        body: "Stillingarnar eru í þremur flokkum og leitin fyrir ofan þá opnar þá réttu beint á sínum stað.",
+      },
+      keptForms: {
+        title: "Það sem þú byrjaðir að skrifa helst inni",
+        body: "Lokaðu nýju verkefni, rútínu eða athugasemd í miðju kafi og textinn bíður þín þegar þú kemur aftur, svo lengi sem forritið er opið.",
+      },
+      openSource: {
+        title: "Helpovi er opinn hugbúnaður",
+        body: "Leyfið er nú Apache 2.0. Þú mátt nota Helpovi, breyta því og deila því, líka fyrir fyrirtækið þitt.",
+      },
       remoteBack: {
         title: "Fjaraðgangur kemur aftur af sjálfu sér",
         body: "Ef tengingin sem opnar Helpovi annars staðar frá stöðvast fer hún sjálf aftur í gang. Viðgerð kemur henni líka í gang.",

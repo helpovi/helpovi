@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Ħaddem mudell fuq il-kompjuter li qed tissettja. Hu privat u b’xejn, imma iktar bil-mod mill-biċċa l-kbira tas-servizzi online.",
   loadError: "Hermes mhux qed jirrispondi. Ara li qed jaħdem u erġa’ pprova.",
   unsupported: "Din il-verżjoni ta’ Hermes ma tistax tħaddem mudelli fuq dan il-kompjuter.",
-  readOnly: "Dawn il-mudelli jista’ jbiddilhom biss min installa Helpovi.",
+  readOnly: "Dawn il-mudelli jista’ jbiddilhom biss wieħed mis-sidien.",
   empty: "Hermes m’għandu l-ebda mudell x’joffri għal dan il-kompjuter.",
   machine: "Dan il-kompjuter",
   graphics: "Karta grafika",

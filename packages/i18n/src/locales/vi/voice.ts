@@ -148,7 +148,7 @@ export const voice: Translated = {
     saved: "Đã lưu giọng nói cho {{name}} · {{voice}}",
     savedAll: "Đã lưu giọng nói cho mọi Bot · {{voice}}",
     hello: "Chào bạn, mình là {{name}}. Giọng của mình nghe như thế này.",
-    member: "Người thiết lập Helpovi là người chọn giọng nói.",
+    member: "Chủ sở hữu là người chọn giọng nói.",
     loadError:
       "Không đọc được cài đặt giọng nói. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
   },

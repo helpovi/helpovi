@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Ingia",
   signOut: "Ondoka",
   welcomeBack: "Karibu tena",
-  signInHint: "Wewe ni mgeni hapa? Mwombe mtu aliyesakinisha Helpovi kiungo cha mwaliko.",
+  signInHint: "Wewe ni mgeni hapa? Mwombe mmiliki wa eneo la kazi kiungo cha mwaliko.",
   ownerTitle: "Andaa Helpovi",
   ownerIntro:
     "Wewe ndiye mtu wa kwanza hapa. Unaweza kudhibiti eneo hili la kazi na kualika wengine.",

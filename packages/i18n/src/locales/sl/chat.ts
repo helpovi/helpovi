@@ -1236,6 +1236,8 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Spomin se ne odziva. {{name}} za zdaj dela brez njega.",
+      because: "{{why}} {{name}} za zdaj dela brez spomina.",
+      unsure: "Spomin ni potrdil dela pogovora z Botom {{name}}, zato ta del morda ni shranjen.",
       lost: "Spomin se spet odziva, vendar nekaj, kar je bilo medtem povedano Botu {{name}}, ni shranjeno.",
       open: "Preveri spomin",
     },

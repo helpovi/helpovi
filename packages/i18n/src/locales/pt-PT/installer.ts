@@ -677,6 +677,9 @@ export const installer: Translated = {
     gatewayFailed: "O serviço do gateway do Hermes não iniciou",
     noGatewayService:
       "Esta pasta do Hermes não tem serviço do gateway; é o servidor do Helpovi que inicia o gateway",
+    memory: "A reiniciar a memória",
+    memoryStarted: "A memória voltou a funcionar",
+    memoryFailed: "A memória não iniciou. {{reason}}",
     done: "Reparação concluída: o Helpovi comunica com o Hermes.",
     notDone:
       "O Helpovi continua sem conseguir comunicar com o Hermes; a mensagem do Hermes, acima, indica a causa.",

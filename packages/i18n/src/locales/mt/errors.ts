@@ -1,7 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Biex tiftaħ kont trid stedina. Itlob link lil min installa Helpovi.",
+  signUpClosed:
+    "Biex tiftaħ kont trid stedina. Itlob link lil wieħed mis-sidien tal-ispazju tax-xogħol.",
   invitationInvalid:
     "Dan il-link tal-istedina ma jaħdimx. Ara li kkupjajtu kollu, jew itlob wieħed ġdid.",
   invitationExpired: "Din l-istedina skadiet. Itlob link ġdid.",

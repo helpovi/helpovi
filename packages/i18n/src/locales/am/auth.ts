@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "ግባ",
   signOut: "ውጣ",
   welcomeBack: "እንኳን ደህና ተመለሱ",
-  signInHint: "አዲስ ነዎት? Helpoviን ካዋቀሩት ሰው የግብዣ ሊንክ ይጠይቁ።",
+  signInHint: "አዲስ ነዎት? ከሥራ ቦታው ባለቤቶች አንዱን የግብዣ ሊንክ ይጠይቁ።",
   ownerTitle: "Helpoviን ያዋቅሩ",
   ownerIntro: "እዚህ የመጀመሪያው ሰው እርስዎ ነዎት። ይህን የሥራ ቦታ ማስተዳደር እና ሌሎችን መጋበዝ ይችላሉ።",
   dataMissing: "በዚህ Helpovi ላይ ከዚህ በፊት ኩባንያ ከነበረ እዚህ ያቁሙ፤ ውሂቡ ከዚህ ሰርቨር ጋር አልተገናኘም።",

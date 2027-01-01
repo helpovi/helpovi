@@ -21,6 +21,11 @@ export const board: Translated = {
   all: "전체",
   byColumn: "열",
   laneEmpty: "{{column}}, 비어 있음",
+  kept: {
+    line: "전에 쓰던 내용이 그대로 있어요.",
+    clash: "그사이 다른 사람이 같은 부분을 변경했어요. 저장하면 내 내용으로 바뀌어요.",
+    discard: "변경 취소",
+  },
   search: {
     label: "작업 검색",
     close: "검색 닫기",

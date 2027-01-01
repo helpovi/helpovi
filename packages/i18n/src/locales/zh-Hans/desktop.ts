@@ -141,7 +141,7 @@ export const desktop: Translated = {
     connect: "连接",
     connecting: "正在连接…",
     back: "返回 {{host}}",
-    hint: "就是你在浏览器中打开的那个网址，可以向安装 Helpovi 的人索取。",
+    hint: "就是你在浏览器中打开的那个网址，可以向工作区的所有者索取。",
     invalid: "请输入网址，例如 helpovi.example.com。",
     insecure: "请使用 https 网址。http 只能在你自己的网络中使用。",
     unreachable: "{{host}} 没有响应，请检查网址和网络。",

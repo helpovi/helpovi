@@ -7,6 +7,13 @@ export const readiness: Translated = {
   ask: "{{main}} de rest laten instellen",
   draft:
     "Maak de installatie van Helpovi af: controleer hoe ver alles is, stel in wat je kunt en vertel me wat alleen ik kan doen.",
+  server: {
+    ask: "{{name}} vragen",
+    background:
+      "Berichtenapps en routines draaien niet meer in Hermes. Start ze opnieuw en vertel me waarom ze zijn gestopt.",
+    plugin:
+      "De plugin helpovi staat uit in Hermes. Zet die aan en laat het me weten als alles werkt.",
+  },
   failed: "Het overzicht van de installatie laden lukt nu niet.",
   allSet: "Alles wat nodig is, is ingesteld.",
   todo_one: "{{count}} te doen",

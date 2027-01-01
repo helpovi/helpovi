@@ -146,7 +146,7 @@ export const voice: Translated = {
     saved: "{{name}}の声を保存しました · {{voice}}",
     savedAll: "すべてのボットの声を保存しました · {{voice}}",
     hello: "こんにちは、{{name}}です。こんな声で話します。",
-    member: "声を選べるのは、Helpoviをセットアップした人です。",
+    member: "声を選べるのはオーナーです。",
     loadError: "声の設定を読み込めません。Hermesが起動しているか確認して、もう一度お試しください。",
   },
 };

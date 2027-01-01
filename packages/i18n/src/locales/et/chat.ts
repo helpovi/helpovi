@@ -1172,6 +1172,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Mälu ei vasta. {{name}} töötab praegu ilma selleta.",
+      because: "{{why}} {{name}} töötab praegu ilma mäluta.",
+      unsure:
+        "Mälu ei kinnitanud kõike, mida Botile {{name}} öeldi, seega võis osa salvestamata jääda.",
       lost: "Mälu vastab jälle, kuid osa Botile {{name}} vahepeal öeldust jäi salvestamata.",
       open: "Kontrolli mälu",
     },

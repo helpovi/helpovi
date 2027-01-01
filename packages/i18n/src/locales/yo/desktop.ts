@@ -144,7 +144,7 @@ export const desktop: Translated = {
     connect: "So pọ̀",
     connecting: "Ń so pọ̀…",
     back: "Padà sí {{host}}",
-    hint: "Ẹni tó ṣètò Helpovi mọ àdírẹ́sì náà. Òun ni o máa ń ṣí nínú aṣàwákiri.",
+    hint: "Olùdarí ibi iṣẹ́ náà mọ àdírẹ́sì rẹ̀. Òun ni o máa ń ṣí nínú aṣàwákiri.",
     invalid: "Kọ àdírẹ́sì wẹ́ẹ̀bù bíi helpovi.example.com.",
     insecure: "Lo àdírẹ́sì https. Orí nẹ́tíwọ̀kì tìrẹ nìkan ni http lásán ti ń ṣiṣẹ́.",
     unreachable: "Kò sí ohun tó dáhùn ní {{host}}. Yẹ àdírẹ́sì náà àti ìsopọ̀ rẹ wò.",

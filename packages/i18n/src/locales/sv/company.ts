@@ -1118,6 +1118,7 @@ export const company: Translated = {
       undo: "Ångra",
       failed: "Det gick inte att spara priset. Försök igen.",
       footer: "En fast summa vid sidan av utgifterna ovan. Ingen budget räknar den.",
+      only: "Använd bara det som abonnemang täcker",
     },
     limits: {
       measure: "Vad ska begränsas",
@@ -1591,6 +1592,15 @@ export const company: Translated = {
   changes: {
     title: "Ändringslogg",
     noneHere: "Inga ändringar här än.",
+    kinds: "Typ av ändring",
+    kind: {
+      all: "Alla",
+      settings: "Regler och inställningar",
+      money: "Pengar",
+      work: "Arbete",
+      people: "Personer och åtkomst",
+    },
+    noneOfKind: "Inga ändringar av den här typen än.",
     intro: "Ändringar i hur arbetsytan fungerar och vem som gjorde dem. Du kan ångra den senaste.",
     loadError:
       "Det går inte att ladda ändringsloggen just nu. Kontrollera att servern är igång och försök igen.",
@@ -1838,8 +1848,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} bestämde att Botar bara ska jobba på sin egen dator",
     ownComputerOff: "{{name}} lät Botar jobba på andra datorer igen",
     helpoviUpdate: {
-      automaticOn: "{{name}} slog på automatiska säkerhetsuppdateringar av Helpovi",
-      automaticOff: "{{name}} stängde av automatiska säkerhetsuppdateringar av Helpovi",
+      automaticOn: "{{name}} slog på automatiska uppdateringar av Helpovi",
+      automaticOff: "{{name}} stängde av automatiska uppdateringar av Helpovi",
       postponed: "{{name}} sköt upp uppdateringen till Helpovi {{version}}",
       asked: "{{name}} startade installationen av Helpovi {{version}}",
       installed: "Helpovi {{version}} installerades och ersatte {{from}}",

@@ -15,7 +15,7 @@ export const settings: Translated = {
     failed: "ጥገናው ሳይጠናቀቅ ቆሟል። እንደገና ይሞክሩ።",
     notInstalled: "ይህ ሰርቨር Helpovi ሊጠግነው ከሚችል ጭነት የሚሠራ አይደለም።",
   },
-  readOnly: "ይህን መቀየር የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
+  readOnly: "ይህን መቀየር የሚችሉት ባለቤቶች ብቻ ናቸው።",
   mainBot: {
     fallback: "ዋና ቦትዎ",
   },
@@ -32,8 +32,22 @@ export const settings: Translated = {
     backups: "ምትኬዎች",
     memory: "ትውስታ",
     server: "ሰርቨር",
+    changes: "የለውጦች መዝገብ",
     deleted: "የተሰረዙ",
     about: "ስለ Helpovi",
+  },
+  groups: {
+    you: "እርስዎ",
+    workspace: "የሥራ ቦታ እና ቦቶች",
+    server: "ሰርቨር እና መዳረሻ",
+  },
+  search: {
+    label: "ቅንብሮችን ፈልግ",
+    results: "የተገኙ ቅንብሮች",
+    found_one: "{{count}} ቅንብር ተገኝቷል",
+    found_other: "{{count}} ቅንብሮች ተገኝተዋል",
+    none: "የሚዛመድ ቅንብር የለም። ሌላ ቃል ይሞክሩ።",
+    everywhere: "በመላው Helpovi ፈልግ",
   },
   frame: {
     person: "{{name}}፣ {{title}}",
@@ -159,6 +173,8 @@ export const settings: Translated = {
       title: "የሥራ ቦታውን በመርሐ ግብር በምትኬ ያስቀምጡ",
       body: "እያንዳንዱ ምትኬ እርስዎ ብቻ በሚይዙት የመልሶ ማግኛ ቁልፍ ይመሰጠራል። ያለ ቁልፉ Helpoviን ጨምሮ ማንም ምትኬውን መክፈት አይችልም።",
       start: "ምትኬን አብራ",
+      bodyKept: "ምትኬዎች ቀደም ሲል ባስቀመጡት የመልሶ ማግኛ ቁልፍ ይቀጥላሉ። ቁልፉ አሁን ከሌለዎት አዲስ ይፍጠሩ።",
+      resume: "በተቀመጠው ቁልፍ አብራ",
     },
     key: {
       title: "የመልሶ ማግኛ ቁልፍዎ",
@@ -173,7 +189,9 @@ export const settings: Translated = {
       saved: "የመልሶ ማግኛ ቁልፉን አስቀምጫለሁ",
       turnOn: "ምትኬን አብራ",
       useNew: "በአዲሱ ቁልፍ ተጠቀም",
+      cancel: "ይቅር",
       failed: "ቁልፍ መፍጠር አልተቻለም። እንደገና ይሞክሩ።",
+      gone: "ከዚህ ቁልፍ በኋላ ሌላ የመልሶ ማግኛ ቁልፍ ስለተፈጠረ ምትኬዎች ይህን አይጠቀሙም። አዲስ ቁልፍ ይፍጠሩና ያስቀምጡት።",
     },
     status: {
       title: "ሁኔታ",
@@ -237,6 +255,8 @@ export const settings: Translated = {
       sixHours: "በየ6 ሰዓቱ",
       hourly: "በየሰዓቱ",
       weekly: "በየእሑዱ በ04:00",
+      custom: "ብጁ",
+      clock: "በሰርቨሩ ሰዓት ({{zone}})።",
       label: "የCron መግለጫ",
       hint: "ደቂቃ፣ ሰዓት፣ የወሩ ቀን፣ ወር እና የሳምንቱ ቀን፤ በሰርቨሩ ሰዓት ({{zone}})።",
       next: "ቀጣዮቹ፦ {{runs}}።",
@@ -293,6 +313,18 @@ export const settings: Translated = {
       newKeyHint: "የአሁኑን ቁልፍ ሌላ ሰው አይቶት ሊሆን ይችላል ብለው ካሰቡ",
     },
     turnOff: "ምትኬን አጥፋ",
+    turnedOff: "ምትኬ ጠፍቷል",
+    undo: "ቀልብስ",
+    saved: "የምትኬ ቅንብሮች ተቀምጠዋል",
+    row: {
+      failed: "የመጨረሻው ምትኬ አልተሳካም",
+      copyFailed: "የመጨረሻው ቅጂ አልተሳካም",
+    },
+    tell: {
+      title: "ምትኬ እየተቀመጠ አይደለም",
+      copyTitle: "ምትኬዎች እየተቀዱ አይደለም",
+      body: "{{why}} Helpovi በሚቀጥለው የምትኬ ሰዓት እንደገና ይሞክራል። ምን እንደሚያስፈልግ በ[ቅንብሮች > ምትኬዎች](/settings/backups) ውስጥ ይመልከቱ።",
+    },
     restore: {
       title: "ወደነበረበት መመለስ",
       footer:
@@ -394,6 +426,22 @@ export const settings: Translated = {
     intro: "ስልኮች እና ሌሎች ኮምፒውተሮች ከቤት፣ ከቢሮ ወይም ከየትኛውም ቦታ ከዚህ Helpovi ጋር የሚገናኙበት መንገድ።",
     now: "አሁን",
     alsoAt: "በእነዚህም አድራሻዎች ይከፈታል፦ {{addresses}}።",
+    reach: {
+      checking: "መከፈቱን በመፈተሽ ላይ",
+      open: "ይከፈታል",
+      silent: "አይከፈትም",
+      silentWith: {
+        cloudflare:
+          "Helpovi ተነሉን እንደገና ለማስጀመር ሞክሯል። የዚህን ኮምፒውተር የኢንተርኔት ግንኙነት እና በCloudflare መለያዎ ውስጥ ያለውን ዶሜይን ይፈትሹ።",
+        cloudflareToken:
+          "በCloudflare ዳሽቦርድ ውስጥ ተነሉ መገናኘቱን እና public hostname ወደዚህ ኮምፒውተር የሚያመራ መሆኑን ያረጋግጡ።",
+        tailscale: "Tailscale በዚህ ኮምፒውተር ላይ መገናኘቱን ያረጋግጡ።",
+        proxy: "ፕሮክሲው እየሠራ መሆኑን እና ይህን አድራሻ ወደ Helpovi የሚያስተላልፍ መሆኑን ያረጋግጡ።",
+        local: "የሚከፈተው በዚህ ኮምፒውተር ላይ ብቻ ነው።",
+        lan: "የሚከፈተው በዚሁ አውታረ መረብ ላይ ባሉ መሣሪያዎች ብቻ ነው።",
+      },
+      again: "እንደገና ፈትሽ",
+    },
     choose: "ወደ ሌላ መንገድ ቀይር",
     kinds: {
       local: "ይህ ኮምፒውተር ብቻ",
@@ -751,6 +799,8 @@ export const settings: Translated = {
       ordinary: "አዲስ ስሪት",
     },
     when: "ቦቶችዎ የያዙትን ሥራ ሲጨርሱ በራሱ ይጫናል። የሚጫነው ከዚህ ጊዜ በኋላ ነው፦ {{from}}። ቢዘገይ እስከ {{latest}}።",
+    whenQuiet:
+      "ማንም Helpoviን በማይጠቀምበት ጊዜ፣ ቦቶችዎ የያዙትን ሥራ ሲጨርሱ በራሱ ይጫናል። የሚጫነው ከዚህ ጊዜ በኋላ ነው፦ {{from}}። ቢዘገይ እስከ {{latest}}።",
     postponed: "እስከ {{from}} እንዲቆይ ተደርጓል። ከዚያ በኋላ በራሱ ይጫናል፤ ቢዘገይ እስከ {{latest}}።",
     hold: {
       hermes:
@@ -792,8 +842,9 @@ export const settings: Translated = {
       update: "ቀዳሚው ስሪት መሥራቱን ቀጥሏል።",
       interrupted: "ጭነቱ መሃል ላይ ተቋርጧል፤ ቀዳሚው ስሪት መሥራቱን ቀጥሏል።",
     },
-    automatic: "የደህንነት ዝማኔዎችን በራስ-ሰር መጫን",
-    automaticHint: "ከእያንዳንዱ ዝማኔ በፊት እና በኋላ መልዕክት ይደርስዎታል። ሌሎች ዝማኔዎች እርስዎ እስኪጭኗቸው ይጠብቃሉ።",
+    automatic: "ዝማኔዎችን በራስ-ሰር መጫን",
+    automaticHint:
+      "Helpovi አዳዲስ ስሪቶችን ከበስተጀርባ ያዘጋጃል፤ ማንም በማይጠቀምበት ጊዜም ወደ አዲሱ ይሸጋገራል። ከደህንነት ዝማኔ በፊት እና በኋላ መልዕክት ይደርስዎታል።",
     automaticFailed: "ይህን መቀየር አልተቻለም። እንደገና ይሞክሩ።",
     tell: {
       willTitle: "Helpovi {{version}} የደህንነት ችግር ያስተካክላል",
@@ -904,6 +955,30 @@ export const settings: Translated = {
     done: "ገባኝ",
     open: "ክፈት",
     notes: {
+      quietUpdates: {
+        title: "ዝማኔዎች በራሳቸው ይጫናሉ",
+        body: "አዳዲስ ስሪቶች አሁን የሚጫኑት ማንም Helpoviን በማይጠቀምበት እና ምንም ቦት በማይሠራበት ጊዜ ነው፤ እርስዎ የሚከተሉት እርምጃ የለም። ባለቤቶች ይህን ማጥፋት ይችላሉ።",
+      },
+      worksLocally: {
+        title: "በHelpovi በራሱ ኮምፒውተር ላይ መቋረጥ የለም",
+        body: "እዚያ ያለው የዴስክቶፕ መተግበሪያ ከእንግዲህ የውጭ ግንኙነት አያስፈልገውም። በአሳሽም ያንኑ ገጽ ያለ ውጭ ግንኙነት በአንድ ጠቅታ እንዲከፍቱ ይቀርብልዎታል።",
+      },
+      everyDevice: {
+        title: "ማሳወቂያዎች ወደ ሁሉም መሣሪያዎችዎ ይደርሳሉ",
+        body: "ስልክዎ፣ አሳሾችዎ እና የዴስክቶፕ መተግበሪያዎ አሁን ተመሳሳይ ዜና በአንድ ጊዜ ይደርሳቸዋል፤ ያልደረሰ ማሳወቂያም እንደገና ይላካል።",
+      },
+      findSettings: {
+        title: "ማንኛውንም ቅንብር ያግኙ",
+        body: "ቅንብሮች በሦስት ምድቦች ተከፍለዋል፤ ከላያቸው ያለው ፍለጋም የሚፈልጉትን ቅንብር በትክክል ቦታው ላይ ይከፍታል።",
+      },
+      keptForms: {
+        title: "መጻፍ የጀመሩት ይቆያል",
+        body: "አዲስ ተግባር፣ ሩቲን ወይም አስተያየት ሳይጨርሱ ቢዘጉትም፣ መተግበሪያው ክፍት እስከሆነ ድረስ ሲመለሱ እዚያው ያገኙታል።",
+      },
+      openSource: {
+        title: "Helpovi ክፍት ምንጭ ነው",
+        body: "የፈቃድ ውሉ አሁን Apache 2.0 ነው፤ ስለዚህ ለንግድዎም ጭምር ሊጠቀሙበት፣ ሊቀይሩት እና ሊያጋሩት ይችላሉ።",
+      },
       remoteBack: {
         title: "የርቀት መዳረሻ በራሱ ይመለሳል",
         body: "Helpovi ከሌላ ቦታ እንዲከፈት የሚያደርገው ግንኙነት ከተቋረጠ በራሱ እንደገና ይጀምራል። ጥገናውም ይመልሰዋል።",

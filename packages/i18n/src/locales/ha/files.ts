@@ -445,6 +445,10 @@ export const files: Translated = {
     partial:
       "An kasa karanta hirarrakin wasu Bots, don haka wasu fayiloli na iya ɓacewa daga jerin.",
     loadError: "An kasa karanta abin da Bots suka miƙa.",
+    search: "Bincika da suna",
+    bot: "Bot",
+    anyBot: "Kowane Bot",
+    noMatch: "Babu fayil da ya dace.",
     by: "Daga {{bot}}",
   },
   versions: {

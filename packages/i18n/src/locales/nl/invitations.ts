@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Link maken…",
   readyTitle: "Je uitnodigingslink is klaar",
   readyNote: "Kopieer de link en stuur die naar de persoon. Je ziet de link hierna niet meer.",
+  onlyHere:
+    "Deze link opent alleen op deze computer. Stel toegang op afstand in voordat je iemand uitnodigt, dan werkt de link ook voor die persoon.",
   link: "Uitnodigingslink",
   copy: "Link kopiëren",
   copied: "Gekopieerd",

@@ -447,6 +447,10 @@ export const files: Translated = {
     partial:
       "Néhány Bot csevegéseit nem sikerült beolvasni, ezért a listáról hiányozhatnak fájlok.",
     loadError: "Nem sikerült beolvasni, mit adtak át a Botok.",
+    search: "Keresés név szerint",
+    bot: "Bot",
+    anyBot: "Minden Bot",
+    noMatch: "Nincs ilyen fájl.",
     by: "Átadta: {{bot}}",
   },
   versions: {

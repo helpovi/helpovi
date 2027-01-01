@@ -26,6 +26,12 @@ export const board: Translated = {
   all: "Tutte",
   byColumn: "Colonna",
   laneEmpty: "{{column}}, vuota",
+  kept: {
+    line: "Quello che avevi scritto è ancora qui.",
+    clash:
+      "Nel frattempo qualcuno ha modificato la stessa parte. Se salvi, la tua versione prende il posto della sua.",
+    discard: "Scarta",
+  },
   search: {
     label: "Cerca attività",
     close: "Chiudi ricerca",

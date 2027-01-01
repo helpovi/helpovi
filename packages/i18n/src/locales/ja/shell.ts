@@ -28,6 +28,8 @@ export const shell: Translated = {
     count_other: "{{count}}件が対応待ちです",
     waiting: "対応待ち",
     waitingNone: "ほかに対応が必要なものはありません。",
+    next_other: "次へ（残り{{count}}件）",
+    gone: "これはもう対応待ちではありません。",
     request: {
       title: "{{person}}が{{name}}との会話を希望しています",
       ifAllowed: "許可した場合",
@@ -290,6 +292,17 @@ export const shell: Translated = {
   columns: {
     hide: "サイドバーを非表示",
     show: "サイドバーを表示",
+  },
+  thisComputer: {
+    offer:
+      "Helpoviはこのコンピューターで動いています。ここから直接開くと、インターネットがなくても使えます。",
+    open: "ここで開く",
+    later: "今はしない",
+    opened: "Helpoviを新しいタブで開きました。このタブは閉じてかまいません。",
+    failed: "開けませんでした。Helpoviは別のコンピューターで動いている可能性があります。",
+    done: "OK",
+    expired: "このリンクはもう無効です",
+    goOn: "Helpoviを開く",
   },
   withKeys: "{{label}}（{{keys}}）",
 };

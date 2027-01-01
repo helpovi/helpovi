@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Suara {{name}} disimpan · {{voice}}",
     savedAll: "Suara semua Bot disimpan · {{voice}}",
     hello: "Hai, saya {{name}}. Seperti ini suara saya.",
-    member: "Suara dipilih oleh orang yang menyiapkan Helpovi.",
+    member: "Suara dipilih oleh pemilik.",
     loadError: "Tidak bisa membaca pengaturan suara. Pastikan Hermes berjalan, lalu coba lagi.",
   },
 };

@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "Àtúnṣe náà dúró kó tó parí. Tún gbìyànjú.",
     notInstalled: "Bí a ṣe fi sáfà yìí sórí ẹ̀rọ kò jẹ́ kí Helpovi lè tún un ṣe.",
   },
-  readOnly: "Ẹni tó ṣètò Helpovi nìkan ló lè yí èyí padà.",
+  readOnly: "Olùdarí nìkan ló lè yí èyí padà.",
   mainBot: {
     fallback: "Bot gbòógì rẹ",
   },
@@ -33,8 +33,21 @@ export const settings: Translated = {
     backups: "Ẹ̀dà ìpamọ́",
     memory: "Ìrántí",
     server: "Sáfà",
+    changes: "Àkọsílẹ̀ àyípadà",
     deleted: "Ohun tó parẹ́",
     about: "Nípa Helpovi",
+  },
+  groups: {
+    you: "Ìwọ",
+    workspace: "Ibi iṣẹ́ àti àwọn Bot",
+    server: "Sáfà àti ìwọlé",
+  },
+  search: {
+    label: "Wá ààtò",
+    results: "Ààtò tí a rí",
+    found_other: "A rí ààtò {{count}}",
+    none: "Kò sí ààtò tó bá a mu. Gbìyànjú ọ̀rọ̀ mìíràn.",
+    everywhere: "Wá nínú gbogbo Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -161,6 +174,9 @@ export const settings: Translated = {
       title: "Máa ṣe ẹ̀dà ìpamọ́ ibi iṣẹ́ ní àkókò tí a yàn",
       body: "A máa ń fi kóòdù di ẹ̀dà ìpamọ́ kọ̀ọ̀kan, ìwọ nìkan ló sì máa ní kọ́kọ́rọ́ ìmúpadà tó ń ṣí i. Láìsí kọ́kọ́rọ́ náà, kò sí ẹni tó lè ṣí i, títí kan Helpovi.",
       start: "Tan ẹ̀dà ìpamọ́",
+      bodyKept:
+        "Kọ́kọ́rọ́ ìmúpadà tí o fi pamọ́ tẹ́lẹ̀ ni ẹ̀dà ìpamọ́ á máa lò. Tí kò bá sí lọ́wọ́ rẹ mọ́, ṣẹ̀dá tuntun.",
+      resume: "Fi kọ́kọ́rọ́ tó wà ní ìpamọ́ tan án",
     },
     key: {
       title: "Kọ́kọ́rọ́ ìmúpadà rẹ",
@@ -176,7 +192,9 @@ export const settings: Translated = {
       saved: "Mo ti fi kọ́kọ́rọ́ ìmúpadà pamọ́",
       turnOn: "Tan ẹ̀dà ìpamọ́",
       useNew: "Lo kọ́kọ́rọ́ tuntun",
+      cancel: "Fagilé",
       failed: "Kọ́kọ́rọ́ náà kò ṣeé ṣẹ̀dá. Tún gbìyànjú.",
+      gone: "Kọ́kọ́rọ́ ìmúpadà mìíràn ti wà lẹ́yìn èyí, nítorí náà ẹ̀dà ìpamọ́ kò lo èyí. Ṣẹ̀dá kọ́kọ́rọ́ tuntun, kí o sì fi í pamọ́.",
     },
     status: {
       title: "Ipò",
@@ -241,6 +259,8 @@ export const settings: Translated = {
       sixHours: "Ní gbogbo wákàtí 6",
       hourly: "Ní gbogbo wákàtí",
       weekly: "Ní gbogbo ọjọ́ Àìkú ní 04:00",
+      custom: "Àkókò tìrẹ",
+      clock: "Ní aago sáfà ({{zone}}).",
       label: "Àkókò ní ìlànà cron",
       hint: "Ìṣẹ́jú, wákàtí, ọjọ́ nínú oṣù, oṣù àti ọjọ́ nínú ọ̀sẹ̀, gẹ́gẹ́ bí aago sáfà ({{zone}}).",
       next: "Èyí tó kàn: {{runs}}.",
@@ -300,6 +320,18 @@ export const settings: Translated = {
       newKeyHint: "Tó bá ṣeé ṣe kí ẹlòmíràn ti rí èyí tó wà lọ́wọ́ rẹ",
     },
     turnOff: "Pa ẹ̀dà ìpamọ́",
+    turnedOff: "Ẹ̀dà ìpamọ́ wà ní pípa",
+    undo: "Dá padà",
+    saved: "Ààtò ẹ̀dà ìpamọ́ ti wọ ìpamọ́",
+    row: {
+      failed: "Ẹ̀dà ìpamọ́ tó kẹ́yìn kùnà",
+      copyFailed: "Àdàkọ tó kẹ́yìn kùnà",
+    },
+    tell: {
+      title: "Ẹ̀dà ìpamọ́ kò ṣiṣẹ́",
+      copyTitle: "Àdàkọ ẹ̀dà ìpamọ́ kò ṣiṣẹ́",
+      body: "{{why}} Helpovi máa tún gbìyànjú ní àkókò tó kàn. Wo ohun tó nílò ní [Ààtò > Ẹ̀dà ìpamọ́](/settings/backups).",
+    },
     restore: {
       title: "Ìmúpadà",
       footer:
@@ -409,6 +441,22 @@ export const settings: Translated = {
     intro: "Bí fóònù àti àwọn kọ̀ǹpútà mìíràn ṣe ń dé Helpovi yìí, nílé, ní ọ́fíìsì tàbí níbikíbi.",
     now: "Báyìí",
     alsoAt: "Ó tún ń ṣí ní {{addresses}}.",
+    reach: {
+      checking: "Ń wò ó bóyá ó ń ṣí",
+      open: "Ó ń ṣí",
+      silent: "Kò ṣí",
+      silentWith: {
+        cloudflare:
+          "Helpovi ti gbìyànjú láti tún tunnel náà bẹ̀rẹ̀. Yẹ ìsopọ̀ ayélujára kọ̀ǹpútà yìí àti domain inú àkáǹtì Cloudflare rẹ wò.",
+        cloudflareToken:
+          "Ní ojú ìwé ìṣàkóso Cloudflare, rí i dájú pé tunnel náà ti so pọ̀ àti pé public hostname rẹ̀ ń tọ́ka sí kọ̀ǹpútà yìí.",
+        tailscale: "Rí i dájú pé Tailscale ti so pọ̀ lórí kọ̀ǹpútà yìí.",
+        proxy: "Rí i dájú pé proxy náà ń ṣiṣẹ́, ó sì ń darí àdírẹ́sì yìí sí Helpovi.",
+        local: "Kọ̀ǹpútà yìí nìkan ló lè ṣí i.",
+        lan: "Àwọn ẹ̀rọ orí nẹ́tíwọ̀kì kan náà nìkan ló lè ṣí i.",
+      },
+      again: "Tún yẹ̀ ẹ́ wò",
+    },
     choose: "Yí i padà sí",
     kinds: {
       local: "Kọ̀ǹpútà yìí nìkan",
@@ -781,6 +829,8 @@ export const settings: Translated = {
       ordinary: "Ẹ̀yà tuntun",
     },
     when: "Ó máa wọ ẹ̀rọ fúnra rẹ̀ lẹ́yìn {{from}}, tí àwọn Bot rẹ bá ti parí ohun tí wọ́n ń ṣe. Kò ní pẹ́ ju {{latest}} lọ.",
+    whenQuiet:
+      "Ó máa wọ ẹ̀rọ fúnra rẹ̀ lẹ́yìn {{from}}, tí ẹnikẹ́ni kò bá lo Helpovi, tí àwọn Bot rẹ sì ti parí ohun tí wọ́n ń ṣe. Kò ní pẹ́ ju {{latest}} lọ.",
     postponed:
       "Ó ti sún síwájú di {{from}}. Lẹ́yìn náà, á wọ ẹ̀rọ fúnra rẹ̀. Kò ní pẹ́ ju {{latest}} lọ.",
     hold: {
@@ -824,9 +874,9 @@ export const settings: Translated = {
       update: "Ẹ̀yà tó ṣáájú ṣì ń ṣiṣẹ́.",
       interrupted: "Ó dúró kó tó parí, ẹ̀yà tó ṣáájú sì ń ṣiṣẹ́ lọ.",
     },
-    automatic: "Jẹ́ kí ìmúdójúìwọ̀n ààbò máa wọ ẹ̀rọ fúnra rẹ̀",
+    automatic: "Jẹ́ kí ìmúdójúìwọ̀n máa wọ ẹ̀rọ fúnra rẹ̀",
     automaticHint:
-      "Wàá máa gba àtẹ̀jíṣẹ́ ṣáájú àti lẹ́yìn ọ̀kọ̀ọ̀kan. Ìmúdójúìwọ̀n yòókù á dúró títí o fi máa fi wọ́n sórí ẹ̀rọ.",
+      "Helpovi máa ń múra ẹ̀yà tuntun sílẹ̀ lábẹ́lẹ̀, á sì bọ́ sórí rẹ̀ nígbà tí ẹnikẹ́ni kò bá lò ó. Wàá gba àtẹ̀jíṣẹ́ ṣáájú àti lẹ́yìn ìmúdójúìwọ̀n ààbò.",
     automaticFailed: "Èyí kò yí padà. Tún gbìyànjú.",
     tell: {
       willTitle: "Helpovi {{version}} yanjú ìṣòro ààbò kan",
@@ -943,6 +993,30 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      quietUpdates: {
+        title: "Ìmúdójúìwọ̀n ń wọ ẹ̀rọ fúnra rẹ̀",
+        body: "Ẹ̀yà tuntun máa ń wọ ẹ̀rọ báyìí nígbà tí ẹnikẹ́ni kò lo Helpovi, tí Bot kankan kò sì ṣiṣẹ́. Kò sí ohun tí o nílò láti ṣe. Olùdarí kan lè pa èyí.",
+      },
+      worksLocally: {
+        title: "Kò sí ìdádúró lórí kọ̀ǹpútà Helpovi",
+        body: "Áàpù kọ̀ǹpútà tó wà níbẹ̀ kò nílò ìsopọ̀ ìta mọ́. Nínú aṣàwákiri ibẹ̀, o lè fi ìtẹ̀ kan ṣoṣo ṣí ojú ìwé kan náà láìlo ìsopọ̀ náà.",
+      },
+      everyDevice: {
+        title: "Ìfitónilétí ń dé gbogbo ẹ̀rọ rẹ",
+        body: "Fóònù, aṣàwákiri àti áàpù kọ̀ǹpútà rẹ ń gbọ́ ìròyìn kan náà pọ̀ báyìí. Èyí tí kò bá dé, Helpovi máa tún un fi ránṣẹ́.",
+      },
+      findSettings: {
+        title: "Wá ààtò èyíkéyìí",
+        body: "Ààtò ti wà ní ìsọ̀rí mẹ́ta. Àwárí tó wà lókè wọn máa ṣí èyí tí o ń wá, ní ibi tó wà gan-an.",
+      },
+      keptForms: {
+        title: "Ohun tí o bẹ̀rẹ̀ sí í kọ kì í sọnù",
+        body: "Tí o bá pa iṣẹ́ tuntun, iṣẹ́ déédéé tàbí èrò dé láìtíì parí, wàá bá a níbẹ̀ tí o bá padà, tí áàpù náà bá ṣì wà ní ṣíṣí.",
+      },
+      openSource: {
+        title: "Helpovi ti di open source",
+        body: "Ìwé àṣẹ rẹ̀ ti di Apache 2.0, nítorí náà o lè lò ó, yí i padà, kí o sì pín in, fún okòwò rẹ pẹ̀lú.",
+      },
       remoteBack: {
         title: "Ìwọlé láti òkèèrè ń padà fúnra rẹ̀",
         body: "Bí ìsopọ̀ tó ń ṣí Helpovi láti ibòmíràn bá dúró, yóò tún bẹ̀rẹ̀ fúnra rẹ̀. Àtúnṣe náà ń dá a padà.",

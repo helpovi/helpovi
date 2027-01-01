@@ -665,6 +665,9 @@ export const installer: Translated = {
     gatewayFailed: "„Hermes“ šliuzo paslauga nepasileido",
     noGatewayService:
       "Šiame „Hermes“ aplanke šliuzo paslaugos nėra; šliuzą paleidžia „Helpovi“ serveris",
+    memory: "Atmintis paleidžiama iš naujo",
+    memoryStarted: "Atmintis vėl veikia",
+    memoryFailed: "Atmintis nepasileido. {{reason}}",
     done: "Sutaisyta: „Helpovi“ pasiekia „Hermes“.",
     notDone:
       "„Helpovi“ vis dar nepasiekia „Hermes“; priežastis nurodyta aukščiau, „Hermes“ pranešime.",

@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "ルーティン",
   botIntro: "{{name}}がスケジュールに沿って自動で行うことです。結果はチャットに届きます。",
   allIntro: "ボットが自動で行うことの一覧",
+  find: {
+    label: "ルーティンを検索",
+    noMatch: "一致するルーティンはありません。",
+    clear: "絞り込みを解除",
+  },
   count_other: "{{count}}件のルーティン",
   onCount: "{{count}}件オン",
   showOnCalendar: "カレンダーに表示",

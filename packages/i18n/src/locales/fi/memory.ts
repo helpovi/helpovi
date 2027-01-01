@@ -200,7 +200,7 @@ export const memory: Translated = {
     offSteps:
       "Valitse ensin muistin mallit. Ota sitten muisti käyttöön tällä tietokoneella tai käytä Honchoa, joka sinulla jo on.",
     ownHoncho: "Käytä omaa Honchoasi",
-    offNotAdmin: "Muisti on pois käytöstä. Helpovin asentaja voi ottaa sen käyttöön täällä.",
+    offNotAdmin: "Muisti on pois käytöstä. Omistaja voi ottaa sen käyttöön täällä.",
     connect: "Ota käyttöön",
     address: "Honchon osoite",
     addressHint: "Osoite, jossa Honchosi vastaa, esimerkiksi https://honcho.example.com.",
@@ -226,6 +226,8 @@ export const memory: Translated = {
     notReachable: "Tässä osoitteessa ei vastaa mikään Honcho.",
     ownAddress:
       "Tämä on Helpovin osoite, joka annetaan Honcholle. Kirjoita osoite, jossa Honcho itse vastaa.",
+    searchFailed:
+      "Tämä Honcho vastaa, mutta sen haku ei toimi. Tarkista sen käyttämä embedding-malli ja yritä uudelleen.",
     failed: "Muistia ei voitu ottaa käyttöön. Yritä uudelleen.",
     linked: {
       title: "Muut tietokoneet",
@@ -321,6 +323,37 @@ export const memory: Translated = {
         undid: "Viimeksi: {{who}} kumosi muutoksen",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Muistipalvelu ei enää hyväksy Helpovin avainta.",
+    unreachable: "Muistipalveluun ei saada yhteyttä.",
+    slow: "Muistipalvelu vastaa liian hitaasti.",
+    failing: "Muistipalvelu vastaa virheellä.",
+    credit: "Muistipalvelun tilin saldo on loppunut.",
+    stopped: "Muistipalvelu on pysähtynyt tietokoneella, jolla Helpovi toimii.",
+    dockerStopped: "Muisti toimii Dockerissa, eikä Docker ole käynnissä Helpovin tietokoneella.",
+    noModel: "Muistille ei ole valittu hakumallia.",
+    paused: "Muisti on keskeytetty, kuten kaikki työ.",
+    limit: "Muisti odottaa, koska työtilan budjettiraja on saavutettu.",
+    modelCredit: "Muistin hakumallin palvelussa saldo on loppunut.",
+    modelRefused: "Muistin hakumallin palvelu ei hyväksy kirjautumista tai avainta.",
+    modelFailing: "Muistin hakumalli ei vastaa.",
+    start: "Käynnistä muisti uudelleen",
+    started: "Muisti käynnistetty uudelleen",
+    open: {
+      accounts: "Avaa mallien tilit",
+      budget: "Avaa budjetti",
+    },
+  },
+  notLearning: {
+    noModel: "Muistille ei ole valittu ajattelumallia, joten se ei opi mitään uutta.",
+    paused: "Kaikki työ on keskeytetty, joten muisti ei opi mitään uutta.",
+    limit: "Työtilan budjettiraja on saavutettu, joten muisti ei opi mitään uutta.",
+    modelCredit:
+      "Muistin ajattelumallin palvelussa saldo on loppunut, joten muisti ei opi mitään uutta.",
+    modelRefused:
+      "Muistin ajattelumallin palvelu ei hyväksy kirjautumista tai avainta, joten muisti ei opi mitään uutta.",
+    modelFailing: "Muistin ajattelumalli ei vastaa, joten muisti ei opi mitään uutta.",
   },
   host: {
     title: "Muisti tällä tietokoneella",

@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Configura i computer dei tuoi Bot",
     body: "Ogni Bot riceve un piccolo desktop tutto suo sul server: circa 200 MB, installati una volta sola. Poi puoi guardarlo lavorare e prendere il controllo quando ha bisogno di te.",
-    member:
-      "{{name}} non ha ancora un computer. Può aggiungerlo da questa pagina chi ha installato Helpovi.",
+    member: "{{name}} non ha ancora un computer. Può aggiungerlo da questa pagina un proprietario.",
     whatTitle: "Cosa viene installato",
     what: "Uno schermo virtuale e un desktop leggero (TigerVNC e Xfce) dal gestore di pacchetti del server. Finché non accendi il computer di un Bot, non va in esecuzione nulla.",
     start: "Configura",

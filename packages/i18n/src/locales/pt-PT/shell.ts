@@ -32,6 +32,10 @@ export const shell: Translated = {
     count_other: "{{count}} assuntos à tua espera",
     waiting: "À tua espera",
     waitingNone: "Mais nada à tua espera.",
+    next_one: "Seguinte (falta {{count}})",
+    next_many: "Seguinte (faltam {{count}})",
+    next_other: "Seguinte (faltam {{count}})",
+    gone: "Isto já não está à tua espera.",
     request: {
       title: "{{person}} quer escrever a {{name}}",
       ifAllowed: "Se permitires",
@@ -322,6 +326,17 @@ export const shell: Translated = {
   columns: {
     hide: "Ocultar barras laterais",
     show: "Mostrar barras laterais",
+  },
+  thisComputer: {
+    offer:
+      "O Helpovi está a funcionar neste computador. Abre-o aqui e funciona também sem internet.",
+    open: "Abrir aqui",
+    later: "Agora não",
+    opened: "O Helpovi abriu num novo separador. Podes fechar este.",
+    failed: "Não abriu. O Helpovi pode estar a funcionar noutro computador.",
+    done: "OK",
+    expired: "Este link já não é válido",
+    goOn: "Abrir Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

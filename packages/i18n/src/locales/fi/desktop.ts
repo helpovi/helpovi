@@ -147,7 +147,7 @@ export const desktop: Translated = {
     connect: "Yhdistä",
     connecting: "Yhdistetään…",
     back: "Takaisin: {{host}}",
-    hint: "Osoitteen tietää Helpovin asentaja. Se on sama, jonka avaat selaimessa.",
+    hint: "Osoitteen tietää työtilan omistaja. Se on sama, jonka avaat selaimessa.",
     invalid: "Anna verkko-osoite, esimerkiksi helpovi.example.com.",
     insecure: "Käytä https-osoitetta. Pelkkä http toimii vain omassa verkossasi.",
     unreachable: "{{host}} ei vastaa. Tarkista osoite ja yhteytesi.",

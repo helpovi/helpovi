@@ -56,6 +56,8 @@ export const botPage: Translated = {
     title: "Ìrísí àti ìwà",
     save: "Fi àyípadà pamọ́",
     discard: "Dà á nù",
+    overtaken:
+      "Ẹnì kan ti yí apá yìí kan náà padà láàárín ìgbà náà. “Fi àyípadà pamọ́” máa fi tìrẹ rọ́pò rẹ̀, “Dà á nù” máa fi ti ẹni náà hàn.",
   },
   initiative: {
     title: "Ohun tó ń mẹ́nu kàn",

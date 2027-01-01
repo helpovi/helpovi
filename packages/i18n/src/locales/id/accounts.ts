@@ -9,7 +9,7 @@ export const accounts: Translated = {
       "{{name}} memakai model ini, dan Bot baru di komputer ini juga memulai dengan model ini.",
   },
   loadError: "Saat ini tidak bisa memuat model. Pastikan Hermes berjalan, lalu coba lagi.",
-  readOnly: "Hanya orang yang menyiapkan Helpovi yang bisa mengubah model dan layanan.",
+  readOnly: "Hanya pemilik yang bisa mengubah model dan layanan.",
   defaultTitle: "Model default",
   defaultNone: "Belum ada",
   defaultFooter:

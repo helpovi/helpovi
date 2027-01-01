@@ -114,7 +114,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Ìṣètò ibi iṣẹ́ rẹ kò tíì parí",
-    body: "Ẹni tó ń ṣètò Helpovi kò tíì parí. Ojú ìwé yìí máa tẹ̀síwájú fúnra rẹ̀ tó bá ti parí.",
+    body: "Olùdarí kan ṣì ń ṣètò ibi iṣẹ́ náà. Ojú ìwé yìí máa tẹ̀síwájú fúnra rẹ̀ tó bá ti parí.",
     model: "Ó ku módẹ́lì tí àwọn Bot máa fi ronú.",
     bot: "Bot gbòógì ṣì ń múra sílẹ̀.",
     lookAround: "Wo inú rẹ̀ ná",

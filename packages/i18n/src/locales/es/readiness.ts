@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "Pedirle a {{main}} que termine",
   draft:
     "Termina de configurar Helpovi: revisa qué tan lista está la instalación, configura lo que puedas y dime qué solo puedo hacer yo.",
+  server: {
+    ask: "Pedírselo a {{name}}",
+    background:
+      "La mensajería y las rutinas se detuvieron en Hermes. Vuelve a ponerlas en marcha y dime por qué se detuvieron.",
+    plugin: "El plugin helpovi está desactivado en Hermes. Actívalo y avísame cuando funcione.",
+  },
   failed: "Ahora no se puede leer qué tan lista está la instalación.",
   allSet: "Todo lo que había que configurar está configurado.",
   todo_one: "{{count}} por hacer",

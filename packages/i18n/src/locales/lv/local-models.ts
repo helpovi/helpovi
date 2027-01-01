@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Palaidiet modeli datorā, ko iestatāt. Tas ir privāti un bez maksas, tomēr lēnāk nekā lielākā daļa tiešsaistes pakalpojumu.",
   loadError: "Hermes pašlaik neatbild. Pārbaudiet, vai tas darbojas, un mēģiniet vēlreiz.",
   unsupported: "Šī Hermes versija nevar palaist modeļus šajā datorā.",
-  readOnly: "Šos modeļus var mainīt tikai cilvēks, kurš instalēja Helpovi.",
+  readOnly: "Šos modeļus var mainīt tikai īpašnieks.",
   empty: "Hermes šim datoram nav modeļu, ko piedāvāt.",
   machine: "Šis dators",
   graphics: "Videokarte",

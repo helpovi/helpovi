@@ -70,6 +70,8 @@ export const botPage: Translated = {
     title: "Apparence et comportement",
     save: "Enregistrer les modifications",
     discard: "Abandonner",
+    overtaken:
+      "Quelqu’un a modifié la même partie entre-temps. « Enregistrer les modifications » met votre version à la place, « Abandonner » affiche la sienne.",
   },
   initiative: {
     title: "Ce que le Bot signale de lui-même",

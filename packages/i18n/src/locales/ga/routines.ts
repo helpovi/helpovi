@@ -5,6 +5,11 @@ export const routines: Translated = {
   botIntro:
     "An méid a dhéanann {{name}} uaidh féin, de réir sceidil. Tagann na torthaí isteach sa chomhrá.",
   allIntro: "Gach rud a dhéanann do chuid Botanna uathu féin",
+  find: {
+    label: "Cuardaigh gnáthaimh",
+    noMatch: "Níl aon ghnáthamh ag teacht leis seo.",
+    clear: "Glan na scagairí",
+  },
   count_one: "Gnáthamh amháin",
   count_two: "{{count}} ghnáthamh",
   count_few: "{{count}} ghnáthamh",

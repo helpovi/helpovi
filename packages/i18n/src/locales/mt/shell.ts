@@ -36,6 +36,12 @@ export const shell: Translated = {
     count_other: "{{count}} ħaġa qed jistennewk",
     waiting: "Qed jistennewk",
     waitingNone: "Xejn iktar ma qed jistenniek.",
+    next_one: "Li jmiss (fadal waħda)",
+    next_two: "Li jmiss (fadal tnejn)",
+    next_few: "Li jmiss (fadal {{count}})",
+    next_many: "Li jmiss (fadal {{count}})",
+    next_other: "Li jmiss (fadal {{count}})",
+    gone: "Dan m’għadux qed jistenniek.",
     request: {
       title: "Talba minn {{person}} biex tinfetaħ chat ma’ {{name}}",
       ifAllowed: "Jekk tħalli",
@@ -358,6 +364,16 @@ export const shell: Translated = {
   columns: {
     hide: "Aħbi l-pannelli tal-ġenb",
     show: "Uri l-pannelli tal-ġenb",
+  },
+  thisComputer: {
+    offer: "Helpovi qed jaħdem fuq dan il-kompjuter. Iftħu hawn u jaħdem ukoll mingħajr internet.",
+    open: "Iftaħ hawn",
+    later: "Mhux issa",
+    opened: "Helpovi nfetaħ f’tab ġdid. Tista’ tagħlaq dan.",
+    failed: "Ma nfetaħx. Jista’ jkun li Helpovi qed jaħdem fuq kompjuter ieħor.",
+    done: "OK",
+    expired: "Dan il-link m’għadux validu",
+    goOn: "Iftaħ Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "Lesti l-issettjar ma’ {{main}}",
   draft:
     "Lesti l-issettjar ta’ Helpovi: ara kemm hi lesta l-installazzjoni, issettja dak li tista’, u għidli x’nista’ nagħmel jien biss.",
+  server: {
+    ask: "Itlob lil {{name}}",
+    background:
+      "Il-messaġġi u r-rutini waqfu jaħdmu f’Hermes. Erġa’ ibdihom u għidli għaliex waqfu.",
+    plugin: "Il-plugin helpovi mitfi f’Hermes. Ixgħelu u għarrafni meta jaħdem.",
+  },
   failed: "Bħalissa ma jistax jidher kemm hi lesta l-installazzjoni.",
   allSet: "Kull ma hemm bżonn diġà ssettjat.",
   todo_one: "Fadal ħaġa waħda",

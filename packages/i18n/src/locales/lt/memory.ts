@@ -211,7 +211,7 @@ export const memory: Translated = {
     offSteps:
       "Pirma pasirinkite atminties modelius, tada nustatykite atmintį šiame kompiuteryje arba naudokite jau veikiantį savo „Honcho“.",
     ownHoncho: "Naudoti jau veikiantį savo „Honcho“",
-    offNotAdmin: "Atmintis išjungta. Ją čia įjungti gali „Helpovi“ įdiegęs žmogus.",
+    offNotAdmin: "Atmintis išjungta. Ją čia įjungti gali savininkas.",
     connect: "Įjungti",
     address: "„Honcho“ adresas",
     addressHint: "Kur pasiekiamas jūsų „Honcho“, pvz., https://honcho.example.com.",
@@ -237,6 +237,8 @@ export const memory: Translated = {
     notReachable: "Šiuo adresu joks „Honcho“ neatsako.",
     ownAddress:
       "Tai „Helpovi“ adresas, kuris nurodomas „Honcho“. Įveskite adresą, kuriuo atsako pats „Honcho“.",
+    searchFailed:
+      "Šis „Honcho“ atsako, bet jo paieška neveikia. Patikrinkite, kokį embeddingų modelį jis naudoja, ir bandykite dar kartą.",
     failed: "Nepavyko įjungti atminties. Bandykite dar kartą.",
     linked: {
       title: "Kiti kompiuteriai",
@@ -342,6 +344,38 @@ export const memory: Translated = {
         undid: "Paskutinis: {{who}} anuliavo pakeitimą",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Atminties paslauga nebepriima „Helpovi“ rakto.",
+    unreachable: "Nepavyksta pasiekti atminties paslaugos.",
+    slow: "Atminties paslauga atsako per lėtai.",
+    failing: "Atminties paslauga atsako klaida.",
+    credit: "Atminties paslaugos paskyroje baigėsi kreditai.",
+    stopped: "Atminties paslauga sustojo kompiuteryje, kuriame veikia „Helpovi“.",
+    dockerStopped: "Atmintis veikia per „Docker“, o jis „Helpovi“ kompiuteryje nepaleistas.",
+    noModel: "Nepasirinktas atminties paieškos modelis.",
+    paused: "Atmintis pristabdyta kartu su visais darbais.",
+    limit: "Atmintis laukia, nes pasiektas darbo erdvės biudžeto limitas.",
+    modelCredit: "Paslaugoje, kuri teikia atminties paieškos modelį, baigėsi kreditai.",
+    modelRefused:
+      "Paslauga, kuri teikia atminties paieškos modelį, nepriima prisijungimo arba rakto.",
+    modelFailing: "Atminties paieškos modelis neatsako.",
+    start: "Paleisti atmintį iš naujo",
+    started: "Atmintis paleista iš naujo.",
+    open: {
+      accounts: "Atidaryti modelių paskyras",
+      budget: "Atidaryti biudžetą",
+    },
+  },
+  notLearning: {
+    noModel: "Nepasirinktas atminties mąstymo modelis, todėl ji neįsimena nieko naujo.",
+    paused: "Visi darbai pristabdyti, todėl atmintis neįsimena nieko naujo.",
+    limit: "Pasiektas darbo erdvės biudžeto limitas, todėl atmintis neįsimena nieko naujo.",
+    modelCredit:
+      "Paslaugoje, kuri teikia atminties mąstymo modelį, baigėsi kreditai, todėl atmintis neįsimena nieko naujo.",
+    modelRefused:
+      "Paslauga, kuri teikia atminties mąstymo modelį, nepriima prisijungimo arba rakto, todėl atmintis neįsimena nieko naujo.",
+    modelFailing: "Atminties mąstymo modelis neatsako, todėl atmintis neįsimena nieko naujo.",
   },
   host: {
     title: "Atmintis šiame kompiuteryje",

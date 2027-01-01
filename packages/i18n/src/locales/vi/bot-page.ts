@@ -60,6 +60,8 @@ export const botPage: Translated = {
     title: "Diện mạo và hành vi",
     save: "Lưu thay đổi",
     discard: "Bỏ thay đổi",
+    overtaken:
+      "Trong lúc đó, có người đã thay đổi cùng phần này. “Lưu thay đổi” để thay bằng nội dung của bạn, “Bỏ thay đổi” để xem nội dung của người đó.",
   },
   initiative: {
     title: "Bot tự nêu gì",

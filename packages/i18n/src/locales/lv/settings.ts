@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "Labošana apstājās pusceļā. Mēģiniet vēlreiz.",
     notInstalled: "Šis serveris nav instalēts tā, lai Helpovi varētu to salabot.",
   },
-  readOnly: "To var mainīt tikai cilvēks, kurš instalēja Helpovi.",
+  readOnly: "To var mainīt tikai īpašnieks.",
   mainBot: {
     fallback: "Galvenais Bots",
   },
@@ -33,8 +33,23 @@ export const settings: Translated = {
     backups: "Rezerves kopijas",
     memory: "Atmiņa",
     server: "Serveris",
+    changes: "Izmaiņu vēsture",
     deleted: "Dzēstie",
     about: "Par Helpovi",
+  },
+  groups: {
+    you: "Jūs",
+    workspace: "Darbvieta un Boti",
+    server: "Serveris un piekļuve",
+  },
+  search: {
+    label: "Meklēt iestatījumos",
+    results: "Atrastie iestatījumi",
+    found_zero: "Atrasti {{count}} iestatījumi",
+    found_one: "Atrasts {{count}} iestatījums",
+    found_other: "Atrasti {{count}} iestatījumi",
+    none: "Šāda iestatījuma nav. Pamēģiniet citu vārdu.",
+    everywhere: "Meklēt visā Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -165,6 +180,9 @@ export const settings: Translated = {
       title: "Veidojiet darbvietas rezerves kopijas pēc grafika",
       body: "Katra rezerves kopija ir šifrēta ar atkopšanas atslēgu, kas ir tikai jums. Bez tās kopiju nevar atvērt neviens, arī Helpovi ne.",
       start: "Ieslēgt rezerves kopijas",
+      bodyKept:
+        "Rezerves kopijas turpinās ar atkopšanas atslēgu, ko saglabājāt iepriekš. Ja tās jums vairs nav, izveidojiet jaunu.",
+      resume: "Ieslēgt ar saglabāto atslēgu",
     },
     key: {
       title: "Jūsu atkopšanas atslēga",
@@ -180,7 +198,9 @@ export const settings: Translated = {
       saved: "Atkopšanas atslēgu saglabāju",
       turnOn: "Ieslēgt rezerves kopijas",
       useNew: "Izmantot jauno atslēgu",
+      cancel: "Atcelt",
       failed: "Neizdevās izveidot atslēgu. Mēģiniet vēlreiz.",
+      gone: "Pēc šīs atkopšanas atslēgas tika izveidota cita, tāpēc rezerves kopijas šo neizmanto. Izveidojiet jaunu atslēgu un saglabājiet to.",
     },
     status: {
       title: "Statuss",
@@ -249,6 +269,8 @@ export const settings: Translated = {
       sixHours: "Ik pēc 6 stundām",
       hourly: "Katru stundu",
       weekly: "Svētdienās plkst. 04:00",
+      custom: "Savs grafiks",
+      clock: "Pēc servera laika ({{zone}}).",
       label: "Cron izteiksme",
       hint: "Minūte, stunda, mēneša diena, mēnesis un nedēļas diena pēc servera laika ({{zone}}).",
       next: "Nākamās reizes: {{runs}}.",
@@ -309,6 +331,18 @@ export const settings: Translated = {
       newKeyHint: "Ja atslēgu, iespējams, ir redzējis kāds cits",
     },
     turnOff: "Izslēgt rezerves kopijas",
+    turnedOff: "Rezerves kopijas izslēgtas",
+    undo: "Atsaukt",
+    saved: "Rezerves kopiju iestatījumi saglabāti",
+    row: {
+      failed: "Neizdevās izveidot pēdējo kopiju",
+      copyFailed: "Pēdējā kopēšana neizdevās",
+    },
+    tell: {
+      title: "Rezerves kopijas netiek veidotas",
+      copyTitle: "Rezerves kopijas netiek kopētas",
+      body: "{{why}} Helpovi mēģinās vēlreiz nākamajā grafika laikā. Kas tam vajadzīgs, skatiet lapā [Iestatījumi > Rezerves kopijas](/settings/backups).",
+    },
     restore: {
       title: "Atjaunošana",
       footer:
@@ -421,6 +455,22 @@ export const settings: Translated = {
     intro: "Kā tālruņi un citi datori sasniedz šo Helpovi mājās, birojā vai jebkur citur.",
     now: "Pašlaik",
     alsoAt: "Pieejams arī šeit: {{addresses}}.",
+    reach: {
+      checking: "Pārbauda, vai adrese atveras",
+      open: "Adrese atveras",
+      silent: "Adrese neatveras",
+      silentWith: {
+        cloudflare:
+          "Helpovi mēģināja vēlreiz palaist tuneli. Pārbaudiet šī datora interneta savienojumu un domēnu savā Cloudflare kontā.",
+        cloudflareToken:
+          "Cloudflare informācijas panelī pārbaudiet, vai tunelis ir savienots un tā public hostname ved uz šo datoru.",
+        tailscale: "Pārbaudiet, vai Tailscale šajā datorā ir savienots.",
+        proxy: "Pārbaudiet, vai starpniekserveris darbojas un nodod šo adresi Helpovi.",
+        local: "Atveras tikai šajā datorā.",
+        lan: "Atveras tikai ierīcēs tajā pašā tīklā.",
+      },
+      again: "Pārbaudīt vēlreiz",
+    },
     choose: "Mainīt uz",
     kinds: {
       local: "Tikai šis dators",
@@ -808,6 +858,8 @@ export const settings: Translated = {
       ordinary: "Jauna versija",
     },
     when: "Tiks instalēts automātiski, kad Boti pabeigs iesākto. Agrākais laiks: {{from}}. Vēlākais: {{latest}}.",
+    whenQuiet:
+      "Tiks instalēts automātiski, kad neviens nelietos Helpovi un jūsu Boti būs pabeiguši iesākto (ne agrāk: {{from}}, vēlākais: {{latest}}).",
     postponed:
       "Atlikts, pēc tam tiks instalēts automātiski. Agrākais laiks: {{from}}. Vēlākais: {{latest}}.",
     hold: {
@@ -851,9 +903,9 @@ export const settings: Translated = {
       update: "Joprojām darbojas iepriekšējā versija.",
       interrupted: "Instalēšana tika pārtraukta, un joprojām darbojas iepriekšējā versija.",
     },
-    automatic: "Automātiski instalēt drošības atjauninājumus",
+    automatic: "Automātiski instalēt atjauninājumus",
     automaticHint:
-      "Pirms un pēc katra saņemsiet ziņu. Pārējie atjauninājumi gaidīs, līdz tos instalēsiet.",
+      "Helpovi fonā sagatavo jaunās versijas un pāriet uz tām, kad neviens to nelieto. Pirms un pēc drošības atjauninājuma saņemsiet ziņu.",
     automaticFailed: "Neizdevās to mainīt. Mēģiniet vēlreiz.",
     tell: {
       willTitle: "Helpovi {{version}} novērš drošības problēmu",
@@ -973,6 +1025,30 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      quietUpdates: {
+        title: "Atjauninājumi instalējas paši",
+        body: "Jaunās versijas tagad tiek instalētas, kad neviens nelieto Helpovi un neviens Bots nestrādā. Jums nekas nav jādara. Īpašnieks to var izslēgt.",
+      },
+      worksLocally: {
+        title: "Bez pārtraukumiem Helpovi datorā",
+        body: "Datora lietotnei tur vairs nav vajadzīgs ārējais savienojums. Savukārt pārlūks piedāvās atvērt to pašu lapu bez tā ar vienu klikšķi.",
+      },
+      everyDevice: {
+        title: "Paziņojumi nonāk visās jūsu ierīcēs",
+        body: "Tālrunis, pārlūki un datora lietotne tagad uzzina jaunumus vienlaikus. Ja paziņojumu neizdodas piegādāt, Helpovi mēģina vēlreiz.",
+      },
+      findSettings: {
+        title: "Atrodiet jebkuru iestatījumu",
+        body: "Iestatījumi ir trīs grupās, un meklēšana virs tām atver vajadzīgo tieši tā vietā.",
+      },
+      keptForms: {
+        title: "Iesāktais teksts nepazūd",
+        body: "Aizveriet pusuzrakstītu uzdevumu, rutīnu vai komentāru, un, kad atgriezīsieties, viss būs savā vietā, kamēr lietotne ir atvērta.",
+      },
+      openSource: {
+        title: "Helpovi tagad ir atvērtā koda",
+        body: "Tā licence tagad ir Apache 2.0, tāpēc varat to lietot, mainīt un kopīgot, arī savam uzņēmumam.",
+      },
       remoteBack: {
         title: "Attālā piekļuve atjaunojas pati",
         body: "Ja savienojums, ar kuru Helpovi atver no citurienes, apstājas, tas pats sākas no jauna. To atjauno arī labošana.",

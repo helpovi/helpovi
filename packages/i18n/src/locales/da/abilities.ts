@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "Færdigheden kunne ikke installeres. Prøv igen.",
     blocked: "Hermes fandt noget farligt i færdigheden, så den kan ikke installeres.",
     ownerOnly:
-      "Kun den, der har installeret Helpovi, kan installere færdigheder, fordi det tilføjer filer, andre har skrevet.",
+      "Kun en ejer kan installere færdigheder, fordi det tilføjer filer, andre har skrevet.",
     trust: {
       builtin: "Følger med Hermes",
       trusted: "Fra en kilde, du kan stole på",
@@ -105,7 +105,7 @@ export const abilities: Translated = {
     empty: "Ingen plugins endnu. Plugins fra Hermes’ katalog giver {{name}} nye værktøjer.",
     open: "Find plugins",
     ownerOnly:
-      "Kun den, der har installeret Helpovi, kan slå plugins til og fra, fordi de kører deres egen kode på serveren.",
+      "Kun en ejer kan slå plugins til og fra, fordi de kører deres egen kode på serveren.",
     changeFailed: "{{plugin}} kunne ikke ændres. Prøv igen.",
     removed: "Taget ud af Hermes’ katalog, efter det blev installeret",
     fromGit: "Installeret fra sin egen adresse, ikke fra kataloget",
@@ -171,8 +171,7 @@ export const abilities: Translated = {
         "Pluginet kunne ikke installeres. Måske afviste Hermes det efter sit tjek, eller også mislykkedes downloaden.",
       refused: "Hermes installerede det ikke: {{reason}}",
       tooNew: "Det kræver en nyere Hermes end den, serveren kører.",
-      ownerOnly:
-        "Kun den, der har installeret Helpovi, kan installere plugins, fordi de kører kode, andre har skrevet.",
+      ownerOnly: "Kun en ejer kan installere plugins, fordi de kører kode, andre har skrevet.",
       tier: {
         official: "Lavet af Hermes",
         verified: "Tjekket af Hermes",
@@ -235,8 +234,7 @@ export const abilities: Translated = {
     shared: "Teksten er fælles: en ændring når ud til alle Bots, der bruger den.",
     sharedByOwner:
       "Teksten er fælles for alle Bots, der bruger den, så kun en ejer af arbejdsområdet kan ændre den. Du kan stadig slå den til og fra for dine egne Bots.",
-    ownerOnly:
-      "Kun den, der har installeret Helpovi, kan slå den til for flere Bots, fordi andre har skrevet den.",
+    ownerOnly: "Kun en ejer kan slå den til for flere Bots, fordi andre har skrevet den.",
   },
   skill: {
     content: "Indhold",
@@ -272,8 +270,7 @@ export const abilities: Translated = {
     blocked: "Virker ikke på computeren hos denne Bot endnu",
     setUp: "Sæt op",
     setUpInModels: "Sæt op under Modeller",
-    ownerOnly:
-      "Kun den, der har installeret Helpovi, kan slå det til, fordi det installerer et program på serveren.",
+    ownerOnly: "Kun en ejer kan slå det til, fordi det installerer et program på serveren.",
     settingUp: "{{name}} er ved at gøre {{tool}} klar. Det kan tage et par minutter.",
     changeFailed: "{{tool}} kunne ikke ændres. Prøv igen.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -308,7 +305,7 @@ export const abilities: Translated = {
     save: "Gem",
     saving: "Gemmer…",
     ownerOnly:
-      "Kun den, der har installeret Helpovi, kan forbinde en tjeneste, fordi det kan koste penge at bruge dens nøgler.",
+      "Kun en ejer kan forbinde en tjeneste, fordi det kan koste penge at bruge dens nøgler.",
     refused: "Hermes tog ikke imod en af værdierne. Tjek den, og prøv igen.",
     failed: "Det kunne ikke sættes op. Prøv igen.",
     stillNeeds: "{{service}} mangler stadig nøgler.",

@@ -1174,6 +1174,7 @@ export const company: Translated = {
       undo: "Deshacer",
       failed: "No se pudo guardar el precio. Inténtalo de nuevo.",
       footer: "Una cantidad fija que se suma al gasto de arriba. Ningún presupuesto la cuenta.",
+      only: "Usar solo lo que cubren los planes",
     },
     limits: {
       measure: "Qué limitar",
@@ -1657,6 +1658,15 @@ export const company: Translated = {
   changes: {
     title: "Historial de cambios",
     noneHere: "Aún no hay cambios aquí.",
+    kinds: "Tipo de cambio",
+    kind: {
+      all: "Todos",
+      settings: "Reglas y ajustes",
+      money: "Dinero",
+      work: "Trabajo",
+      people: "Personas y acceso",
+    },
+    noneOfKind: "Aún no hay cambios de este tipo.",
     intro:
       "Los cambios en el funcionamiento de tu espacio de trabajo y quién los hizo. Puedes deshacer el más reciente.",
     loadError:
@@ -1919,8 +1929,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} hizo que los Bots solo trabajen en su propia computadora",
     ownComputerOff: "{{name}} volvió a permitir que los Bots trabajen en otras computadoras",
     helpoviUpdate: {
-      automaticOn: "{{name}} activó las actualizaciones de seguridad automáticas de Helpovi",
-      automaticOff: "{{name}} desactivó las actualizaciones de seguridad automáticas de Helpovi",
+      automaticOn: "{{name}} activó las actualizaciones automáticas de Helpovi",
+      automaticOff: "{{name}} desactivó las actualizaciones automáticas de Helpovi",
       postponed: "{{name}} aplazó la instalación de Helpovi {{version}}",
       asked: "{{name}} inició la instalación de Helpovi {{version}}",
       installed: "Se instaló Helpovi {{version}} en lugar de {{from}}",

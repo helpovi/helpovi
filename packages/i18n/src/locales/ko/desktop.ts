@@ -144,7 +144,7 @@ export const desktop: Translated = {
     connect: "연결하기",
     connecting: "연결 중…",
     back: "{{host}} 주소로 돌아가기",
-    hint: "주소는 Helpovi를 설치한 사람이 알고 있어요. 브라우저에서 여는 주소와 같아요.",
+    hint: "주소는 워크스페이스 소유자가 알고 있어요. 브라우저에서 여는 주소와 같아요.",
     invalid: "helpovi.example.com 같은 웹 주소를 입력하세요.",
     insecure: "https 주소를 쓰세요. 일반 http는 내 네트워크 안에서만 쓸 수 있어요.",
     unreachable: "{{host}}에서 응답이 없어요. 주소와 인터넷 연결을 확인하세요.",

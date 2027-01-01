@@ -1178,6 +1178,7 @@ export const company: Translated = {
       undo: "Annulla",
       failed: "Prezzo non salvato. Riprova.",
       footer: "Una somma fissa accanto alla spesa qui sopra. Nessun budget la conta.",
+      only: "Usa solo ciò che è coperto dai piani",
     },
     limits: {
       measure: "Cosa limitare",
@@ -1670,6 +1671,15 @@ export const company: Translated = {
   changes: {
     title: "Cronologia delle modifiche",
     noneHere: "Non ci sono ancora modifiche qui.",
+    kinds: "Tipo di modifica",
+    kind: {
+      all: "Tutte",
+      settings: "Regole e impostazioni",
+      money: "Denaro",
+      work: "Lavoro",
+      people: "Persone e accesso",
+    },
+    noneOfKind: "Non ci sono ancora modifiche di questo tipo.",
     intro:
       "Cosa è cambiato nel funzionamento dello spazio di lavoro e chi lo ha cambiato. Puoi annullare l’ultima modifica.",
     loadError:
@@ -1940,8 +1950,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} ha stabilito che i Bot lavorino solo sul proprio computer",
     ownComputerOff: "{{name}} ha permesso di nuovo ai Bot di lavorare su altri computer",
     helpoviUpdate: {
-      automaticOn: "{{name}} ha attivato gli aggiornamenti di sicurezza automatici di Helpovi",
-      automaticOff: "{{name}} ha disattivato gli aggiornamenti di sicurezza automatici di Helpovi",
+      automaticOn: "{{name}} ha attivato gli aggiornamenti automatici di Helpovi",
+      automaticOff: "{{name}} ha disattivato gli aggiornamenti automatici di Helpovi",
       postponed: "{{name}} ha rimandato l’aggiornamento a Helpovi {{version}}",
       asked: "{{name}} ha avviato l’installazione di Helpovi {{version}}",
       installed: "Helpovi {{version}} ha sostituito la versione {{from}}",

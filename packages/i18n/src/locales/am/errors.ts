@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "አዲስ መለያ ለመፍጠር ግብዣ ያስፈልጋል። Helpoviን ያዋቀሩትን ሰው ሊንክ ይጠይቁ።",
+  signUpClosed: "አዲስ መለያ ለመፍጠር ግብዣ ያስፈልጋል። ከሥራ ቦታው ባለቤቶች አንዱን ሊንክ ይጠይቁ።",
   invitationInvalid: "ይህ የግብዣ ሊንክ አይሠራም። ሙሉውን መቅዳትዎን ይፈትሹ ወይም አዲስ ይጠይቁ።",
   invitationExpired: "የዚህ ግብዣ ጊዜ አልፏል። አዲስ ሊንክ ይጠይቁ።",
   invitationUsed: "ይህ ግብዣ አስቀድሞ ጥቅም ላይ ውሏል። አዲስ ሊንክ ይጠይቁ።",

@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} izmanto šo modeli, un jaunie Boti šajā datorā sāk ar to.",
   },
   loadError: "Pašlaik nevar ielādēt modeļus. Pārbaudiet, vai Hermes darbojas, un mēģiniet vēlreiz.",
-  readOnly: "Modeļus un pakalpojumus var mainīt tikai cilvēks, kurš instalēja Helpovi.",
+  readOnly: "Modeļus un pakalpojumus var mainīt tikai īpašnieks.",
   defaultTitle: "Noklusējuma modelis",
   defaultNone: "Vēl nav",
   defaultFooter:

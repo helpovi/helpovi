@@ -120,7 +120,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Työtilaasi otetaan vielä käyttöön",
-    body: "Helpovin asentaja ei ole vielä valmis. Tämä sivu jatkaa itsestään, kun kaikki on kunnossa.",
+    body: "Omistaja ottaa vielä työtilaa käyttöön. Tämä sivu jatkaa itsestään, kun kaikki on valmista.",
     model: "Vielä puuttuu malli, jolla Botit ajattelevat.",
     bot: "Pääbottia valmistellaan vielä.",
     lookAround: "Katsele silti ympärillesi",

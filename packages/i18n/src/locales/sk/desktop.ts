@@ -153,7 +153,7 @@ export const desktop: Translated = {
     connect: "Pripojiť sa",
     connecting: "Pripája sa…",
     back: "Späť na {{host}}",
-    hint: "Adresu pozná ten, kto nainštaloval Helpovi. Je to tá, ktorú otvárate v prehliadači.",
+    hint: "Adresu pozná vlastník pracovného priestoru. Je to tá, ktorú otvárate v prehliadači.",
     invalid: "Zadajte webovú adresu, napríklad helpovi.example.com.",
     insecure: "Použite adresu https. Obyčajné http funguje iba vo vašej vlastnej sieti.",
     unreachable: "Na adrese {{host}} nič neodpovedá. Skontrolujte adresu a svoje pripojenie.",

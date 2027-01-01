@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "שגרות",
   botIntro: "מה שהבוט {{name}} עושה לבד, לפי תזמון. התוצאות מגיעות לצ׳אט.",
   allIntro: "כל מה שהבוטים שלכם עושים לבד",
+  find: {
+    label: "חיפוש בשגרות",
+    noMatch: "לא נמצאו שגרות.",
+    clear: "ניקוי הסינון",
+  },
   count_one: "שגרה אחת",
   count_two: "שתי שגרות",
   count_other: "{{count}} שגרות",

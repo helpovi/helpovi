@@ -471,6 +471,10 @@ export const files: Translated = {
     partial:
       "Não foi possível ler as conversas de alguns Bots, então podem faltar arquivos nesta lista.",
     loadError: "Não foi possível ler o que os Bots entregaram.",
+    search: "Buscar por nome",
+    bot: "Bot",
+    anyBot: "Todos os Bots",
+    noMatch: "Nenhum arquivo encontrado.",
     by: "De {{bot}}",
   },
   versions: {

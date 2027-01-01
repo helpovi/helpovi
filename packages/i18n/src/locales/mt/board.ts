@@ -33,6 +33,12 @@ export const board: Translated = {
   all: "Kollha",
   byColumn: "Kolonna",
   laneEmpty: "{{column}}, vojta",
+  kept: {
+    line: "Dak li ktibt qabel għadu hawn.",
+    clash:
+      "Sadanittant xi ħadd biddel l-istess parti. Jekk tissejvja, il-verżjoni tiegħek tieħu post l-oħra.",
+    discard: "Armi",
+  },
   search: {
     label: "Fittex fil-kompiti",
     close: "Agħlaq it-tiftixa",

@@ -81,8 +81,7 @@ export const abilities: Translated = {
     installedFor: "Telepítve. {{name}} a következő üzenetétől használhatja.",
     installFailed: "Nem sikerült telepíteni. Próbáld újra.",
     blocked: "A Hermes veszélyes dolgot talált benne, ezért nem telepíthető.",
-    ownerOnly:
-      "Készséget csak az telepíthet, aki a Helpovit telepítette, mert idegen fájlokat ad hozzá.",
+    ownerOnly: "Készséget csak tulajdonos telepíthet, mert idegen fájlokat ad hozzá.",
     trust: {
       builtin: "A Hermes része",
       trusted: "Megbízható forrásból",
@@ -107,7 +106,7 @@ export const abilities: Translated = {
       "Még nincs bővítmény. A Hermes katalógusából telepített bővítményekkel {{name}} új eszközöket kap.",
     open: "Bővítmény keresése",
     ownerOnly:
-      "Bővítményt csak az kapcsolhat be vagy ki, aki a Helpovit telepítette, mert a bővítmények saját kódot futtatnak a szerveren.",
+      "Bővítményt csak tulajdonos kapcsolhat be vagy ki, mert a bővítmények saját kódot futtatnak a szerveren.",
     changeFailed: "Nem sikerült módosítani: {{plugin}}. Próbáld újra.",
     removed: "A telepítése óta kikerült a Hermes katalógusából",
     fromGit: "A saját címéről telepítve, nem a katalógusból",
@@ -174,7 +173,7 @@ export const abilities: Translated = {
       refused: "A Hermes nem telepítette: {{reason}}",
       tooNew: "Újabb Hermes kell hozzá, mint ami ezen a szerveren fut.",
       ownerOnly:
-        "Bővítményt csak az telepíthet, aki a Helpovit telepítette, mert a bővítmények idegen kódot futtatnak.",
+        "Bővítményt csak tulajdonos telepíthet, mert a bővítmények idegen kódot futtatnak.",
       tier: {
         official: "A Hermes készítette",
         verified: "A Hermes ellenőrizte",
@@ -237,7 +236,7 @@ export const abilities: Translated = {
     shared: "Ez egyetlen szöveg: a módosítás minden Bothoz eljut, aki használja.",
     sharedByOwner:
       "Ez egyetlen szöveg minden Botnak, aki használja, ezért csak a munkaterület egy tulajdonosa módosíthatja. A saját Botjaidnál továbbra is be- és kikapcsolhatod.",
-    ownerOnly: "Több Botnál csak az kapcsolhatja be, aki a Helpovit telepítette, mert mások írták.",
+    ownerOnly: "Több Botnál csak tulajdonos kapcsolhatja be, mert mások írták.",
   },
   skill: {
     content: "Mi áll benne",
@@ -273,8 +272,7 @@ export const abilities: Translated = {
     blocked: "Ennek a Botnak a számítógépén még nem működik",
     setUp: "Beállítás",
     setUpInModels: "Beállítás a „Modellek” oldalon",
-    ownerOnly:
-      "Ezt csak az kapcsolhatja be, aki a Helpovit telepítette, mert egy programot telepít a szerverre.",
+    ownerOnly: "Ezt csak tulajdonos kapcsolhatja be, mert egy programot telepít a szerverre.",
     settingUp: "{{name}} előkészíti ezt az eszközt: {{tool}}. Ez néhány percig is eltarthat.",
     changeFailed: "Nem sikerült módosítani: {{tool}}. Próbáld újra.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -311,7 +309,7 @@ export const abilities: Translated = {
     save: "Mentés",
     saving: "Mentés…",
     ownerOnly:
-      "Szolgáltatást csak az csatlakoztathat, aki a Helpovit telepítette, mert a kulcsok használata pénzbe kerülhet.",
+      "Szolgáltatást csak tulajdonos csatlakoztathat, mert a kulcsok használata pénzbe kerülhet.",
     refused: "A Hermes nem fogadta el az egyik értéket. Ellenőrizd, és próbáld újra.",
     failed: "Nem sikerült beállítani. Próbáld újra.",
     stillNeeds: "Ehhez még kellenek a kulcsok: {{service}}.",

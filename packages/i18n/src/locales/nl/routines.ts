@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Routines",
   botIntro: "Wat {{name}} uit zichzelf doet, volgens schema. De resultaten komen in de chat.",
   allIntro: "Alles wat je Bots uit zichzelf doen",
+  find: {
+    label: "Routines zoeken",
+    noMatch: "Geen routines gevonden.",
+    clear: "Filters wissen",
+  },
   count_one: "{{count}} routine",
   count_other: "{{count}} routines",
   onCount: "{{count}} aan",

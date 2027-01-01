@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Rulează un model pe computerul pe care îl configurezi. Este privat și gratuit, dar mai lent decât majoritatea serviciilor online.",
   loadError: "Hermes nu răspunde momentan. Verifică dacă rulează, apoi încearcă din nou.",
   unsupported: "Această versiune Hermes nu poate rula modele pe acest computer.",
-  readOnly: "Doar persoana care a instalat Helpovi poate modifica aceste modele.",
+  readOnly: "Doar un proprietar poate modifica aceste modele.",
   empty: "Hermes nu are modele de oferit pentru acest computer.",
   machine: "Acest computer",
   graphics: "Placă video",

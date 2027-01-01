@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Зараз не вдається завантажити моделі. Перевірте, чи працює Hermes, і спробуйте ще раз.",
-  readOnly: "Змінювати моделі та сервіси може лише людина, яка встановила Helpovi.",
+  readOnly: "Змінювати моделі та сервіси може лише власник.",
   defaultTitle: "Стандартна модель",
   defaultNone: "Ще немає",
   defaultFooter:

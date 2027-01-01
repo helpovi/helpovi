@@ -156,7 +156,7 @@ export const voice: Translated = {
     saved: "Stimme für {{name}} gespeichert · {{voice}}",
     savedAll: "Stimme für alle Bots gespeichert · {{voice}}",
     hello: "Hallo, ich bin {{name}}. So klinge ich.",
-    member: "Die Stimme wählt die Person, die Helpovi eingerichtet hat.",
+    member: "Die Stimme wählt ein Admin.",
     loadError:
       "Die Einstellungen der Stimme können nicht geladen werden. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
   },

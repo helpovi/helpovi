@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Computers voor je Bots instellen",
     body: "Elke Bot krijgt een klein eigen bureaublad op de server. Dat is ongeveer 200 MB en wordt één keer geïnstalleerd. Daarna kun je meekijken en het overnemen als ze je nodig hebben.",
-    member:
-      "{{name}} heeft nog geen computer. Degene die Helpovi heeft geïnstalleerd, kan er op deze pagina een toevoegen.",
+    member: "{{name}} heeft nog geen computer. Een eigenaar kan er op deze pagina een toevoegen.",
     whatTitle: "Wat er wordt geïnstalleerd",
     what: "Een virtueel scherm en een licht bureaublad (TigerVNC en Xfce) uit de pakketbeheerder van de server zelf. Er draait niets tot je de computer van een Bot aanzet.",
     start: "Instellen",

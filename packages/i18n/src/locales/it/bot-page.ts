@@ -68,6 +68,8 @@ export const botPage: Translated = {
     title: "Aspetto e comportamento",
     save: "Salva modifiche",
     discard: "Scarta",
+    overtaken:
+      "Nel frattempo qualcuno ha modificato la stessa parte. “Salva modifiche” mette la tua versione al posto dell’altra, “Scarta” mostra l’altra.",
   },
   initiative: {
     title: "Cosa fa presente",

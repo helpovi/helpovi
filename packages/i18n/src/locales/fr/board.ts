@@ -25,6 +25,12 @@ export const board: Translated = {
   all: "Tous",
   byColumn: "Colonne",
   laneEmpty: "{{column}}, vide",
+  kept: {
+    line: "Ce que vous aviez écrit est toujours là.",
+    clash:
+      "Quelqu’un a modifié la même partie entre-temps. Si vous enregistrez, votre version remplace la sienne.",
+    discard: "Abandonner",
+  },
   search: {
     label: "Rechercher une tâche",
     close: "Fermer la recherche",

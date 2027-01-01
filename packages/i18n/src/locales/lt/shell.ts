@@ -34,6 +34,11 @@ export const shell: Translated = {
     count_other: "Jūsų laukia {{count}} reikalų",
     waiting: "Laukia jūsų",
     waitingNone: "Daugiau iš jūsų nieko nereikia.",
+    next_one: "Toliau (liko {{count}})",
+    next_few: "Toliau (liko {{count}})",
+    next_many: "Toliau (liko {{count}})",
+    next_other: "Toliau (liko {{count}})",
+    gone: "Tai jūsų nebelaukia.",
     request: {
       title: "{{person}} nori rašyti Botui {{name}}",
       ifAllowed: "Jei leisite",
@@ -336,6 +341,17 @@ export const shell: Translated = {
   columns: {
     hide: "Slėpti šonines juostas",
     show: "Rodyti šonines juostas",
+  },
+  thisComputer: {
+    offer:
+      "„Helpovi“ veikia šiame kompiuteryje. Atidarykite jį čia ir galėsite naudotis net be interneto.",
+    open: "Atidaryti čia",
+    later: "Ne dabar",
+    opened: "„Helpovi“ atidarytas naujame skirtuke. Šį galite uždaryti.",
+    failed: "Neatsidarė. Galbūt „Helpovi“ veikia kitame kompiuteryje.",
+    done: "Gerai",
+    expired: "Ši nuoroda nebegalioja",
+    goOn: "Atidaryti „Helpovi“",
   },
   withKeys: "{{label}} ({{keys}})",
 };

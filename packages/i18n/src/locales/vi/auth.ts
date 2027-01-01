@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Đăng nhập",
   signOut: "Đăng xuất",
   welcomeBack: "Chào mừng bạn trở lại",
-  signInHint: "Chưa có tài khoản? Hãy xin liên kết mời từ người thiết lập Helpovi.",
+  signInHint: "Chưa có tài khoản? Hãy xin liên kết mời từ chủ sở hữu không gian làm việc.",
   ownerTitle: "Thiết lập Helpovi",
   ownerIntro:
     "Bạn là người đầu tiên ở đây. Bạn có thể quản lý không gian làm việc này và mời thêm người.",

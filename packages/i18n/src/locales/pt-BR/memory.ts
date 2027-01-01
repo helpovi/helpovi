@@ -204,7 +204,7 @@ export const memory: Translated = {
     offSteps:
       "Para ativar, escolha os modelos da memória e depois configure a memória neste computador, ou use um Honcho que você já mantém.",
     ownHoncho: "Usar um Honcho que você já mantém",
-    offNotAdmin: "A memória está desativada. Quem instalou o Helpovi pode ativar aqui.",
+    offNotAdmin: "A memória está desativada. Um proprietário pode ativar aqui.",
     connect: "Ativar",
     address: "Endereço do Honcho",
     addressHint: "Onde o seu Honcho responde, como https://honcho.example.com.",
@@ -230,6 +230,8 @@ export const memory: Translated = {
     notReachable: "Nenhum Honcho respondeu nesse endereço.",
     ownAddress:
       "Esse é o endereço do Helpovi, que é informado ao Honcho. Digite o endereço em que o próprio Honcho responde.",
+    searchFailed:
+      "Esse Honcho responde, mas a busca dele não funciona. Confira o modelo de embedding que ele usa e tente de novo.",
     failed: "Não foi possível ativar a memória. Tente de novo.",
     linked: {
       title: "Outros computadores",
@@ -329,6 +331,41 @@ export const memory: Translated = {
         undid: "Última: {{who}} desfez uma alteração",
       },
     },
+  },
+  trouble: {
+    keyRefused: "O serviço da memória não aceita mais a chave do Helpovi.",
+    unreachable: "Sem conexão com o serviço da memória.",
+    slow: "O serviço da memória está demorando demais para responder.",
+    failing: "O serviço da memória responde com um erro.",
+    credit: "Acabaram os créditos da conta do serviço da memória.",
+    stopped: "O serviço da memória parou no computador em que o Helpovi está instalado.",
+    dockerStopped:
+      "A memória funciona no Docker, que não está em execução no computador do Helpovi.",
+    noModel: "Nenhum modelo de busca foi escolhido para a memória.",
+    paused: "A memória está em pausa, como todo o trabalho.",
+    limit: "A memória está esperando porque o espaço de trabalho atingiu o limite do orçamento.",
+    modelCredit: "Acabaram os créditos do serviço do modelo de busca da memória.",
+    modelRefused: "O serviço do modelo de busca da memória recusa o login ou a chave.",
+    modelFailing: "O modelo de busca da memória não está respondendo.",
+    start: "Reiniciar a memória",
+    started: "A memória foi reiniciada.",
+    open: {
+      accounts: "Abrir contas de modelos",
+      budget: "Abrir o orçamento",
+    },
+  },
+  notLearning: {
+    noModel:
+      "Nenhum modelo de raciocínio foi escolhido para a memória, então ela não aprende nada novo.",
+    paused: "Todo o trabalho está em pausa, então a memória não aprende nada novo.",
+    limit:
+      "O espaço de trabalho atingiu o limite do orçamento, então a memória não aprende nada novo.",
+    modelCredit:
+      "Acabaram os créditos do serviço do modelo de raciocínio da memória, então ela não aprende nada novo.",
+    modelRefused:
+      "O serviço do modelo de raciocínio da memória recusa o login ou a chave, então a memória não aprende nada novo.",
+    modelFailing:
+      "O modelo de raciocínio da memória não está respondendo, então a memória não aprende nada novo.",
   },
   host: {
     title: "Memória neste computador",

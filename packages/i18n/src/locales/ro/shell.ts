@@ -32,6 +32,10 @@ export const shell: Translated = {
     count_other: "Te așteaptă {{count}} de lucruri",
     waiting: "Te așteaptă",
     waitingNone: "Nu te mai așteaptă nimic.",
+    next_one: "Următorul (a mai rămas {{count}})",
+    next_few: "Următorul (au mai rămas {{count}})",
+    next_other: "Următorul (au mai rămas {{count}})",
+    gone: "Asta nu te mai așteaptă.",
     request: {
       title: "{{person}} vrea să îi scrie Botului {{name}}",
       ifAllowed: "Dacă permiți",
@@ -325,6 +329,16 @@ export const shell: Translated = {
   columns: {
     hide: "Ascunde barele laterale",
     show: "Arată barele laterale",
+  },
+  thisComputer: {
+    offer: "Helpovi rulează pe acest computer. Deschide-l aici și funcționează și fără internet.",
+    open: "Deschide aici",
+    later: "Nu acum",
+    opened: "Helpovi s-a deschis într-o filă nouă. O poți închide pe aceasta.",
+    failed: "Nu s-a deschis. Poate că Helpovi rulează pe alt computer.",
+    done: "OK",
+    expired: "Acest link nu mai este valabil",
+    goOn: "Deschide Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

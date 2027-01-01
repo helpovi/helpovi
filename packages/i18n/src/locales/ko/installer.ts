@@ -623,6 +623,9 @@ export const installer: Translated = {
     gatewayFailed: "Hermes 게이트웨이 서비스가 시작되지 않았어요",
     noGatewayService:
       "이 Hermes 데이터 폴더에는 게이트웨이 서비스가 없어요. Helpovi 서버가 게이트웨이를 시작해요",
+    memory: "메모리 다시 시작 중",
+    memoryStarted: "메모리가 다시 실행되고 있어요",
+    memoryFailed: "메모리를 시작하지 못했어요. {{reason}}",
     done: "복구했어요. Helpovi가 Hermes에 연결됐어요.",
     notDone: "아직 Helpovi가 Hermes에 연결할 수 없어요. 원인은 위의 Hermes 메시지에 있어요.",
     stopped: "복구를 중지했어요.",

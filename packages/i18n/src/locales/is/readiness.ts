@@ -8,6 +8,13 @@ export const readiness: Translated = {
   ask: "Láta Bottann {{main}} klára uppsetningu",
   draft:
     "Kláraðu að setja upp Helpovi: athugaðu hversu langt uppsetningin er komin, settu upp það sem þú getur og segðu mér hvað aðeins ég get gert.",
+  server: {
+    ask: "Spyrja Bottann {{name}}",
+    background:
+      "Skilaboðaþjónustan og rútínurnar eru hættar að keyra í Hermes. Ræstu þær aftur og segðu mér hvers vegna þær stöðvuðust.",
+    plugin:
+      "Slökkt er á viðbótinni helpovi í Hermes. Kveiktu á henni og láttu mig vita þegar hún virkar.",
+  },
   failed: "Ekki er hægt að sjá stöðu uppsetningarinnar núna.",
   allSet: "Allt sem þarf að setja upp er komið upp.",
   todo_one: "{{count}} atriði ógert",

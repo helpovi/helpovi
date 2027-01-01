@@ -60,6 +60,8 @@ export const botPage: Translated = {
     title: "Utseende og oppførsel",
     save: "Lagre endringer",
     discard: "Forkast",
+    overtaken:
+      "Noen andre har endret det samme i mellomtiden. Hvis du lagrer, erstatter din versjon den andre. Velger du «Forkast», ser du den andre.",
   },
   initiative: {
     title: "Det Boten tar opp",

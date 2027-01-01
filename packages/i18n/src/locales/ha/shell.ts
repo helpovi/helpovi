@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "Abubuwa {{count}} na jiranku",
     waiting: "Abin da ke jiranku",
     waitingNone: "Babu wani abu kuma da ke jiranku.",
+    next_one: "Na gaba (saura {{count}})",
+    next_other: "Na gaba (saura {{count}})",
+    gone: "Wannan ba ya jiranku yanzu.",
     request: {
       title: "{{person}} na son rubuta wa {{name}}",
       ifAllowed: "Idan kun ba da izini",
@@ -305,6 +308,16 @@ export const shell: Translated = {
   columns: {
     hide: "Ɓoye ɓangarorin gefe",
     show: "Nuna ɓangarorin gefe",
+  },
+  thisComputer: {
+    offer: "Helpovi na aiki a wannan kwamfutar. Ku buɗe shi a nan, zai yi aiki ko babu intanet.",
+    open: "Buɗe a nan",
+    later: "Ba yanzu ba",
+    opened: "An buɗe Helpovi a sabon tab. Kuna iya rufe wannan.",
+    failed: "Bai buɗe ba. Wataƙila Helpovi na aiki a wata kwamfuta.",
+    done: "OK",
+    expired: "Wannan link ɗin ya daina aiki",
+    goOn: "Buɗe Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

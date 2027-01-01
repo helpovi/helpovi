@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Állíts be számítógépet a Botjaidnak",
     body: "Minden Bot kap egy kis saját asztalt a szerveren, ez körülbelül 200 MB, és csak egyszer kell telepíteni. Utána nézheted, hogyan dolgoznak, és átveheted az irányítást, ha szükségük van rád.",
-    member:
-      "{{name}} még nem kapott számítógépet. Aki a Helpovit telepítette, ezen az oldalon hozzáadhatja.",
+    member: "{{name}} még nem kapott számítógépet. Egy tulajdonos ezen az oldalon hozzáadhatja.",
     whatTitle: "Mit telepít",
     what: "Egy virtuális képernyőt és egy könnyű asztali környezetet (TigerVNC és Xfce) a szerver saját csomagkezelőjéből. Semmi sem fut, amíg be nem kapcsolod egy Bot számítógépét.",
     start: "Beállítás",

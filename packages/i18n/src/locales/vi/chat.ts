@@ -1166,6 +1166,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Bộ nhớ không phản hồi. Tạm thời {{name}} làm việc mà không có.",
+      because: "{{why}} Tạm thời {{name}} làm việc mà không có bộ nhớ.",
+      unsure:
+        "Bộ nhớ chưa xác nhận một phần những gì đã nói với {{name}}, nên có thể phần đó chưa được lưu.",
       lost: "Bộ nhớ đã phản hồi lại, nhưng một phần những gì đã nói với {{name}} trong lúc đó không được lưu.",
       open: "Kiểm tra bộ nhớ",
     },

@@ -7,6 +7,12 @@ export const readiness: Translated = {
   ask: "Sa Bot {{main}} ya gama kafawa",
   draft:
     "Gama kafa Helpovi: duba abin da ya rage, ka kafa abin da za ka iya, ka faɗa mini abin da ni kaɗai zan iya yi.",
+  server: {
+    ask: "Tambayi {{name}}",
+    background:
+      "Saƙonni da ayyukan kullum sun daina aiki a Hermes. Sake kunna su ka gaya mini dalilin da ya sa suka tsaya.",
+    plugin: "Plugin na helpovi a kashe yake a Hermes. Kunna shi ka sanar da ni idan ya fara aiki.",
+  },
   failed: "Yanzu ba za a iya duba shirin wannan Helpovi ba.",
   allSet: "An kafa duk abin da ake buƙata.",
   todo_one: "Saura {{count}}",

@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} kasutab seda mudelit ja ka selle arvuti uued Botid alustavad sellega.",
   },
   loadError: "Mudeleid ei saa praegu laadida. Kontrolli, kas Hermes töötab, ja proovi uuesti.",
-  readOnly: "Mudeleid ja teenuseid saab muuta ainult Helpovi seadistaja.",
+  readOnly: "Mudeleid ja teenuseid saab muuta ainult omanik.",
   defaultTitle: "Vaikemudel",
   defaultNone: "Veel pole",
   defaultFooter:

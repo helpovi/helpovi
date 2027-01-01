@@ -519,6 +519,10 @@ export const files: Translated = {
     partial:
       "Níorbh fhéidir comhráite cuid de na Botanna a léamh, mar sin d’fhéadfadh comhaid a bheith in easnamh ar an liosta seo.",
     loadError: "Níorbh fhéidir an méid a thug na Botanna ar láimh a léamh.",
+    search: "Cuardaigh de réir ainm",
+    bot: "Bot",
+    anyBot: "Gach Bot",
+    noMatch: "Níl aon chomhad ag teacht leis seo.",
     by: "Ón mBot {{bot}}",
   },
   versions: {

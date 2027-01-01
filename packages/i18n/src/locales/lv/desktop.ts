@@ -149,7 +149,7 @@ export const desktop: Translated = {
     connect: "Savienot",
     connecting: "Savieno…",
     back: "Atpakaļ uz {{host}}",
-    hint: "Adresi zina cilvēks, kurš instalēja Helpovi. Tā ir tā pati, ko atverat pārlūkā.",
+    hint: "Adresi zina darbvietas īpašnieks. Tā ir tā pati, ko atverat pārlūkā.",
     invalid: "Ievadiet tīmekļa adresi, piemēram, helpovi.example.com.",
     insecure: "Izmantojiet https adresi. Parasts http darbojas tikai jūsu tīklā.",
     unreachable: "{{host}} neatbild. Pārbaudiet adresi un savienojumu.",

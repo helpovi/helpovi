@@ -148,7 +148,7 @@ export const desktop: Translated = {
     connect: "Csatlakozás",
     connecting: "Csatlakozás…",
     back: "Vissza ide: {{host}}",
-    hint: "A címet az tudja, aki a Helpovit telepítette. Ugyanaz, amelyet a böngészőben megnyitsz.",
+    hint: "A címet a munkaterület tulajdonosa tudja. Ugyanaz, amelyet a böngészőben megnyitsz.",
     invalid: "Adj meg egy webcímet, például helpovi.example.com.",
     insecure: "A https kezdetű címet használd. A sima http csak a saját hálózatodon működik.",
     unreachable:

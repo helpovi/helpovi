@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "A javítás félbeszakadt. Próbáld újra.",
     notInstalled: "Ez a szerver nem olyan telepítésből fut, amelyet a Helpovi meg tud javítani.",
   },
-  readOnly: "Ezt csak az módosíthatja, aki a Helpovit telepítette.",
+  readOnly: "Ezt csak tulajdonos módosíthatja.",
   mainBot: {
     fallback: "A fő Botod",
   },
@@ -33,8 +33,22 @@ export const settings: Translated = {
     backups: "Biztonsági mentések",
     memory: "Memória",
     server: "Szerver",
+    changes: "Változásnapló",
     deleted: "Töröltek",
     about: "Névjegy",
+  },
+  groups: {
+    you: "Te",
+    workspace: "Munkaterület és Botok",
+    server: "Szerver és hozzáférés",
+  },
+  search: {
+    label: "Keresés a beállítások között",
+    results: "Talált beállítások",
+    found_one: "{{count}} beállítás található",
+    found_other: "{{count}} beállítás található",
+    none: "Nincs ilyen beállítás. Próbálj másik szót.",
+    everywhere: "Keresés az egész Helpoviban",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -165,6 +179,9 @@ export const settings: Translated = {
       title: "Rendszeres mentés a munkaterületről",
       body: "Minden mentést egy helyreállítási kulcs titkosít, amely csak nálad van meg. Enélkül senki sem tudja megnyitni a mentést, a Helpovi sem.",
       start: "Biztonsági mentés bekapcsolása",
+      bodyKept:
+        "A biztonsági mentések a korábban elmentett helyreállítási kulccsal folytatódnak. Ha már nincs meg, hozz létre újat.",
+      resume: "Bekapcsolás a mentett kulccsal",
     },
     key: {
       title: "A helyreállítási kulcsod",
@@ -180,7 +197,9 @@ export const settings: Translated = {
       saved: "Elmentettem a helyreállítási kulcsot",
       turnOn: "Biztonsági mentés bekapcsolása",
       useNew: "Új kulcs használata",
+      cancel: "Mégse",
       failed: "Nem sikerült kulcsot létrehozni. Próbáld újra.",
+      gone: "Azóta újabb helyreállítási kulcs készült, ezért a biztonsági mentések nem ezt használják. Hozz létre új kulcsot, és mentsd el.",
     },
     status: {
       title: "Állapot",
@@ -248,6 +267,8 @@ export const settings: Translated = {
       sixHours: "6 óránként",
       hourly: "Óránként",
       weekly: "Vasárnaponként 04:00-kor",
+      custom: "Egyéni",
+      clock: "A szerver ideje szerint ({{zone}}).",
       label: "Cron-kifejezés",
       hint: "Perc, óra, a hónap napja, hónap és a hét napja, a szerver ideje szerint ({{zone}}).",
       next: "Következő: {{runs}}.",
@@ -308,6 +329,18 @@ export const settings: Translated = {
       newKeyHint: "Ha a mostanit más is láthatta",
     },
     turnOff: "Biztonsági mentés kikapcsolása",
+    turnedOff: "Biztonsági mentés kikapcsolva",
+    undo: "Visszavonás",
+    saved: "Mentési beállítások elmentve",
+    row: {
+      failed: "A legutóbbi mentés nem sikerült",
+      copyFailed: "A legutóbbi másolás nem sikerült",
+    },
+    tell: {
+      title: "Nem készülnek biztonsági mentések",
+      copyTitle: "A biztonsági mentésekről nem készül másolat",
+      body: "{{why}} A Helpovi a következő ütemezett időpontban újra megpróbálja. Hogy mi kell hozzá, itt látod: [Beállítások > Biztonsági mentések](/settings/backups).",
+    },
     restore: {
       title: "Visszaállítás",
       footer:
@@ -422,6 +455,22 @@ export const settings: Translated = {
       "Így éri el ezt a Helpovit a telefonod és a többi számítógép, otthonról, az irodából vagy bárhonnan.",
     now: "Jelenleg",
     alsoAt: "Itt is elérhető: {{addresses}}.",
+    reach: {
+      checking: "Ellenőrzés, hogy megnyílik-e",
+      open: "Megnyílik",
+      silent: "Nem nyílik meg",
+      silentWith: {
+        cloudflare:
+          "A Helpovi megpróbálta újraindítani az alagutat. Ellenőrizd a számítógép internetkapcsolatát és a domaint a Cloudflare-fiókodban.",
+        cloudflareToken:
+          "Ellenőrizd a Cloudflare irányítópultján, hogy az alagút csatlakozik-e, és hogy a public hostname erre a számítógépre mutat-e.",
+        tailscale: "Ellenőrizd, hogy a Tailscale csatlakozik-e ezen a számítógépen.",
+        proxy: "Ellenőrizd, hogy a proxy fut-e, és továbbítja-e ezt a címet a Helpovinak.",
+        local: "Csak ezen a számítógépen nyílik meg.",
+        lan: "Csak az ugyanezen a hálózaton lévő készülékeken nyílik meg.",
+      },
+      again: "Ellenőrzés újra",
+    },
     choose: "Váltás erre",
     kinds: {
       local: "Csak ez a számítógép",
@@ -811,6 +860,8 @@ export const settings: Translated = {
       ordinary: "Új verzió",
     },
     when: "Magától települ, amint a Botjaid befejezték, amin dolgoznak. Legkorábban: {{from}}. Legkésőbb: {{latest}}.",
+    whenQuiet:
+      "Magától települ, amikor senki sem használja a Helpovit, és a Botjaid befejezték, amin dolgoznak (legkorábban: {{from}}, legkésőbb: {{latest}}).",
     postponed: "Elhalasztva eddig: {{from}}. Utána magától települ, legkésőbb: {{latest}}.",
     hold: {
       hermes:
@@ -853,9 +904,9 @@ export const settings: Translated = {
       update: "Továbbra is a korábbi verzió fut.",
       interrupted: "Félbeszakadt, továbbra is a korábbi verzió fut.",
     },
-    automatic: "Biztonsági frissítések automatikus telepítése",
+    automatic: "Frissítések automatikus telepítése",
     automaticHint:
-      "Mindegyik előtt és után üzenetet kapsz. A többi frissítés megvárja, hogy te telepítsd.",
+      "A Helpovi a háttérben készíti elő az új verziókat, és akkor vált, amikor senki sem használja. A biztonsági frissítések előtt és után üzenetet kapsz.",
     automaticFailed: "Nem sikerült módosítani. Próbáld újra.",
     tell: {
       willTitle: "A Helpovi {{version}} biztonsági hibát javít",
@@ -974,6 +1025,30 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      quietUpdates: {
+        title: "A frissítések maguktól települnek",
+        body: "Az új verziók mostantól akkor települnek, amikor senki sem használja a Helpovit, és egy Bot sem dolgozik. Neked nincs vele teendőd. Egy tulajdonos ezt kikapcsolhatja.",
+      },
+      worksLocally: {
+        title: "Nincs fennakadás a Helpovi saját számítógépén",
+        body: "Az asztali alkalmazásnak ott már nem kell a külső kapcsolat. A böngésző pedig felajánlja, hogy egyetlen gombnyomással enélkül nyisd meg ugyanazt az oldalt.",
+      },
+      everyDevice: {
+        title: "Az értesítések minden készülékedre megérkeznek",
+        body: "A telefonod, a böngészőid és az asztali alkalmazás mostantól egyszerre kapja meg a híreket. Ha egy értesítést nem sikerült kézbesíteni, a Helpovi újra megpróbálja.",
+      },
+      findSettings: {
+        title: "Bármelyik beállítást megtalálod",
+        body: "A beállítások három csoportban vannak, a fölöttük lévő kereső pedig pontosan a helyén nyitja meg, amelyiket keresed.",
+      },
+      keptForms: {
+        title: "Megmarad, amit elkezdtél írni",
+        body: "Ha félbehagysz egy új feladatot, rutint vagy megjegyzést, ott lesz, amikor visszatérsz, ha az alkalmazás közben nyitva marad.",
+      },
+      openSource: {
+        title: "A Helpovi nyílt forráskódú lett",
+        body: "A licence mostantól Apache 2.0, így szabadon használhatod, módosíthatod és megoszthatod, a cégedben is.",
+      },
       remoteBack: {
         title: "A távoli elérés magától helyreáll",
         body: "Ha leáll a kapcsolat, amelyen át a Helpovi máshonnan megnyílik, magától újraindul. A javítás is helyreállítja.",

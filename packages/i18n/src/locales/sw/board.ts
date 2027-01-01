@@ -24,6 +24,12 @@ export const board: Translated = {
   all: "Zote",
   byColumn: "Safu",
   laneEmpty: "{{column}}, hakuna kitu",
+  kept: {
+    line: "Ulichoandika awali bado kiko hapa.",
+    clash:
+      "Mtu mwingine amebadilisha sehemu hiyohiyo wakati huo. Ukihifadhi, ulichoandika kitachukua nafasi yake.",
+    discard: "Tupa",
+  },
   search: {
     label: "Tafuta kazi",
     close: "Funga utafutaji",

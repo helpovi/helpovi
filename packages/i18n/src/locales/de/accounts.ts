@@ -9,7 +9,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Die Modelle können gerade nicht geladen werden. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
-  readOnly: "Nur die Person, die Helpovi eingerichtet hat, kann Modelle und Dienste ändern.",
+  readOnly: "Nur ein Admin kann Modelle und Dienste ändern.",
   defaultTitle: "Standardmodell",
   defaultNone: "Noch keins",
   defaultFooter:

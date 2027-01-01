@@ -143,7 +143,7 @@ export const desktop: Translated = {
     connect: "አገናኝ",
     connecting: "በማገናኘት ላይ…",
     back: "ወደ {{host}} ተመለስ",
-    hint: "አድራሻውን Helpoviን ያዋቀሩት ሰው ያውቁታል። በአሳሽ የሚከፍቱት አድራሻ ነው።",
+    hint: "አድራሻውን የሥራ ቦታው ባለቤቶች ያውቁታል። በአሳሽ የሚከፍቱት አድራሻ ነው።",
     invalid: "እንደ helpovi.example.com ያለ የድር አድራሻ ያስገቡ።",
     insecure: "የhttps አድራሻውን ይጠቀሙ። http የሚሠራው በራስዎ አውታረ መረብ ላይ ብቻ ነው።",
     unreachable: "ከ{{host}} ምንም ምላሽ የለም። አድራሻውን እና ግንኙነትዎን ይፈትሹ።",

@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Socraigh ríomhairí do do chuid Botanna",
     body: "Faigheann gach Bot deasc bheag dá chuid féin ar an bhfreastalaí, thart ar 200 MB, a shuiteáiltear uair amháin. Beidh tú in ann féachaint orthu ag obair ansin, agus an stiúir a ghlacadh nuair a bheidh tú ag teastáil.",
-    member:
-      "Níl ríomhaire ag {{name}} fós. Tá an duine a shuiteáil Helpovi in ann ceann a chur leis ón leathanach seo.",
+    member: "Níl ríomhaire ag {{name}} fós. Tá úinéir in ann ceann a chur leis ón leathanach seo.",
     whatTitle: "Cad a shuiteáiltear",
     what: "Scáileán fíorúil agus deasc éadrom (TigerVNC agus Xfce) ó bhainisteoir pacáistí an fhreastalaí féin. Ní ritheann aon rud go dtí go gcuirtear ríomhaire Bot ar siúl.",
     start: "Socraigh",

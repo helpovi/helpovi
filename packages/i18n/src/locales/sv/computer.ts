@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Ställ in datorer för dina Botar",
     body: "Varje Bot får ett litet eget skrivbord på servern. Det tar ungefär 200 MB och installeras en gång. Sedan kan du titta på medan de jobbar och ta över när de behöver dig.",
-    member:
-      "{{name}} har ingen dator än. Den som installerade Helpovi kan lägga till en på den här sidan.",
+    member: "{{name}} har ingen dator än. En ägare kan lägga till en på den här sidan.",
     whatTitle: "Det här installeras",
     what: "En virtuell skärm och ett lätt skrivbord (TigerVNC och Xfce) från serverns egen pakethanterare. Inget körs förrän en Bots dator slås på.",
     start: "Ställ in",

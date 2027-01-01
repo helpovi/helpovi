@@ -61,6 +61,8 @@ export const botPage: Translated = {
     title: "Külső és viselkedés",
     save: "Módosítások mentése",
     discard: "Elvetés",
+    overtaken:
+      "Közben valaki más is módosította ugyanezt. A „Módosítások mentése” a tiédet tartja meg, az „Elvetés” a másikat mutatja.",
   },
   initiative: {
     title: "Amit magától felhoz",

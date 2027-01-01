@@ -656,6 +656,9 @@ export const installer: Translated = {
     gatewayStarted: "Hermes vārtejas pakalpojums ir atjaunināts un darbojas",
     gatewayFailed: "Hermes vārtejas pakalpojums nesāka darboties",
     noGatewayService: "Šajā Hermes mapē nav vārtejas pakalpojuma; vārteju palaiž Helpovi serveris",
+    memory: "Palaiž atmiņu vēlreiz",
+    memoryStarted: "Atmiņa atkal darbojas",
+    memoryFailed: "Atmiņu neizdevās palaist. {{reason}}",
     done: "Salabots: Helpovi sazinās ar Hermes.",
     notDone:
       "Helpovi joprojām nevar sazināties ar Hermes; cēlonis redzams iepriekš, sadaļā „Ko ziņo Hermes”.",

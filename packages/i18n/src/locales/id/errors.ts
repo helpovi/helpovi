@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Akun baru perlu undangan. Minta tautannya kepada orang yang menyiapkan Helpovi.",
+  signUpClosed: "Akun baru perlu undangan. Minta tautannya kepada pemilik ruang kerja.",
   invitationInvalid:
     "Tautan undangan ini tidak berfungsi. Pastikan tautannya tersalin utuh, atau minta yang baru.",
   invitationExpired: "Undangan ini sudah kedaluwarsa. Minta tautan baru.",

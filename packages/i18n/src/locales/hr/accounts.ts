@@ -9,7 +9,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Modeli se trenutačno ne mogu učitati. Provjerite radi li Hermes pa pokušajte ponovno.",
-  readOnly: "Modele i usluge može mijenjati samo osoba koja je postavila Helpovi.",
+  readOnly: "Modele i usluge može mijenjati samo vlasnik.",
   defaultTitle: "Zadani model",
   defaultNone: "Još ga nema",
   defaultFooter:

@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Configurează computere pentru Boții tăi",
     body: "Fiecare Bot primește pe server un mic desktop propriu, de aproximativ 200 MB, instalat o singură dată. Apoi poți urmări cum lucrează și poți prelua controlul când are nevoie de tine.",
-    member:
-      "{{name}} nu are încă un computer. Îl poate adăuga din această pagină persoana care a instalat Helpovi.",
+    member: "{{name}} nu are încă un computer. Îl poate adăuga din această pagină un proprietar.",
     whatTitle: "Ce se instalează",
     what: "Un ecran virtual și un desktop ușor (TigerVNC și Xfce), prin managerul de pachete al serverului. Nu rulează nimic până când pornești computerul unui Bot.",
     start: "Configurează",

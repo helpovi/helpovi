@@ -643,6 +643,9 @@ export const installer: Translated = {
     gatewayFailed: "Hermes کے گیٹ وے کی سروس شروع نہیں ہوئی",
     noGatewayService:
       "Hermes کے اس ڈیٹا فولڈر میں گیٹ وے کی سروس نہیں ہے؛ گیٹ وے کو Helpovi کا سرور چلاتا ہے",
+    memory: "یادداشت ری اسٹارٹ ہو رہی ہے",
+    memoryStarted: "یادداشت پھر سے چل رہی ہے",
+    memoryFailed: "یادداشت شروع نہیں ہوئی۔ {{reason}}",
     done: "ٹھیک ہو گیا: Helpovi کا Hermes سے رابطہ ہے۔",
     notDone: "Helpovi کا Hermes سے رابطہ اب بھی نہیں ہو پا رہا؛ وجہ اوپر Hermes کے جواب میں ہے۔",
     stopped: "ٹھیک کرنے کا کام رک گیا۔",

@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Konto loomiseks on vaja kutset. Küsi linki Helpovi seadistajalt.",
+  signUpClosed: "Konto loomiseks on vaja kutset. Küsi linki tööruumi omanikult.",
   invitationInvalid:
     "See kutselink ei tööta. Kontrolli, kas kopeerisid selle tervenisti, või küsi uus.",
   invitationExpired: "See kutse on aegunud. Küsi uus link.",

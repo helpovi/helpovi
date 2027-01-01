@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} работи ве чекаат",
     waiting: "Ве чекаат",
     waitingNone: "Ништо друго не ве чека.",
+    next_one: "Следно (уште {{count}})",
+    next_other: "Следно (уште {{count}})",
+    gone: "Ова веќе не ве чека.",
     request: {
       title: "{{person}} сака да пишува со {{name}}",
       ifAllowed: "Ако дозволите",
@@ -308,6 +311,16 @@ export const shell: Translated = {
   columns: {
     hide: "Сокриј ги страничните ленти",
     show: "Прикажи ги страничните ленти",
+  },
+  thisComputer: {
+    offer: "Helpovi работи на овој компјутер. Отворете го тука и ќе работи и без интернет.",
+    open: "Отвори тука",
+    later: "Не сега",
+    opened: "Helpovi е отворен во ново јазиче. Ова може да го затворите.",
+    failed: "Не се отвори. Helpovi можеби работи на друг компјутер.",
+    done: "Во ред",
+    expired: "Овој линк веќе не важи",
+    goOn: "Отвори го Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

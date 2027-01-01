@@ -68,6 +68,8 @@ export const botPage: Translated = {
     title: "Vzhled a chování",
     save: "Uložit změny",
     discard: "Zahodit",
+    overtaken:
+      "Stejné místo mezitím změnil někdo jiný. Když uložíte, bude platit vaše verze. Když změny zahodíte, uvidíte tu druhou.",
   },
   initiative: {
     title: "Co sám navrhuje",

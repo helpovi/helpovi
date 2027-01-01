@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Prihlásiť sa",
   signOut: "Odhlásiť sa",
   welcomeBack: "Vitajte späť",
-  signInHint: "Ste tu prvýkrát? Požiadajte toho, kto nainštaloval Helpovi, o odkaz s pozvánkou.",
+  signInHint: "Ste tu prvýkrát? Požiadajte vlastníka pracovného priestoru o odkaz s pozvánkou.",
   ownerTitle: "Nastavte Helpovi",
   ownerIntro:
     "Okrem vás tu zatiaľ nikto nie je. Tento pracovný priestor môžete spravovať a pozývať doň ďalších.",

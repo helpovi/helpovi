@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Ayyukan kullum",
   botIntro: "Abin da {{name}} ke yi da kansa bisa jadawali. Sakamakon na zuwa cikin hira.",
   allIntro: "Duk abin da Bots ɗinku ke yi da kansu",
+  find: {
+    label: "Bincika ayyukan kullum",
+    noMatch: "Babu aikin kullum da ya dace.",
+    clear: "Cire tacewa",
+  },
   count_one: "Aikin kullum {{count}}",
   count_other: "Ayyukan kullum {{count}}",
   onCount: "{{count}} a kunne",

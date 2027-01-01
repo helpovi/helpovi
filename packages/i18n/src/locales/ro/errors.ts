@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Pentru un cont nou este nevoie de o invitație. Cere un link de la persoana care a instalat Helpovi.",
+    "Pentru un cont nou este nevoie de o invitație. Cere un link de la un proprietar al spațiului de lucru.",
   invitationInvalid:
     "Linkul de invitație nu funcționează. Verifică dacă l-ai copiat în întregime sau cere unul nou.",
   invitationExpired: "Invitația a expirat. Cere un link nou.",

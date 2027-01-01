@@ -24,6 +24,12 @@ export const board: Translated = {
   all: "Alle",
   byColumn: "Spalte",
   laneEmpty: "{{column}}, leer",
+  kept: {
+    line: "Was du vorher geschrieben hast, ist noch da.",
+    clash:
+      "Inzwischen hat jemand dieselbe Stelle geändert. Wenn du speicherst, gilt deine Fassung.",
+    discard: "Verwerfen",
+  },
   search: {
     label: "Aufgaben durchsuchen",
     close: "Suche schließen",

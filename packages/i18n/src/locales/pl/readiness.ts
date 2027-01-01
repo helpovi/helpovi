@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "Poproś Bota {{main}} o dokończenie konfiguracji",
   draft:
     "Dokończ konfigurację aplikacji Helpovi: sprawdź, co jest już gotowe, ustaw to, co możesz, i powiedz mi, co mogę zrobić tylko ja.",
+  server: {
+    ask: "Zapytaj Bota {{name}}",
+    background:
+      "Komunikatory i rutyny przestały działać w Hermesie. Uruchom je ponownie i powiedz mi, dlaczego się zatrzymały.",
+    plugin: "Wtyczka helpovi jest wyłączona w Hermesie. Włącz ją i daj znać, gdy zacznie działać.",
+  },
   failed: "Teraz nie można sprawdzić, czy instalacja jest gotowa.",
   allSet: "Wszystko, co trzeba, jest skonfigurowane.",
   todo_one: "{{count}} do zrobienia",

@@ -22,6 +22,11 @@ export const board: Translated = {
   all: "सभी",
   byColumn: "कॉलम",
   laneEmpty: "{{column}}, खाली",
+  kept: {
+    line: "आपने पहले जो लिखा था, वह अब भी यहाँ है।",
+    clash: "इस बीच किसी और ने यही हिस्सा बदल दिया। सेव करने पर उसकी जगह आपका लिखा आ जाएगा।",
+    discard: "बदलाव छोड़ें",
+  },
   search: {
     label: "टास्क खोजें",
     close: "खोज बंद करें",

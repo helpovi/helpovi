@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Nový účet jde vytvořit jen na pozvání. O odkaz požádejte toho, kdo nainstaloval Helpovi.",
+    "Nový účet jde vytvořit jen na pozvání. O odkaz požádejte vlastníka pracovního prostoru.",
   invitationInvalid:
     "Tento odkaz s pozvánkou nefunguje. Zkontrolujte, jestli je zkopírovaný celý, nebo si vyžádejte nový.",
   invitationExpired: "Tato pozvánka vypršela. Vyžádejte si nový odkaz.",

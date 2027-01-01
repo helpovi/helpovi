@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Iestatiet datorus saviem Botiem",
     body: "Katrs Bots serverī saņem nelielu savu darbvirsmu. Tā aizņem aptuveni 200 MB, un instalēt to vajag tikai vienreiz. Pēc tam varat vērot, kā Boti strādā, un pārņemt vadību, kad tiem vajadzīga jūsu palīdzība.",
-    member:
-      "Botam {{name}} datora vēl nav. To šajā lapā var pievienot cilvēks, kurš instalēja Helpovi.",
+    member: "Botam {{name}} datora vēl nav. To šajā lapā var pievienot īpašnieks.",
     whatTitle: "Kas tiek instalēts",
     what: "Virtuāls ekrāns un viegla darbvirsma (TigerVNC un Xfce) no servera pakotņu pārvaldnieka. Kamēr neviena Bota dators nav ieslēgts, nekas nedarbojas.",
     start: "Iestatīt",

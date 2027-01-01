@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "定时任务",
   botIntro: "{{name}} 会按时自动完成这些事，结果发到聊天中。",
   allIntro: "Bot 自动完成的所有事情",
+  find: {
+    label: "搜索定时任务",
+    noMatch: "没有匹配的定时任务。",
+    clear: "清除筛选",
+  },
   count_other: "{{count}} 个定时任务",
   onCount: "已开启 {{count}} 个",
   showOnCalendar: "在日历中显示",

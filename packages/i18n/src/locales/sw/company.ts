@@ -1113,6 +1113,7 @@ export const company: Translated = {
       failed: "Imeshindwa kuhifadhi bei. Jaribu tena.",
       footer:
         "Kiasi kisichobadilika, kando ya matumizi ya pesa yaliyo hapo juu. Hakuna bajeti inayokihesabu.",
+      only: "Tumia tu huduma zilizo kwenye kifurushi",
     },
     limits: {
       measure: "Cha kuwekea kikomo",
@@ -1583,6 +1584,15 @@ export const company: Translated = {
   changes: {
     title: "Historia ya mabadiliko",
     noneHere: "Bado hakuna mabadiliko hapa.",
+    kinds: "Aina ya badiliko",
+    kind: {
+      all: "Yote",
+      settings: "Kanuni na mipangilio",
+      money: "Pesa",
+      work: "Kazi",
+      people: "Watu na ufikiaji",
+    },
+    noneOfKind: "Bado hakuna mabadiliko ya aina hii.",
     intro:
       "Mabadiliko ya namna eneo lako la kazi linavyoendeshwa, na nani aliyafanya. Unaweza kutendua badiliko la mwisho.",
     loadError:
@@ -1834,8 +1844,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} aliweka kanuni kuwa kila Bot afanye kazi kwenye kompyuta yake tu",
     ownComputerOff: "{{name}} aliwaruhusu tena Bot kufanya kazi kwenye kompyuta nyingine",
     helpoviUpdate: {
-      automaticOn: "{{name}} aliwasha masasisho ya usalama ya kiotomatiki ya Helpovi",
-      automaticOff: "{{name}} alizima masasisho ya usalama ya kiotomatiki ya Helpovi",
+      automaticOn: "{{name}} aliwasha masasisho ya kiotomatiki ya Helpovi",
+      automaticOff: "{{name}} alizima masasisho ya kiotomatiki ya Helpovi",
       postponed: "{{name}} aliahirisha Helpovi {{version}}",
       asked: "{{name}} alianza kusakinisha Helpovi {{version}}",
       installed: "Helpovi {{version}} ilisakinishwa badala ya {{from}}",

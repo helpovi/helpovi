@@ -149,7 +149,7 @@ export const voice: Translated = {
     saved: "Stemmen for {{name}} er lagret · {{voice}}",
     savedAll: "Stemmen for alle Boter er lagret · {{voice}}",
     hello: "Hei, jeg er {{name}}. Slik høres jeg ut.",
-    member: "Den som satte opp Helpovi, velger stemmen.",
+    member: "En eier velger stemmen.",
     loadError: "Kan ikke lese stemmeinnstillingene. Sjekk at Hermes kjører, og prøv igjen.",
   },
 };

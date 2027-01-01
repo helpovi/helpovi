@@ -1184,6 +1184,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Ƙwaƙwalwa ba ta amsawa. A yanzu {{name}} na aiki ba tare da ita ba.",
+      because: "{{why}} A yanzu {{name}} na aiki ba tare da ƙwaƙwalwa ba.",
+      unsure:
+        "Ƙwaƙwalwa ba ta tabbatar da wasu daga cikin abin da aka gaya wa {{name}} ba, don haka wataƙila ba a ajiye su ba.",
       lost: "Ƙwaƙwalwa ta sake amsawa, amma ba a ajiye wasu daga cikin abin da aka gaya wa {{name}} a tsakanin nan ba.",
       open: "Duba ƙwaƙwalwa",
     },

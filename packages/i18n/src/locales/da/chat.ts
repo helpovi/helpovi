@@ -1170,6 +1170,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Hukommelsen svarer ikke. {{name}} arbejder uden den indtil videre.",
+      because: "{{why}} {{name}} arbejder uden hukommelse indtil videre.",
+      unsure:
+        "Hukommelsen har ikke bekræftet alt det, der blev sagt til {{name}}, så noget af det er måske ikke gemt.",
       lost: "Hukommelsen svarer igen, men noget af det, der blev sagt til {{name}} imens, blev ikke gemt.",
       open: "Tjek hukommelsen",
     },

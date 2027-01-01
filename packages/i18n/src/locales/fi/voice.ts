@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Ääni tallennettu: {{name}} · {{voice}}",
     savedAll: "Ääni tallennettu kaikille Boteille · {{voice}}",
     hello: "Hei, olen {{name}}. Tältä kuulostan.",
-    member: "Äänen valitsee Helpovin asentaja.",
+    member: "Äänen valitsee omistaja.",
     loadError:
       "Ääniasetuksia ei voi lukea. Tarkista, että Hermes on käynnissä, ja yritä uudelleen.",
   },

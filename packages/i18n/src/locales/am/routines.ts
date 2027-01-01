@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "ሩቲኖች",
   botIntro: "{{name}} በመርሐ ግብር በራሱ የሚሠራቸው። ውጤቶቹ ወደ ውይይቱ ይመጣሉ።",
   allIntro: "ቦቶችዎ በራሳቸው የሚሠሩት ሁሉ",
+  find: {
+    label: "ሩቲኖችን ፈልግ",
+    noMatch: "የሚዛመድ ሩቲን የለም።",
+    clear: "ማጣሪያዎችን አጽዳ",
+  },
   count_one: "{{count}} ሩቲን",
   count_other: "{{count}} ሩቲኖች",
   onCount_one: "{{count}} በርቷል",

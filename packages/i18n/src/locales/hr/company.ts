@@ -1164,6 +1164,7 @@ export const company: Translated = {
       undo: "Poništi",
       failed: "Cijena nije spremljena. Pokušajte ponovno.",
       footer: "Fiksni iznos uz gornju potrošnju. Ne ulazi ni u jedan proračun.",
+      only: "Koristi samo ono što pretplate pokrivaju",
     },
     limits: {
       measure: "Što ograničiti",
@@ -1644,6 +1645,15 @@ export const company: Translated = {
   changes: {
     title: "Povijest promjena",
     noneHere: "Ovdje još nema promjena.",
+    kinds: "Vrsta promjene",
+    kind: {
+      all: "Sve",
+      settings: "Pravila i postavke",
+      money: "Novac",
+      work: "Rad",
+      people: "Ljudi i pristup",
+    },
+    noneOfKind: "Još nema promjena ove vrste.",
     intro:
       "Promjene u radu vašeg radnog prostora i tko ih je napravio. Posljednju promjenu možete poništiti.",
     loadError:
@@ -1902,8 +1912,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} dopušta Botovima rad samo na njihovu računalu",
     ownComputerOff: "{{name}} opet dopušta Botovima rad na drugim računalima",
     helpoviUpdate: {
-      automaticOn: "{{name}} uključuje automatska sigurnosna ažuriranja Helpovija",
-      automaticOff: "{{name}} isključuje automatska sigurnosna ažuriranja Helpovija",
+      automaticOn: "{{name}} uključuje automatska ažuriranja Helpovija",
+      automaticOff: "{{name}} isključuje automatska ažuriranja Helpovija",
       postponed: "{{name}} odgađa ažuriranje na Helpovi {{version}}",
       asked: "{{name}} pokreće instalaciju Helpovija {{version}}",
       installed: "Helpovi {{version}} instaliran je umjesto verzije {{from}}",

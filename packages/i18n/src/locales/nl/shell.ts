@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} dingen wachten op je",
     waiting: "Wachten op jou",
     waitingNone: "Verder wacht er niets op je.",
+    next_one: "Volgende (nog {{count}})",
+    next_other: "Volgende (nog {{count}})",
+    gone: "Dit wacht niet meer op je.",
     request: {
       title: "{{person}} wil {{name}} berichten sturen",
       ifAllowed: "Als je dit toestaat",
@@ -305,6 +308,16 @@ export const shell: Translated = {
   columns: {
     hide: "Zijbalken verbergen",
     show: "Zijbalken tonen",
+  },
+  thisComputer: {
+    offer: "Helpovi draait op deze computer. Open het hier, dan werkt het ook zonder internet.",
+    open: "Hier openen",
+    later: "Niet nu",
+    opened: "Helpovi is geopend in een nieuw tabblad. Je kunt dit tabblad sluiten.",
+    failed: "Openen is niet gelukt. Misschien draait Helpovi op een andere computer.",
+    done: "OK",
+    expired: "Deze link is niet meer geldig",
+    goOn: "Helpovi openen",
   },
   withKeys: "{{label}} ({{keys}})",
 };

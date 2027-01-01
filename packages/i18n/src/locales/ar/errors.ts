@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "الحسابات الجديدة تحتاج إلى دعوة. اطلب رابطًا ممن أعدّ Helpovi.",
+  signUpClosed: "الحسابات الجديدة تحتاج إلى دعوة. اطلب رابطًا من أحد مالكي مساحة العمل.",
   invitationInvalid: "رابط الدعوة هذا لا يعمل. تأكّد من نسخه كاملًا، أو اطلب رابطًا جديدًا.",
   invitationExpired: "انتهت صلاحية هذه الدعوة. اطلب رابطًا جديدًا.",
   invitationUsed: "استُخدمت هذه الدعوة من قبل. اطلب رابطًا جديدًا.",

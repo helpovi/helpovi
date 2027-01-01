@@ -492,6 +492,10 @@ export const files: Translated = {
     empty: "Nė vienas Botas dar neperdavė failo.",
     partial: "Kai kurių Botų pokalbių perskaityti nepavyko, todėl sąraše gali trūkti failų.",
     loadError: "Nepavyko perskaityti, ką Botai perdavė.",
+    search: "Ieškoti pagal pavadinimą",
+    bot: "Botas",
+    anyBot: "Visi Botai",
+    noMatch: "Tokių failų nėra.",
     by: "Perdavė {{bot}}",
   },
   versions: {

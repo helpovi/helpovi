@@ -440,6 +440,10 @@ export const files: Translated = {
     empty: "Ükski Bot pole veel faili üle andnud.",
     partial: "Mõne Boti vestlusi ei õnnestunud lugeda, nii et siit võib faile puududa.",
     loadError: "Bottide üle antud faile ei õnnestunud lugeda.",
+    search: "Otsi nime järgi",
+    bot: "Bot",
+    anyBot: "Kõik Botid",
+    noMatch: "Sobivaid faile ei leitud.",
     by: "Saatja: {{bot}}",
   },
   versions: {

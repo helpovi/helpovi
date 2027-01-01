@@ -412,6 +412,10 @@ export const files: Translated = {
     empty: "还没有 Bot 交付过文件。",
     partial: "部分 Bot 的聊天读取失败，列表中可能缺少一些文件。",
     loadError: "Bot 交付的文件读取失败。",
+    search: "按名称搜索",
+    bot: "Bot",
+    anyBot: "所有 Bot",
+    noMatch: "没有匹配的文件。",
     by: "来自 {{bot}}",
   },
   versions: {

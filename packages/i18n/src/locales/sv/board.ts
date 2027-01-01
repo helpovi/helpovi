@@ -22,6 +22,12 @@ export const board: Translated = {
   all: "Alla",
   byColumn: "Kolumn",
   laneEmpty: "{{column}}, tom",
+  kept: {
+    line: "Det du skrev tidigare finns kvar här.",
+    clash:
+      "Någon annan har ändrat samma del under tiden. Om du sparar ersätter din version den andra.",
+    discard: "Kasta",
+  },
   search: {
     label: "Sök uppgifter",
     close: "Stäng sökningen",

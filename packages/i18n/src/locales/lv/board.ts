@@ -23,6 +23,11 @@ export const board: Translated = {
   all: "Visi",
   byColumn: "Kolonna",
   laneEmpty: "{{column}}, tukša kolonna",
+  kept: {
+    line: "Šeit ir saglabājies tas, ko rakstījāt iepriekš.",
+    clash: "Pa to laiku kāds mainīja to pašu vietu. Ja saglabāsiet, paliks jūsu variants.",
+    discard: "Atmest",
+  },
   search: {
     label: "Meklēt uzdevumus",
     close: "Aizvērt meklēšanu",

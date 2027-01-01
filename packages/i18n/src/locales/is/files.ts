@@ -450,6 +450,10 @@ export const files: Translated = {
     empty: "Enginn Botti hefur afhent skrá enn.",
     partial: "Ekki tókst að lesa samtöl sumra Botta og því gæti vantað skrár á listann.",
     loadError: "Ekki tókst að sækja skrárnar sem Bottarnir afhentu.",
+    search: "Leita eftir heiti",
+    bot: "Botti",
+    anyBot: "Allir Bottar",
+    noMatch: "Engin skrá fannst.",
     by: "{{bot}} afhenti",
   },
   versions: {

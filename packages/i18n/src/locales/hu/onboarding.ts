@@ -123,7 +123,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "A munkaterületed még készül",
-    body: "Aki a Helpovit telepítette, még nem végzett. Amint kész, ez az oldal magától továbblép.",
+    body: "Egy tulajdonos még beállítja a munkaterületet. Amint kész, ez az oldal magától továbblép.",
     model: "Még hátravan: egy modell, amellyel a Botok gondolkodnak.",
     bot: "A fő Bot még készülődik.",
     lookAround: "Körülnézés addig is",

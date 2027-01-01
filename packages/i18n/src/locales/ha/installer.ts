@@ -655,6 +655,9 @@ export const installer: Translated = {
     gatewayFailed: "Sabis ɗin gateway na Hermes bai fara aiki ba",
     noGatewayService:
       "Babu sabis ɗin gateway a wannan foldar Hermes; server ɗin Helpovi ne ke fara gateway",
+    memory: "Ana sake kunna ƙwaƙwalwa",
+    memoryStarted: "Ƙwaƙwalwa ta koma aiki",
+    memoryFailed: "An kasa kunna ƙwaƙwalwa. {{reason}}",
     done: "An gyara: Helpovi na haɗuwa da Hermes.",
     notDone: "Har yanzu Helpovi ya kasa haɗuwa da Hermes; saƙon Hermes da ke sama ya faɗi dalili.",
     stopped: "An tsayar da gyaran.",

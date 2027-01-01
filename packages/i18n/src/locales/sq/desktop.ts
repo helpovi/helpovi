@@ -148,7 +148,7 @@ export const desktop: Translated = {
     connect: "Lidhu",
     connecting: "Po lidhet…",
     back: "Kthehu te {{host}}",
-    hint: "Adresën e ka personi që instaloi Helpovi. Është ajo që hap në shfletues.",
+    hint: "Adresën e ka një pronar i hapësirës së punës. Është ajo që hap në shfletues.",
     invalid: "Shkruaj një adresë interneti, si helpovi.example.com.",
     insecure: "Përdor adresën https. Me http të thjeshtë hapet vetëm në rrjetin tënd.",
     unreachable: "Te {{host}} nuk përgjigjet asgjë. Kontrollo adresën dhe lidhjen.",

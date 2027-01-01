@@ -17,6 +17,8 @@ export const invitations: Translated = {
   creating: "Po krijohet…",
   readyTitle: "Linku i ftesës është gati",
   readyNote: "Kopjoje dhe dërgoja personit. Nuk do të shfaqet më.",
+  onlyHere:
+    "Ky link hapet vetëm në këtë kompjuter. Që t’i hapet edhe personit që fton, konfiguro më parë qasjen në distancë.",
   link: "Linku i ftesës",
   copy: "Kopjo linkun",
   copied: "U kopjua",

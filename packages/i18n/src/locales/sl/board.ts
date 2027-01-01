@@ -27,6 +27,11 @@ export const board: Translated = {
   all: "Vse",
   byColumn: "Stolpec",
   laneEmpty: "{{column}}, prazno",
+  kept: {
+    line: "Kar ste napisali prej, je še vedno tukaj.",
+    clash: "Isti del je medtem spremenil nekdo drug. Če shranite, obvelja vaša različica.",
+    discard: "Zavrzi",
+  },
   search: {
     label: "Iskanje nalog",
     close: "Zapri iskanje",

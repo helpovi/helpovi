@@ -149,7 +149,7 @@ export const desktop: Translated = {
     connect: "Conectează",
     connecting: "Se conectează…",
     back: "Înapoi la {{host}}",
-    hint: "Adresa o are persoana care a instalat Helpovi. Este cea pe care o deschizi în browser.",
+    hint: "Adresa o are un proprietar al spațiului de lucru. Este cea pe care o deschizi în browser.",
     invalid: "Scrie o adresă web, de exemplu helpovi.example.com.",
     insecure: "Folosește adresa cu https. Cea cu http funcționează doar în rețeaua ta.",
     unreachable: "Nu răspunde nimic la {{host}}. Verifică adresa și conexiunea.",

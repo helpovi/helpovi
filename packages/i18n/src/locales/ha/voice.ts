@@ -147,7 +147,7 @@ export const voice: Translated = {
     saved: "An ajiye muryar {{name}} · {{voice}}",
     savedAll: "An ajiye muryar kowane Bot · {{voice}}",
     hello: "Sannu, sunana {{name}}. Haka muryata take.",
-    member: "Wanda ya kafa Helpovi ne ke zaɓar murya.",
+    member: "Mai mallaka ne ke zaɓar murya.",
     loadError:
       "Ba za a iya karanta saitunan murya ba. Ku tabbatar Hermes na aiki, sannan ku sake gwadawa.",
   },

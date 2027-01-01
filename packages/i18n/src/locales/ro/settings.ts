@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "Repararea s-a oprit înainte să se termine. Încearcă din nou.",
     notInstalled: "Serverul acesta nu rulează dintr-o instalare pe care Helpovi o poate repara.",
   },
-  readOnly: "Doar persoana care a instalat Helpovi poate modifica asta.",
+  readOnly: "Doar un proprietar poate modifica asta.",
   mainBot: {
     fallback: "Botul tău principal",
   },
@@ -33,8 +33,23 @@ export const settings: Translated = {
     backups: "Backupuri",
     memory: "Memorie",
     server: "Server",
+    changes: "Istoricul modificărilor",
     deleted: "Șterse",
     about: "Despre",
+  },
+  groups: {
+    you: "Tu",
+    workspace: "Spațiu de lucru și Boți",
+    server: "Server și acces",
+  },
+  search: {
+    label: "Caută în setări",
+    results: "Setări găsite",
+    found_one: "O setare găsită",
+    found_few: "{{count}} setări găsite",
+    found_other: "{{count}} de setări găsite",
+    none: "Nicio setare găsită. Încearcă alt cuvânt.",
+    everywhere: "Caută în tot Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -167,6 +182,9 @@ export const settings: Translated = {
       title: "Fă backup spațiului de lucru după un program",
       body: "Fiecare backup este criptat cu o cheie de recuperare pe care o ai doar tu. Fără cheie, nimeni nu poate deschide un backup, nici măcar Helpovi.",
       start: "Activează backupurile",
+      bodyKept:
+        "Backupurile continuă cu cheia de recuperare pe care ai salvat-o deja. Dacă nu o mai ai, creează una nouă.",
+      resume: "Activează cu cheia salvată",
     },
     key: {
       title: "Cheia ta de recuperare",
@@ -182,7 +200,9 @@ export const settings: Translated = {
       saved: "Am salvat cheia de recuperare",
       turnOn: "Activează backupurile",
       useNew: "Folosește cheia nouă",
+      cancel: "Anulează",
       failed: "Nu s-a putut crea o cheie. Încearcă din nou.",
+      gone: "După aceasta s-a creat altă cheie de recuperare, așa că backupurile nu o folosesc pe aceasta. Creează o cheie nouă și salveaz-o.",
     },
     status: {
       title: "Stare",
@@ -253,6 +273,8 @@ export const settings: Translated = {
       sixHours: "La fiecare 6 ore",
       hourly: "În fiecare oră",
       weekly: "Duminica la 04:00",
+      custom: "Personalizat",
+      clock: "După ora serverului ({{zone}}).",
       label: "Expresie cron",
       hint: "Minutul, ora, ziua din lună, luna și ziua din săptămână, după ora serverului ({{zone}}).",
       next: "Urmează: {{runs}}.",
@@ -313,6 +335,18 @@ export const settings: Translated = {
       newKeyHint: "Dacă este posibil ca altcineva să fi văzut cheia actuală",
     },
     turnOff: "Dezactivează backupurile",
+    turnedOff: "Backupurile sunt dezactivate",
+    undo: "Anulează",
+    saved: "Setările de backup s-au salvat",
+    row: {
+      failed: "Ultimul backup nu a reușit",
+      copyFailed: "Ultima copiere nu a reușit",
+    },
+    tell: {
+      title: "Backupurile nu funcționează",
+      copyTitle: "Backupurile nu se copiază",
+      body: "{{why}} Helpovi încearcă din nou la următoarea oră programată. Vezi ce este de făcut în [Setări > Backupuri](/settings/backups).",
+    },
     restore: {
       title: "Restaurare",
       footer:
@@ -425,6 +459,22 @@ export const settings: Translated = {
       "Cum ajung telefoanele și alte computere la acest Helpovi, de acasă, de la birou sau de oriunde.",
     now: "Acum",
     alsoAt: "Răspunde și la {{addresses}}.",
+    reach: {
+      checking: "Se verifică dacă se deschide",
+      open: "Se deschide",
+      silent: "Nu se deschide",
+      silentWith: {
+        cloudflare:
+          "Helpovi a încercat să repornească tunelul. Verifică conexiunea la internet a acestui computer și domeniul din contul tău Cloudflare.",
+        cloudflareToken:
+          "Verifică în tabloul de bord Cloudflare dacă tunelul este conectat și dacă public hostname indică spre acest computer.",
+        tailscale: "Verifică dacă Tailscale este conectat pe acest computer.",
+        proxy: "Verifică dacă proxy-ul rulează și transmite această adresă către Helpovi.",
+        local: "Se deschide doar pe acest computer.",
+        lan: "Se deschide doar pe dispozitivele din aceeași rețea.",
+      },
+      again: "Verifică din nou",
+    },
     choose: "Schimbă în",
     kinds: {
       local: "Doar acest computer",
@@ -816,6 +866,8 @@ export const settings: Translated = {
       ordinary: "Versiune nouă",
     },
     when: "Se instalează automat când Boții tăi termină ce au de făcut, dar nu înainte de {{from}}. Cel mai târziu: {{latest}}.",
+    whenQuiet:
+      "Se instalează automat când nimeni nu folosește Helpovi și Boții tăi termină ce au de făcut, dar nu înainte de {{from}}. Cel mai târziu: {{latest}}.",
     postponed:
       "Instalarea este amânată până {{from}}. Apoi pornește automat. Cel mai târziu: {{latest}}.",
     hold: {
@@ -860,9 +912,9 @@ export const settings: Translated = {
       update: "Versiunea anterioară rulează în continuare.",
       interrupted: "Instalarea s-a întrerupt, iar versiunea anterioară rulează în continuare.",
     },
-    automatic: "Instalează automat actualizările de securitate",
+    automatic: "Instalează automat actualizările",
     automaticHint:
-      "Primești un mesaj înainte și după fiecare. Celelalte actualizări așteaptă până le instalezi tu.",
+      "Helpovi pregătește versiunile noi în fundal și trece la ele când nu îl folosește nimeni. Primești un mesaj înainte și după o actualizare de securitate.",
     automaticFailed: "Nu s-a putut modifica. Încearcă din nou.",
     tell: {
       willTitle: "Helpovi {{version}} rezolvă o problemă de securitate",
@@ -983,6 +1035,30 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      quietUpdates: {
+        title: "Actualizările se instalează automat",
+        body: "Versiunile noi se instalează acum când nimeni nu folosește Helpovi și niciun Bot nu lucrează, fără pași de urmat. Un proprietar poate dezactiva asta.",
+      },
+      worksLocally: {
+        title: "Fără întreruperi pe computerul Helpovi",
+        body: "Acolo, aplicația desktop nu mai are nevoie de conexiunea din exterior. În browser ți se propune să deschizi aceeași pagină fără ea, cu un singur clic.",
+      },
+      everyDevice: {
+        title: "Notificările ajung pe toate dispozitivele tale",
+        body: "Telefonul, browserele și aplicația desktop primesc acum împreună aceleași noutăți, iar o notificare care nu a putut fi livrată se trimite din nou.",
+      },
+      findSettings: {
+        title: "Găsește orice setare",
+        body: "Setările sunt în trei grupuri, iar căutarea de deasupra o deschide pe cea dorită, exact la locul ei.",
+      },
+      keptForms: {
+        title: "Ce ai început să scrii rămâne",
+        body: "Închide la jumătate o sarcină nouă, o rutină sau un comentariu și le găsești când revii, cât timp aplicația rămâne deschisă.",
+      },
+      openSource: {
+        title: "Helpovi este open source",
+        body: "Licența este acum Apache 2.0, așa că îl poți folosi, modifica și distribui, inclusiv în afacerea ta.",
+      },
       remoteBack: {
         title: "Accesul la distanță revine singur",
         body: "Dacă se oprește conexiunea prin care Helpovi se deschide din alte locuri, pornește din nou singură. O readuce și repararea.",

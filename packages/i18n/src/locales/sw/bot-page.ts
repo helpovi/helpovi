@@ -61,6 +61,8 @@ export const botPage: Translated = {
     title: "Sura na tabia",
     save: "Hifadhi mabadiliko",
     discard: "Tupa",
+    overtaken:
+      "Mtu mwingine amebadilisha sehemu hiyohiyo wakati huo. “Hifadhi” huweka mabadiliko yako badala yake, “Tupa” huonyesha mabadiliko ya mtu huyo.",
   },
   initiative: {
     title: "Anayoyaleta mwenyewe",

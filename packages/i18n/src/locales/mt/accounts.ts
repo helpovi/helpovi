@@ -9,7 +9,7 @@ export const accounts: Translated = {
       "Dan hu l-mudell ta’ {{name}}, u jibdew bih ukoll il-Bots il-ġodda fuq dan il-kompjuter.",
   },
   loadError: "Il-mudelli ma llowdjawx. Ara li Hermes qed jaħdem u erġa’ pprova.",
-  readOnly: "Jista’ jibdel il-mudelli u s-servizzi biss min installa Helpovi.",
+  readOnly: "Jista’ jibdel il-mudelli u s-servizzi biss wieħed mis-sidien.",
   defaultTitle: "Mudell default",
   defaultNone: "Għad m’hemm xejn",
   defaultFooter:

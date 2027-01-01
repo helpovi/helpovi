@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Voor een nieuw account heb je een uitnodiging nodig. Vraag een link aan degene die Helpovi heeft geïnstalleerd.",
+    "Voor een nieuw account heb je een uitnodiging nodig. Vraag een link aan een eigenaar van de werkruimte.",
   invitationInvalid:
     "Deze uitnodigingslink werkt niet. Controleer of je de hele link hebt gekopieerd of vraag om een nieuwe.",
   invitationExpired: "Deze uitnodiging is verlopen. Vraag om een nieuwe link.",

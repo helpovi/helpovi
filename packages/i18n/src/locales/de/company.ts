@@ -1129,6 +1129,7 @@ export const company: Translated = {
       undo: "Rückgängig",
       failed: "Der Preis konnte nicht gespeichert werden. Versuch es noch einmal.",
       footer: "Ein fester Betrag neben den Ausgaben oben. Kein Budget zählt ihn mit.",
+      only: "Nur nutzen, was Abos abdecken",
     },
     limits: {
       measure: "Was begrenzen",
@@ -1606,6 +1607,15 @@ export const company: Translated = {
   changes: {
     title: "Änderungsverlauf",
     noneHere: "Hier gibt es noch keine Änderungen.",
+    kinds: "Art der Änderung",
+    kind: {
+      all: "Alle",
+      settings: "Regeln und Einstellungen",
+      money: "Geld",
+      work: "Arbeit",
+      people: "Personen und Zugriff",
+    },
+    noneOfKind: "Noch keine Änderungen dieser Art.",
     intro:
       "Was sich in deinem Workspace geändert hat und wer es war. Die letzte Änderung kannst du rückgängig machen.",
     loadError:
@@ -1872,8 +1882,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} hat festgelegt, dass Bots nur auf ihrem eigenen Computer arbeiten",
     ownComputerOff: "{{name}} hat Bots wieder erlaubt, auf anderen Computern zu arbeiten",
     helpoviUpdate: {
-      automaticOn: "{{name}} hat automatische Sicherheitsupdates für Helpovi eingeschaltet",
-      automaticOff: "{{name}} hat automatische Sicherheitsupdates für Helpovi ausgeschaltet",
+      automaticOn: "{{name}} hat automatische Updates für Helpovi eingeschaltet",
+      automaticOff: "{{name}} hat automatische Updates für Helpovi ausgeschaltet",
       postponed: "{{name}} hat das Update auf Helpovi {{version}} verschoben",
       asked: "{{name}} hat die Installation von Helpovi {{version}} gestartet",
       installed: "Helpovi {{version}} wurde installiert und ersetzt Version {{from}}",

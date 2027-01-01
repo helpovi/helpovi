@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Cần có lời mời để tạo tài khoản mới. Hãy hỏi người thiết lập Helpovi để lấy liên kết.",
+    "Cần có lời mời để tạo tài khoản mới. Hãy hỏi chủ sở hữu không gian làm việc để lấy liên kết.",
   invitationInvalid:
     "Liên kết mời này không dùng được. Kiểm tra xem bạn đã sao chép đủ chưa, hoặc xin liên kết mới.",
   invitationExpired: "Lời mời này đã hết hạn. Hãy xin liên kết mới.",

@@ -1040,6 +1040,7 @@ export const company: Translated = {
       undo: "실행 취소",
       failed: "가격을 저장하지 못했어요. 다시 시도해 주세요.",
       footer: "위 지출과 별도인 고정 금액이에요. 예산에는 포함되지 않아요.",
+      only: "요금제에 포함된 것만 쓰기",
     },
     limits: {
       measure: "제한할 항목",
@@ -1491,6 +1492,15 @@ export const company: Translated = {
   changes: {
     title: "변경 기록",
     noneHere: "여기에는 아직 변경 기록이 없어요.",
+    kinds: "변경 종류",
+    kind: {
+      all: "전체",
+      settings: "규칙과 설정",
+      money: "돈",
+      work: "업무",
+      people: "사람과 접근 권한",
+    },
+    noneOfKind: "아직 이런 종류의 변경이 없어요.",
     intro:
       "워크스페이스 운영 방식에서 무엇이 바뀌었고 누가 바꿨는지 보여 줘요. 가장 최근 변경은 실행 취소할 수 있어요.",
     loadError:
@@ -1717,8 +1727,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} · 봇이 자기 컴퓨터에서만 일하도록 변경",
     ownComputerOff: "{{name}} · 봇이 다른 컴퓨터에서도 일하도록 다시 허용",
     helpoviUpdate: {
-      automaticOn: "{{name}} · Helpovi 보안 업데이트 자동 설치 켜기",
-      automaticOff: "{{name}} · Helpovi 보안 업데이트 자동 설치 끄기",
+      automaticOn: "{{name}} · Helpovi 자동 업데이트 켜기",
+      automaticOff: "{{name}} · Helpovi 자동 업데이트 끄기",
       postponed: "{{name}} · Helpovi {{version}} 업데이트 미루기",
       asked: "{{name}} · Helpovi {{version}} 설치 시작",
       installed: "Helpovi를 {{from}} 버전에서 {{version}} 버전으로 업데이트",

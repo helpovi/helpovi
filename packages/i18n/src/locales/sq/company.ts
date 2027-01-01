@@ -1110,6 +1110,7 @@ export const company: Translated = {
       undo: "Zhbëj",
       failed: "Çmimi nuk u ruajt. Provo përsëri.",
       footer: "Një shumë fikse krahas shpenzimeve më sipër. Nuk e numëron asnjë buxhet.",
+      only: "Përdor vetëm atë që mbulojnë abonimet",
     },
     limits: {
       measure: "Çfarë të kufizohet",
@@ -1583,6 +1584,15 @@ export const company: Translated = {
   changes: {
     title: "Historiku i ndryshimeve",
     noneHere: "Këtu ende nuk ka ndryshime.",
+    kinds: "Lloji i ndryshimit",
+    kind: {
+      all: "Të gjitha",
+      settings: "Rregullat dhe cilësimet",
+      money: "Paratë",
+      work: "Puna",
+      people: "Njerëzit dhe qasja",
+    },
+    noneOfKind: "Ende asnjë ndryshim i këtij lloji.",
     intro:
       "Çfarë ka ndryshuar në mënyrën si punon hapësira jote dhe kush e ndryshoi. Ndryshimi i fundit mund të zhbëhet.",
     loadError:
@@ -1831,8 +1841,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} vendosi që Botët të punojnë vetëm në kompjuterin e vet",
     ownComputerOff: "{{name}} i lejoi përsëri Botët të punojnë në kompjuterë të tjerë",
     helpoviUpdate: {
-      automaticOn: "{{name}} aktivizoi përditësimet automatike të sigurisë për Helpovi",
-      automaticOff: "{{name}} çaktivizoi përditësimet automatike të sigurisë për Helpovi",
+      automaticOn: "{{name}} aktivizoi përditësimet automatike për Helpovi",
+      automaticOff: "{{name}} çaktivizoi përditësimet automatike për Helpovi",
       postponed: "{{name}} shtyu përditësimin në Helpovi {{version}}",
       asked: "{{name}} nisi instalimin e Helpovi {{version}}",
       installed: "Helpovi {{version}} u instalua në vend të versionit {{from}}",

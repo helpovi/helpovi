@@ -56,6 +56,8 @@ export const botPage: Translated = {
     title: "모습과 행동",
     save: "변경 내용 저장",
     discard: "변경 취소",
+    overtaken:
+      "그사이 다른 사람이 같은 부분을 변경했어요. “변경 내용 저장”을 누르면 내 내용으로 바뀌고, “변경 취소”를 누르면 그 사람의 내용이 보여요.",
   },
   initiative: {
     title: "먼저 알리는 것",

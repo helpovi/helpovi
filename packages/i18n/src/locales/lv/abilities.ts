@@ -82,8 +82,7 @@ export const abilities: Translated = {
     installedFor: "Instalēta. {{name}} to varēs izmantot, sākot ar nākamo ziņu.",
     installFailed: "Neizdevās instalēt. Mēģiniet vēlreiz.",
     blocked: "Hermes tajā atrada kaut ko bīstamu, tāpēc to nevar instalēt.",
-    ownerOnly:
-      "Prasmes var instalēt tikai cilvēks, kurš instalēja Helpovi, jo tās pievieno citu rakstītus failus.",
+    ownerOnly: "Prasmes var instalēt tikai īpašnieks, jo tās pievieno citu rakstītus failus.",
     trust: {
       builtin: "No Hermes",
       trusted: "No uzticama avota",
@@ -106,8 +105,7 @@ export const abilities: Translated = {
     loadFailed: "Pašlaik nevar ielādēt spraudņus.",
     empty: "Spraudņu vēl nav. Ar spraudņiem no Hermes kataloga {{name}} iegūst jaunus rīkus.",
     open: "Atrast spraudņus",
-    ownerOnly:
-      "Ieslēgt un izslēgt spraudņus var tikai cilvēks, kurš instalēja Helpovi, jo tie serverī palaiž savu kodu.",
+    ownerOnly: "Ieslēgt un izslēgt spraudņus var tikai īpašnieks, jo tie serverī palaiž savu kodu.",
     changeFailed: "Neizdevās mainīt spraudni {{plugin}}. Mēģiniet vēlreiz.",
     removed: "Pēc instalēšanas izņemts no Hermes kataloga",
     fromGit: "Instalēts no savas adreses, nevis kataloga",
@@ -175,8 +173,7 @@ export const abilities: Translated = {
         "Neizdevās instalēt. Iespējams, Hermes to pēc pārbaudes noraidīja vai neizdevās lejupielāde.",
       refused: "Hermes to neinstalēja: {{reason}}",
       tooNew: "Tam vajadzīga jaunāka Hermes versija nekā šajā serverī.",
-      ownerOnly:
-        "Spraudņus var instalēt tikai cilvēks, kurš instalēja Helpovi, jo tie palaiž citu rakstītu kodu.",
+      ownerOnly: "Spraudņus var instalēt tikai īpašnieks, jo tie palaiž citu rakstītu kodu.",
       tier: {
         official: "Veidoja Hermes",
         verified: "Pārbaudīja Hermes",
@@ -236,8 +233,7 @@ export const abilities: Translated = {
     shared: "Teksts ir viens, tāpēc izmaiņas saņem visi Boti, kas to izmanto.",
     sharedByOwner:
       "Teksts ir viens visiem Botiem, kas to izmanto, tāpēc to var mainīt tikai darbvietas īpašnieks. Saviem Botiem to joprojām varat ieslēgt un izslēgt.",
-    ownerOnly:
-      "Ieslēgt to citiem Botiem var tikai cilvēks, kurš instalēja Helpovi, jo to rakstīja citi.",
+    ownerOnly: "Ieslēgt to citiem Botiem var tikai īpašnieks, jo to rakstīja citi.",
   },
   skill: {
     content: "Saturs",
@@ -274,8 +270,7 @@ export const abilities: Translated = {
     blocked: "Šī Bota datorā vēl nedarbojas",
     setUp: "Iestatīt",
     setUpInModels: "Iestatīt lapā „Modeļi”",
-    ownerOnly:
-      "To var ieslēgt tikai cilvēks, kurš instalēja Helpovi, jo serverī tiks instalēta lietotne.",
+    ownerOnly: "To var ieslēgt tikai īpašnieks, jo serverī tiks instalēta lietotne.",
     settingUp: "{{name}} sagatavo rīku „{{tool}}”. Tas var ilgt dažas minūtes.",
     changeFailed: "Neizdevās mainīt rīku „{{tool}}”. Mēģiniet vēlreiz.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -309,7 +304,7 @@ export const abilities: Translated = {
     save: "Saglabāt",
     saving: "Saglabā…",
     ownerOnly:
-      "Pakalpojumu var savienot tikai cilvēks, kurš instalēja Helpovi, jo tā atslēgu lietošana var maksāt naudu.",
+      "Pakalpojumu var savienot tikai īpašnieks, jo tā atslēgu lietošana var maksāt naudu.",
     refused: "Hermes nepieņēma vienu no vērtībām. Pārbaudiet to un mēģiniet vēlreiz.",
     failed: "Neizdevās iestatīt. Mēģiniet vēlreiz.",
     stillNeeds: "Pakalpojumam {{service}} vēl vajadzīgas atslēgas.",

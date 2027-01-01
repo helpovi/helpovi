@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "만드는 중…",
   readyTitle: "초대 링크가 준비됐어요",
   readyNote: "복사해서 초대할 사람에게 보내세요. 링크는 다시 표시되지 않아요.",
+  onlyHere:
+    "이 링크는 이 컴퓨터에서만 열려요. 초대받은 사람도 열 수 있게 먼저 원격 접속을 설정하세요.",
   link: "초대 링크",
   copy: "링크 복사",
   copied: "복사됨",

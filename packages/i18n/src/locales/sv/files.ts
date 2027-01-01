@@ -442,6 +442,10 @@ export const files: Translated = {
     empty: "Ingen Bot har lämnat över någon fil än.",
     partial: "Vissa Botars chattar gick inte att läsa, så filer kan saknas i listan.",
     loadError: "Det gick inte att läsa vad Botarna har lämnat över.",
+    search: "Sök på namn",
+    bot: "Bot",
+    anyBot: "Alla Botar",
+    noMatch: "Inga filer hittades.",
     by: "Från {{bot}}",
   },
   versions: {

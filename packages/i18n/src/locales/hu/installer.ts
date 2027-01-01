@@ -666,6 +666,9 @@ export const installer: Translated = {
     gatewayFailed: "A Hermes átjárószolgáltatása nem indult el",
     noGatewayService:
       "Ebben a Hermes-mappában nincs átjárószolgáltatás; az átjárót a Helpovi szervere indítja el",
+    memory: "A memória újraindítása",
+    memoryStarted: "A memória újra működik",
+    memoryFailed: "A memória nem indult el. {{reason}}",
     done: "Megjavítva: a Helpovi eléri a Hermest.",
     notDone: "A Helpovi továbbra sem éri el a Hermest; az okot a Hermes fenti üzenete írja le.",
     stopped: "A javítás leállt.",

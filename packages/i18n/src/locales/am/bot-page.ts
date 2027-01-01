@@ -60,6 +60,8 @@ export const botPage: Translated = {
     title: "መልክ እና ባህሪ",
     save: "ለውጦችን አስቀምጥ",
     discard: "ለውጦችን ተው",
+    overtaken:
+      "በመካከሉ ሌላ ሰው ይህንኑ ክፍል ቀይሯል። «አስቀምጥ» የሚለው በእርስዎ ለውጥ ይተካዋል፤ «ለውጦችን ተው» የሚለው የሌላውን ሰው ለውጥ ያሳያል።",
   },
   initiative: {
     title: "በራሱ የሚያነሳቸው",

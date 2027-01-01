@@ -148,7 +148,7 @@ export const desktop: Translated = {
     connect: "חיבור",
     connecting: "מתחבר…",
     back: "חזרה אל {{host}}",
-    hint: "הכתובת נמצאת אצל מי שהתקין את Helpovi. זו הכתובת שפותחים בדפדפן.",
+    hint: "הכתובת נמצאת אצל הבעלים של סביבת העבודה. זו הכתובת שפותחים בדפדפן.",
     invalid: "הזינו כתובת אינטרנט, למשל helpovi.example.com.",
     insecure: "השתמשו בכתובת https. כתובת http רגילה עובדת רק ברשת שלכם.",
     unreachable: "אין תשובה מהכתובת {{host}}. בדקו את הכתובת ואת החיבור.",

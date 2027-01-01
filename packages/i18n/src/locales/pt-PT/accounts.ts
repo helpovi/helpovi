@@ -9,7 +9,7 @@ export const accounts: Translated = {
   },
   loadError:
     "De momento, não é possível carregar os modelos. Confirma que o Hermes está a funcionar e tenta novamente.",
-  readOnly: "Só quem instalou o Helpovi pode alterar modelos e serviços.",
+  readOnly: "Só um proprietário pode alterar modelos e serviços.",
   defaultTitle: "Modelo predefinido",
   defaultNone: "Ainda sem modelo",
   defaultFooter:

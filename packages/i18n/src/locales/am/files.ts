@@ -434,6 +434,10 @@ export const files: Translated = {
     empty: "እስካሁን ምንም ቦት ፋይል አላስተላለፈም።",
     partial: "የአንዳንድ ቦቶችን ውይይቶች ማንበብ ስላልተቻለ በዚህ ዝርዝር ውስጥ የሚጎድሉ ፋይሎች ሊኖሩ ይችላሉ።",
     loadError: "ቦቶች ያስተላለፏቸውን ማንበብ አልተቻለም።",
+    search: "በስም ፈልግ",
+    bot: "ቦት",
+    anyBot: "ሁሉም ቦቶች",
+    noMatch: "የሚዛመድ ፋይል የለም።",
     by: "ከ{{bot}}",
   },
   versions: {

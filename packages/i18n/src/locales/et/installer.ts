@@ -644,6 +644,9 @@ export const installer: Translated = {
     gatewayFailed: "Hermese lüüsi teenus ei käivitunud",
     noGatewayService:
       "Selles Hermese kodukaustas pole lüüsi teenust; lüüsi käivitab Helpovi server",
+    memory: "Mälu taaskäivitamine",
+    memoryStarted: "Mälu töötab jälle",
+    memoryFailed: "Mälu ei käivitunud. {{reason}}",
     done: "Parandatud: Helpovil on Hermesega ühendus.",
     notDone: "Helpovi ei saa ikka Hermesega ühendust. Põhjuse leiad ülalt Hermese teatest.",
     stopped: "Parandamine peatatud.",

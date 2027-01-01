@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutine",
   botIntro: "Kaj {{name}} dela samodejno po urniku. Rezultati pridejo v klepet.",
   allIntro: "Vse, kar vaši Boti delajo samodejno",
+  find: {
+    label: "Iskanje rutin",
+    noMatch: "Ni zadetkov med rutinami.",
+    clear: "Počisti filtre",
+  },
   count_one: "{{count}} rutina",
   count_two: "{{count}} rutini",
   count_few: "{{count}} rutine",

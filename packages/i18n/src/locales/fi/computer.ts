@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Ota Bottien tietokoneet käyttöön",
     body: "Jokainen Botti saa palvelimelle oman pienen työpöydän. Se vie noin 200 Mt ja asennetaan vain kerran. Sen jälkeen voit seurata Bottien työtä ja ottaa ohjauksen, kun ne tarvitsevat sinua.",
-    member:
-      "{{name}}-botilla ei ole vielä tietokonetta. Helpovin asentaja voi lisätä sen tältä sivulta.",
+    member: "{{name}}-botilla ei ole vielä tietokonetta. Omistaja voi lisätä sen tältä sivulta.",
     whatTitle: "Mitä asennetaan",
     what: "Virtuaalinäyttö ja kevyt työpöytä (TigerVNC ja Xfce) palvelimen omasta paketinhallinnasta. Mitään ei käynnisty, ennen kuin jonkin Botin tietokone käynnistetään.",
     start: "Ota käyttöön",

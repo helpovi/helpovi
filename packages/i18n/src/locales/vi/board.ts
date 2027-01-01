@@ -22,6 +22,12 @@ export const board: Translated = {
   all: "Tất cả",
   byColumn: "Cột",
   laneEmpty: "{{column}}, trống",
+  kept: {
+    line: "Nội dung bạn viết trước đó vẫn còn đây.",
+    clash:
+      "Trong lúc đó, có người đã thay đổi cùng phần này. Nếu lưu, nội dung của bạn sẽ thay thế.",
+    discard: "Bỏ thay đổi",
+  },
   search: {
     label: "Tìm công việc",
     close: "Đóng tìm kiếm",

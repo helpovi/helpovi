@@ -9,7 +9,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Modelov trenutno ni mogoče naložiti. Preverite, ali Hermes deluje, in poskusite znova.",
-  readOnly: "Modele in storitve lahko spreminja samo oseba, ki je namestila Helpovi.",
+  readOnly: "Modele in storitve lahko spreminja samo lastnik.",
   defaultTitle: "Privzeti model",
   defaultNone: "Ni še izbran",
   defaultFooter:

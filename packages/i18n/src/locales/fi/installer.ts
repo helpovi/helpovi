@@ -653,6 +653,9 @@ export const installer: Translated = {
     gatewayFailed: "Hermeksen yhdyskäytäväpalvelu ei käynnistynyt",
     noGatewayService:
       "Tässä Hermes-kotikansiossa ei ole yhdyskäytäväpalvelua; Helpovin palvelin käynnistää yhdyskäytävän",
+    memory: "Käynnistetään muisti uudelleen",
+    memoryStarted: "Muisti on taas käynnissä",
+    memoryFailed: "Muisti ei käynnistynyt. {{reason}}",
     done: "Korjattu: Helpovilla on yhteys Hermekseen.",
     notDone: "Helpovi ei vieläkään saa yhteyttä Hermekseen. Syy on yllä Hermeksen viestissä.",
     stopped: "Korjaus pysähtyi.",

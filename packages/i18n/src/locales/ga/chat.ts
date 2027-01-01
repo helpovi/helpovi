@@ -1327,6 +1327,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Níl an chuimhne ag freagairt. Oibríonn {{name}} gan í faoi láthair.",
+      because: "{{why}} Tá {{name}} ag obair gan a chuimhne faoi láthair.",
+      unsure:
+        "Níor dhearbhaigh an chuimhne cuid den mhéid a dúradh leis an mBot {{name}}, agus mar sin b’fhéidir nár sábháladh é.",
       lost: "Tá an chuimhne ag freagairt arís, ach níor sábháladh cuid den mhéid a dúradh leis an mBot {{name}} idir an dá linn.",
       open: "Féach ar an gcuimhne",
     },

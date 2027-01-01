@@ -194,7 +194,7 @@ export const memory: Translated = {
     offSteps:
       "Láti tan án, yan módẹ́lì ìrántí, lẹ́yìn náà ṣètò ìrántí sórí kọ̀ǹpútà yìí, tàbí lo Honcho tó ti ń ṣiṣẹ́ lọ́dọ̀ rẹ.",
     ownHoncho: "Lo Honcho tó ti ń ṣiṣẹ́ lọ́dọ̀ rẹ",
-    offNotAdmin: "Ìrántí wà ní pípa. Ẹni tó ṣètò Helpovi lè tan án níbí.",
+    offNotAdmin: "Ìrántí wà ní pípa. Olùdarí kan lè tan án níbí.",
     connect: "Tan",
     address: "Àdírẹ́sì Honcho",
     addressHint: "Ibi tí Honcho rẹ ti ń dáhùn, bíi https://honcho.example.com.",
@@ -218,6 +218,8 @@ export const memory: Translated = {
     notReachable: "Kò sí Honcho tó dáhùn ní àdírẹ́sì yẹn.",
     ownAddress:
       "Àdírẹ́sì Helpovi nìyẹn, èyí tí Honcho máa ń gbà. Kọ àdírẹ́sì tí Honcho fúnra rẹ̀ ti ń dáhùn.",
+    searchFailed:
+      "Honcho yẹn ń dáhùn, àmọ́ àwárí rẹ̀ kò ṣiṣẹ́. Yẹ módẹ́lì embedding tó ń lò wò, kí o sì tún gbìyànjú.",
     failed: "Ìrántí ṣì wà ní pípa. Tún gbìyànjú.",
     linked: {
       title: "Kọ̀ǹpútà mìíràn",
@@ -304,6 +306,37 @@ export const memory: Translated = {
         undid: "Èyí tó kẹ́yìn: {{who}} dá àyípadà kan padà",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Olùpèsè ìrántí kò gba kọ́kọ́rọ́ Helpovi mọ́.",
+    unreachable: "Olùpèsè ìrántí kò ṣeé kàn sí.",
+    slow: "Olùpèsè ìrántí ń pẹ́ jù kó tó dáhùn.",
+    failing: "Àṣìṣe ni olùpèsè ìrántí fi ń dáhùn.",
+    credit: "Owó inú àkáǹtì olùpèsè ìrántí ti tán.",
+    stopped: "Olùpèsè ìrántí ti dúró lórí kọ̀ǹpútà tí Helpovi ti ń ṣiṣẹ́.",
+    dockerStopped: "Inú Docker ni ìrántí ti ń ṣiṣẹ́, àmọ́ Docker kò ṣiṣẹ́ lórí kọ̀ǹpútà Helpovi.",
+    noModel: "Kò tíì sí módẹ́lì àwárí fún ìrántí.",
+    paused: "Ìrántí dúró ná, nítorí gbogbo iṣẹ́ dúró ná.",
+    limit: "Ìrántí ń dúró, nítorí ìṣúná ibi iṣẹ́ ti dé ààlà.",
+    modelCredit: "Owó tó wà lọ́dọ̀ olùpèsè módẹ́lì àwárí ìrántí ti tán.",
+    modelRefused: "Olùpèsè módẹ́lì àwárí ìrántí kò gba ìwọlé tàbí kọ́kọ́rọ́ rẹ̀.",
+    modelFailing: "Módẹ́lì àwárí ìrántí kò dáhùn.",
+    start: "Tún ìrántí bẹ̀rẹ̀",
+    started: "Ìrántí ti tún bẹ̀rẹ̀.",
+    open: {
+      accounts: "Ṣí àkáǹtì módẹ́lì",
+      budget: "Ṣí ìṣúná",
+    },
+  },
+  notLearning: {
+    noModel: "Kò tíì sí módẹ́lì ìrònú fún ìrántí, nítorí náà kò kọ́ ohun tuntun.",
+    paused: "Gbogbo iṣẹ́ dúró ná, nítorí náà ìrántí kò kọ́ ohun tuntun.",
+    limit: "Ìṣúná ibi iṣẹ́ ti dé ààlà, nítorí náà ìrántí kò kọ́ ohun tuntun.",
+    modelCredit:
+      "Owó tó wà lọ́dọ̀ olùpèsè módẹ́lì ìrònú ìrántí ti tán, nítorí náà ìrántí kò kọ́ ohun tuntun.",
+    modelRefused:
+      "Olùpèsè módẹ́lì ìrònú ìrántí kò gba ìwọlé tàbí kọ́kọ́rọ́ rẹ̀, nítorí náà ìrántí kò kọ́ ohun tuntun.",
+    modelFailing: "Módẹ́lì ìrònú ìrántí kò dáhùn, nítorí náà ìrántí kò kọ́ ohun tuntun.",
   },
   host: {
     title: "Ìrántí lórí kọ̀ǹpútà yìí",

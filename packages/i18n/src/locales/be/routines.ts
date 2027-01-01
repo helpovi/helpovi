@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Сцэнарыі",
   botIntro: "Што {{name}} робіць самастойна, паводле раскладу. Вынікі прыходзяць у чат.",
   allIntro: "Усё, што Боты робяць самастойна",
+  find: {
+    label: "Пошук сцэнарыяў",
+    noMatch: "Такіх сцэнарыяў няма.",
+    clear: "Скінуць фільтры",
+  },
   count_one: "{{count}} сцэнарый",
   count_few: "{{count}} сцэнарыі",
   count_many: "{{count}} сцэнарыяў",

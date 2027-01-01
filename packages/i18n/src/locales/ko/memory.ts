@@ -190,7 +190,7 @@ export const memory: Translated = {
     offSteps:
       "켜려면 메모리에 쓸 모델을 고른 다음, 이 컴퓨터에 메모리를 설정하거나 이미 운영 중인 Honcho를 연결하세요.",
     ownHoncho: "이미 운영 중인 Honcho 사용",
-    offNotAdmin: "메모리가 꺼져 있어요. Helpovi를 설치한 사람이 여기에서 켤 수 있어요.",
+    offNotAdmin: "메모리가 꺼져 있어요. 소유자가 여기에서 켤 수 있어요.",
     connect: "켜기",
     address: "Honcho 주소",
     addressHint: "Honcho에 접속하는 주소예요. 예: https://honcho.example.com",
@@ -215,6 +215,8 @@ export const memory: Translated = {
     notReachable: "이 주소에서 응답하는 Honcho가 없어요.",
     ownAddress:
       "이 주소는 Honcho에 알려 주는 Helpovi 주소예요. Honcho가 직접 응답하는 주소를 입력하세요.",
+    searchFailed:
+      "이 Honcho는 응답하지만 검색이 작동하지 않아요. 사용 중인 임베딩 모델을 확인하고 다시 시도해 주세요.",
     failed: "메모리를 켜지 못했어요. 다시 시도해 주세요.",
     linked: {
       title: "다른 컴퓨터",
@@ -300,6 +302,38 @@ export const memory: Translated = {
         undid: "최근: {{who}} · 변경 실행 취소",
       },
     },
+  },
+  trouble: {
+    keyRefused: "메모리 서비스가 더 이상 Helpovi의 키를 받지 않아요.",
+    unreachable: "메모리 서비스에 연결할 수 없어요.",
+    slow: "메모리 서비스의 응답이 너무 늦어요.",
+    failing: "메모리 서비스가 오류로 응답해요.",
+    credit: "메모리 서비스 계정에 남은 크레딧이 없어요.",
+    stopped: "Helpovi가 실행되는 컴퓨터에서 메모리 서비스가 중지됐어요.",
+    dockerStopped:
+      "메모리는 Docker에서 실행되는데, Helpovi 컴퓨터에서 Docker가 실행 중이 아니에요.",
+    noModel: "메모리에 쓸 검색 모델을 고르지 않았어요.",
+    paused: "모든 일이 일시 중지되어 메모리도 멈춰 있어요.",
+    limit: "워크스페이스가 예산 한도에 도달해 메모리가 기다리고 있어요.",
+    modelCredit: "메모리 검색 모델을 제공하는 서비스에 남은 크레딧이 없어요.",
+    modelRefused: "메모리 검색 모델을 제공하는 서비스가 로그인이나 키를 거부해요.",
+    modelFailing: "메모리의 검색 모델이 응답하지 않아요.",
+    start: "메모리 다시 시작",
+    started: "메모리를 다시 시작했어요.",
+    open: {
+      accounts: "모델 계정 열기",
+      budget: "예산 열기",
+    },
+  },
+  notLearning: {
+    noModel: "메모리에 쓸 생각 모델을 고르지 않아서 새로운 것을 배우지 못해요.",
+    paused: "모든 일이 일시 중지되어 메모리가 새로운 것을 배우지 못해요.",
+    limit: "워크스페이스가 예산 한도에 도달해 메모리가 새로운 것을 배우지 못해요.",
+    modelCredit:
+      "메모리 생각 모델을 제공하는 서비스에 남은 크레딧이 없어서 메모리가 새로운 것을 배우지 못해요.",
+    modelRefused:
+      "메모리 생각 모델을 제공하는 서비스가 로그인이나 키를 거부해서 메모리가 새로운 것을 배우지 못해요.",
+    modelFailing: "메모리의 생각 모델이 응답하지 않아서 메모리가 새로운 것을 배우지 못해요.",
   },
   host: {
     title: "이 컴퓨터에 메모리 설정",

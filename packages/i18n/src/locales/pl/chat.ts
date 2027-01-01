@@ -1247,6 +1247,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Pamięć nie odpowiada. {{name}} na razie pracuje bez niej.",
+      because: "{{why}} {{name}} działa na razie bez pamięci.",
+      unsure:
+        "Pamięć nie potwierdziła części rozmowy z Botem {{name}}, więc ta część mogła się nie zapisać.",
       lost: "Pamięć znów odpowiada, ale części tego, co w tym czasie powiedziano Botowi {{name}}, nie zapisano.",
       open: "Sprawdź pamięć",
     },

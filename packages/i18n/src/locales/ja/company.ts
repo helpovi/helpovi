@@ -1060,6 +1060,7 @@ export const company: Translated = {
       undo: "元に戻す",
       failed: "料金を保存できませんでした。もう一度お試しください。",
       footer: "上の支出とは別の定額です。予算には含まれません。",
+      only: "プランの範囲内だけで使う",
     },
     limits: {
       measure: "制限するもの",
@@ -1515,6 +1516,15 @@ export const company: Translated = {
   changes: {
     title: "変更履歴",
     noneHere: "ここにはまだ変更はありません。",
+    kinds: "変更の種類",
+    kind: {
+      all: "すべて",
+      settings: "ルールと設定",
+      money: "お金",
+      work: "仕事",
+      people: "メンバーとアクセス権",
+    },
+    noneOfKind: "この種類の変更はまだありません。",
     intro: "ワークスペースの運用に関する変更と、変更した人の記録です。最新の変更は元に戻せます。",
     loadError:
       "現在、変更履歴を読み込めません。サーバーが起動しているか確認して、もう一度お試しください。",
@@ -1745,8 +1755,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}}がボットの作業を、それぞれのコンピューターに限定しました",
     ownComputerOff: "{{name}}がボットに、ほかのコンピューターでの作業を再び許可しました",
     helpoviUpdate: {
-      automaticOn: "{{name}}がHelpoviのセキュリティアップデートの自動インストールをオンにしました",
-      automaticOff: "{{name}}がHelpoviのセキュリティアップデートの自動インストールをオフにしました",
+      automaticOn: "{{name}}がHelpoviの自動アップデートをオンにしました",
+      automaticOff: "{{name}}がHelpoviの自動アップデートをオフにしました",
       postponed: "{{name}}がHelpovi {{version}}のインストールを延期しました",
       asked: "{{name}}がHelpovi {{version}}のインストールを開始しました",
       installed: "Helpoviを{{from}}から{{version}}にアップデートしました",

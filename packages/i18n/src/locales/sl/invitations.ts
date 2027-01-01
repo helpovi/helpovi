@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Ustvarjanje…",
   readyTitle: "Povezava z vabilom je pripravljena",
   readyNote: "Kopirajte jo in pošljite osebi. Pozneje ne bo več prikazana.",
+  onlyHere:
+    "Ta povezava se odpre samo na tem računalniku. Preden koga povabite, nastavite oddaljeni dostop, da bo delovala tudi drugje.",
   link: "Povezava z vabilom",
   copy: "Kopiraj povezavo",
   copied: "Kopirano",

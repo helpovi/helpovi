@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Yanzu ba za a iya loda models ba. Ku tabbatar Hermes na aiki, sannan ku sake gwadawa.",
-  readOnly: "Wanda ya kafa Helpovi ne kaɗai zai iya canza models da sabis.",
+  readOnly: "Mai mallaka ne kaɗai zai iya canza models da sabis.",
   defaultTitle: "Model na asali",
   defaultNone: "Babu tukuna",
   defaultFooter:

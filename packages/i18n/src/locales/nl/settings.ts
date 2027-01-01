@@ -18,7 +18,7 @@ export const settings: Translated = {
     failed: "Het herstellen is halverwege gestopt. Probeer het opnieuw.",
     notInstalled: "Deze server draait niet vanuit een installatie die Helpovi kan herstellen.",
   },
-  readOnly: "Alleen degene die Helpovi heeft geïnstalleerd, kan dit wijzigen.",
+  readOnly: "Alleen een eigenaar kan dit wijzigen.",
   mainBot: {
     fallback: "Je hoofdbot",
   },
@@ -35,8 +35,22 @@ export const settings: Translated = {
     backups: "Back-ups",
     memory: "Geheugen",
     server: "Server",
+    changes: "Logboek",
     deleted: "Verwijderd",
     about: "Over Helpovi",
+  },
+  groups: {
+    you: "Jij",
+    workspace: "Werkruimte en Bots",
+    server: "Server en toegang",
+  },
+  search: {
+    label: "Instellingen zoeken",
+    results: "Gevonden instellingen",
+    found_one: "{{count}} instelling gevonden",
+    found_other: "{{count}} instellingen gevonden",
+    none: "Geen instellingen gevonden. Probeer een ander woord.",
+    everywhere: "In heel Helpovi zoeken",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -167,6 +181,9 @@ export const settings: Translated = {
       title: "Volgens schema een back-up van de werkruimte maken",
       body: "Elke back-up is versleuteld met een herstelsleutel die alleen jij hebt. Zonder die sleutel kan niemand een back-up openen, ook Helpovi niet.",
       start: "Back-ups aanzetten",
+      bodyKept:
+        "Back-ups gaan verder met de herstelsleutel die je eerder hebt opgeslagen. Heb je die niet meer, maak dan een nieuwe.",
+      resume: "Aanzetten met de opgeslagen sleutel",
     },
     key: {
       title: "Je herstelsleutel",
@@ -182,7 +199,9 @@ export const settings: Translated = {
       saved: "Ik heb de herstelsleutel opgeslagen",
       turnOn: "Back-ups aanzetten",
       useNew: "Nieuwe sleutel gebruiken",
+      cancel: "Annuleren",
       failed: "Een sleutel maken is niet gelukt. Probeer het opnieuw.",
+      gone: "Na deze herstelsleutel is er nog een gemaakt, dus back-ups gebruiken deze niet. Maak een nieuwe sleutel en sla die op.",
     },
     status: {
       title: "Status",
@@ -252,6 +271,8 @@ export const settings: Translated = {
       sixHours: "Elke 6 uur",
       hourly: "Elk uur",
       weekly: "Op zondag om 04:00",
+      custom: "Aangepast",
+      clock: "Volgens de klok van de server ({{zone}}).",
       label: "Cron-expressie",
       hint: "Minuut, uur, dag van de maand, maand en dag van de week, volgens de klok van de server ({{zone}}).",
       next: "Volgende: {{runs}}.",
@@ -312,6 +333,18 @@ export const settings: Translated = {
       newKeyHint: "Voor als iemand anders je sleutel misschien heeft gezien",
     },
     turnOff: "Back-ups uitzetten",
+    turnedOff: "Back-ups staan uit",
+    undo: "Ongedaan maken",
+    saved: "Instellingen voor back-ups opgeslagen",
+    row: {
+      failed: "Laatste back-up mislukt",
+      copyFailed: "Laatste kopie mislukt",
+    },
+    tell: {
+      title: "Back-ups maken lukt niet",
+      copyTitle: "Back-ups worden niet gekopieerd",
+      body: "{{why}} Helpovi probeert het opnieuw op het volgende geplande tijdstip. Bekijk wat er nodig is bij [Instellingen > Back-ups](/settings/backups).",
+    },
     restore: {
       title: "Terugzetten",
       footer:
@@ -427,6 +460,22 @@ export const settings: Translated = {
       "Hoe telefoons en andere computers deze Helpovi bereiken: thuis, op kantoor of waar dan ook.",
     now: "Nu",
     alsoAt: "Ook bereikbaar via {{addresses}}.",
+    reach: {
+      checking: "Controleren of het adres opent",
+      open: "Bereikbaar",
+      silent: "Niet bereikbaar",
+      silentWith: {
+        cloudflare:
+          "Helpovi heeft geprobeerd de tunnel opnieuw te starten. Controleer de internetverbinding van deze computer en het domein in je Cloudflare-account.",
+        cloudflareToken:
+          "Controleer in het dashboard van Cloudflare of de tunnel verbonden is en of de public hostname naar deze computer verwijst.",
+        tailscale: "Controleer of Tailscale op deze computer verbonden is.",
+        proxy: "Controleer of de proxy draait en dit adres doorstuurt naar Helpovi.",
+        local: "Dit adres opent alleen op deze computer.",
+        lan: "Dit adres opent alleen op apparaten in hetzelfde netwerk.",
+      },
+      again: "Opnieuw controleren",
+    },
     choose: "Wijzigen in",
     kinds: {
       local: "Alleen deze computer",
@@ -815,6 +864,8 @@ export const settings: Translated = {
       ordinary: "Nieuwe versie",
     },
     when: "Wordt vanzelf geïnstalleerd na {{from}}, zodra je Bots klaar zijn met hun werk, en uiterlijk op {{latest}}.",
+    whenQuiet:
+      "Wordt vanzelf geïnstalleerd na {{from}}, zodra niemand Helpovi gebruikt en je Bots klaar zijn met hun werk, en uiterlijk op {{latest}}.",
     postponed:
       "Uitgesteld tot {{from}}. Daarna wordt de update vanzelf geïnstalleerd, uiterlijk op {{latest}}.",
     hold: {
@@ -861,9 +912,9 @@ export const settings: Translated = {
       update: "De vorige versie draait nog.",
       interrupted: "De installatie is onderbroken. De vorige versie draait nog.",
     },
-    automatic: "Beveiligingsupdates automatisch installeren",
+    automatic: "Updates automatisch installeren",
     automaticHint:
-      "Je krijgt voor en na elke update een bericht. Andere updates wachten tot je ze zelf installeert.",
+      "Helpovi zet nieuwe versies op de achtergrond klaar en schakelt over als niemand Helpovi gebruikt. Voor en na een beveiligingsupdate krijg je een bericht.",
     automaticFailed: "Wijzigen is niet gelukt. Probeer het opnieuw.",
     tell: {
       willTitle: "Helpovi {{version}} lost een beveiligingsprobleem op",
@@ -984,6 +1035,30 @@ export const settings: Translated = {
     done: "Begrepen",
     open: "Openen",
     notes: {
+      quietUpdates: {
+        title: "Updates gaan vanzelf",
+        body: "Nieuwe versies worden nu geïnstalleerd als niemand Helpovi gebruikt en er geen Bot werkt. Je hoeft er niets voor te doen. Een eigenaar kan dit uitzetten.",
+      },
+      worksLocally: {
+        title: "Geen onderbreking op de computer van Helpovi",
+        body: "De desktopapp heeft daar geen verbinding van buitenaf meer nodig. In een browser krijg je daar het aanbod om dezelfde pagina met één klik zonder die verbinding te openen.",
+      },
+      everyDevice: {
+        title: "Meldingen komen op al je apparaten",
+        body: "Je telefoon, browsers en desktopapp krijgen hetzelfde nieuws nu tegelijk. Komt een melding niet aan, dan wordt die opnieuw verstuurd.",
+      },
+      findSettings: {
+        title: "Vind elke instelling",
+        body: "De instellingen staan in drie groepen. Met het zoekveld erboven open je de instelling die je zoekt, meteen op de juiste plek.",
+      },
+      keptForms: {
+        title: "Wat je begon te schrijven, blijft staan",
+        body: "Sluit je een nieuwe taak, een routine of een opmerking halverwege, dan staat alles er nog als je terugkomt, zolang de app open blijft.",
+      },
+      openSource: {
+        title: "Helpovi is open source",
+        body: "De licentie is nu Apache 2.0. Je mag Helpovi gebruiken, aanpassen en delen, ook voor je bedrijf.",
+      },
       remoteBack: {
         title: "Toegang op afstand komt vanzelf terug",
         body: "Als de verbinding stopt waarmee Helpovi ergens anders opent, start die vanzelf opnieuw. Herstellen brengt die ook terug.",

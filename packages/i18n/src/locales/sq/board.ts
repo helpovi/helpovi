@@ -22,6 +22,11 @@ export const board: Translated = {
   all: "Të gjitha",
   byColumn: "Kolona",
   laneEmpty: "{{column}}, bosh",
+  kept: {
+    line: "Ajo që shkrove më parë është ende këtu.",
+    clash: "Ndërkohë dikush ndryshoi të njëjtën pjesë. Po ta ruash, mbetet varianti yt.",
+    discard: "Mos i ruaj",
+  },
   search: {
     label: "Kërko detyra",
     close: "Mbyll kërkimin",

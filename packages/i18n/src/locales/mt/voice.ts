@@ -153,7 +153,7 @@ export const voice: Translated = {
     saved: "Il-vuċi ġiet issejvjata għal {{name}} · {{voice}}",
     savedAll: "Il-vuċi ġiet issejvjata għall-Bots kollha · {{voice}}",
     hello: "Merħba, jien {{name}}. Hekk ninstema’.",
-    member: "Il-vuċi jagħżilha min installa Helpovi.",
+    member: "Il-vuċi jagħżilha wieħed mis-sidien.",
     loadError: "Is-settings tal-vuċi ma nqrawx. Ara li Hermes qed jaħdem u erġa’ pprova.",
   },
 };

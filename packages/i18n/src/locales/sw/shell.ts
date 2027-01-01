@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "Mambo {{count}} yanakusubiri",
     waiting: "Yanayokusubiri",
     waitingNone: "Hakuna kingine kinachokusubiri.",
+    next_one: "Inayofuata (imebaki {{count}})",
+    next_other: "Inayofuata (zimebaki {{count}})",
+    gone: "Hili halikusubiri tena.",
     request: {
       title: "{{person}} anataka kumwandikia {{name}}",
       ifAllowed: "Ukiruhusu",
@@ -308,6 +311,17 @@ export const shell: Translated = {
   columns: {
     hide: "Ficha paneli za kando",
     show: "Onyesha paneli za kando",
+  },
+  thisComputer: {
+    offer:
+      "Helpovi inafanya kazi kwenye kompyuta hii. Ifungue hapa na itafanya kazi hata bila intaneti.",
+    open: "Fungua hapa",
+    later: "Si sasa",
+    opened: "Helpovi imefunguka kwenye kichupo kipya. Unaweza kufunga hiki.",
+    failed: "Haikufunguka. Huenda Helpovi inafanya kazi kwenye kompyuta nyingine.",
+    done: "Sawa",
+    expired: "Kiungo hiki si halali tena",
+    goOn: "Fungua Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

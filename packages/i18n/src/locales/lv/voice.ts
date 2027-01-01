@@ -145,7 +145,7 @@ export const voice: Translated = {
     saved: "Balss saglabāta Botam {{name}} · {{voice}}",
     savedAll: "Balss saglabāta visiem Botiem · {{voice}}",
     hello: "Sveiki, es esmu {{name}}. Šādi es skanu.",
-    member: "Balsi izvēlas cilvēks, kurš instalēja Helpovi.",
+    member: "Balsi izvēlas īpašnieks.",
     loadError:
       "Nevar ielādēt balss iestatījumus. Pārbaudiet, vai Hermes darbojas, un mēģiniet vēlreiz.",
   },

@@ -151,7 +151,7 @@ export const voice: Translated = {
     saved: "Hang mentve: {{name}} · {{voice}}",
     savedAll: "Hang mentve az összes Botnak · {{voice}}",
     hello: "Szia, {{name}} vagyok. Így szól a hangom.",
-    member: "A hangot az választja ki, aki a Helpovit telepítette.",
+    member: "A hangot egy tulajdonos választja ki.",
     loadError:
       "A hangbeállítások nem olvashatók. Ellenőrizd, hogy fut-e a Hermes, majd próbáld újra.",
   },

@@ -56,6 +56,8 @@ export const botPage: Translated = {
     title: "見た目と動き",
     save: "変更を保存",
     discard: "破棄",
+    overtaken:
+      "その間に、ほかの人が同じ箇所を変更しました。「変更を保存」で自分の内容に置き換わり、「破棄」で相手の内容が表示されます。",
   },
   initiative: {
     title: "知らせること",

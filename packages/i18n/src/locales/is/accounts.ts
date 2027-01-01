@@ -9,7 +9,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Ekki er hægt að sækja líkönin núna. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
-  readOnly: "Aðeins sá sem setti Helpovi upp getur breytt líkönum og þjónustum.",
+  readOnly: "Aðeins eigandi getur breytt líkönum og þjónustum.",
   defaultTitle: "Sjálfgefið líkan",
   defaultNone: "Ekkert enn",
   defaultFooter:

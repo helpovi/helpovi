@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "Mwombe {{main}} amalize maandalizi",
   draft:
     "Maliza kuandaa Helpovi: angalia usakinishaji umefikia wapi, andaa unachoweza, kisha uniambie mambo ambayo ni mimi pekee ninayeweza kufanya.",
+  server: {
+    ask: "Mwombe {{name}}",
+    background:
+      "Programu za ujumbe na taratibu zimesimama kwenye Hermes. Zianzishe upya na uniambie kwa nini zilisimama.",
+    plugin: "Plugin ya helpovi imezimwa kwenye Hermes. Iwashe na uniambie ikianza kufanya kazi.",
+  },
   failed: "Imeshindwa kuangalia hali ya maandalizi kwa sasa.",
   allSet: "Kila kinachohitaji kuandaliwa kiko tayari.",
   todo_one: "Jambo {{count}} la kufanya",

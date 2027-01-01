@@ -419,6 +419,10 @@ export const files: Translated = {
     empty: "아직 봇이 전달한 파일이 없어요.",
     partial: "일부 봇의 채팅을 읽지 못해서 빠진 파일이 있을 수 있어요.",
     loadError: "봇이 전달한 파일을 읽지 못했어요.",
+    search: "이름으로 검색",
+    bot: "봇",
+    anyBot: "모든 봇",
+    noMatch: "일치하는 파일이 없어요.",
     by: "보낸 봇: {{bot}}",
   },
   versions: {

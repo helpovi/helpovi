@@ -78,7 +78,7 @@ export const abilities: Translated = {
     installedFor: "ተጭኗል። {{name}} ከቀጣዩ መልዕክት ጀምሮ ሊጠቀምበት ይችላል።",
     installFailed: "መጫን አልተቻለም። እንደገና ይሞክሩ።",
     blocked: "Hermes በውስጡ አደገኛ ነገር ስላገኘ ሊጫን አይችልም።",
-    ownerOnly: "ክህሎት ሌሎች የጻፏቸውን ፋይሎች ስለሚጨምር መጫን የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
+    ownerOnly: "ክህሎት ሌሎች የጻፏቸውን ፋይሎች ስለሚጨምር መጫን የሚችሉት ባለቤቶች ብቻ ናቸው።",
     trust: {
       builtin: "ከHermes ጋር የሚመጣ",
       trusted: "ከታማኝ ምንጭ",
@@ -101,7 +101,7 @@ export const abilities: Translated = {
     loadFailed: "አሁን ፕለጊኖቹን መጫን አልተቻለም።",
     empty: "እስካሁን ምንም ፕለጊን የለም። በHermes ካታሎግ ውስጥ ያሉ ፕለጊኖች ለ{{name}} አዳዲስ መገልገያዎች ይሰጡታል።",
     open: "ፕለጊኖችን ፈልግ",
-    ownerOnly: "ፕለጊኖች በሰርቨሩ ላይ የራሳቸውን ኮድ ስለሚያስኬዱ ማብራት እና ማጥፋት የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
+    ownerOnly: "ፕለጊኖች በሰርቨሩ ላይ የራሳቸውን ኮድ ስለሚያስኬዱ ማብራት እና ማጥፋት የሚችሉት ባለቤቶች ብቻ ናቸው።",
     changeFailed: "{{plugin}}ን መቀየር አልተቻለም። እንደገና ይሞክሩ።",
     removed: "ከተጫነ በኋላ ከHermes ካታሎግ ወጥቷል",
     fromGit: "ከካታሎጉ ሳይሆን ከራሱ አድራሻ የተጫነ",
@@ -163,7 +163,7 @@ export const abilities: Translated = {
       installFailed: "መጫን አልተቻለም። Hermes ፈትሾ ሳይቀበለው ቀርቶ ወይም ማውረዱ ሳይሳካ ቀርቶ ሊሆን ይችላል።",
       refused: "Hermes አልጫነውም፦ {{reason}}",
       tooNew: "በዚህ ሰርቨር ላይ ካለው የበለጠ አዲስ Hermes ያስፈልገዋል።",
-      ownerOnly: "ፕለጊኖች ሌሎች የጻፉትን ኮድ ስለሚያስኬዱ መጫን የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
+      ownerOnly: "ፕለጊኖች ሌሎች የጻፉትን ኮድ ስለሚያስኬዱ መጫን የሚችሉት ባለቤቶች ብቻ ናቸው።",
       tier: {
         official: "በHermes የተሠራ",
         verified: "በHermes የተፈተሸ",
@@ -222,7 +222,7 @@ export const abilities: Translated = {
     shared: "ጽሑፉ አንድ ነው፦ ለውጥ ለሚጠቀሙበት ቦቶች ሁሉ ይደርሳል።",
     sharedByOwner:
       "ለሚጠቀሙበት ቦቶች ሁሉ ጽሑፉ አንድ ስለሆነ የሚቀይሩት የዚህ የሥራ ቦታ ባለቤቶች ብቻ ናቸው። ለቦቶችዎ ግን ማብራት ወይም ማጥፋት ይችላሉ።",
-    ownerOnly: "የተጻፈው በሌሎች ስለሆነ ለተጨማሪ ቦቶች ማብራት የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
+    ownerOnly: "የተጻፈው በሌሎች ስለሆነ ለተጨማሪ ቦቶች ማብራት የሚችሉት ባለቤቶች ብቻ ናቸው።",
   },
   skill: {
     content: "ይዘቱ",
@@ -256,7 +256,7 @@ export const abilities: Translated = {
     blocked: "በዚህ ቦት ኮምፒውተር ላይ ገና አይሠራም",
     setUp: "አዋቅር",
     setUpInModels: "በሞዴሎች ውስጥ አዋቅር",
-    ownerOnly: "ይህ በሰርቨሩ ላይ ፕሮግራም ስለሚጭን ማብራት የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
+    ownerOnly: "ይህ በሰርቨሩ ላይ ፕሮግራም ስለሚጭን ማብራት የሚችሉት ባለቤቶች ብቻ ናቸው።",
     settingUp: "{{name}} {{tool}}ን እያዘጋጀ ነው። ይህ ጥቂት ደቂቃዎች ሊወስድ ይችላል።",
     changeFailed: "{{tool}}ን መቀየር አልተቻለም። እንደገና ይሞክሩ።",
     detail: "{{tool}}፦ {{toolset}} ({{tools}})",
@@ -288,7 +288,7 @@ export const abilities: Translated = {
     turnOn: "{{tool}}ን ለ{{name}} አብራ",
     save: "አስቀምጥ",
     saving: "በማስቀመጥ ላይ…",
-    ownerOnly: "ቁልፎቹን መጠቀም ገንዘብ ሊያስወጣ ስለሚችል አገልግሎት ማገናኘት የሚችሉት Helpoviን ያዋቀሩት ሰው ብቻ ናቸው።",
+    ownerOnly: "ቁልፎቹን መጠቀም ገንዘብ ሊያስወጣ ስለሚችል አገልግሎት ማገናኘት የሚችሉት ባለቤቶች ብቻ ናቸው።",
     refused: "Hermes ከእሴቶቹ አንዱን አልተቀበለም። ይፈትሹትና እንደገና ይሞክሩ።",
     failed: "ማዋቀር አልተቻለም። እንደገና ይሞክሩ።",
     stillNeeds: "{{service}} አሁንም ቁልፎቹ ያስፈልጉታል።",

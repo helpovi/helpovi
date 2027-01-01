@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Prijavi se",
   signOut: "Odjavi se",
   welcomeBack: "Dobro došli ponovo",
-  signInHint: "Prvi put ste ovde? Zatražite pozivnicu od osobe koja je podesila Helpovi.",
+  signInHint: "Prvi put ste ovde? Zatražite link sa pozivnicom od vlasnika radnog prostora.",
   ownerTitle: "Podesite Helpovi",
   ownerIntro:
     "Vi ste prva osoba ovde. Možete da upravljate ovim radnim prostorom i da pozovete druge.",

@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Masuk",
   signOut: "Keluar",
   welcomeBack: "Selamat datang kembali",
-  signInHint: "Baru di sini? Minta tautan undangan kepada orang yang menyiapkan Helpovi.",
+  signInHint: "Baru di sini? Minta tautan undangan kepada pemilik ruang kerja.",
   ownerTitle: "Siapkan Helpovi",
   ownerIntro:
     "Anda orang pertama di sini. Anda bisa mengelola ruang kerja ini dan mengundang orang lain.",

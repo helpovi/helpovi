@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} gjëra po të presin",
     waiting: "Në pritje për ty",
     waitingNone: "Nuk të pret asgjë tjetër.",
+    next_one: "Tjetra (edhe {{count}})",
+    next_other: "Tjetra (edhe {{count}})",
+    gone: "Kjo nuk të pret më.",
     request: {
       title: "{{person}} kërkon t’i shkruajë Botit {{name}}",
       ifAllowed: "Nëse e lejon",
@@ -307,6 +310,16 @@ export const shell: Translated = {
   columns: {
     hide: "Fshih shiritat anësorë",
     show: "Shfaq shiritat anësorë",
+  },
+  thisComputer: {
+    offer: "Helpovi punon në këtë kompjuter. Hape këtu dhe e përdor edhe pa internet.",
+    open: "Hape këtu",
+    later: "Jo tani",
+    opened: "Helpovi u hap në një skedë të re. Këtë mund ta mbyllësh.",
+    failed: "Nuk u hap. Helpovi mund të jetë duke punuar në një kompjuter tjetër.",
+    done: "OK",
+    expired: "Ky link nuk vlen më",
+    goOn: "Hap Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

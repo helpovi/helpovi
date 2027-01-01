@@ -1205,6 +1205,7 @@ export const company: Translated = {
       undo: "Vrátit zpět",
       failed: "Cenu se nepodařilo uložit. Zkuste to znovu.",
       footer: "Pevná částka vedle výše uvedené útraty. Žádný rozpočet ji nezapočítává.",
+      only: "Používat jen to, co pokrývají tarify",
     },
     limits: {
       measure: "Co omezit",
@@ -1686,6 +1687,15 @@ export const company: Translated = {
   changes: {
     title: "Historie změn",
     noneHere: "Tady zatím žádné změny.",
+    kinds: "Druh změny",
+    kind: {
+      all: "Vše",
+      settings: "Pravidla a nastavení",
+      money: "Peníze",
+      work: "Práce",
+      people: "Lidé a přístup",
+    },
+    noneOfKind: "Zatím žádné změny tohoto druhu.",
     intro:
       "Co se změnilo ve fungování pracovního prostoru a kdo to změnil. Poslední změnu můžete vrátit zpět.",
     loadError:
@@ -1949,8 +1959,8 @@ export const company: Translated = {
     ownComputerOn: "Boti teď pracují jen na svém počítači. Změna: {{name}}",
     ownComputerOff: "Boti zase můžou pracovat i na jiných počítačích. Změna: {{name}}",
     helpoviUpdate: {
-      automaticOn: "Zapnutí automatických bezpečnostních aktualizací Helpovi: {{name}}",
-      automaticOff: "Vypnutí automatických bezpečnostních aktualizací Helpovi: {{name}}",
+      automaticOn: "Zapnutí automatických aktualizací Helpovi: {{name}}",
+      automaticOff: "Vypnutí automatických aktualizací Helpovi: {{name}}",
       postponed: "Odložení aktualizace na Helpovi {{version}}: {{name}}",
       asked: "Spuštění instalace Helpovi {{version}}: {{name}}",
       installed: "Helpovi {{version}} nahradil verzi {{from}}",

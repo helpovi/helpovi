@@ -21,7 +21,7 @@ export const computer: Translated = {
     title: "Configurer des ordinateurs pour vos Bots",
     body: "Chaque Bot reçoit son propre petit bureau sur le serveur : environ 200 Mo, à installer une seule fois. Vous pourrez ensuite regarder les Bots travailler et prendre la main quand ils ont besoin de vous.",
     member:
-      "{{name}} n’a pas encore d’ordinateur. La personne qui a installé Helpovi peut l’ajouter depuis cette page.",
+      "{{name}} n’a pas encore d’ordinateur. Un propriétaire peut l’ajouter depuis cette page.",
     whatTitle: "Ce qui est installé",
     what: "Un écran virtuel et un bureau léger (TigerVNC et Xfce), depuis le gestionnaire de paquets du serveur. Rien ne s’exécute tant que l’ordinateur d’un Bot n’est pas allumé.",
     start: "Configurer",

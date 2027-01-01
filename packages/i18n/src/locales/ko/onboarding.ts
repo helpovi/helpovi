@@ -114,7 +114,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "아직 워크스페이스를 설정하고 있어요",
-    body: "Helpovi를 설치한 사람이 설정을 마치면 이 페이지가 자동으로 넘어가요.",
+    body: "소유자가 아직 워크스페이스를 설정하고 있어요. 설정을 마치면 이 페이지가 자동으로 넘어가요.",
     model: "남은 단계: 봇이 생각할 때 쓸 모델 연결.",
     bot: "메인 봇이 아직 준비 중이에요.",
     lookAround: "먼저 둘러보기",

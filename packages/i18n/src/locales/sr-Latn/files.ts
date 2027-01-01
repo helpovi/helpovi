@@ -467,6 +467,10 @@ export const files: Translated = {
     empty: "Još nijedan Bot nije predao fajl.",
     partial: "Ćaskanja nekih Botova nisu učitana, pa na ovoj listi možda nedostaju fajlovi.",
     loadError: "Fajlovi koje su Botovi predali nisu učitani.",
+    search: "Pretraži po nazivu",
+    bot: "Bot",
+    anyBot: "Svi Botovi",
+    noMatch: "Nijedan fajl ne odgovara.",
     by: "Šalje: {{bot}}",
   },
   versions: {

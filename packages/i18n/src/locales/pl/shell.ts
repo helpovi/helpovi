@@ -34,6 +34,11 @@ export const shell: Translated = {
     count_other: "{{count}} sprawy czeka na ciebie",
     waiting: "Czekają na ciebie",
     waitingNone: "Nic więcej na ciebie nie czeka.",
+    next_one: "Następna (została {{count}})",
+    next_few: "Następna (zostały {{count}})",
+    next_many: "Następna (zostało {{count}})",
+    next_other: "Następna (zostało {{count}})",
+    gone: "To już na ciebie nie czeka.",
     request: {
       title: "{{person}} chce napisać do Bota {{name}}",
       ifAllowed: "Jeśli zezwolisz",
@@ -342,6 +347,17 @@ export const shell: Translated = {
   columns: {
     hide: "Ukryj panele boczne",
     show: "Pokaż panele boczne",
+  },
+  thisComputer: {
+    offer:
+      "Helpovi działa na tym komputerze. Otwórz je tutaj, a będzie działać także bez internetu.",
+    open: "Otwórz tutaj",
+    later: "Nie teraz",
+    opened: "Helpovi jest otwarte w nowej karcie. Tę możesz zamknąć.",
+    failed: "Nie udało się otworzyć. Helpovi może działać na innym komputerze.",
+    done: "OK",
+    expired: "Ten link stracił ważność",
+    goOn: "Otwórz Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

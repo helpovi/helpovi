@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "現在、モデルを読み込めません。Hermesが起動しているか確認して、もう一度お試しください。",
-  readOnly: "モデルとサービスを変更できるのは、Helpoviをセットアップした人だけです。",
+  readOnly: "モデルとサービスを変更できるのはオーナーだけです。",
   defaultTitle: "デフォルトのモデル",
   defaultNone: "まだありません",
   defaultFooter:

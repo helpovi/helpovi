@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "新しいアカウントを作成するには招待が必要です。Helpoviをセットアップした人にリンクを依頼してください。",
+    "新しいアカウントを作成するには招待が必要です。ワークスペースのオーナーにリンクを依頼してください。",
   invitationInvalid:
     "この招待リンクは使えません。最後までコピーできているか確認するか、新しいリンクを依頼してください。",
   invitationExpired: "この招待は有効期限が切れています。新しいリンクを依頼してください。",

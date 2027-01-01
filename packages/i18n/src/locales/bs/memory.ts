@@ -204,7 +204,7 @@ export const memory: Translated = {
     offSteps:
       "Prvo odaberite modele za memoriju, a zatim je postavite na ovom računaru ili koristite Honcho koji već imate.",
     ownHoncho: "Koristi Honcho koji već imam",
-    offNotAdmin: "Memorija je isključena. Ovdje je može uključiti osoba koja je postavila Helpovi.",
+    offNotAdmin: "Memorija je isključena. Ovdje je može uključiti vlasnik.",
     connect: "Uključi",
     address: "Honcho adresa",
     addressHint: "Adresa na kojoj vaš Honcho odgovara, npr. https://honcho.example.com.",
@@ -229,6 +229,8 @@ export const memory: Translated = {
     notReachable: "Na toj adresi ne odgovara nijedan Honcho.",
     ownAddress:
       "To je adresa Helpovija koja se daje Honchu. Unesite adresu na kojoj odgovara sam Honcho.",
+    searchFailed:
+      "Taj Honcho odgovara, ali njegovo pretraživanje ne radi. Provjerite koji embedding model koristi pa pokušajte ponovo.",
     failed: "Memorija nije uključena. Pokušajte ponovo.",
     linked: {
       title: "Drugi računari",
@@ -325,6 +327,37 @@ export const memory: Translated = {
         undid: "Posljednje: {{who}} opoziva promjenu",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Usluga memorije više ne prihvata Helpovijev ključ.",
+    unreachable: "Usluga memorije nije dostupna.",
+    slow: "Usluga memorije presporo odgovara.",
+    failing: "Usluga memorije odgovara greškom.",
+    credit: "Na računu kod usluge memorije nema više kredita.",
+    stopped: "Usluga memorije je stala na računaru na kojem radi Helpovi.",
+    dockerStopped: "Memorija radi u Dockeru, a on nije pokrenut na računaru na kojem radi Helpovi.",
+    noModel: "Za memoriju nije odabran model za pretraživanje.",
+    paused: "Memorija je pauzirana zajedno sa svim poslom.",
+    limit: "Memorija čeka jer je radni prostor potrošio budžet.",
+    modelCredit: "Na usluzi modela za pretraživanje memorije nema više kredita.",
+    modelRefused: "Usluga modela za pretraživanje memorije odbija prijavu ili ključ.",
+    modelFailing: "Model za pretraživanje memorije ne odgovara.",
+    start: "Ponovo pokreni memoriju",
+    started: "Memorija je ponovo pokrenuta.",
+    open: {
+      accounts: "Otvori račune modela",
+      budget: "Otvori budžet",
+    },
+  },
+  notLearning: {
+    noModel: "Za memoriju nije odabran model za razmišljanje, pa ne uči ništa novo.",
+    paused: "Sav posao je pauziran, pa memorija ne uči ništa novo.",
+    limit: "Radni prostor je potrošio budžet, pa memorija ne uči ništa novo.",
+    modelCredit:
+      "Na usluzi modela za razmišljanje memorije nema više kredita, pa memorija ne uči ništa novo.",
+    modelRefused:
+      "Usluga modela za razmišljanje memorije odbija prijavu ili ključ, pa memorija ne uči ništa novo.",
+    modelFailing: "Model za razmišljanje memorije ne odgovara, pa memorija ne uči ništa novo.",
   },
   host: {
     title: "Memorija na ovom računaru",

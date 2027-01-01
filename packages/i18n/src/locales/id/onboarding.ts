@@ -116,7 +116,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Ruang kerja Anda masih disiapkan",
-    body: "Orang yang menyiapkan Helpovi belum selesai. Halaman ini lanjut sendiri setelah semuanya siap.",
+    body: "Pemilik masih menyiapkan ruang kerja. Halaman ini lanjut sendiri setelah semuanya siap.",
     model: "Yang belum ada: model untuk Bot berpikir.",
     bot: "Bot utama masih disiapkan.",
     lookAround: "Lihat-lihat dulu",

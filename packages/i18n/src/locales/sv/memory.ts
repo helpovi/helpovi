@@ -197,7 +197,7 @@ export const memory: Translated = {
     offSteps:
       "Så här slår du på det: välj minnets modeller och ställ in minnet på den här datorn, eller använd en Honcho som du redan kör.",
     ownHoncho: "Använd en Honcho som du redan kör",
-    offNotAdmin: "Minnet är av. Den som installerade Helpovi kan slå på det här.",
+    offNotAdmin: "Minnet är av. En ägare kan slå på det här.",
     connect: "Slå på",
     address: "Honcho-adress",
     addressHint: "Adressen där din Honcho svarar, till exempel https://honcho.example.com.",
@@ -222,6 +222,8 @@ export const memory: Translated = {
     notReachable: "Ingen Honcho svarade på den adressen.",
     ownAddress:
       "Det är Helpovis adress, den som Honcho får. Skriv adressen där Honcho själv svarar.",
+    searchFailed:
+      "Den Honcho svarar, men sökningen fungerar inte. Kontrollera vilken modell för embeddings den använder och försök igen.",
     failed: "Det gick inte att slå på minnet. Försök igen.",
     linked: {
       title: "Andra datorer",
@@ -314,6 +316,37 @@ export const memory: Translated = {
         undid: "Senast: {{who}} ångrade en ändring",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Minnestjänsten godtar inte längre Helpovis nyckel.",
+    unreachable: "Minnestjänsten går inte att nå.",
+    slow: "Minnestjänsten tar för lång tid på sig att svara.",
+    failing: "Minnestjänsten svarar med ett fel.",
+    credit: "Saldot på kontot hos minnestjänsten är slut.",
+    stopped: "Minnestjänsten har stannat på datorn där Helpovi är igång.",
+    dockerStopped: "Minnet körs i Docker, och Docker är inte igång på Helpovis dator.",
+    noModel: "Ingen modell för sökning är vald för minnet.",
+    paused: "Minnet är pausat tillsammans med allt arbete.",
+    limit: "Minnet väntar eftersom arbetsytan har nått sin budgetgräns.",
+    modelCredit: "Saldot hos tjänsten för minnets modell för sökning är slut.",
+    modelRefused: "Tjänsten för minnets modell för sökning nekar inloggningen eller nyckeln.",
+    modelFailing: "Minnets modell för sökning svarar inte.",
+    start: "Starta om minnet",
+    started: "Minnet har startats om.",
+    open: {
+      accounts: "Öppna modellkonton",
+      budget: "Öppna budgeten",
+    },
+  },
+  notLearning: {
+    noModel: "Ingen modell för tänkande är vald för minnet, så det lär sig inget nytt.",
+    paused: "Allt arbete är pausat, så minnet lär sig inget nytt.",
+    limit: "Arbetsytan har nått sin budgetgräns, så minnet lär sig inget nytt.",
+    modelCredit:
+      "Saldot hos tjänsten för minnets modell för tänkande är slut, så minnet lär sig inget nytt.",
+    modelRefused:
+      "Tjänsten för minnets modell för tänkande nekar inloggningen eller nyckeln, så minnet lär sig inget nytt.",
+    modelFailing: "Minnets modell för tänkande svarar inte, så minnet lär sig inget nytt.",
   },
   host: {
     title: "Minne på den här datorn",

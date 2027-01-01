@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutinat",
   botIntro: "Çfarë bën {{name}} vetë, sipas orarit. Rezultatet vijnë në bisedë.",
   allIntro: "Gjithçka që bëjnë vetë Botët e tu",
+  find: {
+    label: "Kërko rutina",
+    noMatch: "Asnjë rutinë nuk përputhet.",
+    clear: "Hiq filtrat",
+  },
   count_one: "{{count}} rutinë",
   count_other: "{{count}} rutina",
   onCount: "{{count}} aktive",

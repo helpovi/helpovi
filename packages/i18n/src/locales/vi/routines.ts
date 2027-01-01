@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Việc định kỳ",
   botIntro: "Những việc {{name}} tự làm theo lịch. Kết quả được gửi vào đoạn chat.",
   allIntro: "Mọi việc các Bot tự làm",
+  find: {
+    label: "Tìm việc định kỳ",
+    noMatch: "Không có việc định kỳ nào khớp.",
+    clear: "Xóa bộ lọc",
+  },
   count_one: "{{count}} việc định kỳ",
   count_other: "{{count}} việc định kỳ",
   onCount: "{{count}} đang bật",

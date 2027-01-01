@@ -145,7 +145,7 @@ export const desktop: Translated = {
     connect: "Forbind",
     connecting: "Opretter forbindelse…",
     back: "Tilbage til {{host}}",
-    hint: "Den, der har installeret Helpovi, kender adressen. Det er den, du åbner i din browser.",
+    hint: "En ejer af arbejdsområdet kender adressen. Det er den, du åbner i din browser.",
     invalid: "Skriv en webadresse, for eksempel helpovi.example.com.",
     insecure: "Brug adressen med https. Almindelig http virker kun på dit eget netværk.",
     unreachable: "Der er ikke noget svar fra {{host}}. Tjek adressen og din internetforbindelse.",

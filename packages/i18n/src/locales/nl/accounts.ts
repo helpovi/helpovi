@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} gebruikt dit model, en nieuwe Bots op deze computer beginnen ermee.",
   },
   loadError: "De modellen laden lukt nu niet. Controleer of Hermes draait en probeer het opnieuw.",
-  readOnly: "Alleen degene die Helpovi heeft geïnstalleerd, kan modellen en diensten wijzigen.",
+  readOnly: "Alleen een eigenaar kan modellen en diensten wijzigen.",
   defaultTitle: "Standaardmodel",
   defaultNone: "Nog geen",
   defaultFooter:

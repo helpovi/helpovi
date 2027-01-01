@@ -126,7 +126,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Vaš radni prostor se još podešava",
-    body: "Osoba koja podešava Helpovi još nije završila. Kad završi, ova stranica će sama nastaviti dalje.",
+    body: "Vlasnik još podešava radni prostor. Kad završi, ova stranica će sama nastaviti dalje.",
     model: "Još nedostaje model kojim će Botovi razmišljati.",
     bot: "Glavni Bot se još priprema.",
     lookAround: "Ipak razgledaj",

@@ -149,7 +149,7 @@ export const desktop: Translated = {
     connect: "Haɗa",
     connecting: "Ana haɗawa…",
     back: "Koma {{host}}",
-    hint: "Wanda ya kafa Helpovi na da adireshin. Shi ne kuke buɗewa a burauza.",
+    hint: "Mai mallakar wurin aiki na da adireshin. Shi ne kuke buɗewa a burauza.",
     invalid: "Ku shigar da adireshin intanet kamar helpovi.example.com.",
     insecure:
       "Ku yi amfani da adireshin https. Adireshin http na aiki ne kawai a hanyar sadarwarku.",

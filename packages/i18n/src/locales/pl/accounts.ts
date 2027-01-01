@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} używa tego modelu, a nowe Boty na tym komputerze od niego zaczynają.",
   },
   loadError: "Teraz nie można wczytać modeli. Sprawdź, czy Hermes działa, i spróbuj ponownie.",
-  readOnly: "Modele i usługi może zmieniać tylko osoba, która zainstalowała Helpovi.",
+  readOnly: "Modele i usługi może zmieniać tylko właściciel.",
   defaultTitle: "Model domyślny",
   defaultNone: "Jeszcze brak",
   defaultFooter:

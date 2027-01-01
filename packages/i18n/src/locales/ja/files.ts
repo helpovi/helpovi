@@ -425,6 +425,10 @@ export const files: Translated = {
     partial:
       "一部のボットのチャットを読み込めなかったため、表示されていないファイルがあるかもしれません。",
     loadError: "ボットから渡されたファイルを読み込めませんでした。",
+    search: "名前で検索",
+    bot: "ボット",
+    anyBot: "すべてのボット",
+    noMatch: "一致するファイルはありません。",
     by: "{{bot}}から",
   },
   versions: {

@@ -18,7 +18,7 @@ export const settings: Translated = {
     failed: "La réparation s’est arrêtée avant la fin. Relancez-la.",
     notInstalled: "Ce serveur ne vient pas d’une installation que Helpovi peut réparer.",
   },
-  readOnly: "Seule la personne qui a installé Helpovi peut modifier ces paramètres.",
+  readOnly: "Seul un propriétaire peut modifier ces paramètres.",
   mainBot: {
     fallback: "Votre Bot principal",
   },
@@ -35,8 +35,23 @@ export const settings: Translated = {
     backups: "Sauvegardes",
     memory: "Mémoire",
     server: "Serveur",
+    changes: "Historique des modifications",
     deleted: "Éléments supprimés",
     about: "À propos",
+  },
+  groups: {
+    you: "Vous",
+    workspace: "Espace de travail et Bots",
+    server: "Serveur et accès",
+  },
+  search: {
+    label: "Rechercher un paramètre",
+    results: "Paramètres trouvés",
+    found_one: "{{count}} paramètre trouvé",
+    found_many: "{{count}} de paramètres trouvés",
+    found_other: "{{count}} paramètres trouvés",
+    none: "Aucun paramètre ne correspond. Essayez un autre mot.",
+    everywhere: "Rechercher dans tout Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -171,6 +186,9 @@ export const settings: Translated = {
       title: "Sauvegarder régulièrement l’espace de travail",
       body: "Chaque sauvegarde est chiffrée avec une clé de récupération que personne d’autre n’a. Sans elle, personne ne peut ouvrir une sauvegarde, pas même Helpovi.",
       start: "Activer les sauvegardes",
+      bodyKept:
+        "Les sauvegardes continuent avec la clé de récupération que vous aviez enregistrée. Si vous ne l’avez plus, créez-en une nouvelle.",
+      resume: "Activer avec la clé enregistrée",
     },
     key: {
       title: "Votre clé de récupération",
@@ -186,7 +204,9 @@ export const settings: Translated = {
       saved: "J’ai enregistré la clé de récupération",
       turnOn: "Activer les sauvegardes",
       useNew: "Utiliser la nouvelle clé",
+      cancel: "Annuler",
       failed: "Impossible de créer une clé. Réessayez.",
+      gone: "Une autre clé de récupération a été créée après celle-ci : les sauvegardes n’utilisent donc pas celle-ci. Créez une nouvelle clé et enregistrez-la.",
     },
     status: {
       title: "État",
@@ -259,6 +279,8 @@ export const settings: Translated = {
       sixHours: "Toutes les 6 heures",
       hourly: "Toutes les heures",
       weekly: "Le dimanche à 04:00",
+      custom: "Personnalisée",
+      clock: "À l’heure du serveur ({{zone}}).",
       label: "Expression cron",
       hint: "Minute, heure, jour du mois, mois et jour de la semaine, à l’heure du serveur ({{zone}}).",
       next: "À venir : {{runs}}.",
@@ -319,6 +341,18 @@ export const settings: Translated = {
       newKeyHint: "Si quelqu’un d’autre a pu voir la clé actuelle",
     },
     turnOff: "Désactiver les sauvegardes",
+    turnedOff: "Les sauvegardes sont désactivées",
+    undo: "Annuler",
+    saved: "Paramètres de sauvegarde enregistrés",
+    row: {
+      failed: "Échec de la dernière sauvegarde",
+      copyFailed: "Échec de la dernière copie",
+    },
+    tell: {
+      title: "Les sauvegardes ne fonctionnent pas",
+      copyTitle: "Les sauvegardes ne sont plus copiées",
+      body: "{{why}} Helpovi réessaiera à la prochaine heure prévue. Voyez ce qu’il faut faire dans [Paramètres > Sauvegardes](/settings/backups).",
+    },
     restore: {
       title: "Restauration",
       footer:
@@ -435,6 +469,22 @@ export const settings: Translated = {
       "Comment les téléphones et les autres ordinateurs accèdent à ce Helpovi, à la maison, au bureau ou ailleurs.",
     now: "Actuellement",
     alsoAt: "Répond aussi à ces adresses : {{addresses}}.",
+    reach: {
+      checking: "Vérification de l’ouverture",
+      open: "L’adresse s’ouvre",
+      silent: "L’adresse ne s’ouvre pas",
+      silentWith: {
+        cloudflare:
+          "Helpovi a essayé de relancer le tunnel. Vérifiez la connexion internet de cet ordinateur et le domaine dans votre compte Cloudflare.",
+        cloudflareToken:
+          "Vérifiez dans le tableau de bord Cloudflare que le tunnel est connecté et que son public hostname pointe vers cet ordinateur.",
+        tailscale: "Vérifiez que Tailscale est connecté sur cet ordinateur.",
+        proxy: "Vérifiez que le proxy fonctionne et transmet cette adresse à Helpovi.",
+        local: "Elle ne s’ouvre que sur cet ordinateur.",
+        lan: "Elle ne s’ouvre que sur les appareils du même réseau.",
+      },
+      again: "Vérifier à nouveau",
+    },
     choose: "Changer pour",
     kinds: {
       local: "Cet ordinateur uniquement",
@@ -827,6 +877,8 @@ export const settings: Translated = {
       ordinary: "Nouvelle version",
     },
     when: "S’installe automatiquement à partir du {{from}}, dès que vos Bots ont fini leur travail en cours, et au plus tard le {{latest}}.",
+    whenQuiet:
+      "S’installe automatiquement à partir du {{from}}, dès que personne n’utilise Helpovi et que vos Bots ont fini leur travail en cours, et au plus tard le {{latest}}.",
     postponed:
       "Installation reportée au {{from}}. Elle se fera ensuite automatiquement, au plus tard le {{latest}}.",
     hold: {
@@ -873,9 +925,9 @@ export const settings: Translated = {
       update: "La version précédente fonctionne toujours.",
       interrupted: "Elle a été interrompue, et la version précédente fonctionne toujours.",
     },
-    automatic: "Installer automatiquement les mises à jour de sécurité",
+    automatic: "Installer automatiquement les mises à jour",
     automaticHint:
-      "Vous recevez un message avant et après chacune. Les autres mises à jour attendent que vous les installiez.",
+      "Helpovi prépare les nouvelles versions en arrière-plan et change de version quand personne ne l’utilise. Vous recevez un message avant et après une mise à jour de sécurité.",
     automaticFailed: "Impossible de modifier ce paramètre. Réessayez.",
     tell: {
       willTitle: "Helpovi {{version}} corrige un problème de sécurité",
@@ -1000,6 +1052,30 @@ export const settings: Translated = {
     done: "Compris",
     open: "Ouvrir",
     notes: {
+      quietUpdates: {
+        title: "Les mises à jour s’installent toutes seules",
+        body: "Les nouvelles versions s’installent désormais quand personne n’utilise Helpovi et qu’aucun Bot ne travaille, sans rien à faire. Un propriétaire peut désactiver ce fonctionnement.",
+      },
+      worksLocally: {
+        title: "Aucune interruption sur l’ordinateur de Helpovi",
+        body: "Sur cet ordinateur, l’appli de bureau n’a plus besoin de la connexion extérieure. Dans un navigateur, Helpovi propose d’ouvrir la même page sans elle, en un clic.",
+      },
+      everyDevice: {
+        title: "Les notifications arrivent sur tous vos appareils",
+        body: "Votre téléphone, vos navigateurs et l’appli de bureau reçoivent désormais les mêmes nouvelles en même temps, et une notification qui n’a pas pu être remise est renvoyée.",
+      },
+      findSettings: {
+        title: "Trouvez n’importe quel paramètre",
+        body: "Les paramètres sont répartis en trois groupes, et la recherche au-dessus ouvre celui que vous cherchez, exactement à sa place.",
+      },
+      keptForms: {
+        title: "Ce que vous avez commencé à écrire reste là",
+        body: "Fermez une nouvelle tâche, une routine ou un commentaire en cours de route : vous les retrouvez à votre retour, tant que l’appli reste ouverte.",
+      },
+      openSource: {
+        title: "Helpovi est open source",
+        body: "Sa licence est désormais Apache 2.0 : vous pouvez l’utiliser, le modifier et le partager, y compris pour votre activité professionnelle.",
+      },
       remoteBack: {
         title: "L’accès à distance revient tout seul",
         body: "Si la connexion qui ouvre Helpovi depuis un autre endroit s’arrête, elle redémarre toute seule. La réparation la rétablit aussi.",

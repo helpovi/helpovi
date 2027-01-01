@@ -80,8 +80,7 @@ export const abilities: Translated = {
     installedFor: "Uppsett. {{name}} getur notað þetta frá og með næstu skilaboðum.",
     installFailed: "Ekki tókst að setja þetta upp. Reyndu aftur.",
     blocked: "Hermes fann eitthvað hættulegt í þessu og því er ekki hægt að setja það upp.",
-    ownerOnly:
-      "Aðeins sá sem setti Helpovi upp getur sett upp færni því henni fylgja skrár eftir aðra.",
+    ownerOnly: "Aðeins eigandi getur sett upp færni því henni fylgja skrár eftir aðra.",
     trust: {
       builtin: "Fylgir með Hermes",
       trusted: "Frá traustum aðila",
@@ -105,7 +104,7 @@ export const abilities: Translated = {
     empty: "Engar viðbætur enn. {{name}} fær ný verkfæri með viðbótum úr safni Hermes.",
     open: "Finna viðbætur",
     ownerOnly:
-      "Aðeins sá sem setti Helpovi upp getur kveikt og slökkt á viðbótum því þær keyra sinn eigin kóða á netþjóninum.",
+      "Aðeins eigandi getur kveikt og slökkt á viðbótum því þær keyra sinn eigin kóða á netþjóninum.",
     changeFailed: "Ekki tókst að breyta viðbótinni „{{plugin}}“. Reyndu aftur.",
     removed: "Tekin úr safni Hermes eftir að hún var sett upp",
     fromGit: "Sett upp af eigin veffangi, ekki úr safninu",
@@ -171,8 +170,7 @@ export const abilities: Translated = {
         "Ekki tókst að setja viðbótina upp. Hermes gæti hafa hafnað henni við yfirferð eða niðurhalið mistekist.",
       refused: "Hermes setti viðbótina ekki upp: {{reason}}",
       tooNew: "Hún þarf nýrra Hermes en er á þessum netþjóni.",
-      ownerOnly:
-        "Aðeins sá sem setti Helpovi upp getur sett upp viðbætur því þær keyra kóða eftir aðra.",
+      ownerOnly: "Aðeins eigandi getur sett upp viðbætur því þær keyra kóða eftir aðra.",
       tier: {
         official: "Frá Hermes",
         verified: "Yfirfarið af Hermes",
@@ -235,7 +233,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Textinn er einn og sami hjá öllum Bottum sem nota hana og því getur aðeins eigandi vinnusvæðisins breytt honum. Þú getur samt kveikt og slökkt á henni hjá þínum Bottum.",
     ownerOnly:
-      "Aðeins sá sem setti Helpovi upp getur kveikt á þessari færni hjá fleiri Bottum því aðrir skrifuðu hana.",
+      "Aðeins eigandi getur kveikt á þessari færni hjá fleiri Bottum því aðrir skrifuðu hana.",
   },
   skill: {
     content: "Innihald",
@@ -271,8 +269,7 @@ export const abilities: Translated = {
     blocked: "Virkar ekki enn á tölvu þessa Botta",
     setUp: "Setja upp",
     setUpInModels: "Setja upp undir „Líkön“",
-    ownerOnly:
-      "Aðeins sá sem setti Helpovi upp getur kveikt á þessu því það setur upp forrit á netþjóninum.",
+    ownerOnly: "Aðeins eigandi getur kveikt á þessu því það setur upp forrit á netþjóninum.",
     settingUp: "{{name}} undirbýr verkfærið „{{tool}}“. Þetta getur tekið nokkrar mínútur.",
     changeFailed: "Ekki tókst að breyta „{{tool}}“. Reyndu aftur.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -307,7 +304,7 @@ export const abilities: Translated = {
     save: "Vista",
     saving: "Vistar…",
     ownerOnly:
-      "Aðeins sá sem setti Helpovi upp getur tengt þjónustu því notkun á lyklum hennar getur kostað peninga.",
+      "Aðeins eigandi getur tengt þjónustu því notkun á lyklum hennar getur kostað peninga.",
     refused: "Hermes hafnaði einu gildinu. Farðu yfir það og reyndu aftur.",
     failed: "Uppsetningin tókst ekki. Reyndu aftur.",
     stillNeeds: "{{service}} þarf enn sína lykla.",

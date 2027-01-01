@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Pravi se…",
   readyTitle: "Link pozivnice je spreman",
   readyNote: "Kopirajte ga i pošaljite toj osobi. Neće se ponovo prikazati.",
+  onlyHere:
+    "Ovaj link se otvara samo na ovom računaru. Pre nego što nekoga pozovete, podesite daljinski pristup da bi link radio i drugde.",
   link: "Link pozivnice",
   copy: "Kopiraj link",
   copied: "Kopirano",

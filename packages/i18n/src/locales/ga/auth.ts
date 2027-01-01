@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Logáil isteach",
   signOut: "Logáil amach",
   welcomeBack: "Fáilte ar ais",
-  signInHint: "Nua anseo? Iarr nasc cuiridh ar an duine a shuiteáil Helpovi.",
+  signInHint: "Nua anseo? Iarr nasc cuiridh ar úinéir an spáis oibre.",
   ownerTitle: "Socraigh Helpovi",
   ownerIntro:
     "Is tusa an chéad duine anseo. Tá tú in ann an spás oibre seo a bhainistiú agus cuireadh a thabhairt do dhaoine eile.",

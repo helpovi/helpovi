@@ -421,6 +421,10 @@ export const files: Translated = {
     empty: "Belum ada Bot yang menyerahkan file.",
     partial: "Chat beberapa Bot tidak bisa dibaca, jadi daftar ini mungkin belum lengkap.",
     loadError: "Gagal memuat file yang diserahkan Bot.",
+    search: "Cari menurut nama",
+    bot: "Bot",
+    anyBot: "Semua Bot",
+    noMatch: "Tidak ada file yang cocok.",
     by: "Dari {{bot}}",
   },
   versions: {

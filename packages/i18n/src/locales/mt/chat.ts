@@ -1286,6 +1286,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Il-memorja mhix qed tirrispondi. Bħalissa l-Bot {{name}} qed jaħdem mingħajrha.",
+      because: "{{why}} Bħalissa l-Bot {{name}} qed jaħdem mingħajr il-memorja tiegħu.",
+      unsure:
+        "Il-memorja ma kkonfermatx xi ħaġa minn dak li ntqal lil {{name}}, għalhekk jista’ jkun li ma ġietx issejvjata.",
       lost: "Il-memorja reġgħet qed tirrispondi, imma xi ħaġa minn dak li ntqal lil {{name}} sadanittant ma ġietx issejvjata.",
       open: "Iċċekkja l-memorja",
     },

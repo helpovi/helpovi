@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} dolog vár rád",
     waiting: "Rád vár",
     waitingNone: "Más nem vár rád.",
+    next_one: "Következő (még {{count}})",
+    next_other: "Következő (még {{count}})",
+    gone: "Ez már nem vár rád.",
     request: {
       title: "{{person}} írni szeretne {{name}} Botnak",
       ifAllowed: "Ha engedélyezed",
@@ -306,6 +309,16 @@ export const shell: Translated = {
   columns: {
     hide: "Oldalsávok elrejtése",
     show: "Oldalsávok megjelenítése",
+  },
+  thisComputer: {
+    offer: "A Helpovi ezen a számítógépen fut. Nyisd meg itt, és internet nélkül is működik.",
+    open: "Megnyitás itt",
+    later: "Most nem",
+    opened: "A Helpovi új lapon nyílt meg. Ezt bezárhatod.",
+    failed: "Nem nyílt meg. Lehet, hogy a Helpovi másik számítógépen fut.",
+    done: "Rendben",
+    expired: "Ez a link már nem érvényes",
+    goOn: "Helpovi megnyitása",
   },
   withKeys: "{{label}} ({{keys}})",
 };

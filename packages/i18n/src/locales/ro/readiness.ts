@@ -7,6 +7,13 @@ export const readiness: Translated = {
   ask: "Termină configurarea cu {{main}}",
   draft:
     "Termină configurarea Helpovi: verifică în ce stadiu este instalarea, configurează ce poți și spune-mi ce pot face doar eu.",
+  server: {
+    ask: "Vorbește cu {{name}}",
+    background:
+      "Mesageria și rutinele s-au oprit în Hermes. Pornește-le din nou și spune-mi de ce s-au oprit.",
+    plugin:
+      "Pluginul helpovi este dezactivat în Hermes. Activează-l și anunță-mă când funcționează.",
+  },
   failed: "Stadiul instalării nu poate fi citit momentan.",
   allSet: "Tot ce era de configurat este configurat.",
   todo_one: "{{count}} de făcut",

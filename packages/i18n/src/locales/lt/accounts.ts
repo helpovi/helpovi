@@ -9,7 +9,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Šiuo metu nepavyksta įkelti modelių. Patikrinkite, ar „Hermes“ veikia, ir bandykite dar kartą.",
-  readOnly: "Modelius ir paslaugas keisti gali tik „Helpovi“ įdiegęs žmogus.",
+  readOnly: "Modelius ir paslaugas keisti gali tik savininkas.",
   defaultTitle: "Numatytasis modelis",
   defaultNone: "Dar nėra",
   defaultFooter:

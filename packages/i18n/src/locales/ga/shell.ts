@@ -36,6 +36,12 @@ export const shell: Translated = {
     count_other: "Tá {{count}} rud ag fanacht leat",
     waiting: "Ag fanacht leat",
     waitingNone: "Níl aon rud eile ag fanacht leat.",
+    next_one: "Ar aghaidh (ceann amháin fágtha)",
+    next_two: "Ar aghaidh ({{count}} fágtha)",
+    next_few: "Ar aghaidh ({{count}} fágtha)",
+    next_many: "Ar aghaidh ({{count}} fágtha)",
+    next_other: "Ar aghaidh ({{count}} fágtha)",
+    gone: "Níl sé seo ag fanacht leat a thuilleadh.",
     request: {
       title: "Tá {{person}} ag iarraidh teachtaireacht a chur chuig {{name}}",
       ifAllowed: "Má cheadaíonn tú é",
@@ -363,6 +369,17 @@ export const shell: Translated = {
   columns: {
     hide: "Folaigh na barraí taoibh",
     show: "Taispeáin na barraí taoibh",
+  },
+  thisComputer: {
+    offer:
+      "Tá Helpovi ag rith ar an ríomhaire seo. Oscail anseo é agus oibreoidh sé gan idirlíon freisin.",
+    open: "Oscail anseo",
+    later: "Ní anois",
+    opened: "Tá Helpovi oscailte i gcluaisín nua. Is féidir leat an ceann seo a dhúnadh.",
+    failed: "Níor oscail sé. B’fhéidir go bhfuil Helpovi ag rith ar ríomhaire eile.",
+    done: "Ceart go leor",
+    expired: "Níl an nasc seo bailí a thuilleadh",
+    goOn: "Oscail Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

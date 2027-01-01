@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Ní féidir na samhlacha a lódáil faoi láthair. Féach an bhfuil Hermes ag rith agus bain triail eile as.",
-  readOnly: "Ní féidir ach leis an duine a shuiteáil Helpovi samhlacha agus seirbhísí a athrú.",
+  readOnly: "Ní féidir ach le húinéir samhlacha agus seirbhísí a athrú.",
   defaultTitle: "Samhail réamhshocraithe",
   defaultNone: "Níl aon cheann ann fós",
   defaultFooter:

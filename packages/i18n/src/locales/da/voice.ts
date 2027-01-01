@@ -148,7 +148,7 @@ export const voice: Translated = {
     saved: "Stemme gemt for {{name}} · {{voice}}",
     savedAll: "Stemme gemt for alle Bots · {{voice}}",
     hello: "Hej, jeg er {{name}}. Sådan lyder jeg.",
-    member: "Kun den, der har installeret Helpovi, kan vælge stemmen.",
+    member: "En ejer vælger stemmen.",
     loadError: "Indstillingerne for tale kan ikke hentes. Tjek, at Hermes kører, og prøv igen.",
   },
 };

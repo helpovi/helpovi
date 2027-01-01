@@ -120,7 +120,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Arbetsytan görs fortfarande i ordning",
-    body: "Den som installerade Helpovi är inte klar än. Sidan går vidare av sig själv när allt är på plats.",
+    body: "En ägare håller fortfarande på att göra i ordning arbetsytan. Sidan går vidare av sig själv när allt är på plats.",
     model: "Återstår: en modell som Botarna kan tänka med.",
     bot: "Huvudboten görs fortfarande i ordning.",
     lookAround: "Se dig omkring ändå",

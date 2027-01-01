@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} asiaa odottaa sinua",
     waiting: "Odottaa sinua",
     waitingNone: "Mikään muu ei odota sinua.",
+    next_one: "Seuraava ({{count}} jäljellä)",
+    next_other: "Seuraava ({{count}} jäljellä)",
+    gone: "Tämä ei enää odota sinua.",
     request: {
       title: "{{person}} haluaa lähettää viestejä {{name}}-botille",
       ifAllowed: "Jos sallit",
@@ -305,6 +308,17 @@ export const shell: Translated = {
   columns: {
     hide: "Piilota sivupalkit",
     show: "Näytä sivupalkit",
+  },
+  thisComputer: {
+    offer:
+      "Helpovi toimii tällä tietokoneella. Kun avaat sen täällä, se toimii myös ilman internetiä.",
+    open: "Avaa täällä",
+    later: "Ei nyt",
+    opened: "Helpovi on auki uudessa välilehdessä. Voit sulkea tämän.",
+    failed: "Helpovi ei auennut. Se saattaa toimia toisella tietokoneella.",
+    done: "OK",
+    expired: "Tämä linkki ei ole enää voimassa",
+    goOn: "Avaa Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} koristi ovaj model, a novi Botovi na ovom računaru počinju s njim.",
   },
   loadError: "Modeli se trenutno ne mogu učitati. Provjerite radi li Hermes pa pokušajte ponovo.",
-  readOnly: "Modele i usluge može mijenjati samo osoba koja je postavila Helpovi.",
+  readOnly: "Modele i usluge može mijenjati samo vlasnik.",
   defaultTitle: "Zadani model",
   defaultNone: "Još nema",
   defaultFooter:

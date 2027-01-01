@@ -1186,6 +1186,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Minnið svarar ekki. {{name}} vinnur án þess á meðan.",
+      because: "{{why}} {{name}} vinnur án minnis á meðan.",
+      unsure:
+        "Minnið staðfesti ekki allt sem {{name}} fékk að heyra, svo hluti af því er hugsanlega ekki vistaður.",
       lost: "Minnið svarar aftur, en sumt af því sem var sagt við {{name}} á meðan var ekki vistað.",
       open: "Skoða minnið",
     },

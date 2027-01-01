@@ -5,6 +5,11 @@ export const routines: Translated = {
   botIntro:
     "Όσα κάνει το Bot {{name}} από μόνο του, με πρόγραμμα. Τα αποτελέσματα έρχονται στη συνομιλία.",
   allIntro: "Όλα όσα κάνουν τα Bot σας από μόνα τους",
+  find: {
+    label: "Αναζήτηση ρουτινών",
+    noMatch: "Δεν βρέθηκε ρουτίνα.",
+    clear: "Καθαρισμός φίλτρων",
+  },
   count_one: "{{count}} ρουτίνα",
   count_other: "{{count}} ρουτίνες",
   onCount_one: "{{count}} ενεργή",

@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "O nílò ìwé ìpè láti ṣí àkáǹtì tuntun. Gba líǹkì lọ́wọ́ ẹni tó ṣètò Helpovi.",
+  signUpClosed: "O nílò ìwé ìpè láti ṣí àkáǹtì tuntun. Gba líǹkì lọ́wọ́ olùdarí ibi iṣẹ́ náà.",
   invitationInvalid:
     "Líǹkì ìwé ìpè yìí kò ṣiṣẹ́. Rí i dájú pé o ṣàdàkọ gbogbo rẹ̀, tàbí kí o béèrè líǹkì tuntun.",
   invitationExpired: "Àkókò ìwé ìpè yìí ti kọjá. Béèrè líǹkì tuntun.",

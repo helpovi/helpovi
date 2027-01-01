@@ -680,6 +680,9 @@ export const installer: Translated = {
     gatewayFailed: "Is-servizz tal-gateway ta’ Hermes ma bediex",
     noGatewayService:
       "Dan il-folder ta’ Hermes m’għandux servizz tal-gateway; il-gateway jixgħelu s-server ta’ Helpovi",
+    memory: "Il-memorja qed terġa’ tibda",
+    memoryStarted: "Il-memorja reġgħet qed taħdem",
+    memoryFailed: "Il-memorja ma bdietx. {{reason}}",
     done: "Tiswija lesta: Helpovi jaqbad ma’ Hermes.",
     notDone:
       "Helpovi għadu mhux qed jaqbad ma’ Hermes; il-kawża tidher f’dak li jgħid Hermes hawn fuq.",

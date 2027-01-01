@@ -1124,6 +1124,7 @@ export const company: Translated = {
       failed: "Ekki tókst að vista verðið. Reyndu aftur.",
       footer:
         "Föst upphæð til hliðar við kostnaðinn hér að ofan. Engin fjárheimild telur hana með.",
+      only: "Nota aðeins það sem áskriftir ná yfir",
     },
     limits: {
       measure: "Á hverju á að vera hámark",
@@ -1595,6 +1596,15 @@ export const company: Translated = {
   changes: {
     title: "Breytingasaga",
     noneHere: "Engar breytingar hér enn.",
+    kinds: "Tegund breytingar",
+    kind: {
+      all: "Allar",
+      settings: "Reglur og stillingar",
+      money: "Peningar",
+      work: "Vinna",
+      people: "Fólk og aðgangur",
+    },
+    noneOfKind: "Engar breytingar af þessari tegund enn.",
     intro:
       "Breytingar á því hvernig vinnusvæðið starfar og hver gerði þær. Þú getur afturkallað nýjustu breytinguna.",
     loadError:
@@ -1843,8 +1853,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} lét Botta vinna aðeins á sinni eigin tölvu",
     ownComputerOff: "{{name}} leyfði Bottum aftur að vinna á öðrum tölvum",
     helpoviUpdate: {
-      automaticOn: "{{name}} kveikti á sjálfvirkum öryggisuppfærslum fyrir Helpovi",
-      automaticOff: "{{name}} slökkti á sjálfvirkum öryggisuppfærslum fyrir Helpovi",
+      automaticOn: "{{name}} kveikti á sjálfvirkum uppfærslum fyrir Helpovi",
+      automaticOff: "{{name}} slökkti á sjálfvirkum uppfærslum fyrir Helpovi",
       postponed: "{{name}} frestaði uppfærslu í Helpovi {{version}}",
       asked: "{{name}} hóf uppsetningu á Helpovi {{version}}",
       installed: "Helpovi {{version}} var sett upp í stað útgáfu {{from}}",

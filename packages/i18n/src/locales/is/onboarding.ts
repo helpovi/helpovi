@@ -121,7 +121,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Verið er að setja vinnusvæðið upp",
-    body: "Sá sem setti Helpovi upp er ekki búinn enn. Þessi síða heldur sjálfkrafa áfram þegar allt er klárt.",
+    body: "Eigandi er enn að setja vinnusvæðið upp. Þessi síða heldur sjálfkrafa áfram þegar því er lokið.",
     model: "Vantar enn: líkan sem Bottarnir geta hugsað með.",
     bot: "Aðalbottinn er enn að gera sig kláran.",
     lookAround: "Skoða sig um samt",

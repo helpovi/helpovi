@@ -153,7 +153,7 @@ export const desktop: Translated = {
     connect: "اتصال",
     connecting: "جارٍ الاتصال…",
     back: "الرجوع إلى {{host}}",
-    hint: "العنوان لدى من أعدّ Helpovi، وهو نفسه الذي يُفتح في المتصفح.",
+    hint: "العنوان لدى أحد مالكي مساحة العمل، وهو نفسه الذي يُفتح في المتصفح.",
     invalid: "أدخل عنوان ويب مثل helpovi.example.com.",
     insecure: "استخدم عنوان https. لا يعمل http العادي إلا على شبكتك الخاصة.",
     unreachable: "لا توجد استجابة من {{host}}. تحقّق من العنوان ومن الاتصال.",

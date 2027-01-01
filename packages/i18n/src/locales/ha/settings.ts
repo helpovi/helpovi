@@ -19,7 +19,7 @@ export const settings: Translated = {
     failed: "Gyaran ya tsaya kafin ya ƙare. Ku sake gwadawa.",
     notInstalled: "Ba a girka wannan server ta hanyar da Helpovi zai iya gyara shi ba.",
   },
-  readOnly: "Wanda ya kafa Helpovi ne kaɗai zai iya canza wannan.",
+  readOnly: "Mai mallaka ne kaɗai zai iya canza wannan.",
   mainBot: {
     fallback: "Babban Bot ɗinku",
   },
@@ -36,8 +36,22 @@ export const settings: Translated = {
     backups: "Kwafin ajiya",
     memory: "Ƙwaƙwalwa",
     server: "Server",
+    changes: "Tarihin canje-canje",
     deleted: "Abin da aka goge",
     about: "Game da Helpovi",
+  },
+  groups: {
+    you: "Ku",
+    workspace: "Wurin aiki da Bots",
+    server: "Server da shiga",
+  },
+  search: {
+    label: "Bincika saituna",
+    results: "Saitunan da aka samu",
+    found_one: "An sami saiti {{count}}",
+    found_other: "An sami saituna {{count}}",
+    none: "Babu saitin da ya dace. Ku gwada wata kalma.",
+    everywhere: "Bincika Helpovi gaba ɗaya",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -167,6 +181,9 @@ export const settings: Translated = {
       title: "Yi kwafin ajiya na wurin aiki bisa jadawali",
       body: "Ana ɓoye kowane kwafi da sirri ta mabuɗin dawo da bayanai da ku kaɗai kuke riƙe da shi. Idan babu mabuɗin, ba wanda zai iya buɗe kwafin, har da Helpovi.",
       start: "Kunna kwafin ajiya",
+      bodyKept:
+        "Kwafin ajiya zai ci gaba da mabuɗin dawo da bayanai da kuka ajiye a baya. Idan ba ku da shi yanzu, ku ƙirƙiri sabo.",
+      resume: "Kunna da mabuɗin da aka ajiye",
     },
     key: {
       title: "Mabuɗinku na dawo da bayanai",
@@ -182,7 +199,9 @@ export const settings: Translated = {
       saved: "Na ajiye mabuɗin dawo da bayanai",
       turnOn: "Kunna kwafin ajiya",
       useNew: "Yi amfani da sabon mabuɗi",
+      cancel: "Soke",
       failed: "An kasa ƙirƙirar mabuɗi. Ku sake gwadawa.",
+      gone: "An ƙirƙiri wani mabuɗin dawo da bayanai bayan wannan, don haka kwafin ajiya ba ya amfani da wannan. Ku ƙirƙiri sabon mabuɗi ku ajiye shi.",
     },
     status: {
       title: "Yanayi",
@@ -249,6 +268,8 @@ export const settings: Translated = {
       sixHours: "Duk bayan awa 6",
       hourly: "Kowace awa",
       weekly: "Kowace Lahadi da ƙarfe 04:00",
+      custom: "Na musamman",
+      clock: "Bisa ga agogon server ({{zone}}).",
       label: "Jadawalin cron",
       hint: "Minti, awa, ranar wata, wata da ranar mako, bisa agogon server ({{zone}}).",
       next: "Na gaba: {{runs}}.",
@@ -308,6 +329,18 @@ export const settings: Translated = {
       newKeyHint: "Idan akwai yiwuwar wani ya ga na yanzu",
     },
     turnOff: "Kashe kwafin ajiya",
+    turnedOff: "An kashe kwafin ajiya",
+    undo: "Warware",
+    saved: "An ajiye saitunan kwafin ajiya",
+    row: {
+      failed: "An kasa yin kwafi na ƙarshe",
+      copyFailed: "An kasa yin kwafawa ta ƙarshe",
+    },
+    tell: {
+      title: "Kwafin ajiya ba ya aiki",
+      copyTitle: "An kasa kwafa kwafin ajiya",
+      body: "{{why}} Helpovi zai sake gwadawa a lokaci na gaba da aka tsara. Ku duba abin da ake buƙata a [Saituna > Kwafin ajiya](/settings/backups).",
+    },
     restore: {
       title: "Dawo da bayanai",
       footer:
@@ -417,6 +450,22 @@ export const settings: Translated = {
     intro: "Yadda wayoyi da sauran kwamfutoci ke shiga wannan Helpovi, daga gida, ofis ko ko’ina.",
     now: "Yanzu",
     alsoAt: "Yana kuma buɗewa a {{addresses}}.",
+    reach: {
+      checking: "Ana duba ko yana buɗewa",
+      open: "Yana buɗewa",
+      silent: "Ba ya buɗewa",
+      silentWith: {
+        cloudflare:
+          "Helpovi ya gwada sake kunna tunnel. Ku duba intanet ɗin wannan kwamfutar da domain ɗin da ke asusunku na Cloudflare.",
+        cloudflareToken:
+          "A dashboard na Cloudflare, ku tabbatar an haɗa tunnel kuma public hostname ɗinsa na nuna wannan kwamfutar.",
+        tailscale: "Ku tabbatar an haɗa Tailscale a wannan kwamfutar.",
+        proxy: "Ku tabbatar proxy na aiki kuma yana tura wannan adireshin zuwa Helpovi.",
+        local: "Wannan kwamfutar ce kaɗai ke buɗe shi.",
+        lan: "Na’urorin da ke kan hanyar sadarwa ɗaya ne kaɗai ke buɗe shi.",
+      },
+      again: "Sake dubawa",
+    },
     choose: "Canza zuwa",
     kinds: {
       local: "Wannan kwamfutar kaɗai",
@@ -802,6 +851,8 @@ export const settings: Translated = {
       ordinary: "Sabuwar siga",
     },
     when: "Helpovi zai girka ta da kansa bayan {{from}}, da zarar Bots ɗinku sun gama abin da suke yi. Ba zai wuce {{latest}} ba.",
+    whenQuiet:
+      "Helpovi zai girka ta da kansa bayan {{from}}, da zarar ba a amfani da shi kuma Bots ɗinku sun gama abin da suke yi. Ba zai wuce {{latest}} ba.",
     postponed:
       "An jinkirta ta zuwa {{from}}. Bayan nan Helpovi zai girka ta da kansa, kuma ba zai wuce {{latest}} ba.",
     hold: {
@@ -847,9 +898,9 @@ export const settings: Translated = {
       update: "Sigar da ta gabata na ci gaba da aiki.",
       interrupted: "An katse girkawar, kuma sigar da ta gabata na ci gaba da aiki.",
     },
-    automatic: "Girka sabuntawar tsaro ta atomatik",
+    automatic: "Girka sabuntawa ta atomatik",
     automaticHint:
-      "Za ku sami saƙo kafin kowace sabuntawa da bayanta. Sauran sigogi za su jira sai kun girka su.",
+      "Helpovi na shirya sababbin sigogi a bayan fage, ya sauya lokacin da ba a amfani da shi. Za ku sami saƙo kafin sabuntawar tsaro da bayanta.",
     automaticFailed: "An kasa canza wannan. Ku sake gwadawa.",
     tell: {
       willTitle: "Helpovi {{version}} na gyara wata matsalar tsaro",
@@ -968,6 +1019,30 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      quietUpdates: {
+        title: "Sabuntawa na girka kanta",
+        body: "Yanzu ana girka sababbin sigogi lokacin da ba a amfani da Helpovi kuma babu Bot da ke aiki, ba sai kun yi komai ba. Mai mallaka na iya kashe wannan.",
+      },
+      worksLocally: {
+        title: "Babu katsewa a kwamfutar Helpovi",
+        body: "Manhajar kwamfuta da ke wurin ba ta buƙatar haɗin waje yanzu. A burauzar wurin ma, za ku iya buɗe shafin ba tare da haɗin ba, da dannawa ɗaya.",
+      },
+      everyDevice: {
+        title: "Sanarwa na isa duk na’urorinku",
+        body: "Yanzu wayarku, burauzoci da manhajar kwamfuta na samun labari ɗaya a lokaci ɗaya. Idan sanarwa ba ta isa ba, ana sake aikawa.",
+      },
+      findSettings: {
+        title: "Nemo kowane saiti",
+        body: "An raba saituna zuwa rukuni uku. Binciken da ke samansu na buɗe wanda kuke nema, daidai a wurinsa.",
+      },
+      keptForms: {
+        title: "Abin da kuka fara rubutawa na nan",
+        body: "Ko kun rufe sabon aiki, aikin kullum ko sharhi kafin ku gama, za ku same shi idan kun dawo, muddin manhajar na buɗe.",
+      },
+      openSource: {
+        title: "Helpovi ya zama open source",
+        body: "Lasisinsa yanzu Apache 2.0 ne, don haka kuna iya amfani da shi, ku canza shi ku raba shi, har ma don kasuwancinku.",
+      },
       remoteBack: {
         title: "Shiga daga nesa na dawowa da kansa",
         body: "Idan haɗin da ke buɗe Helpovi daga wani wuri ya tsaya, zai sake farawa da kansa. Gyara ma na dawo da shi.",

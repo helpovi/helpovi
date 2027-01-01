@@ -6,6 +6,12 @@ export const readiness: Translated = {
   ask: "Naj {{main}} dokonča nastavitev",
   draft:
     "Dokončaj začetno nastavitev Helpovija: preveri, kako pripravljena je namestitev, nastavi, kar lahko, in mi povej, kaj lahko naredim samo jaz.",
+  server: {
+    ask: "Vprašaj Bota {{name}}",
+    background:
+      "Sporočanje in rutine v Hermesu ne delujejo več. Znova jih zaženi in mi povej, zakaj so se ustavili.",
+    plugin: "Vtičnik helpovi je v Hermesu izklopljen. Vklopi ga in mi sporoči, ko bo deloval.",
+  },
   failed: "Trenutno ni mogoče prebrati, kako pripravljena je namestitev.",
   allSet: "Vse, kar je bilo treba nastaviti, je nastavljeno.",
   todo_one: "Še {{count}} korak",

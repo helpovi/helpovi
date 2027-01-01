@@ -1114,6 +1114,7 @@ export const company: Translated = {
       undo: "Angre",
       failed: "Prisen kunne ikke lagres. Prøv igjen.",
       footer: "En fast sum ved siden av forbruket ovenfor. Ingen budsjetter teller den.",
+      only: "Bruk bare det abonnementer dekker",
     },
     limits: {
       measure: "Hva som skal begrenses",
@@ -1581,6 +1582,15 @@ export const company: Translated = {
   changes: {
     title: "Endringslogg",
     noneHere: "Ingen endringer her ennå.",
+    kinds: "Type endring",
+    kind: {
+      all: "Alle",
+      settings: "Regler og innstillinger",
+      money: "Penger",
+      work: "Arbeid",
+      people: "Personer og tilgang",
+    },
+    noneOfKind: "Ingen endringer av denne typen ennå.",
     intro:
       "Endringer i hvordan arbeidsområdet drives, og hvem som gjorde dem. Du kan angre den siste endringen.",
     loadError:
@@ -1828,8 +1838,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} bestemte at Botene bare skal jobbe på sin egen datamaskin",
     ownComputerOff: "{{name}} lot Botene jobbe på andre datamaskiner igjen",
     helpoviUpdate: {
-      automaticOn: "{{name}} slo på automatiske sikkerhetsoppdateringer for Helpovi",
-      automaticOff: "{{name}} slo av automatiske sikkerhetsoppdateringer for Helpovi",
+      automaticOn: "{{name}} slo på automatiske oppdateringer av Helpovi",
+      automaticOff: "{{name}} slo av automatiske oppdateringer av Helpovi",
       postponed: "{{name}} utsatte oppdateringen til Helpovi {{version}}",
       asked: "{{name}} startet installasjonen av Helpovi {{version}}",
       installed: "Helpovi {{version}} ble installert og erstattet {{from}}",

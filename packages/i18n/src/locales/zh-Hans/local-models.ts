@@ -5,7 +5,7 @@ export const localModels: Translated = {
   intro: "在你正在设置的电脑上运行模型。私密、免费，只是比大多数在线服务慢一些。",
   loadError: "暂时无法连接到 Hermes，请确认它正在运行，然后重试。",
   unsupported: "这个版本的 Hermes 无法在这台电脑上运行模型。",
-  readOnly: "只有安装 Helpovi 的人可以更改这些模型。",
+  readOnly: "仅所有者可以更改这些模型。",
   empty: "Hermes 没有适合这台电脑的模型。",
   machine: "这台电脑",
   graphics: "显卡",

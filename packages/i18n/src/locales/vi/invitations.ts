@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Đang tạo…",
   readyTitle: "Liên kết mời đã sẵn sàng",
   readyNote: "Sao chép rồi gửi cho người đó. Liên kết sẽ không hiện lại nữa.",
+  onlyHere:
+    "Liên kết này chỉ mở được trên máy tính này. Hãy thiết lập truy cập từ xa trước khi mời để người được mời cũng mở được.",
   link: "Liên kết mời",
   copy: "Sao chép liên kết",
   copied: "Đã sao chép",

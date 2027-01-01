@@ -18,7 +18,7 @@ export const settings: Translated = {
     failed: "Quá trình khắc phục bị dừng giữa chừng. Hãy thử lại.",
     notInstalled: "Máy chủ này không chạy từ bản cài đặt mà Helpovi khắc phục được.",
   },
-  readOnly: "Chỉ người thiết lập Helpovi mới thay đổi được phần này.",
+  readOnly: "Chỉ chủ sở hữu mới thay đổi được phần này.",
   mainBot: {
     fallback: "Bot chính",
   },
@@ -35,8 +35,22 @@ export const settings: Translated = {
     backups: "Sao lưu",
     memory: "Bộ nhớ",
     server: "Máy chủ",
+    changes: "Nhật ký thay đổi",
     deleted: "Đã xóa",
     about: "Giới thiệu",
+  },
+  groups: {
+    you: "Bạn",
+    workspace: "Không gian làm việc và Bot",
+    server: "Máy chủ và truy cập",
+  },
+  search: {
+    label: "Tìm cài đặt",
+    results: "Cài đặt tìm thấy",
+    found_one: "Tìm thấy {{count}} cài đặt",
+    found_other: "Tìm thấy {{count}} cài đặt",
+    none: "Không có cài đặt nào khớp. Thử từ khác.",
+    everywhere: "Tìm trong toàn bộ Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -167,6 +181,9 @@ export const settings: Translated = {
       title: "Sao lưu không gian làm việc theo lịch",
       body: "Mỗi bản sao lưu được mã hóa bằng một khóa khôi phục chỉ bạn giữ. Không có khóa thì không ai mở được bản sao lưu, kể cả Helpovi.",
       start: "Bật sao lưu",
+      bodyKept:
+        "Sao lưu tiếp tục dùng khóa khôi phục bạn đã lưu trước đó. Nếu không còn giữ khóa đó, hãy tạo khóa mới.",
+      resume: "Bật bằng khóa đã lưu",
     },
     key: {
       title: "Khóa khôi phục của bạn",
@@ -182,7 +199,9 @@ export const settings: Translated = {
       saved: "Tôi đã lưu khóa khôi phục",
       turnOn: "Bật sao lưu",
       useNew: "Dùng khóa mới",
+      cancel: "Hủy",
       failed: "Không tạo được khóa. Hãy thử lại.",
+      gone: "Một khóa khôi phục khác đã được tạo sau khóa này nên bản sao lưu không dùng khóa này. Hãy tạo khóa mới và lưu lại.",
     },
     status: {
       title: "Trạng thái",
@@ -247,6 +266,8 @@ export const settings: Translated = {
       sixHours: "6 giờ một lần",
       hourly: "Mỗi giờ",
       weekly: "Chủ Nhật lúc 04:00",
+      custom: "Tùy chỉnh",
+      clock: "Theo giờ máy chủ ({{zone}}).",
       label: "Biểu thức cron",
       hint: "Phút, giờ, ngày trong tháng, tháng và ngày trong tuần, theo giờ máy chủ ({{zone}}).",
       next: "Tiếp theo: {{runs}}.",
@@ -306,6 +327,18 @@ export const settings: Translated = {
       newKeyHint: "Khi khóa cũ có thể đã bị người khác thấy",
     },
     turnOff: "Tắt sao lưu",
+    turnedOff: "Đã tắt sao lưu",
+    undo: "Hoàn tác",
+    saved: "Đã lưu cài đặt sao lưu",
+    row: {
+      failed: "Lần sao lưu gần nhất thất bại",
+      copyFailed: "Lần sao chép gần nhất thất bại",
+    },
+    tell: {
+      title: "Sao lưu không hoạt động",
+      copyTitle: "Bản sao lưu chưa được sao chép",
+      body: "{{why}} Helpovi sẽ thử lại vào lần sao lưu tiếp theo. Xem cần làm gì trong [Cài đặt > Sao lưu](/settings/backups).",
+    },
     restore: {
       title: "Khôi phục",
       footer:
@@ -415,6 +448,22 @@ export const settings: Translated = {
       "Cách điện thoại và máy tính khác truy cập Helpovi này, ở nhà, ở văn phòng hay bất cứ đâu.",
     now: "Hiện tại",
     alsoAt: "Cũng mở được tại {{addresses}}.",
+    reach: {
+      checking: "Đang kiểm tra xem có mở được không",
+      open: "Mở được",
+      silent: "Không mở được",
+      silentWith: {
+        cloudflare:
+          "Helpovi đã thử khởi động lại tunnel. Hãy kiểm tra kết nối internet của máy tính này và tên miền trong tài khoản Cloudflare.",
+        cloudflareToken:
+          "Trong bảng điều khiển Cloudflare, kiểm tra xem tunnel đã kết nối và hostname công khai có trỏ đến máy tính này không.",
+        tailscale: "Kiểm tra xem Tailscale trên máy tính này đã kết nối chưa.",
+        proxy: "Kiểm tra xem proxy có đang chạy và chuyển địa chỉ này đến Helpovi không.",
+        local: "Chỉ máy tính này mở được.",
+        lan: "Chỉ thiết bị trong cùng mạng mở được.",
+      },
+      again: "Kiểm tra lại",
+    },
     choose: "Đổi thành",
     kinds: {
       local: "Chỉ máy tính này",
@@ -797,6 +846,8 @@ export const settings: Translated = {
       ordinary: "Phiên bản mới",
     },
     when: "Tự cài đặt khi các Bot làm xong việc đang dở, sớm nhất {{from}} và muộn nhất {{latest}}.",
+    whenQuiet:
+      "Tự cài đặt khi không có ai dùng Helpovi và các Bot làm xong việc đang dở, sớm nhất {{from}} và muộn nhất {{latest}}.",
     postponed: "Đã hoãn đến {{from}}. Sau đó bản này sẽ tự cài đặt, muộn nhất {{latest}}.",
     hold: {
       hermes:
@@ -839,9 +890,9 @@ export const settings: Translated = {
       update: "Phiên bản trước vẫn đang chạy.",
       interrupted: "Quá trình cài đặt bị gián đoạn, phiên bản trước vẫn đang chạy.",
     },
-    automatic: "Tự động cài đặt bản cập nhật bảo mật",
+    automatic: "Tự động cài đặt bản cập nhật",
     automaticHint:
-      "Bạn sẽ nhận tin nhắn trước và sau mỗi lần cài đặt. Các bản cập nhật khác chờ đến khi bạn cài đặt.",
+      "Helpovi chuẩn bị sẵn phiên bản mới trong nền và chuyển sang khi không có ai dùng. Bạn sẽ nhận tin nhắn trước và sau mỗi bản cập nhật bảo mật.",
     automaticFailed: "Không thay đổi được mục này. Hãy thử lại.",
     tell: {
       willTitle: "Helpovi {{version}} sửa một lỗi bảo mật",
@@ -959,6 +1010,30 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      quietUpdates: {
+        title: "Bản cập nhật tự cài đặt",
+        body: "Giờ đây phiên bản mới được cài đặt khi không có ai dùng Helpovi và không Bot nào làm việc, bạn không phải làm gì. Chủ sở hữu có thể tắt tính năng này.",
+      },
+      worksLocally: {
+        title: "Không gián đoạn trên máy tính của Helpovi",
+        body: "Ứng dụng máy tính ở đó không còn cần kết nối bên ngoài. Trong trình duyệt ở đó, bạn cũng mở được cùng trang mà không cần kết nối này, chỉ với một lần nhấn.",
+      },
+      everyDevice: {
+        title: "Thông báo đến mọi thiết bị của bạn",
+        body: "Điện thoại, trình duyệt và ứng dụng máy tính giờ cùng nhận một tin. Thông báo nào chưa gửi được sẽ được gửi lại.",
+      },
+      findSettings: {
+        title: "Tìm được mọi cài đặt",
+        body: "Cài đặt được chia thành ba nhóm, và ô tìm kiếm phía trên mở đúng chỗ của mục bạn cần.",
+      },
+      keptForms: {
+        title: "Nội dung viết dở vẫn còn",
+        body: "Đóng công việc mới, việc định kỳ hoặc bình luận khi đang viết dở, nội dung vẫn còn đó khi bạn quay lại, miễn là ứng dụng vẫn mở.",
+      },
+      openSource: {
+        title: "Helpovi là mã nguồn mở",
+        body: "Giấy phép giờ là Apache 2.0, nên bạn được dùng, sửa đổi và chia sẻ Helpovi, kể cả cho việc kinh doanh.",
+      },
       remoteBack: {
         title: "Truy cập từ xa tự hoạt động trở lại",
         body: "Nếu kết nối giúp mở Helpovi từ nơi khác bị dừng, kết nối sẽ tự chạy lại. Việc khắc phục cũng khôi phục kết nối này.",

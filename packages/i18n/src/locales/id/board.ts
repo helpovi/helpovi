@@ -21,6 +21,12 @@ export const board: Translated = {
   all: "Semua",
   byColumn: "Kolom",
   laneEmpty: "{{column}}, kosong",
+  kept: {
+    line: "Yang Anda tulis sebelumnya masih ada di sini.",
+    clash:
+      "Sementara itu, ada yang mengubah bagian yang sama. Jika disimpan, versi Anda yang dipakai.",
+    discard: "Buang",
+  },
   search: {
     label: "Cari tugas",
     close: "Tutup pencarian",

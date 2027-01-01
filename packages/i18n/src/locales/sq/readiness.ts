@@ -7,6 +7,12 @@ export const readiness: Translated = {
   ask: "Le ta mbarojë {{main}} konfigurimin",
   draft:
     "Mbaroje konfigurimin e Helpovi: kontrollo sa gati është instalimi, konfiguro çfarë mundesh dhe më thuaj çfarë mund të bëj vetëm unë.",
+  server: {
+    ask: "Kërkoji Botit {{name}}",
+    background:
+      "Aplikacionet e mesazheve dhe rutinat janë ndalur në Hermes. Nisi përsëri dhe më trego pse u ndalën.",
+    plugin: "Plugini helpovi është joaktiv në Hermes. Aktivizoje dhe më trego kur të funksionojë.",
+  },
   failed: "Gjendja e instalimit nuk lexohet dot tani.",
   allSet: "Gjithçka që duhej konfiguruar është gati.",
   todo_one: "{{count}} për t’u bërë",

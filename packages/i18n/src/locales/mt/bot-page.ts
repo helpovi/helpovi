@@ -73,6 +73,8 @@ export const botPage: Translated = {
     title: "Dehra u mġiba",
     save: "Issejvja l-bidliet",
     discard: "Armi",
+    overtaken:
+      "Sadanittant xi ħadd biddel l-istess parti. “Issejvja l-bidliet” tpoġġi l-verżjoni tiegħek minflokha, “Armi” turi l-oħra.",
   },
   initiative: {
     title: "X’isemmi minn rajh",

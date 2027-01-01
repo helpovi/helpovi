@@ -5,7 +5,7 @@ export const auth: Translated = {
   signOut: "Cerrar sesión",
   welcomeBack: "Hola de nuevo",
   signInHint:
-    "¿Es tu primera vez aquí? Pide un enlace de invitación a la persona que instaló Helpovi.",
+    "¿Es tu primera vez aquí? Pídele un enlace de invitación a un propietario del espacio de trabajo.",
   ownerTitle: "Configura Helpovi",
   ownerIntro:
     "Eres la primera persona aquí. Puedes administrar este espacio de trabajo e invitar a más gente.",

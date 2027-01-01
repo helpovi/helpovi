@@ -84,8 +84,7 @@ export const abilities: Translated = {
     installedFor: "Įdiegta. {{name}} galės tuo naudotis nuo kitos žinutės.",
     installFailed: "Nepavyko įdiegti. Bandykite dar kartą.",
     blocked: "„Hermes“ čia rado kažką pavojingo, todėl įdiegti negalima.",
-    ownerOnly:
-      "Įgūdžius įdiegti gali tik „Helpovi“ įdiegęs žmogus, nes kartu pridedami kitų parašyti failai.",
+    ownerOnly: "Įgūdžius įdiegti gali tik savininkas, nes kartu pridedami kitų parašyti failai.",
     trust: {
       builtin: "Iš „Hermes“",
       trusted: "Iš patikimo šaltinio",
@@ -110,7 +109,7 @@ export const abilities: Translated = {
       "Papildinių dar nėra. Iš „Hermes“ katalogo įdiegus papildinį, {{name}} gauna naujų įrankių.",
     open: "Rasti papildinių",
     ownerOnly:
-      "Įjungti ir išjungti papildinius gali tik „Helpovi“ įdiegęs žmogus, nes jie serveryje vykdo savo kodą.",
+      "Įjungti ir išjungti papildinius gali tik savininkas, nes jie serveryje vykdo savo kodą.",
     changeFailed: "Nepavyko pakeisti papildinio „{{plugin}}“. Bandykite dar kartą.",
     removed: "Po įdiegimo pašalinta iš „Hermes“ katalogo",
     fromGit: "Įdiegta iš atskiro adreso, ne iš katalogo",
@@ -180,8 +179,7 @@ export const abilities: Translated = {
         "Nepavyko įdiegti. Gali būti, kad „Hermes“ patikrino ir jį atmetė arba nepavyko atsisiųsti.",
       refused: "„Hermes“ jo neįdiegė: {{reason}}",
       tooNew: "Reikia naujesnės „Hermes“ versijos, nei veikia šiame serveryje.",
-      ownerOnly:
-        "Papildinius įdiegti gali tik „Helpovi“ įdiegęs žmogus, nes jie vykdo kitų parašytą kodą.",
+      ownerOnly: "Papildinius įdiegti gali tik savininkas, nes jie vykdo kitų parašytą kodą.",
       tier: {
         official: "Sukūrė „Hermes“",
         verified: "Patikrino „Hermes“",
@@ -242,7 +240,7 @@ export const abilities: Translated = {
     shared: "Tekstas vienas: pakeitimą pamatys visi Botai, kurie juo naudojasi.",
     sharedByOwner:
       "Tekstas bendras visiems juo besinaudojantiems Botams, todėl jį keisti gali tik šios darbo erdvės savininkas. Savo Botams vis tiek galite jį įjungti arba išjungti.",
-    ownerOnly: "Įjungti tai kitiems Botams gali tik „Helpovi“ įdiegęs žmogus, nes tai parašė kiti.",
+    ownerOnly: "Įjungti tai kitiems Botams gali tik savininkas, nes tai parašė kiti.",
   },
   skill: {
     content: "Tekstas",
@@ -280,7 +278,7 @@ export const abilities: Translated = {
     blocked: "Šio Boto kompiuteryje dar neveikia",
     setUp: "Nustatyti",
     setUpInModels: "Nustatyti puslapyje „Modeliai“",
-    ownerOnly: "Tai įjungti gali tik „Helpovi“ įdiegęs žmogus, nes serveryje įdiegiama programa.",
+    ownerOnly: "Tai įjungti gali tik savininkas, nes serveryje įdiegiama programa.",
     settingUp: "{{name}} ruošia įrankį „{{tool}}“. Tai gali užtrukti kelias minutes.",
     changeFailed: "Nepavyko pakeisti įrankio „{{tool}}“. Bandykite dar kartą.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -315,8 +313,7 @@ export const abilities: Translated = {
     turnOn: "Įjungti įrankį „{{tool}}“ Botui {{name}}",
     save: "Išsaugoti",
     saving: "Išsaugoma…",
-    ownerOnly:
-      "Prijungti paslaugą gali tik „Helpovi“ įdiegęs žmogus, nes jos raktų naudojimas gali kainuoti.",
+    ownerOnly: "Prijungti paslaugą gali tik savininkas, nes jos raktų naudojimas gali kainuoti.",
     refused: "„Hermes“ nepriėmė vienos iš reikšmių. Patikrinkite ją ir bandykite dar kartą.",
     failed: "Nepavyko nustatyti. Bandykite dar kartą.",
     stillNeeds: "Paslaugai „{{service}}“ vis dar trūksta raktų.",

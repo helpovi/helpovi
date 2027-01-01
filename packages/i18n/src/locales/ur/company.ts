@@ -1109,6 +1109,7 @@ export const company: Translated = {
       undo: "پہلے جیسا کریں",
       failed: "قیمت محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
       footer: "اوپر والے خرچ کے ساتھ ایک مقررہ رقم۔ کوئی بجٹ اسے نہیں گنتا۔",
+      only: "صرف پلان میں شامل سروسز استعمال کریں",
     },
     limits: {
       measure: "کیا محدود کریں",
@@ -1579,6 +1580,15 @@ export const company: Translated = {
   changes: {
     title: "تبدیلیوں کا ریکارڈ",
     noneHere: "یہاں ابھی کوئی تبدیلی نہیں ہوئی۔",
+    kinds: "تبدیلی کی قسم",
+    kind: {
+      all: "سب",
+      settings: "اصول اور سیٹنگز",
+      money: "رقم",
+      work: "کام",
+      people: "لوگ اور رسائی",
+    },
+    noneOfKind: "ابھی اس قسم کی کوئی تبدیلی نہیں ہے۔",
     intro:
       "ورک اسپیس کے کام کاج میں کیا بدلا اور کس نے بدلا۔ تازہ ترین تبدیلی کو آپ پہلے جیسا کر سکتے ہیں۔",
     loadError:
@@ -1823,8 +1833,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} نے بوٹس کو صرف اپنے کمپیوٹر پر کام کرنے کا پابند کیا",
     ownComputerOff: "{{name}} نے بوٹس کو پھر سے دوسرے کمپیوٹرز پر کام کرنے کی اجازت دی",
     helpoviUpdate: {
-      automaticOn: "{{name}} نے Helpovi کی خودکار سیکیورٹی اپ ڈیٹس آن کیں",
-      automaticOff: "{{name}} نے Helpovi کی خودکار سیکیورٹی اپ ڈیٹس آف کیں",
+      automaticOn: "{{name}} نے Helpovi کی خودکار اپ ڈیٹس آن کیں",
+      automaticOff: "{{name}} نے Helpovi کی خودکار اپ ڈیٹس آف کیں",
       postponed: "{{name}} نے Helpovi {{version}} کی انسٹالیشن ملتوی کی",
       asked: "{{name}} نے Helpovi {{version}} کی انسٹالیشن شروع کی",
       installed: "ورژن {{from}} کی جگہ Helpovi {{version}} انسٹال ہوا",

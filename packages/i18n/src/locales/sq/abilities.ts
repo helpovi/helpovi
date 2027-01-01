@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "Nuk u instalua. Provo përsëri.",
     blocked: "Hermes gjeti diçka të rrezikshme në të, ndaj nuk instalohet dot.",
     ownerOnly:
-      "Aftësi mund të instalojë vetëm personi që instaloi Helpovi, sepse ato shtojnë skedarë të shkruar nga të tjerë.",
+      "Aftësi mund të instalojë vetëm një pronar, sepse ato shtojnë skedarë të shkruar nga të tjerë.",
     trust: {
       builtin: "Vjen me Hermes",
       trusted: "Nga një burim i besuar",
@@ -106,7 +106,7 @@ export const abilities: Translated = {
       "Ende asnjë plugin. Pluginet nga katalogu i Hermes i japin Botit {{name}} mjete të reja.",
     open: "Gjej plugine",
     ownerOnly:
-      "Pluginet mund t’i aktivizojë ose çaktivizojë vetëm personi që instaloi Helpovi, sepse ekzekutojnë kodin e vet në server.",
+      "Pluginet mund t’i aktivizojë ose çaktivizojë vetëm një pronar, sepse ekzekutojnë kodin e vet në server.",
     changeFailed: "Plugini {{plugin}} nuk u ndryshua. Provo përsëri.",
     removed: "I hequr nga katalogu i Hermes pas instalimit",
     fromGit: "I instaluar nga adresa e vet, jo nga katalogu",
@@ -173,7 +173,7 @@ export const abilities: Translated = {
       refused: "Hermes nuk e instaloi: {{reason}}",
       tooNew: "Kërkon një Hermes më të ri se ai i këtij serveri.",
       ownerOnly:
-        "Plugine mund të instalojë vetëm personi që instaloi Helpovi, sepse ato ekzekutojnë kod të shkruar nga të tjerë.",
+        "Plugine mund të instalojë vetëm një pronar, sepse ato ekzekutojnë kod të shkruar nga të tjerë.",
       tier: {
         official: "I krijuar nga Hermes",
         verified: "I kontrolluar nga Hermes",
@@ -235,7 +235,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Është një tekst i vetëm për çdo Bot që e përdor, ndaj e ndryshon vetëm një pronar i kësaj hapësire pune. Ti mund ta aktivizosh ose ta çaktivizosh për Botët e tu.",
     ownerOnly:
-      "Për Botë të tjerë mund ta aktivizojë vetëm personi që instaloi Helpovi, sepse e kanë shkruar të tjerë.",
+      "Për Botë të tjerë mund ta aktivizojë vetëm një pronar, sepse e kanë shkruar të tjerë.",
   },
   skill: {
     content: "Çfarë thotë",
@@ -270,8 +270,7 @@ export const abilities: Translated = {
     blocked: "Ende nuk punon në kompjuterin e këtij Boti",
     setUp: "Konfiguroje",
     setUpInModels: "Konfiguroje te Modelet",
-    ownerOnly:
-      "Këtë mund ta aktivizojë vetëm personi që instaloi Helpovi, sepse instalon një program në server.",
+    ownerOnly: "Këtë mund ta aktivizojë vetëm një pronar, sepse instalon një program në server.",
     settingUp: "{{name}} po përgatit mjetin {{tool}}. Mund të zgjasë disa minuta.",
     changeFailed: "Mjeti {{tool}} nuk u ndryshua. Provo përsëri.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -305,7 +304,7 @@ export const abilities: Translated = {
     save: "Ruaj",
     saving: "Po ruhet…",
     ownerOnly:
-      "Një shërbim mund ta lidhë vetëm personi që instaloi Helpovi, sepse përdorimi i çelësave të tij mund të kushtojë.",
+      "Një shërbim mund ta lidhë vetëm një pronar, sepse përdorimi i çelësave të tij mund të kushtojë.",
     refused: "Hermes nuk pranoi një nga vlerat. Kontrolloje dhe provo përsëri.",
     failed: "Nuk u konfigurua. Provo përsëri.",
     stillNeeds: "{{service}} ka ende nevojë për çelësat.",

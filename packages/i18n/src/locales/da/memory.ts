@@ -198,7 +198,7 @@ export const memory: Translated = {
     offSteps:
       "Vælg først hukommelsens modeller. Sæt den så op på denne computer, eller brug en Honcho, du allerede kører.",
     ownHoncho: "Brug en Honcho, du allerede kører",
-    offNotAdmin: "Hukommelsen er slået fra. Den, der har installeret Helpovi, kan slå den til her.",
+    offNotAdmin: "Hukommelsen er slået fra. En ejer kan slå den til her.",
     connect: "Slå til",
     address: "Honcho-adresse",
     addressHint: "Den adresse, din Honcho svarer på, for eksempel https://honcho.example.com.",
@@ -220,6 +220,8 @@ export const memory: Translated = {
     conflict: "De områder kan ikke bruges sammen. Hver hukommelse skal have sit eget.",
     notReachable: "Ingen Honcho svarede på adressen.",
     ownAddress: "Det er den Helpovi-adresse, Honcho får. Skriv den adresse, Honcho selv svarer på.",
+    searchFailed:
+      "Den Honcho svarer, men dens søgning virker ikke. Tjek den embedding-model, den bruger, og prøv igen.",
     failed: "Hukommelsen kunne ikke slås til. Prøv igen.",
     linked: {
       title: "Andre computere",
@@ -312,6 +314,37 @@ export const memory: Translated = {
         undid: "Senest: {{who}} fortrød en ændring",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Hukommelsestjenesten accepterer ikke længere Helpovis nøgle.",
+    unreachable: "Der er ingen forbindelse til hukommelsestjenesten.",
+    slow: "Hukommelsestjenesten er for længe om at svare.",
+    failing: "Hukommelsestjenesten svarer med en fejl.",
+    credit: "Der er ikke flere penge på kontoen hos hukommelsestjenesten.",
+    stopped: "Hukommelsestjenesten er stoppet på den computer, Helpovi kører på.",
+    dockerStopped: "Hukommelsen kører i Docker, og Docker kører ikke på Helpovis computer.",
+    noModel: "Der er ikke valgt en søgemodel til hukommelsen.",
+    paused: "Hukommelsen er på pause sammen med alt andet arbejde.",
+    limit: "Hukommelsen venter, fordi arbejdsområdet har nået sit budget.",
+    modelCredit: "Der er ikke flere penge på kontoen hos tjenesten bag hukommelsens søgemodel.",
+    modelRefused: "Tjenesten bag hukommelsens søgemodel afviser login eller nøgle.",
+    modelFailing: "Hukommelsens søgemodel svarer ikke.",
+    start: "Start hukommelsen igen",
+    started: "Hukommelsen er startet igen.",
+    open: {
+      accounts: "Åbn modelkonti",
+      budget: "Åbn budgettet",
+    },
+  },
+  notLearning: {
+    noModel: "Der er ikke valgt en tænkemodel til hukommelsen, så den lærer ikke noget nyt.",
+    paused: "Alt arbejde er på pause, så hukommelsen lærer ikke noget nyt.",
+    limit: "Arbejdsområdet har nået sit budget, så hukommelsen lærer ikke noget nyt.",
+    modelCredit:
+      "Der er ikke flere penge på kontoen hos tjenesten bag tænkemodellen, så hukommelsen lærer ikke noget nyt.",
+    modelRefused:
+      "Tjenesten bag tænkemodellen afviser login eller nøgle, så hukommelsen lærer ikke noget nyt.",
+    modelFailing: "Hukommelsens tænkemodel svarer ikke, så hukommelsen lærer ikke noget nyt.",
   },
   host: {
     title: "Hukommelse på denne computer",

@@ -1215,6 +1215,7 @@ export const company: Translated = {
       undo: "Anuliuoti",
       failed: "Kainos išsaugoti nepavyko. Bandykite dar kartą.",
       footer: "Fiksuota suma šalia aukščiau nurodytų išlaidų. Jos neskaičiuoja joks biudžetas.",
+      only: "Naudoti tik tai, kas įeina į planus",
     },
     limits: {
       measure: "Ką riboti",
@@ -1704,6 +1705,15 @@ export const company: Translated = {
   changes: {
     title: "Pakeitimų istorija",
     noneHere: "Čia pakeitimų dar nėra.",
+    kinds: "Pakeitimo rūšis",
+    kind: {
+      all: "Visi",
+      settings: "Taisyklės ir nustatymai",
+      money: "Pinigai",
+      work: "Darbai",
+      people: "Žmonės ir prieiga",
+    },
+    noneOfKind: "Tokių pakeitimų dar nėra.",
     intro: "Kas ir ką pakeitė darbo erdvės veikloje. Naujausią pakeitimą galite anuliuoti.",
     loadError:
       "Šiuo metu nepavyksta įkelti pakeitimų istorijos. Patikrinkite, ar veikia serveris, ir bandykite dar kartą.",
@@ -1975,8 +1985,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} nustatė, kad Botai dirbtų tik savo kompiuteryje",
     ownComputerOff: "{{name}} vėl leido Botams dirbti kituose kompiuteriuose",
     helpoviUpdate: {
-      automaticOn: "{{name}} įjungė automatinius „Helpovi“ saugos naujinius",
-      automaticOff: "{{name}} išjungė automatinius „Helpovi“ saugos naujinius",
+      automaticOn: "{{name}} įjungė automatinius „Helpovi“ naujinius",
+      automaticOff: "{{name}} išjungė automatinius „Helpovi“ naujinius",
       postponed: "{{name}} atidėjo „Helpovi {{version}}“ diegimą",
       asked: "{{name}} pradėjo diegti „Helpovi {{version}}“",
       installed: "„Helpovi“ atnaujintas iš {{from}} į {{version}}",

@@ -150,7 +150,7 @@ export const voice: Translated = {
     saved: "Voz salva para {{name}} · {{voice}}",
     savedAll: "Voz salva para todos os Bots · {{voice}}",
     hello: "Oi, meu nome é {{name}}. Esta é a minha voz.",
-    member: "Quem instalou o Helpovi escolhe a voz.",
+    member: "Um proprietário escolhe a voz.",
     loadError:
       "Não é possível ler as configurações de voz. Confira se o Hermes está em execução e tente de novo.",
   },

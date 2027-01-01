@@ -6,6 +6,12 @@ export const readiness: Translated = {
   ask: "Uzticēt iestatīšanu Botam {{main}}",
   draft:
     "Pabeidz Helpovi iestatīšanu: pārbaudi, cik gatava ir instalācija, iestati visu, ko vari, un pasaki, ko varu izdarīt tikai es.",
+  server: {
+    ask: "Palūgt Botam {{name}}",
+    background:
+      "Hermes vairs nedarbina saziņas lietotnes un rutīnas. Palaid tās vēlreiz un pasaki, kāpēc tās apstājās.",
+    plugin: "Hermes spraudnis helpovi ir izslēgts. Ieslēdz to un pasaki, kad tas darbojas.",
+  },
   failed: "Pašlaik nevar noteikt, cik gatava ir instalācija.",
   allSet: "Viss vajadzīgais ir iestatīts.",
   todo_zero: "Jāizdara: {{count}}",

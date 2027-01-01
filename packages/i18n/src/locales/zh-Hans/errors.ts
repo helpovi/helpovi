@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "注册新账号需要邀请。请向安装 Helpovi 的人索取链接。",
+  signUpClosed: "注册新账号需要邀请。请向工作区的所有者索取链接。",
   invitationInvalid: "这个邀请链接无效。请检查是否复制完整，或索取新的链接。",
   invitationExpired: "这个邀请已过期，请索取新的链接。",
   invitationUsed: "这个邀请已经用过了，请索取新的链接。",

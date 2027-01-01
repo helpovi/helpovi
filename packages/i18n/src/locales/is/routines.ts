@@ -5,6 +5,11 @@ export const routines: Translated = {
   botIntro:
     "Það sem {{name}} gerir á eigin spýtur eftir tímaáætlun. Niðurstöðurnar birtast í spjallinu.",
   allIntro: "Allt sem Bottarnir þínir gera á eigin spýtur",
+  find: {
+    label: "Leita í rútínum",
+    noMatch: "Engin rútína fannst.",
+    clear: "Hreinsa síur",
+  },
   count_one: "{{count}} rútína",
   count_other: "{{count}} rútínur",
   onCount: "Kveikt á {{count}}",

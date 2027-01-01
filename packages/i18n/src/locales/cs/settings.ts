@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "Oprava skončila předčasně. Zkuste ji spustit znovu.",
     notInstalled: "Tento server neběží z instalace, kterou by Helpovi uměl opravit.",
   },
-  readOnly: "Toto může změnit jen ten, kdo nainstaloval Helpovi.",
+  readOnly: "Toto může změnit jen vlastník.",
   mainBot: {
     fallback: "Hlavní Bot",
   },
@@ -33,8 +33,24 @@ export const settings: Translated = {
     backups: "Zálohy",
     memory: "Paměť",
     server: "Server",
+    changes: "Historie změn",
     deleted: "Smazané",
     about: "O aplikaci",
+  },
+  groups: {
+    you: "Vy",
+    workspace: "Pracovní prostor a Boti",
+    server: "Server a přístup",
+  },
+  search: {
+    label: "Hledat v nastavení",
+    results: "Nalezená nastavení",
+    found_one: "Nalezeno {{count}} nastavení",
+    found_few: "Nalezena {{count}} nastavení",
+    found_many: "Nalezeno {{count}} nastavení",
+    found_other: "Nalezeno {{count}} nastavení",
+    none: "Žádné nastavení neodpovídá. Zkuste jiné slovo.",
+    everywhere: "Hledat v celém Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -168,6 +184,9 @@ export const settings: Translated = {
       title: "Zálohujte pracovní prostor pravidelně",
       body: "Každá záloha je zašifrovaná obnovovacím klíčem, který máte jen vy. Bez něj zálohu nikdo neotevře, ani Helpovi.",
       start: "Zapnout zálohy",
+      bodyKept:
+        "Zálohy budou dál používat obnovovací klíč, který už máte uložený. Pokud ho nemáte, vytvořte nový.",
+      resume: "Zapnout s uloženým klíčem",
     },
     key: {
       title: "Váš obnovovací klíč",
@@ -183,7 +202,9 @@ export const settings: Translated = {
       saved: "Obnovovací klíč mám uložený",
       turnOn: "Zapnout zálohy",
       useNew: "Použít nový klíč",
+      cancel: "Zrušit",
       failed: "Klíč se nepodařilo vytvořit. Zkuste to znovu.",
+      gone: "Po tomto obnovovacím klíči vznikl další, takže zálohy tento nepoužívají. Vytvořte nový klíč a uložte si ho.",
     },
     status: {
       title: "Stav",
@@ -256,6 +277,8 @@ export const settings: Translated = {
       sixHours: "Každých 6 hodin",
       hourly: "Každou hodinu",
       weekly: "V neděli ve 04:00",
+      custom: "Vlastní",
+      clock: "Podle času serveru ({{zone}}).",
       label: "Výraz cron",
       hint: "Minuta, hodina, den v měsíci, měsíc a den v týdnu, podle času serveru ({{zone}}).",
       next: "Další: {{runs}}.",
@@ -315,6 +338,18 @@ export const settings: Translated = {
       newKeyHint: "Pro případ, že ten starý mohl vidět někdo jiný",
     },
     turnOff: "Vypnout zálohy",
+    turnedOff: "Zálohy jsou vypnuté",
+    undo: "Vrátit zpět",
+    saved: "Nastavení záloh uloženo",
+    row: {
+      failed: "Poslední záloha selhala",
+      copyFailed: "Poslední kopírování selhalo",
+    },
+    tell: {
+      title: "Zálohování nefunguje",
+      copyTitle: "Zálohy se nekopírují",
+      body: "{{why}} Helpovi to zkusí znovu v dalším naplánovaném čase. Co je potřeba, najdete tady: [Nastavení > Zálohy](/settings/backups).",
+    },
     restore: {
       title: "Obnovení",
       footer:
@@ -424,6 +459,22 @@ export const settings: Translated = {
       "Jak se k tomuto Helpovi připojí telefony a další počítače doma, v kanceláři i odkudkoli jinud.",
     now: "Teď",
     alsoAt: "Funguje také na: {{addresses}}.",
+    reach: {
+      checking: "Zjišťuje se, jestli se otevírá",
+      open: "Otevírá se",
+      silent: "Neotevírá se",
+      silentWith: {
+        cloudflare:
+          "Helpovi zkusil tunel znovu spustit. Zkontrolujte připojení tohoto počítače k internetu a doménu ve svém účtu Cloudflare.",
+        cloudflareToken:
+          "Zkontrolujte v dashboardu Cloudflare, jestli je tunel připojený a jeho veřejný název hostitele vede na tento počítač.",
+        tailscale: "Zkontrolujte, jestli je Tailscale na tomto počítači připojený.",
+        proxy: "Zkontrolujte, jestli proxy běží a předává tuto adresu Helpovi.",
+        local: "Otevře se jen na tomto počítači.",
+        lan: "Otevře se jen na zařízeních ve stejné síti.",
+      },
+      again: "Zkontrolovat znovu",
+    },
     choose: "Změnit na",
     kinds: {
       local: "Jen tento počítač",
@@ -812,6 +863,8 @@ export const settings: Translated = {
       ordinary: "Nová verze",
     },
     when: "Nainstaluje se sama, až vaši Boti dokončí rozdělanou práci. Nejdřív: {{from}}. Nejpozději: {{latest}}.",
+    whenQuiet:
+      "Nainstaluje se sama, až Helpovi nebude nikdo používat a vaši Boti dokončí rozdělanou práci. Nejdřív: {{from}}. Nejpozději: {{latest}}.",
     postponed: "Odloženo do: {{from}}. Potom se nainstaluje sama. Nejpozději: {{latest}}.",
     hold: {
       hermes:
@@ -854,9 +907,9 @@ export const settings: Translated = {
       update: "Dál běží předchozí verze.",
       interrupted: "Instalace se přerušila a dál běží předchozí verze.",
     },
-    automatic: "Instalovat bezpečnostní aktualizace automaticky",
+    automatic: "Instalovat aktualizace automaticky",
     automaticHint:
-      "Před každou i po ní dostanete zprávu. Ostatní aktualizace počkají, až je nainstalujete.",
+      "Helpovi si nové verze připraví na pozadí a přejde na ně, když ho nikdo nepoužívá. Před bezpečnostní aktualizací i po ní dostanete zprávu.",
     automaticFailed: "Změnu se nepodařilo uložit. Zkuste to znovu.",
     tell: {
       willTitle: "Helpovi {{version}} opravuje bezpečnostní problém",
@@ -980,6 +1033,30 @@ export const settings: Translated = {
     done: "Rozumím",
     open: "Otevřít",
     notes: {
+      quietUpdates: {
+        title: "Aktualizace se instalují samy",
+        body: "Nové verze se teď instalují, když Helpovi nikdo nepoužívá a žádný Bot nepracuje. Nemusíte nic dělat. Vlastník to může vypnout.",
+      },
+      worksLocally: {
+        title: "Bez výpadků na počítači, kde Helpovi běží",
+        body: "Aplikace na tomto počítači už nepotřebuje vnější připojení. V prohlížeči tam stejnou stránku otevřete bez něj, jedním kliknutím.",
+      },
+      everyDevice: {
+        title: "Oznámení na všech vašich zařízeních",
+        body: "Telefon, prohlížeče i aplikace pro počítač teď dostávají stejné novinky najednou. Když se oznámení nepodaří doručit, Helpovi to zkusí znovu.",
+      },
+      findSettings: {
+        title: "Najděte jakékoli nastavení",
+        body: "Nastavení jsou ve třech skupinách a hledání nad nimi otevře to, které chcete, přímo na jeho místě.",
+      },
+      keptForms: {
+        title: "Rozepsaný text nezmizí",
+        body: "Zavřete nový úkol, rutinu nebo komentář v půlce a po návratu tam budou, dokud je aplikace otevřená.",
+      },
+      openSource: {
+        title: "Helpovi má otevřený zdrojový kód",
+        body: "Helpovi má teď licenci Apache 2.0, takže ho můžete používat, měnit a sdílet, i ve své firmě.",
+      },
       remoteBack: {
         title: "Vzdálený přístup se obnoví sám",
         body: "Když se spojení, přes které se Helpovi otevírá odjinud, zastaví, samo se znovu spustí. Obnoví ho i oprava.",

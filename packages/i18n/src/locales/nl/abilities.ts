@@ -82,7 +82,7 @@ export const abilities: Translated = {
     installFailed: "Installeren is niet gelukt. Probeer het opnieuw.",
     blocked: "Hermes heeft er iets gevaarlijks in gevonden. Daarom kun je dit niet installeren.",
     ownerOnly:
-      "Alleen degene die Helpovi heeft geïnstalleerd, kan vaardigheden installeren. Er komen namelijk bestanden bij die anderen hebben geschreven.",
+      "Alleen een eigenaar kan vaardigheden installeren. Er komen namelijk bestanden bij die anderen hebben geschreven.",
     trust: {
       builtin: "Meegeleverd met Hermes",
       trusted: "Uit een vertrouwde bron",
@@ -106,7 +106,7 @@ export const abilities: Translated = {
     empty: "Nog geen plugins. Plugins uit de catalogus van Hermes geven {{name}} nieuwe tools.",
     open: "Plugins zoeken",
     ownerOnly:
-      "Alleen degene die Helpovi heeft geïnstalleerd, kan plugins aan- en uitzetten. Ze voeren namelijk eigen code uit op de server.",
+      "Alleen een eigenaar kan plugins aan- en uitzetten. Ze voeren namelijk eigen code uit op de server.",
     changeFailed: "{{plugin}} wijzigen is niet gelukt. Probeer het opnieuw.",
     removed: "Sinds de installatie uit de catalogus van Hermes gehaald",
     fromGit: "Geïnstalleerd vanaf een eigen adres, niet uit de catalogus",
@@ -174,7 +174,7 @@ export const abilities: Translated = {
       refused: "Hermes heeft het niet geïnstalleerd: {{reason}}",
       tooNew: "Deze plugin heeft een nieuwere Hermes nodig dan er op deze server draait.",
       ownerOnly:
-        "Alleen degene die Helpovi heeft geïnstalleerd, kan plugins installeren. Ze voeren namelijk code uit die anderen hebben geschreven.",
+        "Alleen een eigenaar kan plugins installeren. Ze voeren namelijk code uit die anderen hebben geschreven.",
       tier: {
         official: "Gemaakt door Hermes",
         verified: "Gecontroleerd door Hermes",
@@ -238,7 +238,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Alle Bots gebruiken dezelfde tekst. Daarom kan alleen een eigenaar van deze werkruimte die wijzigen. Voor je eigen Bots kun je de vaardigheid wel aan- of uitzetten.",
     ownerOnly:
-      "Alleen degene die Helpovi heeft geïnstalleerd, kan dit voor meer Bots aanzetten, omdat anderen het hebben geschreven.",
+      "Alleen een eigenaar kan dit voor meer Bots aanzetten, omdat anderen het hebben geschreven.",
   },
   skill: {
     content: "Wat erin staat",
@@ -275,7 +275,7 @@ export const abilities: Translated = {
     setUp: "Instellen",
     setUpInModels: "Instellen bij Modellen",
     ownerOnly:
-      "Alleen degene die Helpovi heeft geïnstalleerd, kan dit aanzetten. Er komt namelijk een programma op de server.",
+      "Alleen een eigenaar kan dit aanzetten. Er komt namelijk een programma op de server.",
     settingUp: "{{tool}} wordt klaargezet voor {{name}}. Dit kan een paar minuten duren.",
     changeFailed: "{{tool}} wijzigen is niet gelukt. Probeer het opnieuw.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -310,7 +310,7 @@ export const abilities: Translated = {
     save: "Opslaan",
     saving: "Opslaan…",
     ownerOnly:
-      "Alleen degene die Helpovi heeft geïnstalleerd, kan een dienst koppelen. Het gebruik van de sleutels kan namelijk geld kosten.",
+      "Alleen een eigenaar kan een dienst koppelen. Het gebruik van de sleutels kan namelijk geld kosten.",
     refused: "Hermes accepteert een van de waarden niet. Controleer die en probeer het opnieuw.",
     failed: "Instellen is niet gelukt. Probeer het opnieuw.",
     stillNeeds: "{{service}} heeft nog sleutels nodig.",

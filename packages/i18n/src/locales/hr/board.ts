@@ -25,6 +25,11 @@ export const board: Translated = {
   all: "Svi",
   byColumn: "Stupac",
   laneEmpty: "{{column}}, prazno",
+  kept: {
+    line: "Ono što ste prije napisali još je ovdje.",
+    clash: "Netko je u međuvremenu promijenio isti dio. Ako spremite, ostaje vaša verzija.",
+    discard: "Odbaci",
+  },
   search: {
     label: "Pretraži zadatke",
     close: "Zatvori pretraživanje",

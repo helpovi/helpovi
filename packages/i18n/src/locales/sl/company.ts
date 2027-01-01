@@ -1212,6 +1212,7 @@ export const company: Translated = {
       undo: "Razveljavi",
       failed: "Cene ni bilo mogoče shraniti. Poskusite znova.",
       footer: "Stalen znesek poleg zgornje porabe. Noben proračun ga ne šteje.",
+      only: "Uporabljaj samo, kar pokrivajo paketi",
     },
     limits: {
       measure: "Kaj omejiti",
@@ -1708,6 +1709,15 @@ export const company: Translated = {
   changes: {
     title: "Zgodovina sprememb",
     noneHere: "Tu še ni sprememb.",
+    kinds: "Vrsta spremembe",
+    kind: {
+      all: "Vse",
+      settings: "Pravila in nastavitve",
+      money: "Denar",
+      work: "Delo",
+      people: "Ljudje in dostop",
+    },
+    noneOfKind: "Ni še sprememb te vrste.",
     intro:
       "Kaj se je spremenilo v delovanju delovnega prostora in kdo je to spremenil. Zadnjo spremembo lahko razveljavite.",
     loadError:
@@ -1975,8 +1985,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}}: določeno, da Boti delajo samo na svojem računalniku",
     ownComputerOff: "{{name}}: Botom spet dovoljeno delo na drugih računalnikih",
     helpoviUpdate: {
-      automaticOn: "{{name}}: vklopljene samodejne varnostne posodobitve Helpovija",
-      automaticOff: "{{name}}: izklopljene samodejne varnostne posodobitve Helpovija",
+      automaticOn: "{{name}}: vklopljene samodejne posodobitve Helpovija",
+      automaticOff: "{{name}}: izklopljene samodejne posodobitve Helpovija",
       postponed: "{{name}}: preložena posodobitev na Helpovi {{version}}",
       asked: "{{name}}: začeta namestitev Helpovija {{version}}",
       installed: "Helpovi {{version}} je nameščen namesto različice {{from}}",

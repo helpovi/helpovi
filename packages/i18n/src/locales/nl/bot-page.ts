@@ -63,6 +63,8 @@ export const botPage: Translated = {
     title: "Uiterlijk en gedrag",
     save: "Wijzigingen opslaan",
     discard: "Weggooien",
+    overtaken:
+      "Iemand heeft intussen hetzelfde onderdeel gewijzigd. Als je opslaat, komt jouw versie ervoor in de plaats. Met “Weggooien” zie je die van de ander.",
   },
   initiative: {
     title: "Wat de Bot zelf aankaart",

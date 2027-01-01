@@ -88,7 +88,7 @@ export const abilities: Translated = {
     installFailed: "Níorbh fhéidir í a shuiteáil. Bain triail eile as.",
     blocked: "D’aimsigh Hermes rud contúirteach inti, agus mar sin ní féidir í a shuiteáil.",
     ownerOnly:
-      "Níl ach an duine a shuiteáil Helpovi in ann scileanna a shuiteáil, mar tagann comhaid a scríobh daoine eile leo.",
+      "Níl ach úinéir in ann scileanna a shuiteáil, mar tagann comhaid a scríobh daoine eile leo.",
     trust: {
       builtin: "Tagann sí le Hermes",
       trusted: "Ó fhoinse iontaofa",
@@ -113,7 +113,7 @@ export const abilities: Translated = {
       "Níl aon bhreiseán ann fós. Tugann breiseáin ó chatalóg Hermes uirlisí nua don Bhot {{name}}.",
     open: "Aimsigh breiseáin",
     ownerOnly:
-      "Níl ach an duine a shuiteáil Helpovi in ann breiseáin a chur ar siúl nó a mhúchadh, mar ritheann siad a gcód féin ar an bhfreastalaí.",
+      "Níl ach úinéir in ann breiseáin a chur ar siúl nó a mhúchadh, mar ritheann siad a gcód féin ar an bhfreastalaí.",
     changeFailed: "Níorbh fhéidir {{plugin}} a athrú. Bain triail eile as.",
     removed: "Baineadh as catalóg Hermes é ó suiteáladh é",
     fromGit: "Suiteáilte óna sheoladh féin, ní ón gcatalóg",
@@ -187,7 +187,7 @@ export const abilities: Translated = {
       refused: "Níor shuiteáil Hermes é: {{reason}}",
       tooNew: "Teastaíonn Hermes níos nuaí uaidh ná an ceann atá ag rith ar an bhfreastalaí seo.",
       ownerOnly:
-        "Níl ach an duine a shuiteáil Helpovi in ann breiseáin a shuiteáil, mar ritheann siad cód a scríobh daoine eile.",
+        "Níl ach úinéir in ann breiseáin a shuiteáil, mar ritheann siad cód a scríobh daoine eile.",
       tier: {
         official: "Déanta ag Hermes",
         verified: "Seiceáilte ag Hermes",
@@ -251,7 +251,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Aon téacs amháin atá ann do gach Bot a úsáideann í, agus mar sin níl ach úinéir an spáis oibre seo in ann í a athrú. Is féidir leat í a chur ar siúl nó a mhúchadh do do chuid Botanna fós.",
     ownerOnly:
-      "Níl ach an duine a shuiteáil Helpovi in ann í seo a chur ar siúl do thuilleadh Botanna, mar is daoine eile a scríobh í.",
+      "Níl ach úinéir in ann í seo a chur ar siúl do thuilleadh Botanna, mar is daoine eile a scríobh í.",
   },
   skill: {
     content: "Cad a deir sí",
@@ -292,7 +292,7 @@ export const abilities: Translated = {
     setUp: "Socraigh í",
     setUpInModels: "Socraigh í sna Samhlacha",
     ownerOnly:
-      "Níl ach an duine a shuiteáil Helpovi in ann í seo a chur ar siúl, mar suiteálann sí ríomhchlár ar an bhfreastalaí.",
+      "Níl ach úinéir in ann í seo a chur ar siúl, mar suiteálann sí ríomhchlár ar an bhfreastalaí.",
     settingUp:
       "Tá {{name}} ag ullmhú na huirlise seo: {{tool}}. D’fhéadfadh sé seo cúpla nóiméad a thógáil.",
     changeFailed: "Níorbh fhéidir “{{tool}}” a athrú. Bain triail eile as.",
@@ -331,7 +331,7 @@ export const abilities: Translated = {
     save: "Sábháil",
     saving: "Á shábháil…",
     ownerOnly:
-      "Níl ach an duine a shuiteáil Helpovi in ann seirbhís a cheangal, mar d’fhéadfadh costas a bheith ar úsáid a cuid eochracha.",
+      "Níl ach úinéir in ann seirbhís a cheangal, mar d’fhéadfadh costas a bheith ar úsáid a cuid eochracha.",
     refused: "Níor ghlac Hermes le ceann de na luachanna. Féach air agus bain triail eile as.",
     failed: "Níorbh fhéidir í a shocrú. Bain triail eile as.",
     stillNeeds: "Tá a cuid eochracha fós ag teastáil ó {{service}}.",

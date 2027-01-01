@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "Popravka je stala pre kraja. Pokušajte ponovo.",
     notInstalled: "Ovaj server ne radi iz instalacije koju Helpovi može da popravi.",
   },
-  readOnly: "Ovo može da promeni samo osoba koja je podesila Helpovi.",
+  readOnly: "Ovo može da promeni samo vlasnik.",
   mainBot: {
     fallback: "Vaš glavni Bot",
   },
@@ -33,8 +33,23 @@ export const settings: Translated = {
     backups: "Rezervne kopije",
     memory: "Memorija",
     server: "Server",
+    changes: "Istorija promena",
     deleted: "Izbrisano",
     about: "O aplikaciji",
+  },
+  groups: {
+    you: "Vi",
+    workspace: "Radni prostor i Botovi",
+    server: "Server i pristup",
+  },
+  search: {
+    label: "Pretraži podešavanja",
+    results: "Pronađena podešavanja",
+    found_one: "Pronađeno je {{count}} podešavanje",
+    found_few: "Pronađena su {{count}} podešavanja",
+    found_other: "Pronađeno je {{count}} podešavanja",
+    none: "Nijedno podešavanje ne odgovara. Pokušajte sa drugom rečju.",
+    everywhere: "Pretraži ceo Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -165,6 +180,9 @@ export const settings: Translated = {
       title: "Redovne rezervne kopije radnog prostora",
       body: "Svaka kopija je šifrovana ključem za oporavak koji imate samo vi. Bez tog ključa niko ne može da je otvori, pa ni Helpovi.",
       start: "Uključi rezervne kopije",
+      bodyKept:
+        "Rezervne kopije i dalje koriste ključ za oporavak koji ste već sačuvali. Ako ga više nemate, napravite novi.",
+      resume: "Uključi sa sačuvanim ključem",
     },
     key: {
       title: "Vaš ključ za oporavak",
@@ -180,7 +198,9 @@ export const settings: Translated = {
       saved: "Ključ za oporavak je sačuvan",
       turnOn: "Uključi rezervne kopije",
       useNew: "Koristi novi ključ",
+      cancel: "Otkaži",
       failed: "Ključ nije napravljen. Pokušajte ponovo.",
+      gone: "Posle ovog ključa za oporavak napravljen je drugi, pa rezervne kopije ne koriste ovaj. Napravite novi ključ i sačuvajte ga.",
     },
     status: {
       title: "Stanje",
@@ -251,6 +271,8 @@ export const settings: Translated = {
       sixHours: "Na svakih 6 sati",
       hourly: "Svakog sata",
       weekly: "Nedeljom u 04:00",
+      custom: "Prilagođeno",
+      clock: "Po vremenu servera ({{zone}}).",
       label: "Cron izraz",
       hint: "Minut, sat, dan u mesecu, mesec i dan u nedelji, po vremenu servera ({{zone}}).",
       next: "Sledeće: {{runs}}.",
@@ -310,6 +332,18 @@ export const settings: Translated = {
       newKeyHint: "Ako je neko drugi možda video postojeći ključ",
     },
     turnOff: "Isključi rezervne kopije",
+    turnedOff: "Rezervne kopije su isključene",
+    undo: "Opozovi",
+    saved: "Podešavanja rezervnih kopija su sačuvana",
+    row: {
+      failed: "Poslednja kopija nije uspela",
+      copyFailed: "Poslednje kopiranje nije uspelo",
+    },
+    tell: {
+      title: "Rezervne kopije se ne prave",
+      copyTitle: "Rezervne kopije se ne kopiraju",
+      body: "{{why}} Helpovi će pokušati ponovo u sledeće zakazano vreme. Šta je potrebno, piše na stranici [Podešavanja > Rezervne kopije](/settings/backups).",
+    },
     restore: {
       title: "Vraćanje",
       footer:
@@ -422,6 +456,22 @@ export const settings: Translated = {
       "Kako telefoni i drugi računari dolaze do ovog Helpovija, kod kuće, na poslu ili bilo gde.",
     now: "Sada",
     alsoAt: "Otvara se i na: {{addresses}}.",
+    reach: {
+      checking: "Proverava se da li se otvara",
+      open: "Otvara se",
+      silent: "Ne otvara se",
+      silentWith: {
+        cloudflare:
+          "Helpovi je pokušao ponovo da pokrene tunel. Proverite vezu ovog računara sa internetom i domen na svom Cloudflare nalogu.",
+        cloudflareToken:
+          "Na Cloudflare kontrolnoj tabli proverite da li je tunel povezan i da li njegovo javno ime hosta vodi na ovaj računar.",
+        tailscale: "Proverite da li je Tailscale povezan na ovom računaru.",
+        proxy: "Proverite da li proxy radi i prosleđuje ovu adresu Helpoviju.",
+        local: "Otvara se samo na ovom računaru.",
+        lan: "Otvara se samo na uređajima u istoj mreži.",
+      },
+      again: "Proveri ponovo",
+    },
     choose: "Promeni na",
     kinds: {
       local: "Samo ovaj računar",
@@ -808,6 +858,8 @@ export const settings: Translated = {
       ordinary: "Nova verzija",
     },
     when: "Instaliraće se automatski kad Botovi završe ono što rade. Najranije: {{from}}. Najkasnije: {{latest}}.",
+    whenQuiet:
+      "Instaliraće se automatski kad niko ne koristi Helpovi i kad Botovi završe ono što rade. Najranije: {{from}}. Najkasnije: {{latest}}.",
     postponed: "Odloženo. Instaliraće se automatski. Najranije: {{from}}. Najkasnije: {{latest}}.",
     hold: {
       hermes:
@@ -849,9 +901,9 @@ export const settings: Translated = {
       update: "Prethodna verzija i dalje radi.",
       interrupted: "Instalacija je prekinuta, a prethodna verzija i dalje radi.",
     },
-    automatic: "Automatski instaliraj bezbednosna ažuriranja",
+    automatic: "Automatski instaliraj ažuriranja",
     automaticHint:
-      "Dobijate poruku pre i posle svakog. Ostala ažuriranja čekaju da ih vi instalirate.",
+      "Helpovi priprema nove verzije u pozadini i prelazi na njih kad ga niko ne koristi. Pre i posle bezbednosnog ažuriranja dobijate poruku.",
     automaticFailed: "Promena nije sačuvana. Pokušajte ponovo.",
     tell: {
       willTitle: "Helpovi {{version}} rešava bezbednosni problem",
@@ -972,6 +1024,30 @@ export const settings: Translated = {
     done: "Važi",
     open: "Otvori",
     notes: {
+      quietUpdates: {
+        title: "Ažuriranja se instaliraju sama",
+        body: "Nove verzije se sada instaliraju kad niko ne koristi Helpovi i nijedan Bot ne radi. Ne morate ništa da radite. Vlasnik može to da isključi.",
+      },
+      worksLocally: {
+        title: "Bez prekida na računaru na kom radi Helpovi",
+        body: "Aplikaciji na tom računaru više nije potrebna spoljna veza. U pregledaču tamo istu stranicu otvarate bez nje, jednim klikom.",
+      },
+      everyDevice: {
+        title: "Obaveštenja stižu na sve vaše uređaje",
+        body: "Telefon, pregledači i aplikacija za računar sada istovremeno dobijaju iste vesti. Ako obaveštenje ne stigne, Helpovi ga šalje ponovo.",
+      },
+      findSettings: {
+        title: "Pronađite svako podešavanje",
+        body: "Podešavanja su u tri grupe, a pretraga iznad njih otvara baš ono koje tražite, tačno na njegovom mestu.",
+      },
+      keptForms: {
+        title: "Započeti tekst ostaje",
+        body: "Zatvorite novi zadatak, rutinu ili komentar na pola i dočekaće vas kad se vratite, sve dok je aplikacija otvorena.",
+      },
+      openSource: {
+        title: "Helpovi je otvorenog koda",
+        body: "Helpovi sada ima licencu Apache 2.0, pa možete da ga koristite, menjate i delite, i u svojoj firmi.",
+      },
       remoteBack: {
         title: "Daljinski pristup se sam vraća",
         body: "Ako veza preko koje se Helpovi otvara sa drugih mesta stane, sama se ponovo pokreće. Vraća je i popravka.",

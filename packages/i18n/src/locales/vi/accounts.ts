@@ -9,7 +9,7 @@ export const accounts: Translated = {
       "{{name}} dùng mô hình này, và các Bot mới trên máy tính này cũng bắt đầu với mô hình này.",
   },
   loadError: "Hiện không tải được mô hình. Kiểm tra xem Hermes có đang chạy không rồi thử lại.",
-  readOnly: "Chỉ người thiết lập Helpovi mới đổi được mô hình và dịch vụ.",
+  readOnly: "Chỉ chủ sở hữu mới đổi được mô hình và dịch vụ.",
   defaultTitle: "Mô hình mặc định",
   defaultNone: "Chưa có",
   defaultFooter:

@@ -151,7 +151,7 @@ export const voice: Translated = {
     saved: "Glas za Bota {{name}} je shranjen · {{voice}}",
     savedAll: "Glas za vse Bote je shranjen · {{voice}}",
     hello: "Živjo, jaz sem {{name}}. Tako zveni moj glas.",
-    member: "Glas izbere oseba, ki je namestila Helpovi.",
+    member: "Glas izbere lastnik.",
     loadError:
       "Nastavitev glasu ni mogoče prebrati. Preverite, ali Hermes deluje, in poskusite znova.",
   },

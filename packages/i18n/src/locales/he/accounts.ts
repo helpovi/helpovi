@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "הבוט {{name}} משתמש במודל הזה, וגם בוטים חדשים במחשב הזה מתחילים איתו.",
   },
   loadError: "אי אפשר לטעון את המודלים כרגע. ודאו ש-Hermes פועל ונסו שוב.",
-  readOnly: "רק מי שהתקין את Helpovi יכול לשנות מודלים ושירותים.",
+  readOnly: "רק הבעלים יכולים לשנות מודלים ושירותים.",
   defaultTitle: "מודל ברירת המחדל",
   defaultNone: "אין עדיין",
   defaultFooter:

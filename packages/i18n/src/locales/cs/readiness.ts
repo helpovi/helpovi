@@ -6,6 +6,12 @@ export const readiness: Translated = {
   ask: "Ať nastavení dokončí {{main}}",
   draft:
     "Dokonči nastavení Helpovi: zkontroluj, jak je instalace připravená, nastav, co můžeš, a řekni mi, co můžu udělat jen já.",
+  server: {
+    ask: "Zeptat se Bota {{name}}",
+    background:
+      "V Hermesu přestaly běžet chatovací aplikace a rutiny. Spusť je znovu a řekni mi, proč se zastavily.",
+    plugin: "Plugin helpovi je v Hermesu vypnutý. Zapni ho a dej mi vědět, až bude fungovat.",
+  },
   failed: "Stav připravenosti teď nejde načíst.",
   allSet: "Všechno potřebné je nastavené.",
   todo_one: "{{count}} k vyřízení",

@@ -203,7 +203,7 @@ export const memory: Translated = {
     offSteps:
       "Lai to ieslēgtu, izvēlieties atmiņas modeļus un tad iestatiet atmiņu šajā datorā vai izmantojiet Honcho, kas jums jau darbojas.",
     ownHoncho: "Izmantot Honcho, kas jau darbojas",
-    offNotAdmin: "Atmiņa ir izslēgta. To šeit var ieslēgt cilvēks, kurš instalēja Helpovi.",
+    offNotAdmin: "Atmiņa ir izslēgta. To šeit var ieslēgt īpašnieks.",
     connect: "Ieslēgt",
     address: "Honcho adrese",
     addressHint: "Kur atbild jūsu Honcho, piemēram, https://honcho.example.com.",
@@ -227,6 +227,8 @@ export const memory: Translated = {
     notReachable: "Šajā adresē Honcho neatbild.",
     ownAddress:
       "Tā ir Helpovi adrese, ko norāda lietotnei Honcho. Ievadiet adresi, kurā atbild Honcho.",
+    searchFailed:
+      "Šis Honcho atbild, bet tā meklēšana nedarbojas. Pārbaudiet, kādu embedding modeli tas izmanto, un mēģiniet vēlreiz.",
     failed: "Neizdevās ieslēgt atmiņu. Mēģiniet vēlreiz.",
     linked: {
       title: "Citi datori",
@@ -324,6 +326,38 @@ export const memory: Translated = {
         undid: "Pēdējā: {{who}} atsauca izmaiņu",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Atmiņas pakalpojums vairs nepieņem Helpovi atslēgu.",
+    unreachable: "Atmiņas pakalpojums nav sasniedzams.",
+    slow: "Atmiņas pakalpojums atbild pārāk lēni.",
+    failing: "Atmiņas pakalpojums atbild ar kļūdu.",
+    credit: "Atmiņas pakalpojuma kontā beigušies kredīti.",
+    stopped: "Atmiņas pakalpojums ir apstājies datorā, kurā darbojas Helpovi.",
+    dockerStopped: "Atmiņa darbojas ar Docker, bet Helpovi datorā tas nav palaists.",
+    noModel: "Atmiņai nav izvēlēts meklēšanas modelis.",
+    paused: "Atmiņa ir pauzēta līdz ar visu darbu.",
+    limit: "Atmiņa gaida, jo darbvietas budžets ir iztērēts.",
+    modelCredit: "Pakalpojumā, kas nodrošina atmiņas meklēšanas modeli, beigušies kredīti.",
+    modelRefused:
+      "Pakalpojums, kas nodrošina atmiņas meklēšanas modeli, nepieņem pierakstīšanos vai atslēgu.",
+    modelFailing: "Atmiņas meklēšanas modelis neatbild.",
+    start: "Palaist atmiņu vēlreiz",
+    started: "Atmiņa atkal palaista.",
+    open: {
+      accounts: "Atvērt modeļu kontus",
+      budget: "Atvērt budžetu",
+    },
+  },
+  notLearning: {
+    noModel: "Atmiņai nav izvēlēts domāšanas modelis, tāpēc tā neiegaumē neko jaunu.",
+    paused: "Viss darbs ir pauzēts, tāpēc atmiņa neiegaumē neko jaunu.",
+    limit: "Darbvietas budžets ir iztērēts, tāpēc atmiņa neiegaumē neko jaunu.",
+    modelCredit:
+      "Pakalpojumā, kas nodrošina atmiņas domāšanas modeli, beigušies kredīti, tāpēc atmiņa neiegaumē neko jaunu.",
+    modelRefused:
+      "Pakalpojums, kas nodrošina atmiņas domāšanas modeli, nepieņem pierakstīšanos vai atslēgu, tāpēc atmiņa neiegaumē neko jaunu.",
+    modelFailing: "Atmiņas domāšanas modelis neatbild, tāpēc atmiņa neiegaumē neko jaunu.",
   },
   host: {
     title: "Atmiņa šajā datorā",

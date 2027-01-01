@@ -120,7 +120,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Hapësira e punës ende po konfigurohet",
-    body: "Personi që instaloi Helpovi nuk ka mbaruar ende. Kur të mbarojë, kjo faqe vazhdon vetë.",
+    body: "Një pronar po e konfiguron ende hapësirën e punës. Kur të mbarojë, kjo faqe vazhdon vetë.",
     model: "Mungon ende një model me të cilin të mendojnë Botët.",
     bot: "Boti kryesor ende po përgatitet.",
     lookAround: "Hidhi një sy gjithsesi",

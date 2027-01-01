@@ -659,6 +659,9 @@ export const installer: Translated = {
     gatewayFailed: "Bakgrundstjänsten för Hermes gateway startade inte",
     noGatewayService:
       "Hermes-mappen har ingen bakgrundstjänst för gatewayen, så Helpovis server startar den",
+    memory: "Startar om minnet",
+    memoryStarted: "Minnet är igång igen",
+    memoryFailed: "Minnet startade inte. {{reason}}",
     done: "Reparerat: Helpovi når Hermes.",
     notDone: "Helpovi når fortfarande inte Hermes. Orsaken framgår av svaret från Hermes ovan.",
     stopped: "Reparationen avbröts.",

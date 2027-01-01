@@ -144,7 +144,7 @@ export const voice: Translated = {
     saved: "{{name}} 봇의 음성을 저장했어요 · {{voice}}",
     savedAll: "모든 봇의 음성을 저장했어요 · {{voice}}",
     hello: "안녕하세요, {{name}}입니다. 제 목소리는 이래요.",
-    member: "음성은 Helpovi를 설치한 사람이 골라요.",
+    member: "음성은 소유자가 골라요.",
     loadError: "음성 설정을 읽을 수 없어요. Hermes가 실행 중인지 확인하고 다시 시도해 주세요.",
   },
 };

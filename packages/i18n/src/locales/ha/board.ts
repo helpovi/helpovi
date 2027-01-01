@@ -22,6 +22,11 @@ export const board: Translated = {
   all: "Duka",
   byColumn: "Ginshiƙi",
   laneEmpty: "{{column}}, babu komai",
+  kept: {
+    line: "Abin da kuka rubuta a baya yana nan.",
+    clash: "Kafin ku ajiye, wani ya canza wannan ɓangaren. Idan kun ajiye, naku zai maye gurbinsa.",
+    discard: "Yi watsi",
+  },
   search: {
     label: "Bincika ayyuka",
     close: "Rufe bincike",

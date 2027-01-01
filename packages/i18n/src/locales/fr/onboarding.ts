@@ -128,7 +128,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Votre espace de travail est en cours de configuration",
-    body: "La personne qui a installé Helpovi n’a pas encore terminé. Cette page passera à la suite toute seule dès que ce sera fait.",
+    body: "Un propriétaire configure encore l’espace de travail. Cette page passera à la suite toute seule dès que ce sera fait.",
     model: "Prochaine étape : un modèle pour que les Bots puissent réfléchir.",
     bot: "Le Bot principal se prépare encore.",
     lookAround: "Jeter un œil quand même",

@@ -198,7 +198,7 @@ export const memory: Translated = {
     offSteps:
       "Për ta aktivizuar, zgjidh modelet e kujtesës, pastaj konfiguroje në këtë kompjuter ose përdor një Honcho që ke tashmë.",
     ownHoncho: "Përdor një Honcho që ke tashmë",
-    offNotAdmin: "Kujtesa është joaktive. Mund ta aktivizojë këtu personi që instaloi Helpovi.",
+    offNotAdmin: "Kujtesa është joaktive. Mund ta aktivizojë këtu një pronar.",
     connect: "Aktivizo",
     address: "Adresa e Honcho",
     addressHint: "Ku përgjigjet Honcho yt, për shembull https://honcho.example.com.",
@@ -224,6 +224,8 @@ export const memory: Translated = {
     notReachable: "Në atë adresë nuk u përgjigj asnjë Honcho.",
     ownAddress:
       "Kjo është adresa e Helpovi, që i jepet Honcho. Shkruaj adresën ku përgjigjet vetë Honcho.",
+    searchFailed:
+      "Ky Honcho përgjigjet, por kërkimi i tij nuk funksionon. Kontrollo modelin e embedding që përdor, pastaj provo përsëri.",
     failed: "Kujtesa nuk u aktivizua. Provo përsëri.",
     linked: {
       title: "Kompjuterë të tjerë",
@@ -316,6 +318,39 @@ export const memory: Translated = {
         undid: "I fundit: {{who}} zhbëri një ndryshim",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Shërbimi i kujtesës nuk e pranon më çelësin e Helpovi.",
+    unreachable: "Nuk ka lidhje me shërbimin e kujtesës.",
+    slow: "Shërbimi i kujtesës po vonon shumë të përgjigjet.",
+    failing: "Shërbimi i kujtesës përgjigjet me gabim.",
+    credit: "Llogaria e shërbimit të kujtesës nuk ka më kredit.",
+    stopped: "Shërbimi i kujtesës është ndalur në kompjuterin ku punon Helpovi.",
+    dockerStopped: "Kujtesa punon në Docker, por Docker nuk është nisur në kompjuterin e Helpovi.",
+    noModel: "Nuk është zgjedhur asnjë model kërkimi për kujtesën.",
+    paused: "Kujtesa është në pauzë, si e gjithë puna.",
+    limit: "Kujtesa po pret, sepse buxheti i hapësirës së punës mbaroi.",
+    modelCredit: "Shërbimi i modelit të kërkimit për kujtesën nuk ka më kredit.",
+    modelRefused: "Shërbimi i modelit të kërkimit për kujtesën nuk e pranon hyrjen ose çelësin.",
+    modelFailing: "Modeli i kërkimit për kujtesën nuk përgjigjet.",
+    start: "Nise përsëri kujtesën",
+    started: "Kujtesa u nis përsëri.",
+    open: {
+      accounts: "Hap llogaritë e modeleve",
+      budget: "Hap buxhetin",
+    },
+  },
+  notLearning: {
+    noModel:
+      "Nuk është zgjedhur asnjë model i të menduarit për kujtesën, prandaj ajo nuk mëson asgjë të re.",
+    paused: "E gjithë puna është në pauzë, prandaj kujtesa nuk mëson asgjë të re.",
+    limit: "Buxheti i hapësirës së punës mbaroi, prandaj kujtesa nuk mëson asgjë të re.",
+    modelCredit:
+      "Shërbimi i modelit të të menduarit për kujtesën nuk ka më kredit, prandaj ajo nuk mëson asgjë të re.",
+    modelRefused:
+      "Shërbimi i modelit të të menduarit për kujtesën nuk e pranon hyrjen ose çelësin, prandaj kujtesa nuk mëson asgjë të re.",
+    modelFailing:
+      "Modeli i të menduarit për kujtesën nuk përgjigjet, prandaj ajo nuk mëson asgjë të re.",
   },
   host: {
     title: "Kujtesa në këtë kompjuter",

@@ -1187,6 +1187,7 @@ export const company: Translated = {
       undo: "Annuler",
       failed: "Impossible d’enregistrer le prix. Réessayez.",
       footer: "Une somme fixe à côté des dépenses ci-dessus. Aucun budget ne la compte.",
+      only: "Utiliser uniquement ce que couvrent les forfaits",
     },
     limits: {
       measure: "Que limiter",
@@ -1687,6 +1688,15 @@ export const company: Translated = {
   changes: {
     title: "Historique des modifications",
     noneHere: "Aucune modification ici pour le moment.",
+    kinds: "Type de modification",
+    kind: {
+      all: "Toutes",
+      settings: "Règles et paramètres",
+      money: "Argent",
+      work: "Travail",
+      people: "Personnes et accès",
+    },
+    noneOfKind: "Aucune modification de ce type pour le moment.",
     intro:
       "Ce qui a changé dans le fonctionnement de votre espace de travail, et qui l’a changé. Vous pouvez annuler la dernière modification.",
     loadError:
@@ -1957,8 +1967,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} a limité les Bots à leur propre ordinateur",
     ownComputerOff: "{{name}} a de nouveau permis aux Bots de travailler sur d’autres ordinateurs",
     helpoviUpdate: {
-      automaticOn: "{{name}} a activé les mises à jour de sécurité automatiques de Helpovi",
-      automaticOff: "{{name}} a désactivé les mises à jour de sécurité automatiques de Helpovi",
+      automaticOn: "{{name}} a activé les mises à jour automatiques de Helpovi",
+      automaticOff: "{{name}} a désactivé les mises à jour automatiques de Helpovi",
       postponed: "{{name}} a reporté l’installation de Helpovi {{version}}",
       asked: "{{name}} a lancé l’installation de Helpovi {{version}}",
       installed: "Helpovi {{version}} a été installé à la place de la version {{from}}",

@@ -7,7 +7,7 @@ export const localModels: Translated = {
   loadError:
     "Hermes ist gerade nicht erreichbar. Prüfe, ob Hermes läuft, und versuch es noch einmal.",
   unsupported: "Diese Version von Hermes kann auf diesem Computer keine Modelle ausführen.",
-  readOnly: "Nur die Person, die Helpovi eingerichtet hat, kann diese Modelle ändern.",
+  readOnly: "Nur ein Admin kann diese Modelle ändern.",
   empty: "Hermes hat für diesen Computer keine Modelle im Angebot.",
   machine: "Dieser Computer",
   graphics: "Grafikkarte",

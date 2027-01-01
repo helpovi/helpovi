@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Para criar uma conta, é preciso um convite. Peça um link a quem instalou o Helpovi.",
+    "Para criar uma conta, é preciso um convite. Peça um link a um proprietário do espaço de trabalho.",
   invitationInvalid:
     "Este link de convite não funciona. Confira se você copiou o link inteiro ou peça outro.",
   invitationExpired: "Este convite expirou. Peça um novo link.",

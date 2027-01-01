@@ -24,6 +24,11 @@ export const board: Translated = {
   all: "Vše",
   byColumn: "Sloupec",
   laneEmpty: "{{column}}, prázdné",
+  kept: {
+    line: "Váš dřívější text tu pořád je.",
+    clash: "Stejné místo mezitím změnil někdo jiný. Když uložíte, bude platit vaše verze.",
+    discard: "Zahodit",
+  },
   search: {
     label: "Hledat v úkolech",
     close: "Zavřít hledání",

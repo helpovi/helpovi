@@ -18,7 +18,7 @@ export const settings: Translated = {
     failed: "Korjaus jäi kesken. Yritä uudelleen.",
     notInstalled: "Tätä palvelinta ei ole asennettu niin, että Helpovi voisi korjata sen.",
   },
-  readOnly: "Vain Helpovin asentaja voi muuttaa tätä.",
+  readOnly: "Vain omistaja voi muuttaa tätä.",
   mainBot: {
     fallback: "Pääbottisi",
   },
@@ -35,8 +35,22 @@ export const settings: Translated = {
     backups: "Varmuuskopiointi",
     memory: "Muisti",
     server: "Palvelin",
+    changes: "Muutoshistoria",
     deleted: "Poistetut",
     about: "Tietoja",
+  },
+  groups: {
+    you: "Sinä",
+    workspace: "Työtila ja Botit",
+    server: "Palvelin ja pääsy",
+  },
+  search: {
+    label: "Hae asetuksista",
+    results: "Löytyneet asetukset",
+    found_one: "{{count}} asetus löytyi",
+    found_other: "{{count}} asetusta löytyi",
+    none: "Ei hakua vastaavia asetuksia. Kokeile toista sanaa.",
+    everywhere: "Hae koko Helpovista",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -166,6 +180,9 @@ export const settings: Translated = {
       title: "Varmuuskopioi työtila säännöllisesti",
       body: "Jokainen varmuuskopio salataan palautusavaimella, joka on vain sinulla. Ilman avainta varmuuskopiota ei avaa kukaan, ei edes Helpovi.",
       start: "Ota varmuuskopiointi käyttöön",
+      bodyKept:
+        "Varmuuskopiointi jatkuu aiemmin tallentamallasi palautusavaimella. Jos sinulla ei ole sitä enää, luo uusi.",
+      resume: "Ota käyttöön tallennetulla avaimella",
     },
     key: {
       title: "Palautusavaimesi",
@@ -181,7 +198,9 @@ export const settings: Translated = {
       saved: "Tallensin palautusavaimen",
       turnOn: "Ota varmuuskopiointi käyttöön",
       useNew: "Käytä uutta avainta",
+      cancel: "Peruuta",
       failed: "Avainta ei voitu luoda. Yritä uudelleen.",
+      gone: "Tämän jälkeen on luotu toinen palautusavain, joten varmuuskopiot eivät käytä tätä. Luo uusi avain ja tallenna se.",
     },
     status: {
       title: "Tila",
@@ -250,6 +269,8 @@ export const settings: Translated = {
       sixHours: "6 tunnin välein",
       hourly: "Joka tunti",
       weekly: "Sunnuntaisin klo 4.00",
+      custom: "Mukautettu",
+      clock: "Palvelimen ajassa ({{zone}}).",
       label: "Cron-lauseke",
       hint: "Minuutti, tunti, kuukauden päivä, kuukausi ja viikonpäivä palvelimen ajassa ({{zone}}).",
       next: "Seuraavaksi: {{runs}}.",
@@ -310,6 +331,18 @@ export const settings: Translated = {
       newKeyHint: "Jos joku muu on voinut nähdä nykyisen avaimen",
     },
     turnOff: "Poista varmuuskopiointi käytöstä",
+    turnedOff: "Varmuuskopiointi on pois käytöstä",
+    undo: "Kumoa",
+    saved: "Varmuuskopioinnin asetukset tallennettu",
+    row: {
+      failed: "Viimeisin epäonnistui",
+      copyFailed: "Kopiointi epäonnistui",
+    },
+    tell: {
+      title: "Varmuuskopiointi ei toimi",
+      copyTitle: "Varmuuskopioita ei kopioida",
+      body: "{{why}} Helpovi yrittää uudelleen seuraavana ajastettuna aikana. Katso, mitä tarvitaan: [Asetukset > Varmuuskopiointi](/settings/backups).",
+    },
     restore: {
       title: "Palautus",
       footer:
@@ -424,6 +457,22 @@ export const settings: Translated = {
       "Miten puhelimet ja muut tietokoneet saavat yhteyden tähän Helpoviin kotona, toimistolla ja missä vain.",
     now: "Nyt",
     alsoAt: "Toimii myös näissä osoitteissa: {{addresses}}.",
+    reach: {
+      checking: "Tarkistetaan, avautuuko osoite",
+      open: "Osoite avautuu",
+      silent: "Osoite ei avaudu",
+      silentWith: {
+        cloudflare:
+          "Helpovi yritti käynnistää tunnelin uudelleen. Tarkista tämän tietokoneen internetyhteys ja verkkotunnus Cloudflare-tililläsi.",
+        cloudflareToken:
+          "Tarkista Cloudflaren hallintapaneelista, että tunneli on yhdistetty ja että sen public hostname osoittaa tähän tietokoneeseen.",
+        tailscale: "Tarkista, että Tailscale on yhdistetty tällä tietokoneella.",
+        proxy: "Tarkista, että välityspalvelin on käynnissä ja välittää tämän osoitteen Helpoviin.",
+        local: "Osoite avautuu vain tällä tietokoneella.",
+        lan: "Osoite avautuu vain saman verkon laitteilla.",
+      },
+      again: "Tarkista uudelleen",
+    },
     choose: "Vaihda tapaa",
     kinds: {
       local: "Vain tämä tietokone",
@@ -810,6 +859,8 @@ export const settings: Translated = {
       ordinary: "Uusi versio",
     },
     when: "Asentuu itsestään, kun Bottisi ovat saaneet työnsä valmiiksi. Aikaisintaan: {{from}}. Viimeistään: {{latest}}.",
+    whenQuiet:
+      "Asentuu itsestään, kun kukaan ei käytä Helpovia ja Bottisi ovat saaneet työnsä valmiiksi. Aikaisintaan: {{from}}. Viimeistään: {{latest}}.",
     postponed:
       "Lykätty. Asentuu myöhemmin itsestään. Aikaisintaan: {{from}}. Viimeistään: {{latest}}.",
     hold: {
@@ -854,9 +905,9 @@ export const settings: Translated = {
       update: "Aiempi versio on yhä käytössä.",
       interrupted: "Asennus keskeytyi, ja aiempi versio on yhä käytössä.",
     },
-    automatic: "Asenna tietoturvapäivitykset automaattisesti",
+    automatic: "Asenna päivitykset automaattisesti",
     automaticHint:
-      "Saat viestin ennen jokaista asennusta ja sen jälkeen. Muut päivitykset odottavat, kunnes asennat ne.",
+      "Helpovi valmistelee uudet versiot taustalla ja vaihtaa versiota, kun kukaan ei käytä sitä. Saat viestin ennen tietoturvapäivitystä ja sen jälkeen.",
     automaticFailed: "Muutos ei tallentunut. Yritä uudelleen.",
     tell: {
       willTitle: "Helpovi {{version}} korjaa tietoturvaongelman",
@@ -977,6 +1028,30 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      quietUpdates: {
+        title: "Päivitykset asentuvat itsestään",
+        body: "Uudet versiot asentuvat nyt, kun kukaan ei käytä Helpovia eikä yksikään Botti työskentele. Sinun ei tarvitse tehdä mitään. Omistaja voi poistaa tämän käytöstä.",
+      },
+      worksLocally: {
+        title: "Ei katkoksia Helpovin omalla tietokoneella",
+        body: "Työpöytäsovellus ei enää tarvitse siellä ulkoista yhteyttä. Selaimessa voit siellä avata saman sivun ilman sitä yhdellä painalluksella.",
+      },
+      everyDevice: {
+        title: "Ilmoitukset tulevat kaikkiin laitteisiisi",
+        body: "Puhelimesi, selaimesi ja työpöytäsovelluksesi saavat nyt samat uutiset yhtä aikaa. Jos ilmoitus ei mene perille, se lähetetään uudelleen.",
+      },
+      findSettings: {
+        title: "Löydä mikä tahansa asetus",
+        body: "Asetukset ovat kolmessa ryhmässä, ja niiden yläpuolella oleva haku avaa etsimäsi asetuksen suoraan oikeasta kohdasta.",
+      },
+      keptForms: {
+        title: "Kesken jäänyt teksti säilyy",
+        body: "Voit sulkea uuden tehtävän, rutiinin tai kommentin kesken kirjoittamisen. Se odottaa sinua, kun palaat, kunhan sovellus pysyy auki.",
+      },
+      openSource: {
+        title: "Helpovi on avointa lähdekoodia",
+        body: "Lisenssi on nyt Apache 2.0, joten saat käyttää, muuttaa ja jakaa Helpovia, myös yrityksessäsi.",
+      },
       remoteBack: {
         title: "Etäkäyttö palaa itsestään",
         body: "Jos yhteys, jolla Helpovi avautuu muualta, pysähtyy, se käynnistyy itse uudelleen. Myös korjaus palauttaa sen.",

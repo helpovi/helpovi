@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Endesha modeli kwenye kompyuta unayoiandaa. Ni ya faragha na haina malipo, ingawa ni ya polepole kuliko huduma nyingi za mtandaoni.",
   loadError: "Imeshindwa kufikia Hermes kwa sasa. Hakikisha inafanya kazi, kisha ujaribu tena.",
   unsupported: "Toleo hili la Hermes haliwezi kuendesha modeli kwenye kompyuta hii.",
-  readOnly: "Ni mtu aliyesakinisha Helpovi pekee anayeweza kubadilisha modeli hizi.",
+  readOnly: "Ni mmiliki pekee anayeweza kubadilisha modeli hizi.",
   empty: "Hermes haina modeli za kompyuta hii.",
   machine: "Kompyuta hii",
   graphics: "Kadi ya michoro",

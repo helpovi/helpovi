@@ -27,6 +27,11 @@ export const board: Translated = {
   all: "הכול",
   byColumn: "עמודה",
   laneEmpty: "{{column}}, ריקה",
+  kept: {
+    line: "מה שכתבתם קודם עדיין כאן.",
+    clash: "בינתיים מישהו אחר שינה את אותו חלק. אם תשמרו, מה שכתבתם יחליף אותו.",
+    discard: "ביטול השינויים",
+  },
   search: {
     label: "חיפוש במשימות",
     close: "סגירת החיפוש",

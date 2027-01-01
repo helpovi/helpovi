@@ -198,7 +198,7 @@ export const memory: Translated = {
     offSteps:
       "A bekapcsoláshoz válaszd ki a memória modelljeit, aztán állítsd be a memóriát ezen a számítógépen, vagy használj egy már futó Honchót.",
     ownHoncho: "Már futó Honcho használata",
-    offNotAdmin: "A memória ki van kapcsolva. Aki a Helpovit telepítette, itt bekapcsolhatja.",
+    offNotAdmin: "A memória ki van kapcsolva. Egy tulajdonos itt bekapcsolhatja.",
     connect: "Bekapcsolás",
     address: "Honcho címe",
     addressHint: "Ahol a Honchód elérhető, például https://honcho.example.com.",
@@ -224,6 +224,8 @@ export const memory: Translated = {
     notReachable: "Ezen a címen nem válaszol Honcho.",
     ownAddress:
       "Ez a Helpovi címe, amelyet a Honchónak kell megadni. Azt a címet írd be, ahol maga a Honcho válaszol.",
+    searchFailed:
+      "Ez a Honcho válaszol, de a keresése nem működik. Ellenőrizd, milyen embedding modellt használ, majd próbáld újra.",
     failed: "Nem sikerült bekapcsolni a memóriát. Próbáld újra.",
     linked: {
       title: "Más számítógépek",
@@ -319,6 +321,39 @@ export const memory: Translated = {
         undid: "Legutóbb {{who}} visszavont egy módosítást",
       },
     },
+  },
+  trouble: {
+    keyRefused: "A memória szolgáltatása már nem fogadja el a Helpovi kulcsát.",
+    unreachable: "A memória szolgáltatása nem érhető el.",
+    slow: "A memória szolgáltatása túl lassan válaszol.",
+    failing: "A memória szolgáltatása hibával válaszol.",
+    credit: "A memória szolgáltatásának fiókján elfogyott a kredit.",
+    stopped: "A memória szolgáltatása leállt azon a számítógépen, amelyen a Helpovi fut.",
+    dockerStopped: "A memória Dockerben fut, de a Docker nem fut a Helpovi számítógépén.",
+    noModel: "A memóriához nincs kereső modell kiválasztva.",
+    paused: "A memória is szünetel, mint minden munka.",
+    limit: "A memória vár, mert a munkaterület elérte a költségkeretét.",
+    modelCredit: "A memória kereső modelljét adó szolgáltatásnál elfogyott a kredit.",
+    modelRefused:
+      "A memória kereső modelljét adó szolgáltatás nem fogadja el a bejelentkezést vagy a kulcsot.",
+    modelFailing: "A memória kereső modellje nem válaszol.",
+    start: "Memória újraindítása",
+    started: "Memória újraindítva.",
+    open: {
+      accounts: "Modellfiókok megnyitása",
+      budget: "Költségkeret megnyitása",
+    },
+  },
+  notLearning: {
+    noModel: "A memóriához nincs gondolkodó modell kiválasztva, ezért semmi újat nem jegyez meg.",
+    paused: "Minden munka szünetel, ezért a memória semmi újat nem jegyez meg.",
+    limit: "A munkaterület elérte a költségkeretét, ezért a memória semmi újat nem jegyez meg.",
+    modelCredit:
+      "A memória gondolkodó modelljét adó szolgáltatásnál elfogyott a kredit, ezért a memória semmi újat nem jegyez meg.",
+    modelRefused:
+      "A memória gondolkodó modelljét adó szolgáltatás nem fogadja el a bejelentkezést vagy a kulcsot, ezért a memória semmi újat nem jegyez meg.",
+    modelFailing:
+      "A memória gondolkodó modellje nem válaszol, ezért a memória semmi újat nem jegyez meg.",
   },
   host: {
     title: "Memória ezen a számítógépen",

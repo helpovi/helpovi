@@ -149,7 +149,7 @@ export const desktop: Translated = {
     connect: "Poveži",
     connecting: "Povezuje se…",
     back: "Nazad na {{host}}",
-    hint: "Adresu ima osoba koja je podesila Helpovi. To je ista ona koju otvarate u pregledaču.",
+    hint: "Adresu ima vlasnik radnog prostora. To je ista ona koju otvarate u pregledaču.",
     invalid: "Unesite veb-adresu, npr. helpovi.example.com.",
     insecure: "Koristite https adresu. Običan http radi samo na vašoj mreži.",
     unreachable: "Nema odgovora sa adrese {{host}}. Proverite adresu i vezu.",

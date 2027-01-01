@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Vytvára sa…",
   readyTitle: "Odkaz s pozvánkou je pripravený",
   readyNote: "Skopírujte ho a pošlite danej osobe. Znova sa už nezobrazí.",
+  onlyHere:
+    "Tento odkaz sa otvorí iba na tomto počítači. Skôr než niekoho pozvete, nastavte vzdialený prístup, aby odkaz fungoval aj inde.",
   link: "Odkaz s pozvánkou",
   copy: "Kopírovať odkaz",
   copied: "Skopírované",

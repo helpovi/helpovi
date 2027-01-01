@@ -1259,6 +1259,7 @@ export const company: Translated = {
       undo: "Reġġa’ lura",
       failed: "Il-prezz ma ġiex issejvjat. Erġa’ pprova.",
       footer: "Somma fissa barra mill-infiq ta’ hawn fuq. L-ebda baġit ma jgħoddha.",
+      only: "Uża biss dak li jkopru l-pjanijiet",
     },
     limits: {
       measure: "X’jiġi llimitat",
@@ -1768,6 +1769,15 @@ export const company: Translated = {
   changes: {
     title: "Kronoloġija tal-bidliet",
     noneHere: "Għad m’hemmx bidliet hawn.",
+    kinds: "Tip ta’ bidla",
+    kind: {
+      all: "Kollha",
+      settings: "Regoli u settings",
+      money: "Flus",
+      work: "Xogħol",
+      people: "Nies u aċċess",
+    },
+    noneOfKind: "Għad m’hemmx bidliet ta’ dan it-tip.",
     intro:
       "Bidliet f’kif jaħdem l-ispazju tax-xogħol, u min għamilhom. Tista’ treġġa’ lura l-aħħar waħda.",
     loadError:
@@ -2049,8 +2059,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}}: il-Bots jaħdmu biss fuq il-kompjuter tagħhom",
     ownComputerOff: "{{name}}: il-Bots jistgħu jerġgħu jaħdmu fuq kompjuters oħra",
     helpoviUpdate: {
-      automaticOn: "{{name}}: aġġornamenti awtomatiċi tas-sigurtà ta’ Helpovi mixgħulin",
-      automaticOff: "{{name}}: aġġornamenti awtomatiċi tas-sigurtà ta’ Helpovi mitfijin",
+      automaticOn: "{{name}}: aġġornamenti awtomatiċi ta’ Helpovi mixgħulin",
+      automaticOff: "{{name}}: aġġornamenti awtomatiċi ta’ Helpovi mitfijin",
       postponed: "{{name}}: aġġornament għal Helpovi {{version}} pospost",
       asked: "{{name}}: bdiet l-installazzjoni ta’ Helpovi {{version}}",
       installed: "Helpovi {{version}} installat minflok {{from}}",

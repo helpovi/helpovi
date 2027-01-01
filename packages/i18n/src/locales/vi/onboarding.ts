@@ -120,7 +120,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Không gian làm việc vẫn đang được thiết lập",
-    body: "Người thiết lập Helpovi chưa làm xong. Khi xong, trang này sẽ tự chuyển tiếp.",
+    body: "Chủ sở hữu vẫn đang thiết lập không gian làm việc. Khi xong, trang này sẽ tự chuyển tiếp.",
     model: "Còn thiếu: một mô hình để Bot suy nghĩ.",
     bot: "Bot chính vẫn đang chuẩn bị.",
     lookAround: "Cứ vào xem trước",

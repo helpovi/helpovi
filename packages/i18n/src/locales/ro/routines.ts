@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutine",
   botIntro: "Ce face {{name}} pe cont propriu, după un program. Rezultatele ajung în conversație.",
   allIntro: "Tot ce fac Boții tăi pe cont propriu",
+  find: {
+    label: "Caută rutine",
+    noMatch: "Nicio rutină găsită.",
+    clear: "Șterge filtrele",
+  },
   count_one: "{{count}} rutină",
   count_few: "{{count}} rutine",
   count_other: "{{count}} de rutine",

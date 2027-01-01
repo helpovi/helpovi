@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} 봇이 이 모델을 쓰고, 이 컴퓨터의 새 봇도 이 모델로 시작해요.",
   },
   loadError: "지금은 모델을 불러올 수 없어요. Hermes가 실행 중인지 확인하고 다시 시도해 주세요.",
-  readOnly: "Helpovi를 설치한 사람만 모델과 서비스를 변경할 수 있어요.",
+  readOnly: "소유자만 모델과 서비스를 변경할 수 있어요.",
   defaultTitle: "기본 모델",
   defaultNone: "아직 없음",
   defaultFooter:

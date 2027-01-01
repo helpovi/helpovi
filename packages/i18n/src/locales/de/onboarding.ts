@@ -124,7 +124,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Dein Workspace wird noch eingerichtet",
-    body: "Die Person, die Helpovi einrichtet, ist noch nicht fertig. Danach geht es hier von selbst weiter.",
+    body: "Ein Admin richtet den Workspace noch ein. Danach geht es hier von selbst weiter.",
     model: "Es fehlt noch: ein Modell, mit dem die Bots denken.",
     bot: "Der Haupt-Bot wird noch vorbereitet.",
     lookAround: "Trotzdem umsehen",

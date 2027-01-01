@@ -1111,6 +1111,7 @@ export const company: Translated = {
       undo: "Fortryd",
       failed: "Prisen kunne ikke gemmes. Prøv igen.",
       footer: "Et fast beløb ved siden af forbruget ovenfor. Intet budget tæller det med.",
+      only: "Brug kun det, abonnementer dækker",
     },
     limits: {
       measure: "Hvad der skal begrænses",
@@ -1579,6 +1580,15 @@ export const company: Translated = {
   changes: {
     title: "Ændringslog",
     noneHere: "Ingen ændringer her endnu.",
+    kinds: "Type ændring",
+    kind: {
+      all: "Alle",
+      settings: "Regler og indstillinger",
+      money: "Penge",
+      work: "Arbejde",
+      people: "Personer og adgang",
+    },
+    noneOfKind: "Ingen ændringer af denne type endnu.",
     intro:
       "Ændringer i, hvordan arbejdsområdet kører, og hvem der lavede dem. Du kan fortryde den seneste ændring.",
     loadError: "Ændringsloggen kan ikke hentes lige nu. Tjek, at serveren kører, og prøv igen.",
@@ -1824,8 +1834,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} begrænsede Bots til deres egen computer",
     ownComputerOff: "{{name}} lod igen Bots arbejde på andre computere",
     helpoviUpdate: {
-      automaticOn: "{{name}} slog automatiske sikkerhedsopdateringer af Helpovi til",
-      automaticOff: "{{name}} slog automatiske sikkerhedsopdateringer af Helpovi fra",
+      automaticOn: "{{name}} slog automatiske opdateringer af Helpovi til",
+      automaticOff: "{{name}} slog automatiske opdateringer af Helpovi fra",
       postponed: "{{name}} udsatte opdateringen til Helpovi {{version}}",
       asked: "{{name}} startede installationen af Helpovi {{version}}",
       installed: "Helpovi {{version}} blev installeret og afløste {{from}}",

@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} atriði bíða þín",
     waiting: "Bíður þín",
     waitingNone: "Ekkert annað bíður þín.",
+    next_one: "Næsta ({{count}} eftir)",
+    next_other: "Næsta ({{count}} eftir)",
+    gone: "Þetta bíður þín ekki lengur.",
     request: {
       title: "{{person}} vill skrifa Bottanum {{name}}",
       ifAllowed: "Ef þú leyfir það",
@@ -305,6 +308,16 @@ export const shell: Translated = {
   columns: {
     hide: "Fela hliðarstikur",
     show: "Sýna hliðarstikur",
+  },
+  thisComputer: {
+    offer: "Helpovi keyrir á þessari tölvu. Opnaðu það hér og þá virkar það líka án nettengingar.",
+    open: "Opna hér",
+    later: "Ekki núna",
+    opened: "Helpovi er opið í nýjum flipa. Þú getur lokað þessum.",
+    failed: "Helpovi opnaðist ekki. Kannski keyrir það á annarri tölvu.",
+    done: "Í lagi",
+    expired: "Þessi tengill gildir ekki lengur",
+    goOn: "Opna Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

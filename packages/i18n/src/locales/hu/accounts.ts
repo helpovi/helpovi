@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "A modellek most nem tölthetők be. Ellenőrizd, hogy fut-e a Hermes, majd próbáld újra.",
-  readOnly: "A modelleket és a szolgáltatásokat csak az módosíthatja, aki a Helpovit telepítette.",
+  readOnly: "A modelleket és a szolgáltatásokat csak tulajdonos módosíthatja.",
   defaultTitle: "Alapértelmezett modell",
   defaultNone: "Még nincs",
   defaultFooter:

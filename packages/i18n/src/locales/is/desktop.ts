@@ -146,7 +146,7 @@ export const desktop: Translated = {
     connect: "Tengjast",
     connecting: "Tengist…",
     back: "Til baka: {{host}}",
-    hint: "Sá sem setti Helpovi upp er með veffangið. Það er sama veffang og þú opnar í vafra.",
+    hint: "Eigandi vinnusvæðisins er með veffangið. Það er sama veffang og þú opnar í vafra.",
     invalid: "Sláðu inn veffang, til dæmis helpovi.example.com.",
     insecure: "Notaðu https-veffangið. Venjulegt http virkar aðeins á þínu eigin neti.",
     unreachable: "Ekkert svar frá {{host}}. Athugaðu veffangið og nettenginguna.",

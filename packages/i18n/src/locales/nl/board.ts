@@ -23,6 +23,12 @@ export const board: Translated = {
   all: "Alle",
   byColumn: "Kolom",
   laneEmpty: "{{column}}, leeg",
+  kept: {
+    line: "Wat je eerder schreef, staat er nog.",
+    clash:
+      "Iemand heeft intussen hetzelfde onderdeel gewijzigd. Als je opslaat, komt jouw versie ervoor in de plaats.",
+    discard: "Weggooien",
+  },
   search: {
     label: "Taken zoeken",
     close: "Zoeken sluiten",

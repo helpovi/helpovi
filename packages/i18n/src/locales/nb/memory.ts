@@ -199,7 +199,7 @@ export const memory: Translated = {
     offSteps:
       "Slik slår du det på: Velg modeller for minnet, og sett det opp på denne datamaskinen eller bruk en Honcho du allerede kjører.",
     ownHoncho: "Bruk en Honcho du allerede kjører",
-    offNotAdmin: "Minnet er av. Den som satte opp Helpovi, kan slå det på her.",
+    offNotAdmin: "Minnet er av. En eier kan slå det på her.",
     connect: "Slå på",
     address: "Honcho-adresse",
     addressHint: "Adressen der Honcho svarer, for eksempel https://honcho.example.com.",
@@ -224,6 +224,8 @@ export const memory: Translated = {
     notReachable: "Ingen Honcho svarte på den adressen.",
     ownAddress:
       "Det er adressen til Helpovi, som Honcho får oppgitt. Skriv inn adressen der Honcho selv svarer.",
+    searchFailed:
+      "Denne Honchoen svarer, men søket virker ikke. Sjekk hvilken embedding-modell den bruker, og prøv igjen.",
     failed: "Kunne ikke slå på minnet. Prøv igjen.",
     linked: {
       title: "Andre datamaskiner",
@@ -318,6 +320,37 @@ export const memory: Translated = {
         undid: "Sist: {{who}} angret en endring",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Minnetjenesten godtar ikke lenger nøkkelen til Helpovi.",
+    unreachable: "Får ikke kontakt med minnetjenesten.",
+    slow: "Minnetjenesten bruker for lang tid på å svare.",
+    failing: "Minnetjenesten svarer med en feil.",
+    credit: "Det er ingen kreditt igjen på kontoen hos minnetjenesten.",
+    stopped: "Minnetjenesten har stoppet på datamaskinen Helpovi kjører på.",
+    dockerStopped: "Minnet kjører i Docker, og Docker kjører ikke på datamaskinen til Helpovi.",
+    noModel: "Ingen søkemodell er valgt for minnet.",
+    paused: "Minnet er på pause sammen med alt arbeid.",
+    limit: "Minnet venter fordi arbeidsområdet har nådd budsjettgrensen.",
+    modelCredit: "Det er ingen kreditt igjen hos tjenesten for søkemodellen til minnet.",
+    modelRefused: "Tjenesten for søkemodellen til minnet avviser innloggingen eller nøkkelen.",
+    modelFailing: "Søkemodellen til minnet svarer ikke.",
+    start: "Start minnet på nytt",
+    started: "Minnet er startet på nytt.",
+    open: {
+      accounts: "Åpne modellkontoer",
+      budget: "Åpne budsjettet",
+    },
+  },
+  notLearning: {
+    noModel: "Ingen tenkemodell er valgt for minnet, så det lærer ikke noe nytt.",
+    paused: "Alt arbeid er på pause, så minnet lærer ikke noe nytt.",
+    limit: "Arbeidsområdet har nådd budsjettgrensen, så minnet lærer ikke noe nytt.",
+    modelCredit:
+      "Det er ingen kreditt igjen hos tjenesten for tenkemodellen, så minnet lærer ikke noe nytt.",
+    modelRefused:
+      "Tjenesten for tenkemodellen avviser innloggingen eller nøkkelen, så minnet lærer ikke noe nytt.",
+    modelFailing: "Tenkemodellen til minnet svarer ikke, så minnet lærer ikke noe nytt.",
   },
   host: {
     title: "Minne på denne datamaskinen",

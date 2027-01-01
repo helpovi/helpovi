@@ -120,7 +120,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Dit arbejdsområde er ved at blive sat op",
-    body: "Den, der har installeret Helpovi, er ikke færdig endnu. Siden går selv videre, når alt er klar.",
+    body: "En ejer er stadig ved at sætte arbejdsområdet op. Siden går selv videre, når alt er klar.",
     model: "Mangler stadig: en model, dine Bots kan tænke med.",
     bot: "Hovedbotten er stadig ved at blive gjort klar.",
     lookAround: "Se dig omkring imens",

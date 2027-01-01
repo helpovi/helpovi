@@ -1116,6 +1116,8 @@ export const chat: Translated = {
     },
     memory: {
       silent: "记忆没有响应。{{name}} 暂时在没有记忆的情况下工作。",
+      because: "{{why}}{{name}} 暂时在没有记忆的情况下工作。",
+      unsure: "对 {{name}} 说的部分内容没有得到记忆的保存确认，可能没有存下来。",
       lost: "记忆已恢复响应，但这期间对 {{name}} 说的部分内容没有保存。",
       open: "检查记忆",
     },

@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Létrehozás…",
   readyTitle: "Kész a meghívólinked",
   readyNote: "Másold ki, és küldd el a meghívottnak. Többé nem jelenik meg.",
+  onlyHere:
+    "Ez a link csak ezen a számítógépen nyílik meg. Hogy a meghívottnál is működjön, előbb állítsd be a távoli elérést.",
   link: "Meghívólink",
   copy: "Link másolása",
   copied: "Másolva",

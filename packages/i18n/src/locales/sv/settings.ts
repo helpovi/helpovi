@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "Reparationen avbröts innan den var klar. Försök igen.",
     notInstalled: "Servern körs inte från en installation som Helpovi kan reparera.",
   },
-  readOnly: "Bara den som installerade Helpovi kan ändra det här.",
+  readOnly: "Bara en ägare kan ändra det här.",
   mainBot: {
     fallback: "Din huvudbot",
   },
@@ -33,8 +33,22 @@ export const settings: Translated = {
     backups: "Säkerhetskopior",
     memory: "Minne",
     server: "Server",
+    changes: "Ändringslogg",
     deleted: "Raderat",
     about: "Om",
+  },
+  groups: {
+    you: "Du",
+    workspace: "Arbetsyta och Botar",
+    server: "Server och åtkomst",
+  },
+  search: {
+    label: "Sök inställningar",
+    results: "Hittade inställningar",
+    found_one: "{{count}} inställning hittades",
+    found_other: "{{count}} inställningar hittades",
+    none: "Inga inställningar hittades. Prova ett annat ord.",
+    everywhere: "Sök i hela Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -163,6 +177,9 @@ export const settings: Translated = {
       title: "Säkerhetskopiera arbetsytan enligt schema",
       body: "Varje säkerhetskopia krypteras med en återställningsnyckel som bara du har. Utan nyckeln kan ingen öppna den, inte ens Helpovi.",
       start: "Slå på säkerhetskopiering",
+      bodyKept:
+        "Säkerhetskopieringen fortsätter med återställningsnyckeln du sparade tidigare. Skapa en ny om du inte har den kvar.",
+      resume: "Slå på med den sparade nyckeln",
     },
     key: {
       title: "Din återställningsnyckel",
@@ -178,7 +195,9 @@ export const settings: Translated = {
       saved: "Jag har sparat återställningsnyckeln",
       turnOn: "Slå på säkerhetskopiering",
       useNew: "Använd den nya nyckeln",
+      cancel: "Avbryt",
       failed: "Det gick inte att skapa en nyckel. Försök igen.",
+      gone: "En annan återställningsnyckel har skapats efter den här, så säkerhetskopiorna använder inte den här. Skapa en ny nyckel och spara den.",
     },
     status: {
       title: "Status",
@@ -247,6 +266,8 @@ export const settings: Translated = {
       sixHours: "Var sjätte timme",
       hourly: "Varje timme",
       weekly: "Söndagar kl. 04:00",
+      custom: "Eget schema",
+      clock: "Enligt serverns klocka ({{zone}}).",
       label: "Cron-uttryck",
       hint: "Minut, timme, dag i månaden, månad och veckodag, enligt serverns klocka ({{zone}}).",
       next: "Nästa: {{runs}}.",
@@ -307,6 +328,18 @@ export const settings: Translated = {
       newKeyHint: "Om någon annan kan ha sett den gamla",
     },
     turnOff: "Stäng av säkerhetskopiering",
+    turnedOff: "Säkerhetskopieringen är av",
+    undo: "Ångra",
+    saved: "Inställningarna för säkerhetskopiering har sparats",
+    row: {
+      failed: "Den senaste misslyckades",
+      copyFailed: "Kopieringen misslyckades",
+    },
+    tell: {
+      title: "Säkerhetskopieringen fungerar inte",
+      copyTitle: "Säkerhetskopiorna kopieras inte",
+      body: "{{why}} Helpovi försöker igen vid nästa schemalagda tid. Se vad som behövs under [Inställningar > Säkerhetskopior](/settings/backups).",
+    },
     restore: {
       title: "Återställning",
       footer:
@@ -419,6 +452,22 @@ export const settings: Translated = {
     intro: "Så når telefoner och andra datorer Helpovi, hemma, på kontoret eller var som helst.",
     now: "Nu",
     alsoAt: "Svarar också på {{addresses}}.",
+    reach: {
+      checking: "Kontrollerar om adressen öppnas",
+      open: "Adressen öppnas",
+      silent: "Adressen öppnas inte",
+      silentWith: {
+        cloudflare:
+          "Helpovi försökte starta om tunneln. Kontrollera datorns internetuppkoppling och domänen i ditt Cloudflare-konto.",
+        cloudflareToken:
+          "Kontrollera i Cloudflares kontrollpanel att tunneln är ansluten och att dess public hostname pekar på den här datorn.",
+        tailscale: "Kontrollera att Tailscale är anslutet på den här datorn.",
+        proxy: "Kontrollera att proxyn är igång och skickar adressen vidare till Helpovi.",
+        local: "Adressen går bara att öppna på den här datorn.",
+        lan: "Adressen går bara att öppna på enheter i samma nätverk.",
+      },
+      again: "Kontrollera igen",
+    },
     choose: "Ändra till",
     kinds: {
       local: "Bara den här datorn",
@@ -802,6 +851,8 @@ export const settings: Translated = {
       ordinary: "Ny version",
     },
     when: "Installeras av sig själv tidigast {{from}}, när dina Botar har jobbat klart, och senast {{latest}}.",
+    whenQuiet:
+      "Installeras av sig själv tidigast {{from}}, när ingen använder Helpovi och dina Botar har jobbat klart, och senast {{latest}}.",
     postponed: "Uppskjuten. Installeras av sig själv tidigast {{from}} och senast {{latest}}.",
     hold: {
       hermes:
@@ -846,9 +897,9 @@ export const settings: Translated = {
       update: "Den tidigare versionen är fortfarande igång.",
       interrupted: "Installationen avbröts, och den tidigare versionen är fortfarande igång.",
     },
-    automatic: "Installera säkerhetsuppdateringar automatiskt",
+    automatic: "Installera uppdateringar automatiskt",
     automaticHint:
-      "Du får ett meddelande före och efter varje uppdatering. Andra uppdateringar väntar tills du installerar dem.",
+      "Helpovi förbereder nya versioner i bakgrunden och byter när ingen använder appen. Du får ett meddelande före och efter en säkerhetsuppdatering.",
     automaticFailed: "Det gick inte att ändra. Försök igen.",
     tell: {
       willTitle: "Helpovi {{version}} åtgärdar ett säkerhetsproblem",
@@ -967,6 +1018,30 @@ export const settings: Translated = {
     done: "Jag förstår",
     open: "Öppna",
     notes: {
+      quietUpdates: {
+        title: "Uppdateringar installeras av sig själva",
+        body: "Nya versioner installeras nu när ingen använder Helpovi och ingen Bot jobbar. Du behöver inte göra något. En ägare kan stänga av det.",
+      },
+      worksLocally: {
+        title: "Inga avbrott på Helpovis egen dator",
+        body: "Datorappen där behöver inte längre anslutningen utifrån. I en webbläsare på datorn får du förslag på att öppna samma sida utan den, med ett enda tryck.",
+      },
+      everyDevice: {
+        title: "Notiser når alla dina enheter",
+        body: "Telefonen, webbläsarna och datorappen får nu samma nyheter samtidigt. En notis som inte kommer fram skickas igen.",
+      },
+      findSettings: {
+        title: "Hitta vilken inställning som helst",
+        body: "Inställningarna är samlade i tre grupper, och sökningen ovanför öppnar den du menar på rätt ställe direkt.",
+      },
+      keptForms: {
+        title: "Det du har börjat skriva finns kvar",
+        body: "Stäng en ny uppgift, en rutin eller en kommentar mitt i, så finns allt kvar när du kommer tillbaka, så länge appen är öppen.",
+      },
+      openSource: {
+        title: "Helpovi har öppen källkod",
+        body: "Licensen är nu Apache 2.0, så du får använda, ändra och dela Helpovi, också i ditt företag.",
+      },
       remoteBack: {
         title: "Fjärråtkomsten kommer tillbaka av sig själv",
         body: "Om anslutningen som öppnar Helpovi från andra platser stannar startar den igen av sig själv. En reparation får också i gång den.",

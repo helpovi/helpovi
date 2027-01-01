@@ -81,7 +81,7 @@ export const abilities: Translated = {
     installFailed: "An kasa girka ta. Ku sake gwadawa.",
     blocked: "Hermes ya gano wani abu mai haɗari a cikinta, don haka ba za a iya girka ta ba.",
     ownerOnly:
-      "Wanda ya kafa Helpovi ne kaɗai zai iya girka ƙwarewa, saboda tana ƙara fayilolin da wasu suka rubuta.",
+      "Mai mallaka ne kaɗai zai iya girka ƙwarewa, saboda tana ƙara fayilolin da wasu suka rubuta.",
     trust: {
       builtin: "Tana zuwa tare da Hermes",
       trusted: "Daga amintaccen wuri",
@@ -105,7 +105,7 @@ export const abilities: Translated = {
     empty: "Babu plugins tukuna. Plugins daga kundin Hermes na ba {{name}} sababbin kayan aiki.",
     open: "Nemo plugins",
     ownerOnly:
-      "Wanda ya kafa Helpovi ne kaɗai zai iya kunna ko kashe plugins, saboda suna gudanar da code nasu a server.",
+      "Mai mallaka ne kaɗai zai iya kunna ko kashe plugins, saboda suna gudanar da code nasu a server.",
     changeFailed: "An kasa canza {{plugin}}. Ku sake gwadawa.",
     removed: "An cire shi daga kundin Hermes bayan an girka shi",
     fromGit: "An girka shi daga adireshinsa, ba daga kundin ba",
@@ -173,7 +173,7 @@ export const abilities: Translated = {
       refused: "Hermes bai girka shi ba: {{reason}}",
       tooNew: "Yana buƙatar Hermes da ya fi na wannan server sabunta.",
       ownerOnly:
-        "Wanda ya kafa Helpovi ne kaɗai zai iya girka plugins, saboda suna gudanar da code da wasu suka rubuta.",
+        "Mai mallaka ne kaɗai zai iya girka plugins, saboda suna gudanar da code da wasu suka rubuta.",
       tier: {
         official: "Aikin Hermes",
         verified: "Hermes ya bincika",
@@ -237,7 +237,7 @@ export const abilities: Translated = {
     sharedByOwner:
       "Rubutu ɗaya ne ga kowane Bot da ke amfani da ita, don haka mai mallakar wurin aiki ne kaɗai ke canza ta. Kuna iya kunna ta ko kashe ta ga Bots ɗinku har yanzu.",
     ownerOnly:
-      "Wanda ya kafa Helpovi ne kaɗai zai iya kunna wannan ga ƙarin Bots, saboda wasu ne suka rubuta ta.",
+      "Mai mallaka ne kaɗai zai iya kunna wannan ga ƙarin Bots, saboda wasu ne suka rubuta ta.",
   },
   skill: {
     content: "Abin da ta ce",
@@ -274,7 +274,7 @@ export const abilities: Translated = {
     setUp: "Saita",
     setUpInModels: "Saita a Models",
     ownerOnly:
-      "Wanda ya kafa Helpovi ne kaɗai zai iya kunna wannan, saboda yana girka shirin kwamfuta a server.",
+      "Mai mallaka ne kaɗai zai iya kunna wannan, saboda yana girka shirin kwamfuta a server.",
     settingUp: "{{name}} na shirya {{tool}}. Wannan na iya ɗaukar ’yan mintuna.",
     changeFailed: "An kasa canza {{tool}}. Ku sake gwadawa.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -309,7 +309,7 @@ export const abilities: Translated = {
     save: "Ajiye",
     saving: "Ana ajiyewa…",
     ownerOnly:
-      "Wanda ya kafa Helpovi ne kaɗai zai iya haɗa sabis, saboda amfani da mabuɗansa na iya jawo kashe kuɗi.",
+      "Mai mallaka ne kaɗai zai iya haɗa sabis, saboda amfani da mabuɗansa na iya jawo kashe kuɗi.",
     refused: "Hermes bai karɓi ɗaya daga cikin bayanan ba. Ku duba shi, ku sake gwadawa.",
     failed: "An kasa saita shi. Ku sake gwadawa.",
     stillNeeds: "{{service}} na buƙatar mabuɗansa har yanzu.",

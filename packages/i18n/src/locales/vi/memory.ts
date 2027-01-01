@@ -198,7 +198,7 @@ export const memory: Translated = {
     offSteps:
       "Để bật, hãy chọn các mô hình cho bộ nhớ, rồi thiết lập bộ nhớ trên máy tính này hoặc dùng một Honcho bạn đang chạy.",
     ownHoncho: "Dùng Honcho bạn đang chạy",
-    offNotAdmin: "Bộ nhớ đang tắt. Người thiết lập Helpovi có thể bật ở đây.",
+    offNotAdmin: "Bộ nhớ đang tắt. Chủ sở hữu có thể bật ở đây.",
     connect: "Bật",
     address: "Địa chỉ Honcho",
     addressHint: "Địa chỉ nơi Honcho của bạn phản hồi, ví dụ https://honcho.example.com.",
@@ -223,6 +223,8 @@ export const memory: Translated = {
     notReachable: "Không có Honcho nào phản hồi ở địa chỉ đó.",
     ownAddress:
       "Đây là địa chỉ của Helpovi dùng để cung cấp cho Honcho. Hãy nhập địa chỉ mà chính Honcho phản hồi.",
+    searchFailed:
+      "Honcho này có phản hồi nhưng tính năng tìm kiếm không hoạt động. Kiểm tra mô hình embedding đang dùng rồi thử lại.",
     failed: "Không bật được bộ nhớ. Hãy thử lại.",
     linked: {
       title: "Máy tính khác",
@@ -314,6 +316,38 @@ export const memory: Translated = {
         undid: "Gần nhất: {{who}} đã hoàn tác một thay đổi",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Dịch vụ của bộ nhớ không còn chấp nhận khóa của Helpovi.",
+    unreachable: "Không kết nối được với dịch vụ của bộ nhớ.",
+    slow: "Dịch vụ của bộ nhớ phản hồi quá chậm.",
+    failing: "Dịch vụ của bộ nhớ đang báo lỗi.",
+    credit: "Tài khoản tại dịch vụ của bộ nhớ đã hết số dư.",
+    stopped: "Dịch vụ của bộ nhớ đã dừng trên máy tính đang chạy Helpovi.",
+    dockerStopped: "Bộ nhớ chạy trong Docker, nhưng Docker không chạy trên máy tính của Helpovi.",
+    noModel: "Chưa chọn mô hình tìm kiếm cho bộ nhớ.",
+    paused: "Bộ nhớ tạm dừng vì mọi công việc đang tạm dừng.",
+    limit: "Bộ nhớ đang chờ vì không gian làm việc đã chạm ngân sách.",
+    modelCredit: "Dịch vụ cung cấp mô hình tìm kiếm của bộ nhớ đã hết số dư.",
+    modelRefused:
+      "Dịch vụ cung cấp mô hình tìm kiếm của bộ nhớ từ chối thông tin đăng nhập hoặc khóa.",
+    modelFailing: "Mô hình tìm kiếm của bộ nhớ không phản hồi.",
+    start: "Khởi động lại bộ nhớ",
+    started: "Đã khởi động lại bộ nhớ.",
+    open: {
+      accounts: "Mở tài khoản mô hình",
+      budget: "Mở ngân sách",
+    },
+  },
+  notLearning: {
+    noModel: "Chưa chọn mô hình suy nghĩ cho bộ nhớ nên bộ nhớ không học thêm được gì.",
+    paused: "Mọi công việc đang tạm dừng nên bộ nhớ không học thêm được gì.",
+    limit: "Không gian làm việc đã chạm ngân sách nên bộ nhớ không học thêm được gì.",
+    modelCredit:
+      "Dịch vụ cung cấp mô hình suy nghĩ của bộ nhớ đã hết số dư nên bộ nhớ không học thêm được gì.",
+    modelRefused:
+      "Dịch vụ cung cấp mô hình suy nghĩ của bộ nhớ từ chối thông tin đăng nhập hoặc khóa nên bộ nhớ không học thêm được gì.",
+    modelFailing: "Mô hình suy nghĩ của bộ nhớ không phản hồi nên bộ nhớ không học thêm được gì.",
   },
   host: {
     title: "Bộ nhớ trên máy tính này",

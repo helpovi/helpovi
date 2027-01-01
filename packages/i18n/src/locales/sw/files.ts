@@ -448,6 +448,10 @@ export const files: Translated = {
     partial:
       "Imeshindwa kusoma magumzo ya baadhi ya Bot, kwa hiyo huenda orodha hii haijakamilika.",
     loadError: "Imeshindwa kusoma walichokabidhi Bot.",
+    search: "Tafuta kwa jina",
+    bot: "Bot",
+    anyBot: "Kila Bot",
+    noMatch: "Hakuna faili inayolingana.",
     by: "Kutoka kwa {{bot}}",
   },
   versions: {

@@ -32,6 +32,10 @@ export const shell: Translated = {
     count_other: "Jūs gaida {{count}} jautājumi",
     waiting: "Gaida jūs",
     waitingNone: "Nekas cits no jums nav vajadzīgs.",
+    next_zero: "Tālāk (vēl {{count}})",
+    next_one: "Tālāk (vēl {{count}})",
+    next_other: "Tālāk (vēl {{count}})",
+    gone: "Tas jūs vairs negaida.",
     request: {
       title: "{{person}} grib rakstīt Botam {{name}}",
       ifAllowed: "Ja atļausiet",
@@ -321,6 +325,17 @@ export const shell: Translated = {
   columns: {
     hide: "Paslēpt sānjoslas",
     show: "Parādīt sānjoslas",
+  },
+  thisComputer: {
+    offer:
+      "Helpovi darbojas šajā datorā. Atveriet to šeit, un varēsiet to lietot arī bez interneta.",
+    open: "Atvērt šeit",
+    later: "Ne tagad",
+    opened: "Helpovi ir atvērts jaunā cilnē. Šo varat aizvērt.",
+    failed: "Neatvērās. Iespējams, Helpovi darbojas citā datorā.",
+    done: "Labi",
+    expired: "Šī saite vairs nav derīga",
+    goOn: "Atvērt Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

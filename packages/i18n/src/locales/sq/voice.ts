@@ -147,7 +147,7 @@ export const voice: Translated = {
     saved: "Zëri për {{name}} u ruajt · {{voice}}",
     savedAll: "Zëri për të gjithë Botët u ruajt · {{voice}}",
     hello: "Përshëndetje, unë jam {{name}}. Ky është zëri im.",
-    member: "Zërin e zgjedh personi që instaloi Helpovi.",
+    member: "Zërin e zgjedh një pronar.",
     loadError:
       "Cilësimet e zërit nuk lexohen dot. Kontrollo nëse Hermes po punon, pastaj provo përsëri.",
   },

@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutini",
   botIntro: "Dak li l-Bot {{name}} jagħmel waħdu, skont l-iskeda. Ir-riżultati jaslu fiċ-chat.",
   allIntro: "Dak kollu li l-Bots tiegħek jagħmlu waħedhom",
+  find: {
+    label: "Fittex rutini",
+    noMatch: "Ma nstabet l-ebda rutina.",
+    clear: "Neħħi l-filtri",
+  },
   count_one: "Rutina waħda",
   count_two: "Żewġ rutini",
   count_few: "{{count}} rutini",

@@ -28,6 +28,8 @@ export const shell: Translated = {
     count_other: "{{count}} hal menunggu Anda",
     waiting: "Menunggu Anda",
     waitingNone: "Tidak ada lagi yang menunggu Anda.",
+    next_other: "Berikutnya ({{count}} lagi)",
+    gone: "Ini tidak lagi menunggu Anda.",
     request: {
       title: "{{person}} ingin mengirim pesan ke {{name}}",
       ifAllowed: "Jika diizinkan",
@@ -290,6 +292,16 @@ export const shell: Translated = {
   columns: {
     hide: "Sembunyikan bilah samping",
     show: "Tampilkan bilah samping",
+  },
+  thisComputer: {
+    offer: "Helpovi berjalan di komputer ini. Buka di sini agar tetap bisa dipakai tanpa internet.",
+    open: "Buka di sini",
+    later: "Nanti saja",
+    opened: "Helpovi terbuka di tab baru. Tab ini bisa ditutup.",
+    failed: "Gagal dibuka. Helpovi mungkin berjalan di komputer lain.",
+    done: "OK",
+    expired: "Tautan ini sudah tidak berlaku",
+    goOn: "Buka Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

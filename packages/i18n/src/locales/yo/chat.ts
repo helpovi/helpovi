@@ -1140,6 +1140,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Ìrántí kò dáhùn. {{name}} ń ṣiṣẹ́ láìlò ó ná.",
+      because: "{{why}} {{name}} ń ṣiṣẹ́ láìlo ìrántí ná.",
+      unsure:
+        "Ìrántí kò fìdí díẹ̀ nínú ohun tí ẹ bá {{name}} sọ múlẹ̀, nítorí náà ó lè má tíì wọ ìpamọ́.",
       lost: "Ìrántí tún ti ń dáhùn, àmọ́ díẹ̀ nínú ohun tí ẹ bá {{name}} sọ láàárín ìgbà náà kò wọ ìpamọ́.",
       open: "Yẹ ìrántí wò",
     },

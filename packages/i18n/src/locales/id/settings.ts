@@ -18,7 +18,7 @@ export const settings: Translated = {
     failed: "Perbaikan berhenti sebelum selesai. Coba lagi.",
     notInstalled: "Server ini tidak berjalan dari instalasi yang bisa diperbaiki Helpovi.",
   },
-  readOnly: "Hanya orang yang menyiapkan Helpovi yang bisa mengubah ini.",
+  readOnly: "Hanya pemilik yang bisa mengubah ini.",
   mainBot: {
     fallback: "Bot utama Anda",
   },
@@ -35,8 +35,21 @@ export const settings: Translated = {
     backups: "Cadangan",
     memory: "Memori",
     server: "Server",
+    changes: "Riwayat perubahan",
     deleted: "Dihapus",
     about: "Tentang",
+  },
+  groups: {
+    you: "Anda",
+    workspace: "Ruang kerja dan Bot",
+    server: "Server dan akses",
+  },
+  search: {
+    label: "Cari pengaturan",
+    results: "Pengaturan yang ditemukan",
+    found_other: "{{count}} pengaturan ditemukan",
+    none: "Tidak ada pengaturan yang cocok. Coba kata lain.",
+    everywhere: "Cari di seluruh Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -164,6 +177,9 @@ export const settings: Translated = {
       title: "Cadangkan ruang kerja secara terjadwal",
       body: "Setiap cadangan dienkripsi dengan kunci pemulihan yang hanya Anda simpan. Tanpa kunci itu, tidak ada yang bisa membukanya, termasuk Helpovi.",
       start: "Aktifkan cadangan",
+      bodyKept:
+        "Pencadangan dilanjutkan dengan kunci pemulihan yang Anda simpan sebelumnya. Jika kunci itu sudah tidak ada, buat yang baru.",
+      resume: "Aktifkan dengan kunci tersimpan",
     },
     key: {
       title: "Kunci pemulihan Anda",
@@ -179,7 +195,9 @@ export const settings: Translated = {
       saved: "Kunci pemulihan sudah saya simpan",
       turnOn: "Aktifkan cadangan",
       useNew: "Pakai kunci baru",
+      cancel: "Batal",
       failed: "Gagal membuat kunci. Coba lagi.",
+      gone: "Kunci pemulihan lain dibuat setelah kunci ini, jadi cadangan tidak memakai kunci ini. Buat kunci baru, lalu simpan.",
     },
     status: {
       title: "Status",
@@ -244,6 +262,8 @@ export const settings: Translated = {
       sixHours: "Setiap 6 jam",
       hourly: "Setiap jam",
       weekly: "Setiap hari Minggu pukul 04.00",
+      custom: "Kustom",
+      clock: "Menurut jam server ({{zone}}).",
       label: "Ekspresi cron",
       hint: "Menit, jam, tanggal, bulan, dan hari dalam minggu, menurut jam server ({{zone}}).",
       next: "Berikutnya: {{runs}}.",
@@ -303,6 +323,18 @@ export const settings: Translated = {
       newKeyHint: "Jika kunci lama mungkin pernah dilihat orang lain",
     },
     turnOff: "Nonaktifkan cadangan",
+    turnedOff: "Cadangan dinonaktifkan",
+    undo: "Urungkan",
+    saved: "Pengaturan cadangan disimpan",
+    row: {
+      failed: "Pencadangan terakhir gagal",
+      copyFailed: "Penyalinan terakhir gagal",
+    },
+    tell: {
+      title: "Pencadangan tidak berfungsi",
+      copyTitle: "Cadangan tidak tersalin",
+      body: "{{why}} Helpovi mencoba lagi pada jadwal berikutnya. Lihat yang diperlukan di [Pengaturan > Cadangan](/settings/backups).",
+    },
     restore: {
       title: "Pemulihan",
       footer:
@@ -415,6 +447,22 @@ export const settings: Translated = {
       "Cara ponsel dan komputer lain terhubung ke Helpovi ini, dari rumah, kantor, atau mana saja.",
     now: "Saat ini",
     alsoAt: "Bisa juga dibuka di {{addresses}}.",
+    reach: {
+      checking: "Memeriksa apakah bisa dibuka",
+      open: "Bisa dibuka",
+      silent: "Tidak bisa dibuka",
+      silentWith: {
+        cloudflare:
+          "Helpovi sudah mencoba memulai ulang tunnel. Periksa koneksi internet komputer ini dan domain di akun Cloudflare Anda.",
+        cloudflareToken:
+          "Di dasbor Cloudflare, pastikan tunnel terhubung dan hostname publiknya mengarah ke komputer ini.",
+        tailscale: "Pastikan Tailscale terhubung di komputer ini.",
+        proxy: "Pastikan proxy berjalan dan meneruskan alamat ini ke Helpovi.",
+        local: "Hanya komputer ini yang bisa membukanya.",
+        lan: "Hanya perangkat di jaringan yang sama yang bisa membukanya.",
+      },
+      again: "Periksa lagi",
+    },
     choose: "Ganti ke",
     kinds: {
       local: "Hanya komputer ini",
@@ -791,6 +839,8 @@ export const settings: Translated = {
       ordinary: "Versi baru",
     },
     when: "Diinstal otomatis setelah {{from}}, begitu Bot Anda menyelesaikan pekerjaannya, dan paling lambat {{latest}}.",
+    whenQuiet:
+      "Diinstal otomatis setelah {{from}}, begitu tidak ada yang memakai Helpovi dan Bot Anda menyelesaikan pekerjaannya, dan paling lambat {{latest}}.",
     postponed: "Ditunda sampai {{from}}. Setelah itu diinstal otomatis, paling lambat {{latest}}.",
     hold: {
       hermes:
@@ -836,9 +886,9 @@ export const settings: Translated = {
       update: "Versi sebelumnya tetap berjalan.",
       interrupted: "Instalasi terputus di tengah jalan, dan versi sebelumnya tetap berjalan.",
     },
-    automatic: "Instal pembaruan keamanan secara otomatis",
+    automatic: "Instal pembaruan secara otomatis",
     automaticHint:
-      "Anda mendapat pesan sebelum dan sesudah setiap instalasi. Pembaruan lain menunggu sampai Anda menginstalnya.",
+      "Helpovi menyiapkan versi baru di latar belakang dan beralih saat tidak ada yang memakainya. Anda mendapat pesan sebelum dan sesudah pembaruan keamanan.",
     automaticFailed: "Gagal mengubah pengaturan ini. Coba lagi.",
     tell: {
       willTitle: "Helpovi {{version}} memperbaiki masalah keamanan",
@@ -958,6 +1008,30 @@ export const settings: Translated = {
     done: "Mengerti",
     open: "Buka",
     notes: {
+      quietUpdates: {
+        title: "Pembaruan terinstal sendiri",
+        body: "Kini versi baru diinstal saat tidak ada yang memakai Helpovi dan tidak ada Bot yang bekerja, tanpa langkah apa pun dari Anda. Pemilik bisa menonaktifkannya.",
+      },
+      worksLocally: {
+        title: "Tanpa gangguan di komputer Helpovi sendiri",
+        body: "Aplikasi desktop di komputer itu tidak lagi memerlukan koneksi luar. Di browser, halaman yang sama juga bisa dibuka tanpa koneksi luar dengan sekali klik.",
+      },
+      everyDevice: {
+        title: "Notifikasi sampai ke semua perangkat Anda",
+        body: "Ponsel, browser, dan aplikasi desktop kini menerima kabar yang sama secara bersamaan. Notifikasi yang gagal terkirim akan dicoba lagi.",
+      },
+      findSettings: {
+        title: "Temukan pengaturan apa pun",
+        body: "Pengaturan kini terbagi dalam tiga grup, dan pencarian di atasnya langsung membuka yang Anda cari, tepat di tempatnya.",
+      },
+      keptForms: {
+        title: "Tulisan yang belum selesai tetap ada",
+        body: "Tutup tugas baru, rutinitas, atau komentar di tengah jalan, dan isinya masih ada saat Anda kembali, selama aplikasi tetap terbuka.",
+      },
+      openSource: {
+        title: "Helpovi kini open source",
+        body: "Lisensinya sekarang Apache 2.0, jadi Anda boleh memakai, mengubah, dan membagikannya, juga untuk bisnis Anda.",
+      },
       remoteBack: {
         title: "Akses jarak jauh pulih sendiri",
         body: "Jika koneksi yang membuka Helpovi dari tempat lain terhenti, koneksi itu mulai lagi dengan sendirinya. Perbaikan juga memulihkannya.",

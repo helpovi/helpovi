@@ -145,7 +145,7 @@ export const voice: Translated = {
     saved: "Rösten för {{name}} har sparats · {{voice}}",
     savedAll: "Rösten för alla Botar har sparats · {{voice}}",
     hello: "Hej, jag heter {{name}}. Så här låter jag.",
-    member: "Den som installerade Helpovi väljer rösten.",
+    member: "En ägare väljer rösten.",
     loadError:
       "Det går inte att läsa röstinställningarna. Kontrollera att Hermes är igång och försök igen.",
   },

@@ -121,7 +121,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Ana kan kafa wurin aikinku",
-    body: "Wanda ya kafa Helpovi bai gama ba tukuna. Wannan shafin zai ci gaba da kansa idan ya gama.",
+    body: "Mai mallaka bai gama kafa wurin aiki ba tukuna. Wannan shafin zai ci gaba da kansa idan an gama.",
     model: "Abin da ya rage: model ɗin da Bots za su yi tunani da shi.",
     bot: "Ana kan shirya babban Bot.",
     lookAround: "Zagaya duk da haka",

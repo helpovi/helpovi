@@ -69,6 +69,8 @@ export const botPage: Translated = {
     title: "Videz in vedenje",
     save: "Shrani spremembe",
     discard: "Zavrzi",
+    overtaken:
+      "Isti del je medtem spremenil nekdo drug. Če shranite, obvelja vaša različica. Če spremembe zavržete, vidite drugo.",
   },
   initiative: {
     title: "Kaj sam predlaga",

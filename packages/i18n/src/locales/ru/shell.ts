@@ -34,6 +34,11 @@ export const shell: Translated = {
     count_other: "{{count}} вопроса ждут вас",
     waiting: "Ждут вас",
     waitingNone: "Больше от вас ничего не нужно.",
+    next_one: "Дальше (ещё {{count}})",
+    next_few: "Дальше (ещё {{count}})",
+    next_many: "Дальше (ещё {{count}})",
+    next_other: "Дальше (ещё {{count}})",
+    gone: "Здесь от вас больше ничего не нужно.",
     request: {
       title: "{{person}} хочет написать боту {{name}}",
       ifAllowed: "Если разрешить",
@@ -340,6 +345,17 @@ export const shell: Translated = {
   columns: {
     hide: "Скрыть боковые панели",
     show: "Показать боковые панели",
+  },
+  thisComputer: {
+    offer:
+      "Helpovi работает на этом компьютере. Откройте его здесь, и он будет доступен даже без интернета.",
+    open: "Открыть здесь",
+    later: "Не сейчас",
+    opened: "Helpovi открыт в новой вкладке. Эту можно закрыть.",
+    failed: "Не открылось. Возможно, Helpovi работает на другом компьютере.",
+    done: "ОК",
+    expired: "Эта ссылка больше не действует",
+    goOn: "Открыть Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutinok",
   botIntro: "Amit {{name}} ütemezés szerint magától elvégez. Az eredmények a csevegésbe érkeznek.",
   allIntro: "Minden, amit a Botjaid maguktól végeznek",
+  find: {
+    label: "Keresés a rutinok között",
+    noMatch: "Nincs ilyen rutin.",
+    clear: "Szűrők törlése",
+  },
   count_one: "{{count}} rutin",
   count_other: "{{count}} rutin",
   onCount: "{{count}} bekapcsolva",

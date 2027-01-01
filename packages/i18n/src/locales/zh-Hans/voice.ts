@@ -139,7 +139,7 @@ export const voice: Translated = {
     saved: "已保存 {{name}} 的声音 · {{voice}}",
     savedAll: "已保存所有 Bot 的声音 · {{voice}}",
     hello: "你好，我是 {{name}}。这就是我的声音。",
-    member: "声音由安装 Helpovi 的人选择。",
+    member: "声音由所有者选择。",
     loadError: "无法读取语音设置，请确认 Hermes 正在运行，然后重试。",
   },
 };

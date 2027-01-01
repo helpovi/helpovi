@@ -34,6 +34,11 @@ export const shell: Translated = {
     count_other: "{{count}} věcí na vás čeká",
     waiting: "Čeká na vás",
     waitingNone: "Nic dalšího na vás nečeká.",
+    next_one: "Další (zbývá {{count}})",
+    next_few: "Další (zbývají {{count}})",
+    next_many: "Další (zbývá {{count}})",
+    next_other: "Další (zbývá {{count}})",
+    gone: "Toto už na vás nečeká.",
     request: {
       title: "{{person}} chce napsat Botovi {{name}}",
       ifAllowed: "Když to povolíte",
@@ -340,6 +345,16 @@ export const shell: Translated = {
   columns: {
     hide: "Skrýt boční panely",
     show: "Zobrazit boční panely",
+  },
+  thisComputer: {
+    offer: "Helpovi běží na tomto počítači. Otevřete ho tady a bude fungovat i bez internetu.",
+    open: "Otevřít tady",
+    later: "Teď ne",
+    opened: "Helpovi je otevřený na nové kartě. Tuto můžete zavřít.",
+    failed: "Nepodařilo se ho otevřít. Helpovi možná běží na jiném počítači.",
+    done: "OK",
+    expired: "Tento odkaz už neplatí",
+    goOn: "Otevřít Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

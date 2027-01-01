@@ -56,6 +56,8 @@ export const botPage: Translated = {
     title: "Penampilan dan perilaku",
     save: "Simpan perubahan",
     discard: "Buang",
+    overtaken:
+      "Sementara itu, ada yang mengubah bagian yang sama. “Simpan perubahan” memakai versi Anda, “Buang” menampilkan versi orang itu.",
   },
   initiative: {
     title: "Yang diangkatnya",

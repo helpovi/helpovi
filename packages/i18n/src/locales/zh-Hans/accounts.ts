@@ -8,7 +8,7 @@ export const accounts: Translated = {
     defaultFooter: "{{name}} 使用这个模型，这台电脑上新建的 Bot 也会先用它。",
   },
   loadError: "暂时无法加载模型，请确认 Hermes 正在运行，然后重试。",
-  readOnly: "只有安装 Helpovi 的人可以更改模型和服务。",
+  readOnly: "仅所有者可以更改模型和服务。",
   defaultTitle: "默认模型",
   defaultNone: "暂无",
   defaultFooter:

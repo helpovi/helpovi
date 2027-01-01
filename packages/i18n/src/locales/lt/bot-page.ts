@@ -69,6 +69,8 @@ export const botPage: Translated = {
     title: "Išvaizda ir elgsena",
     save: "Išsaugoti pakeitimus",
     discard: "Atmesti",
+    overtaken:
+      "Tuo metu kažkas pakeitė tą pačią vietą. „Išsaugoti pakeitimus“ palieka jūsų variantą, „Atmesti“ parodo kitą.",
   },
   initiative: {
     title: "Ką siūlo pats",

@@ -145,7 +145,7 @@ export const desktop: Translated = {
     connect: "Kết nối",
     connecting: "Đang kết nối…",
     back: "Quay lại {{host}}",
-    hint: "Hỏi người thiết lập Helpovi để lấy địa chỉ. Đó cũng là địa chỉ bạn mở trong trình duyệt.",
+    hint: "Hỏi chủ sở hữu không gian làm việc để lấy địa chỉ. Đó cũng là địa chỉ bạn mở trong trình duyệt.",
     invalid: "Nhập địa chỉ web, ví dụ helpovi.example.com.",
     insecure: "Hãy dùng địa chỉ https. Địa chỉ http chỉ dùng được trong mạng của bạn.",
     unreachable: "{{host}} không phản hồi. Kiểm tra lại địa chỉ và kết nối.",

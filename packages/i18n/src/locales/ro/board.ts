@@ -23,6 +23,12 @@ export const board: Translated = {
   all: "Toate",
   byColumn: "Coloană",
   laneEmpty: "{{column}}, nicio sarcină",
+  kept: {
+    line: "Ce ai scris mai devreme este încă aici.",
+    clash:
+      "Între timp, cineva a modificat aceeași parte. Dacă salvezi, versiunea ta o înlocuiește pe cealaltă.",
+    discard: "Renunță",
+  },
   search: {
     label: "Caută sarcini",
     close: "Închide căutarea",

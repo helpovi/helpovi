@@ -154,7 +154,7 @@ export const desktop: Translated = {
     connect: "Prisijungti",
     connecting: "Jungiamasi…",
     back: "Grįžti į {{host}}",
-    hint: "Adresą žino tas, kas įdiegė „Helpovi“. Tai tas pats adresas, kurį atidarote naršyklėje.",
+    hint: "Adresą žino darbo erdvės savininkas. Tai tas pats adresas, kurį atidarote naršyklėje.",
     invalid: "Įveskite svetainės adresą, pvz., helpovi.example.com.",
     insecure: "Naudokite https adresą. Paprastas http veikia tik jūsų pačių tinkle.",
     unreachable: "Adresu {{host}} niekas neatsako. Patikrinkite adresą ir interneto ryšį.",

@@ -157,7 +157,7 @@ export const desktop: Translated = {
     connect: "Ceangail",
     connecting: "Á cheangal…",
     back: "Siar go {{host}}",
-    hint: "Tá an seoladh ag an duine a shuiteáil Helpovi. Is é an seoladh céanna é a osclaíonn tú sa bhrabhsálaí.",
+    hint: "Tá an seoladh ag úinéir an spáis oibre. Is é an seoladh céanna é a osclaíonn tú sa bhrabhsálaí.",
     invalid: "Scríobh seoladh gréasáin ar nós helpovi.example.com.",
     insecure: "Úsáid an seoladh https. Ní oibríonn http lom ach ar do líonra féin.",
     unreachable: "Níl {{host}} ag freagairt. Seiceáil an seoladh agus do cheangal.",

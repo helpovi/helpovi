@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "로그인",
   signOut: "로그아웃",
   welcomeBack: "다시 만나서 반가워요",
-  signInHint: "처음인가요? Helpovi를 설치한 사람에게 초대 링크를 요청하세요.",
+  signInHint: "처음인가요? 워크스페이스 소유자에게 초대 링크를 요청하세요.",
   ownerTitle: "Helpovi 설정하기",
   ownerIntro:
     "이 워크스페이스의 첫 번째 멤버예요. 워크스페이스를 관리하고 다른 사람을 초대할 수 있어요.",

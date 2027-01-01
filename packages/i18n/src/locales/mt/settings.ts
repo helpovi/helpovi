@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "It-tiswija waqfet qabel ma tlestiet. Erġa’ pprova.",
     notInstalled: "Dan is-server mhux qed jaħdem minn installazzjoni li Helpovi jista’ jsewwi.",
   },
-  readOnly: "Dan jista’ jbiddlu biss min installa Helpovi.",
+  readOnly: "Dan jista’ jbiddlu biss wieħed mis-sidien.",
   mainBot: {
     fallback: "Bot prinċipali",
   },
@@ -33,8 +33,25 @@ export const settings: Translated = {
     backups: "Backups",
     memory: "Memorja",
     server: "Server",
+    changes: "Kronoloġija tal-bidliet",
     deleted: "Imħassra",
     about: "Dwar",
+  },
+  groups: {
+    you: "Int",
+    workspace: "Spazju tax-xogħol u Bots",
+    server: "Server u aċċess",
+  },
+  search: {
+    label: "Fittex fis-settings",
+    results: "Settings li nstabu",
+    found_one: "Instab setting wieħed",
+    found_two: "Instabu żewġ settings",
+    found_few: "Instabu {{count}} settings",
+    found_many: "Instabu {{count}}-il setting",
+    found_other: "Instabu {{count}} setting",
+    none: "Ma nstab l-ebda setting. Ipprova kelma oħra.",
+    everywhere: "Fittex f’Helpovi kollu",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -170,6 +187,9 @@ export const settings: Translated = {
       title: "Agħmel backup tal-ispazju tax-xogħol bi skeda",
       body: "Kull backup hu kriptat b’ċavetta tal-irkupru li żżomm int biss. Mingħajrha ħadd ma jiftaħ backup, lanqas Helpovi.",
       start: "Ixgħel il-backups",
+      bodyKept:
+        "Il-backups ikomplu biċ-ċavetta tal-irkupru li ssejvjajt qabel. Jekk m’għadhiex għandek, oħloq waħda ġdida.",
+      resume: "Ixgħel biċ-ċavetta ssejvjata",
     },
     key: {
       title: "Iċ-ċavetta tal-irkupru tiegħek",
@@ -185,7 +205,9 @@ export const settings: Translated = {
       saved: "Issejvjajt iċ-ċavetta tal-irkupru",
       turnOn: "Ixgħel il-backups",
       useNew: "Uża ċ-ċavetta l-ġdida",
+      cancel: "Ikkanċella",
       failed: "Iċ-ċavetta ma nħolqitx. Erġa’ pprova.",
+      gone: "Wara din inħolqot ċavetta tal-irkupru oħra, għalhekk il-backups ma jużawx din. Oħloq ċavetta ġdida u ssejvjaha.",
     },
     status: {
       title: "Stat",
@@ -256,6 +278,8 @@ export const settings: Translated = {
       sixHours: "Kull 6 sigħat",
       hourly: "Kull siegħa",
       weekly: "Kull nhar ta’ Ħadd fl-4:00",
+      custom: "Personalizzata",
+      clock: "Skont l-arloġġ tas-server ({{zone}}).",
       label: "Espressjoni cron",
       hint: "Minuta, siegħa, jum tax-xahar, xahar u jum tal-ġimgħa, skont l-arloġġ tas-server ({{zone}}).",
       next: "Li jmiss: {{runs}}.",
@@ -316,6 +340,18 @@ export const settings: Translated = {
       newKeyHint: "Minflok ċavetta li setgħet spiċċat f’idejn ħaddieħor",
     },
     turnOff: "Itfi l-backups",
+    turnedOff: "Il-backups mitfijin",
+    undo: "Reġġa’ lura",
+    saved: "Is-settings tal-backups ġew issejvjati",
+    row: {
+      failed: "L-aħħar backup falla",
+      copyFailed: "L-aħħar kopja falliet",
+    },
+    tell: {
+      title: "Il-backups mhux qed jaħdmu",
+      copyTitle: "Il-backups mhux qed jiġu kkupjati",
+      body: "{{why}} Helpovi jerġa’ jipprova fil-ħin skedat li jmiss. Ara x’hemm bżonn fil-paġna [Settings > Backups](/settings/backups).",
+    },
     restore: {
       title: "Irkupru",
       footer:
@@ -427,6 +463,22 @@ export const settings: Translated = {
       "Kif il-mowbajls u kompjuters oħra jaslu għal dan Helpovi, mid-dar, mill-uffiċċju jew minn kullimkien.",
     now: "Issa",
     alsoAt: "Jinfetaħ ukoll minn: {{addresses}}.",
+    reach: {
+      checking: "Qed jiċċekkja jekk jinfetaħx",
+      open: "Jinfetaħ",
+      silent: "Ma jinfetaħx",
+      silentWith: {
+        cloudflare:
+          "Helpovi pprova jerġa’ jibda t-tunnel. Iċċekkja l-konnessjoni tal-internet ta’ dan il-kompjuter u d-dominju fil-kont tiegħek ta’ Cloudflare.",
+        cloudflareToken:
+          "Ara fid-dashboard ta’ Cloudflare li t-tunnel hu konness u li l-public hostname tiegħu jwassal għal dan il-kompjuter.",
+        tailscale: "Ara li Tailscale hu konness fuq dan il-kompjuter.",
+        proxy: "Ara li l-proxy qed jaħdem u jgħaddi dan l-indirizz lil Helpovi.",
+        local: "Jinfetaħ fuq dan il-kompjuter biss.",
+        lan: "Jinfetaħ biss fuq apparati fl-istess netwerk.",
+      },
+      again: "Erġa’ ċċekkja",
+    },
     choose: "Ibdlu għal",
     kinds: {
       local: "Dan il-kompjuter biss",
@@ -823,6 +875,8 @@ export const settings: Translated = {
       ordinary: "Verżjoni ġdida",
     },
     when: "Meta l-Bots tiegħek ilestu dak li qed jagħmlu, jinstalla ruħu wara dan il-ħin: {{from}}. L-iktar tard: {{latest}}.",
+    whenQuiet:
+      "Meta ħadd ma jkun qed juża Helpovi u l-Bots tiegħek ilestu dak li qed jagħmlu, jinstalla ruħu wara dan il-ħin: {{from}}. L-iktar tard: {{latest}}.",
     postponed: "Pospost sa dan il-ħin: {{from}}. Wara jinstalla ruħu. L-iktar tard: {{latest}}.",
     hold: {
       hermes:
@@ -867,9 +921,9 @@ export const settings: Translated = {
       update: "Il-verżjoni ta’ qabel għadha taħdem.",
       interrupted: "L-installazzjoni nqatgħet f’nofsha, u l-verżjoni ta’ qabel għadha taħdem.",
     },
-    automatic: "Installa l-aġġornamenti tas-sigurtà awtomatikament",
+    automatic: "Installa l-aġġornamenti awtomatikament",
     automaticHint:
-      "Tirċievi messaġġ qabel u wara kull wieħed. Aġġornamenti oħra jistennew sakemm tinstallahom int.",
+      "Helpovi jħejji l-verżjonijiet il-ġodda fl-isfond u jaqleb għalihom meta ħadd ma jkun qed jużah. Tirċievi messaġġ qabel u wara aġġornament tas-sigurtà.",
     automaticFailed: "Il-bidla ma saritx. Erġa’ pprova.",
     tell: {
       willTitle: "Helpovi {{version}} isolvi problema ta’ sigurtà",
@@ -994,6 +1048,30 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      quietUpdates: {
+        title: "L-aġġornamenti jinstallaw ruħhom",
+        body: "Issa l-verżjonijiet il-ġodda jidħlu meta ħadd ma jkun qed juża Helpovi u l-ebda Bot ma jkun qed jaħdem, mingħajr passi x’issegwi. Wieħed mis-sidien jista’ jitfi dan.",
+      },
+      worksLocally: {
+        title: "Bla interruzzjoni fuq il-kompjuter ta’ Helpovi",
+        body: "Hemmhekk l-app tad-desktop m’għadhiex teħtieġ il-konnessjoni ta’ barra. Fil-browser tista’ tiftaħ l-istess paġna mingħajrha, b’għafsa waħda.",
+      },
+      everyDevice: {
+        title: "In-notifiki jaslu fuq l-apparati kollha tiegħek",
+        body: "Il-mowbajl, il-browsers u l-app tad-desktop issa jirċievu l-istess aħbarijiet flimkien, u notifika li ma setgħetx tasal terġa’ tintbagħat.",
+      },
+      findSettings: {
+        title: "Sib kwalunkwe setting",
+        body: "Is-settings huma fi tliet gruppi, u t-tiftixa ta’ fuqhom tiftaħ dak li qed tfittex, eżatt f’postu.",
+      },
+      keptForms: {
+        title: "Dak li bdejt tikteb jibqa’ hemm",
+        body: "Agħlaq kompitu ġdid, rutina jew kumment f’nofsu, u ssibu hemm meta terġa’ lura, sakemm l-app tibqa’ miftuħa.",
+      },
+      openSource: {
+        title: "Helpovi issa open source",
+        body: "Il-liċenzja tiegħu issa hija Apache 2.0, għalhekk tista’ tużah, tibdlu u tixxerjah, anke għan-negozju tiegħek.",
+      },
       remoteBack: {
         title: "L-aċċess mill-bogħod jerġa’ lura waħdu",
         body: "Jekk tieqaf il-konnessjoni li tiftaħ Helpovi minn postijiet oħra, terġa’ tibda waħedha. It-tiswija ġġibha lura wkoll.",

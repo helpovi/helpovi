@@ -32,6 +32,10 @@ export const shell: Translated = {
     count_other: "{{count}} דברים ממתינים לכם",
     waiting: "ממתין לכם",
     waitingNone: "שום דבר אחר לא ממתין לכם.",
+    next_one: "הבא (נשאר אחד)",
+    next_two: "הבא (נשארו שניים)",
+    next_other: "הבא (נשארו {{count}})",
+    gone: "זה כבר לא ממתין לכם.",
     request: {
       title: "בקשה מאת {{person}} לכתוב אל {{name}}",
       ifAllowed: "אם תאשרו",
@@ -317,6 +321,16 @@ export const shell: Translated = {
   columns: {
     hide: "הסתרת סרגלי הצד",
     show: "הצגת סרגלי הצד",
+  },
+  thisComputer: {
+    offer: "Helpovi פועל במחשב הזה. פתחו אותו מכאן והוא יעבוד גם בלי אינטרנט.",
+    open: "פתיחה מכאן",
+    later: "לא עכשיו",
+    opened: "Helpovi נפתח בכרטיסייה חדשה. אפשר לסגור את זו.",
+    failed: "הוא לא נפתח. ייתכן ש-Helpovi פועל במחשב אחר.",
+    done: "אישור",
+    expired: "הקישור הזה כבר לא תקף",
+    goOn: "פתיחת Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

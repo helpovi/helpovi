@@ -138,7 +138,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Tá an spás oibre fós á shocrú",
-    body: "Níl an duine a shuiteáil Helpovi críochnaithe fós. Leanfaidh an leathanach seo ar aghaidh uaidh féin nuair a bheidh an socrú déanta.",
+    body: "Tá úinéir fós ag socrú an spáis oibre. Leanfaidh an leathanach seo ar aghaidh uaidh féin nuair a bheidh an socrú déanta.",
     model: "Fós le teacht: samhail do na Botanna le smaoineamh léi.",
     bot: "Tá an príomh-Bhot fós á ullmhú.",
     lookAround: "Féach timpeall mar sin féin",

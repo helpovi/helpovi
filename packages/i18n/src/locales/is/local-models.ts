@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Keyrðu líkan á tölvunni sem þú ert að setja upp. Ekkert fer út af tölvunni og notkunin er ókeypis, en svörin koma hægar en frá flestum þjónustum á netinu.",
   loadError: "Ekkert samband við Hermes. Athugaðu hvort Hermes sé í gangi og reyndu aftur.",
   unsupported: "Þessi útgáfa af Hermes getur ekki keyrt líkön á þessari tölvu.",
-  readOnly: "Aðeins sá sem setti Helpovi upp getur breytt þessum líkönum.",
+  readOnly: "Aðeins eigandi getur breytt þessum líkönum.",
   empty: "Hermes hefur engin líkön í boði fyrir þessa tölvu.",
   machine: "Þessi tölva",
   graphics: "Skjákort",

@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Sabon asusu na buƙatar gayyata. Ku nemi link daga wanda ya kafa Helpovi.",
+  signUpClosed: "Sabon asusu na buƙatar gayyata. Ku nemi link daga mai mallakar wurin aiki.",
   invitationInvalid:
     "Wannan link ɗin gayyata ba ya aiki. Ku tabbatar kun kwafa shi duka, ko ku nemi sabo.",
   invitationExpired: "Wa’adin wannan gayyatar ya ƙare. Ku nemi sabon link.",

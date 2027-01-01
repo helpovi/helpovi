@@ -446,6 +446,10 @@ export const files: Translated = {
     empty: "Ende asnjë Bot nuk ka dorëzuar skedarë.",
     partial: "Bisedat e disa Botëve nuk u lexuan, prandaj në këtë listë mund të mungojnë skedarë.",
     loadError: "Skedarët e dorëzuar nga Botët nuk u lexuan.",
+    search: "Kërko sipas emrit",
+    bot: "Boti",
+    anyBot: "Të gjithë Botët",
+    noMatch: "Asnjë skedar nuk përputhet.",
     by: "Nga {{bot}}",
   },
   versions: {

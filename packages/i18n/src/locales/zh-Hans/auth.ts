@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "登录",
   signOut: "退出登录",
   welcomeBack: "欢迎回来",
-  signInHint: "第一次来？找安装 Helpovi 的人要一个邀请链接。",
+  signInHint: "第一次来？找工作区的所有者要一个邀请链接。",
   ownerTitle: "设置 Helpovi",
   ownerIntro: "你是这里的第一位成员，可以管理这个工作区，也可以邀请其他人。",
   dataMissing: "如果这个 Helpovi 原本已经有一家公司，请停在这里：它的数据没有连接到这台服务器。",

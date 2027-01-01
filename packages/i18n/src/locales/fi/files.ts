@@ -450,6 +450,10 @@ export const files: Translated = {
     partial:
       "Joidenkin Bottien keskusteluja ei voitu lukea, joten luettelosta voi puuttua tiedostoja.",
     loadError: "Bottien luovuttamia tiedostoja ei voitu lukea.",
+    search: "Hae nimellä",
+    bot: "Botti",
+    anyBot: "Kaikki Botit",
+    noMatch: "Ei hakua vastaavia tiedostoja.",
     by: "Luovuttaja: {{bot}}",
   },
   versions: {

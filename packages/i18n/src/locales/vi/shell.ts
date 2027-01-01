@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} việc đang chờ bạn",
     waiting: "Đang chờ bạn",
     waitingNone: "Không còn việc nào đang chờ bạn.",
+    next_one: "Tiếp theo (còn {{count}})",
+    next_other: "Tiếp theo (còn {{count}})",
+    gone: "Việc này không còn chờ bạn nữa.",
     request: {
       title: "{{person}} muốn nhắn tin cho {{name}}",
       ifAllowed: "Nếu bạn cho phép",
@@ -306,6 +309,16 @@ export const shell: Translated = {
   columns: {
     hide: "Ẩn thanh bên",
     show: "Hiện thanh bên",
+  },
+  thisComputer: {
+    offer: "Helpovi chạy trên chính máy tính này. Mở tại đây thì không có internet vẫn dùng được.",
+    open: "Mở tại đây",
+    later: "Để sau",
+    opened: "Helpovi đã mở trong tab mới. Bạn có thể đóng tab này.",
+    failed: "Không mở được. Có thể Helpovi đang chạy trên máy tính khác.",
+    done: "OK",
+    expired: "Liên kết này không còn hiệu lực",
+    goOn: "Mở Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

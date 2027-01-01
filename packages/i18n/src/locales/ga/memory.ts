@@ -217,8 +217,7 @@ export const memory: Translated = {
     offSteps:
       "Chun í a chur ar siúl, roghnaigh samhlacha na cuimhne, agus ansin socraigh an chuimhne ar an ríomhaire seo nó úsáid Honcho atá ag rith agat cheana.",
     ownHoncho: "Úsáid Honcho atá ag rith agat cheana",
-    offNotAdmin:
-      "Tá an chuimhne múchta. Tá an duine a shuiteáil Helpovi in ann í a chur ar siúl anseo.",
+    offNotAdmin: "Tá an chuimhne múchta. Tá úinéir in ann í a chur ar siúl anseo.",
     connect: "Cuir ar siúl",
     address: "Seoladh Honcho",
     addressHint:
@@ -245,6 +244,8 @@ export const memory: Translated = {
     notReachable: "Níor fhreagair aon Honcho ag an seoladh sin.",
     ownAddress:
       "Sin é seoladh Helpovi, an ceann a thugtar do Honcho. Scríobh an seoladh a bhfreagraíonn Honcho féin air.",
+    searchFailed:
+      "Freagraíonn an Honcho sin, ach ní oibríonn a chuardach. Seiceáil an tsamhail embedding a úsáideann sé agus bain triail eile as.",
     failed: "Níorbh fhéidir an chuimhne a chur ar siúl. Bain triail eile as.",
     linked: {
       title: "Ríomhairí eile",
@@ -358,6 +359,41 @@ export const memory: Translated = {
         undid: "Is déanaí: chuir {{who}} athrú ar ceal",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Ní ghlacann seirbhís na cuimhne le heochair Helpovi a thuilleadh.",
+    unreachable: "Níl teacht ar sheirbhís na cuimhne.",
+    slow: "Tá seirbhís na cuimhne ag glacadh an iomarca ama le freagairt.",
+    failing: "Tá seirbhís na cuimhne ag freagairt le hearráid.",
+    credit: "Níl aon chreidmheas fágtha sa chuntas ag seirbhís na cuimhne.",
+    stopped: "Tá seirbhís na cuimhne stoptha ar an ríomhaire a bhfuil Helpovi ag rith air.",
+    dockerStopped: "Ritheann an chuimhne in Docker, agus níl Docker ag rith ar ríomhaire Helpovi.",
+    noModel: "Níl aon samhail chuardaigh roghnaithe don chuimhne.",
+    paused: "Tá an chuimhne ar sos, mar atá an obair ar fad.",
+    limit: "Tá an chuimhne ag fanacht mar tá buiséad an spáis oibre caite.",
+    modelCredit:
+      "Níl aon chreidmheas fágtha ag an tseirbhís a ritheann samhail chuardaigh na cuimhne.",
+    modelRefused:
+      "Diúltaíonn an tseirbhís a ritheann samhail chuardaigh na cuimhne don logáil isteach nó don eochair.",
+    modelFailing: "Níl samhail chuardaigh na cuimhne ag freagairt.",
+    start: "Atosaigh an chuimhne",
+    started: "Atosaíodh an chuimhne.",
+    open: {
+      accounts: "Oscail na cuntais samhlacha",
+      budget: "Oscail an buiséad",
+    },
+  },
+  notLearning: {
+    noModel:
+      "Níl aon samhail smaointeoireachta roghnaithe don chuimhne, mar sin níl sí ag foghlaim aon rud nua.",
+    paused: "Tá an obair ar fad ar sos, mar sin níl an chuimhne ag foghlaim aon rud nua.",
+    limit: "Tá buiséad an spáis oibre caite, mar sin níl an chuimhne ag foghlaim aon rud nua.",
+    modelCredit:
+      "Níl aon chreidmheas fágtha ag an tseirbhís a ritheann samhail smaointeoireachta na cuimhne, mar sin níl an chuimhne ag foghlaim aon rud nua.",
+    modelRefused:
+      "Diúltaíonn an tseirbhís a ritheann samhail smaointeoireachta na cuimhne don logáil isteach nó don eochair, mar sin níl an chuimhne ag foghlaim aon rud nua.",
+    modelFailing:
+      "Níl samhail smaointeoireachta na cuimhne ag freagairt, mar sin níl an chuimhne ag foghlaim aon rud nua.",
   },
   host: {
     title: "Cuimhne ar an ríomhaire seo",

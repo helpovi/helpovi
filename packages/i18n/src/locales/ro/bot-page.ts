@@ -69,6 +69,8 @@ export const botPage: Translated = {
     title: "Aspect și comportament",
     save: "Salvează modificările",
     discard: "Renunță",
+    overtaken:
+      "Între timp, cineva a modificat aceeași parte. „Salvează modificările” pune versiunea ta în loc, „Renunță” o afișează pe cealaltă.",
   },
   initiative: {
     title: "Ce aduce în discuție",

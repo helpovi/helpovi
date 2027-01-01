@@ -447,6 +447,10 @@ export const files: Translated = {
     empty: "De Bots hebben nog geen bestanden opgeleverd.",
     partial: "De chats van sommige Bots zijn niet geladen, dus er kunnen bestanden ontbreken.",
     loadError: "Laden wat de Bots hebben opgeleverd, is niet gelukt.",
+    search: "Op naam zoeken",
+    bot: "Bot",
+    anyBot: "Alle Bots",
+    noMatch: "Geen bestanden gevonden.",
     by: "Van {{bot}}",
   },
   versions: {

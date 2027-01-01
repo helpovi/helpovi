@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Skrá inn",
   signOut: "Skrá út",
   welcomeBack: "Gott að sjá þig aftur",
-  signInHint: "Er þetta fyrsta skiptið þitt hér? Biddu þann sem setti Helpovi upp um boðstengil.",
+  signInHint: "Er þetta fyrsta skiptið þitt hér? Biddu eiganda vinnusvæðisins um boðstengil.",
   ownerTitle: "Setja Helpovi upp",
   ownerIntro: "Hér er enginn annar enn. Þú getur stjórnað vinnusvæðinu og boðið öðrum.",
   dataMissing:

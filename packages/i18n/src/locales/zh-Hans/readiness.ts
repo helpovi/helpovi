@@ -5,6 +5,11 @@ export const readiness: Translated = {
   introMember: "这里列出已经设置好的和还缺少的。缺少的部分由所有者完成。",
   ask: "让 {{main}} 完成设置",
   draft: "帮我完成 Helpovi 的设置：检查还缺什么，能设置的都设置好，然后告诉我哪些只能由我来做。",
+  server: {
+    ask: "问 {{name}}",
+    background: "Hermes 中的聊天软件服务和定时任务停止运行了。帮我重启，并告诉我停止的原因。",
+    plugin: "Hermes 中的 helpovi 插件关闭了。帮我开启，正常运行后告诉我。",
+  },
   failed: "暂时无法读取设置情况。",
   allSet: "需要设置的都已设置好。",
   todo_other: "{{count}} 项待办",

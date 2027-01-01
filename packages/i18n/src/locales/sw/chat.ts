@@ -1184,6 +1184,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Kumbukumbu hazijibu. {{name}} anafanya kazi bila hizo kwa sasa.",
+      because: "{{why}} {{name}} anafanya kazi bila kumbukumbu yake kwa sasa.",
+      unsure:
+        "Kumbukumbu haikuthibitisha baadhi ya aliyoambiwa {{name}}, kwa hiyo huenda hayakuhifadhiwa.",
       lost: "Kumbukumbu zinajibu tena, lakini baadhi ya aliyoambiwa {{name}} wakati huo hayakuhifadhiwa.",
       open: "Angalia kumbukumbu",
     },

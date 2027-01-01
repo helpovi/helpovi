@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Andaa kompyuta za Bot wako",
     body: "Kila Bot anapata kompyuta yake ndogo kwenye seva, takriban MB 200, inayosakinishwa mara moja tu. Kisha unaweza kuwatazama wakifanya kazi na kuchukua udhibiti wakikuhitaji.",
-    member:
-      "{{name}} bado hana kompyuta. Mtu aliyesakinisha Helpovi anaweza kuiongeza kwenye ukurasa huu.",
+    member: "{{name}} bado hana kompyuta. Mmiliki anaweza kuiongeza kwenye ukurasa huu.",
     whatTitle: "Kinachosakinishwa",
     what: "Skrini pepe na mazingira mepesi ya kompyuta (TigerVNC na Xfce) kutoka kwenye kidhibiti cha vifurushi cha seva yenyewe. Hakuna kinachoendeshwa hadi kompyuta ya Bot iwashwe.",
     start: "Andaa",

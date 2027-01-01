@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} مورد منتظر شماست",
     waiting: "منتظر شما",
     waitingNone: "چیز دیگری منتظر شما نیست.",
+    next_one: "بعدی ({{count}} مورد مانده)",
+    next_other: "بعدی ({{count}} مورد مانده)",
+    gone: "این مورد دیگر منتظر شما نیست.",
     request: {
       title: "{{person}} می‌خواهد به ربات {{name}} پیام بدهد",
       ifAllowed: "اگر اجازه بدهید",
@@ -304,6 +307,16 @@ export const shell: Translated = {
   columns: {
     hide: "پنهان کردن ستون‌های کناری",
     show: "نمایش ستون‌های کناری",
+  },
+  thisComputer: {
+    offer: "Helpovi روی همین کامپیوتر اجرا می‌شود. از اینجا بازش کنید تا بدون اینترنت هم کار کند.",
+    open: "باز کردن از اینجا",
+    later: "حالا نه",
+    opened: "Helpovi در تب جدیدی باز شد. می‌توانید این تب را ببندید.",
+    failed: "باز نشد. شاید Helpovi روی کامپیوتر دیگری اجرا می‌شود.",
+    done: "باشه",
+    expired: "این لینک دیگر معتبر نیست",
+    goOn: "باز کردن Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

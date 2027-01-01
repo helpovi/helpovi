@@ -146,7 +146,7 @@ export const voice: Translated = {
     saved: "Ohùn {{name}} ti wọ ìpamọ́ · {{voice}}",
     savedAll: "Ohùn gbogbo Bot ti wọ ìpamọ́ · {{voice}}",
     hello: "Pẹ̀lẹ́ o, èmi ni {{name}}. Bí ohùn mi ṣe rí nìyí.",
-    member: "Ẹni tó ṣètò Helpovi ló ń yan ohùn.",
+    member: "Olùdarí ló ń yan ohùn.",
     loadError: "Ààtò ohùn kò ṣeé kà. Rí i dájú pé Hermes ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
   },
 };

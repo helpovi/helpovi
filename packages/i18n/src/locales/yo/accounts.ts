@@ -9,7 +9,7 @@ export const accounts: Translated = {
       "Módẹ́lì yìí ni {{name}} ń lò, òun náà sì ni àwọn Bot tuntun lórí kọ̀ǹpútà yìí máa fi bẹ̀rẹ̀.",
   },
   loadError: "Módẹ́lì kò ṣí báyìí. Rí i dájú pé Hermes ń ṣiṣẹ́, kí o sì tún gbìyànjú.",
-  readOnly: "Ẹni tó ṣètò Helpovi nìkan ló lè yí módẹ́lì àti olùpèsè padà.",
+  readOnly: "Olùdarí nìkan ló lè yí módẹ́lì àti olùpèsè padà.",
   defaultTitle: "Módẹ́lì àtilẹ̀wá",
   defaultNone: "Kò tíì sí",
   defaultFooter:

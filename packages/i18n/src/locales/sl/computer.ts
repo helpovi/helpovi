@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Nastavite računalnike za Bote",
     body: "Vsak Bot dobi na strežniku svoje majhno namizje. Namesti se enkrat in zasede približno 200 MB. Nato lahko opazujete delo Botov in prevzamete nadzor, ko vas potrebujejo.",
-    member:
-      "{{name}} še nima računalnika. Na tej strani ga lahko doda oseba, ki je namestila Helpovi.",
+    member: "{{name}} še nima računalnika. Na tej strani ga lahko doda lastnik.",
     whatTitle: "Kaj se namesti",
     what: "Navidezni zaslon in preprosto namizje (TigerVNC in Xfce) iz upravitelja paketov strežnika. Nič se ne zažene, dokler ne vklopite računalnika katerega od Botov.",
     start: "Nastavi",

@@ -65,6 +65,8 @@ export const botPage: Translated = {
     title: "Aussehen und Verhalten",
     save: "Änderungen speichern",
     discard: "Verwerfen",
+    overtaken:
+      "Inzwischen hat jemand dieselbe Stelle geändert. Speicherst du, gilt deine Fassung. Mit „Verwerfen“ siehst du die andere.",
   },
   initiative: {
     title: "Was der Bot von sich aus vorbringt",

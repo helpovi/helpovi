@@ -419,6 +419,10 @@ export const files: Translated = {
     empty: "Kò tíì sí Bot tó fi fáìlì jíṣẹ́.",
     partial: "Ìtàkùrọ̀sọ àwọn Bot kan kò ṣeé kà, nítorí náà àwọn fáìlì kan lè má sí nínú àtòjọ yìí.",
     loadError: "Àwọn fáìlì tí Bot fi jíṣẹ́ kò ṣí.",
+    search: "Fi orúkọ wá a",
+    bot: "Bot",
+    anyBot: "Gbogbo Bot",
+    noMatch: "Kò sí fáìlì tó bá a mu.",
     by: "Láti ọ̀dọ̀ {{bot}}",
   },
   versions: {

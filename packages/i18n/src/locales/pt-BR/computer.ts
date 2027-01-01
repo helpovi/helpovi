@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Configure computadores para seus Bots",
     body: "Cada Bot ganha uma pequena área de trabalho própria no servidor, com cerca de 200 MB, instalada uma única vez. Depois, você pode assistir ao trabalho e assumir o controle quando precisarem de você.",
-    member:
-      "{{name}} ainda não tem computador. Quem instalou o Helpovi pode adicionar por esta página.",
+    member: "{{name}} ainda não tem computador. Um proprietário pode adicionar por esta página.",
     whatTitle: "O que será instalado",
     what: "Uma tela virtual e uma área de trabalho leve (TigerVNC e Xfce), pelo gerenciador de pacotes do próprio servidor. Nada é executado até o computador de um Bot ser ligado.",
     start: "Configurar",

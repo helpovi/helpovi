@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "새 계정을 만들려면 초대가 필요해요. Helpovi를 설치한 사람에게 링크를 요청하세요.",
+  signUpClosed: "새 계정을 만들려면 초대가 필요해요. 워크스페이스 소유자에게 링크를 요청하세요.",
   invitationInvalid:
     "쓸 수 없는 초대 링크예요. 링크를 끝까지 복사했는지 확인하거나 새 링크를 요청하세요.",
   invitationExpired: "만료된 초대예요. 새 링크를 요청하세요.",

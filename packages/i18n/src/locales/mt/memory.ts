@@ -214,7 +214,7 @@ export const memory: Translated = {
     offSteps:
       "Biex tixgħelha, agħżel il-mudelli tal-memorja, imbagħad issettjaha fuq dan il-kompjuter, jew uża Honcho li diġà għandek.",
     ownHoncho: "Uża Honcho li diġà għandek",
-    offNotAdmin: "Il-memorja mitfija. Jista’ jixgħelha minn hawn min installa Helpovi.",
+    offNotAdmin: "Il-memorja mitfija. Jista’ jixgħelha minn hawn wieħed mis-sidien.",
     connect: "Ixgħel",
     address: "Indirizz ta’ Honcho",
     addressHint: "Fejn jirrispondi Honcho tiegħek, bħal https://honcho.example.com.",
@@ -240,6 +240,8 @@ export const memory: Translated = {
     notReachable: "L-ebda Honcho ma wieġeb f’dak l-indirizz.",
     ownAddress:
       "Dak hu l-indirizz ta’ Helpovi, li jingħata lil Honcho. Daħħal l-indirizz fejn jirrispondi Honcho nnifsu.",
+    searchFailed:
+      "Dak is-server ta’ Honcho jirrispondi, imma t-tiftix tiegħu ma jaħdimx. Iċċekkja l-mudell tal-embedding li juża u erġa’ pprova.",
     failed: "Il-memorja ma nxtegħlitx. Erġa’ pprova.",
     linked: {
       title: "Kompjuters oħra",
@@ -350,6 +352,42 @@ export const memory: Translated = {
         undid: "L-aħħar: bidla mreġġgħa lura minn {{who}}",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Is-servizz tal-memorja m’għadux jaċċetta ċ-ċavetta ta’ Helpovi.",
+    unreachable: "Is-servizz tal-memorja mhux qed jirrispondi.",
+    slow: "Is-servizz tal-memorja qed idum wisq biex jirrispondi.",
+    failing: "Is-servizz tal-memorja qed jirrispondi bi żball.",
+    credit: "Il-kreditu tal-kont tas-servizz tal-memorja spiċċa.",
+    stopped: "Is-servizz tal-memorja waqaf fuq il-kompjuter li jħaddem Helpovi.",
+    dockerStopped:
+      "Il-memorja taħdem f’Docker, li bħalissa mhux qed jaħdem fuq il-kompjuter ta’ Helpovi.",
+    noModel: "Għad m’hemmx mudell tat-tiftix magħżul għall-memorja.",
+    paused: "Il-memorja ppawżata, bħax-xogħol kollu.",
+    limit: "Il-memorja qed tistenna għax intlaħaq il-limitu tal-baġit tal-ispazju tax-xogħol.",
+    modelCredit: "Il-kreditu tas-servizz tal-mudell tat-tiftix tal-memorja spiċċa.",
+    modelRefused:
+      "Is-servizz tal-mudell tat-tiftix tal-memorja qed jirrifjuta d-dħul jew iċ-ċavetta.",
+    modelFailing: "Il-mudell tat-tiftix tal-memorja mhux qed jirrispondi.",
+    start: "Erġa’ ibda l-memorja",
+    started: "Il-memorja reġgħet bdiet.",
+    open: {
+      accounts: "Iftaħ il-kontijiet tal-mudelli",
+      budget: "Iftaħ il-baġit",
+    },
+  },
+  notLearning: {
+    noModel:
+      "M’hemmx mudell tal-ħsieb magħżul għall-memorja, għalhekk mhix qed titgħallem xejn ġdid.",
+    paused: "Ix-xogħol kollu ppawżat, għalhekk il-memorja mhix qed titgħallem xejn ġdid.",
+    limit:
+      "Intlaħaq il-limitu tal-baġit tal-ispazju tax-xogħol, għalhekk il-memorja mhix qed titgħallem xejn ġdid.",
+    modelCredit:
+      "Il-kreditu tas-servizz tal-mudell tal-ħsieb tal-memorja spiċċa, għalhekk il-memorja mhix qed titgħallem xejn ġdid.",
+    modelRefused:
+      "Is-servizz tal-mudell tal-ħsieb tal-memorja qed jirrifjuta d-dħul jew iċ-ċavetta, għalhekk il-memorja mhix qed titgħallem xejn ġdid.",
+    modelFailing:
+      "Il-mudell tal-ħsieb tal-memorja mhux qed jirrispondi, għalhekk il-memorja mhix qed titgħallem xejn ġdid.",
   },
   host: {
     title: "Memorja fuq dan il-kompjuter",

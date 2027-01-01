@@ -1,7 +1,8 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "Për një llogari të re duhet ftesë. Kërkoji një link personit që instaloi Helpovi.",
+  signUpClosed:
+    "Për një llogari të re duhet ftesë. Kërkoji një link një pronari të hapësirës së punës.",
   invitationInvalid:
     "Ky link ftese nuk vlen. Kontrollo nëse e ke kopjuar të plotë ose kërko një të ri.",
   invitationExpired: "Kjo ftesë ka skaduar. Kërko një link të ri.",

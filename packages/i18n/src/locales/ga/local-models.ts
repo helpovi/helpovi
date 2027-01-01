@@ -7,7 +7,7 @@ export const localModels: Translated = {
   loadError:
     "Níl Hermes ag freagairt faoi láthair. Féach an bhfuil sé ag rith agus bain triail eile as.",
   unsupported: "Ní féidir leis an leagan seo de Hermes samhlacha a rith ar an ríomhaire seo.",
-  readOnly: "Níl ach an duine a shuiteáil Helpovi in ann na samhlacha seo a athrú.",
+  readOnly: "Níl ach úinéir in ann na samhlacha seo a athrú.",
   empty: "Níl aon samhail ag Hermes don ríomhaire seo.",
   machine: "An ríomhaire seo",
   graphics: "Cárta grafaice",

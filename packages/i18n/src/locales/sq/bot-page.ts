@@ -63,6 +63,8 @@ export const botPage: Translated = {
     title: "Dukja dhe sjellja",
     save: "Ruaj ndryshimet",
     discard: "Mos i ruaj",
+    overtaken:
+      "Ndërkohë dikush ndryshoi të njëjtën pjesë. “Ruaj ndryshimet” mban variantin tënd, “Mos i ruaj” shfaq tjetrin.",
   },
   initiative: {
     title: "Çfarë ngre vetë",

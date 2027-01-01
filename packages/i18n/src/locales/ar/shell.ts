@@ -38,6 +38,13 @@ export const shell: Translated = {
     count_other: "{{count}} عنصر بانتظارك",
     waiting: "بانتظارك",
     waitingNone: "لا شيء آخر بانتظارك.",
+    next_zero: "التالي (لم يبقَ شيء)",
+    next_one: "التالي (بقي واحد)",
+    next_two: "التالي (بقي اثنان)",
+    next_few: "التالي (بقي {{count}})",
+    next_many: "التالي (بقي {{count}})",
+    next_other: "التالي (بقي {{count}})",
+    gone: "لم يعد هذا بانتظارك.",
     request: {
       title: "طلب من {{person}} لمراسلة البوت {{name}}",
       ifAllowed: "إذا سمحت بذلك",
@@ -365,6 +372,16 @@ export const shell: Translated = {
   columns: {
     hide: "إخفاء الشريطين الجانبيين",
     show: "إظهار الشريطين الجانبيين",
+  },
+  thisComputer: {
+    offer: "يعمل Helpovi على هذا الكمبيوتر. افتحه من هنا ليعمل حتى دون إنترنت.",
+    open: "فتح من هنا",
+    later: "ليس الآن",
+    opened: "فُتح Helpovi في علامة تبويب جديدة. يمكنك إغلاق هذه.",
+    failed: "لم يُفتح. ربما يعمل Helpovi على كمبيوتر آخر.",
+    done: "حسنًا",
+    expired: "لم يعد هذا الرابط صالحًا",
+    goOn: "فتح Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

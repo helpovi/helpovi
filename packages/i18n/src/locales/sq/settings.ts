@@ -16,7 +16,7 @@ export const settings: Translated = {
     failed: "Riparimi u ndal para se të mbaronte. Provoje përsëri.",
     notInstalled: "Ky server nuk ka një instalim që Helpovi mund ta riparojë.",
   },
-  readOnly: "Këtë e ndryshon vetëm personi që instaloi Helpovi.",
+  readOnly: "Këtë mund ta ndryshojë vetëm një pronar.",
   mainBot: {
     fallback: "Boti yt kryesor",
   },
@@ -33,8 +33,22 @@ export const settings: Translated = {
     backups: "Kopjet rezervë",
     memory: "Kujtesa",
     server: "Serveri",
+    changes: "Historiku i ndryshimeve",
     deleted: "Të fshirat",
     about: "Rreth Helpovi",
+  },
+  groups: {
+    you: "Ti",
+    workspace: "Hapësira e punës dhe Botët",
+    server: "Serveri dhe qasja",
+  },
+  search: {
+    label: "Kërko te cilësimet",
+    results: "Cilësimet e gjetura",
+    found_one: "U gjet {{count}} cilësim",
+    found_other: "U gjetën {{count}} cilësime",
+    none: "Asnjë cilësim nuk përputhet. Provo një fjalë tjetër.",
+    everywhere: "Kërko në gjithë Helpovi",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -163,6 +177,9 @@ export const settings: Translated = {
       title: "Bëj rregullisht kopje rezervë të hapësirës së punës",
       body: "Çdo kopje enkriptohet me një çelës rikuperimi që e mban vetëm ti. Pa çelësin askush nuk e hap dot një kopje, as Helpovi.",
       start: "Aktivizo kopjet rezervë",
+      bodyKept:
+        "Kopjet rezervë vazhdojnë me çelësin e rikuperimit që ruajte më parë. Nëse nuk e ke më, krijo një të ri.",
+      resume: "Aktivizo me çelësin e ruajtur",
     },
     key: {
       title: "Çelësi yt i rikuperimit",
@@ -178,7 +195,9 @@ export const settings: Translated = {
       saved: "E ruajta çelësin e rikuperimit",
       turnOn: "Aktivizo kopjet rezervë",
       useNew: "Përdor çelësin e ri",
+      cancel: "Anulo",
       failed: "Çelësi nuk u krijua. Provo përsëri.",
+      gone: "Pas këtij çelësi rikuperimi u krijua një tjetër, prandaj kopjet rezervë nuk e përdorin këtë. Krijo një çelës të ri dhe ruaje.",
     },
     status: {
       title: "Statusi",
@@ -245,6 +264,8 @@ export const settings: Translated = {
       sixHours: "Çdo 6 orë",
       hourly: "Çdo orë",
       weekly: "Çdo të diel në orën 04:00",
+      custom: "Orar tjetër",
+      clock: "Sipas orës së serverit ({{zone}}).",
       label: "Shprehja cron",
       hint: "Minuta, ora, dita e muajit, muaji dhe dita e javës, sipas orës së serverit ({{zone}}).",
       next: "Në vijim: {{runs}}.",
@@ -305,6 +326,18 @@ export const settings: Translated = {
       newKeyHint: "Nëse të tanishmin mund ta ketë parë dikush tjetër",
     },
     turnOff: "Çaktivizo kopjet rezervë",
+    turnedOff: "Kopjet rezervë janë joaktive",
+    undo: "Zhbëj",
+    saved: "Cilësimet e kopjeve rezervë u ruajtën",
+    row: {
+      failed: "Kopja e fundit rezervë dështoi",
+      copyFailed: "Kopjimi i fundit dështoi",
+    },
+    tell: {
+      title: "Kopjet rezervë nuk po krijohen",
+      copyTitle: "Kopjet rezervë nuk po kopjohen",
+      body: "{{why}} Helpovi provon përsëri në kohën tjetër të planifikuar. Shiko çfarë duhet te [Cilësimet > Kopjet rezervë](/settings/backups).",
+    },
     restore: {
       title: "Restaurimi",
       footer:
@@ -416,6 +449,22 @@ export const settings: Translated = {
       "Si hapet ky Helpovi nga telefonat dhe kompjuterët e tjerë, në shtëpi, në zyrë ose kudo.",
     now: "Tani",
     alsoAt: "Hapet edhe te {{addresses}}.",
+    reach: {
+      checking: "Po kontrollohet nëse hapet",
+      open: "Hapet",
+      silent: "Nuk hapet",
+      silentWith: {
+        cloudflare:
+          "Helpovi provoi ta niste përsëri tunelin. Kontrollo lidhjen e internetit të këtij kompjuteri dhe domenin në llogarinë tënde në Cloudflare.",
+        cloudflareToken:
+          "Kontrollo në panelin e Cloudflare nëse tuneli është i lidhur dhe nëse public hostname i tij të çon te ky kompjuter.",
+        tailscale: "Kontrollo nëse Tailscale është i lidhur në këtë kompjuter.",
+        proxy: "Kontrollo nëse proxy po punon dhe nëse ia kalon këtë adresë Helpovi.",
+        local: "Hapet vetëm në këtë kompjuter.",
+        lan: "Hapet vetëm në pajisjet e të njëjtit rrjet.",
+      },
+      again: "Kontrollo përsëri",
+    },
     choose: "Ndryshoje në",
     kinds: {
       local: "Vetëm ky kompjuter",
@@ -798,6 +847,8 @@ export const settings: Translated = {
       ordinary: "Version i ri",
     },
     when: "Instalohet vetë sapo Botët e tu të mbarojnë punën që kanë në dorë. Jo më herët se: {{from}}. Më së voni: {{latest}}.",
+    whenQuiet:
+      "Instalohet vetë kur askush nuk po përdor Helpovi dhe Botët e tu mbarojnë punën që kanë nisur (jo para: {{from}}, jo pas: {{latest}}).",
     postponed: "U shty deri: {{from}}. Pastaj instalohet vetë, më së voni: {{latest}}.",
     hold: {
       hermes:
@@ -841,9 +892,9 @@ export const settings: Translated = {
       update: "Vazhdon të punojë versioni i mëparshëm.",
       interrupted: "Instalimi u ndërpre dhe vazhdon të punojë versioni i mëparshëm.",
     },
-    automatic: "Instalo automatikisht përditësimet e sigurisë",
+    automatic: "Instalo automatikisht përditësimet",
     automaticHint:
-      "Merr një mesazh para dhe pas secilit. Përditësimet e tjera presin derisa t’i instalosh ti.",
+      "Helpovi i përgatit versionet e reja në sfond dhe kalon te to kur askush nuk po e përdor. Merr një mesazh para dhe pas një përditësimi sigurie.",
     automaticFailed: "Nuk u ndryshua. Provo përsëri.",
     tell: {
       willTitle: "Helpovi {{version}} rregullon një problem sigurie",
@@ -962,6 +1013,30 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      quietUpdates: {
+        title: "Përditësimet instalohen vetë",
+        body: "Versionet e reja tani instalohen kur askush nuk përdor Helpovi dhe asnjë Bot nuk punon. Nuk duhet të bësh asgjë. Një pronar mund ta çaktivizojë këtë.",
+      },
+      worksLocally: {
+        title: "Pa ndërprerje në kompjuterin e Helpovi",
+        body: "Atje aplikacioni për kompjuter nuk ka më nevojë për lidhjen e jashtme. Edhe shfletuesi të ofron ta hapësh të njëjtën faqe pa të, me një shtypje.",
+      },
+      everyDevice: {
+        title: "Njoftimet vijnë në të gjitha pajisjet e tua",
+        body: "Telefoni, shfletuesit dhe aplikacioni për kompjuter tani i marrin lajmet njëkohësisht. Kur një njoftim nuk dorëzohet dot, Helpovi provon përsëri.",
+      },
+      findSettings: {
+        title: "Gjej çdo cilësim",
+        body: "Cilësimet janë në tri grupe, dhe kërkimi sipër tyre hap atë që do, pikërisht në vendin e vet.",
+      },
+      keptForms: {
+        title: "Ajo që nise të shkruash nuk humbet",
+        body: "Mbylle në mes një detyrë të re, një rutinë ose një koment, dhe e gjen aty kur të kthehesh, për sa kohë aplikacioni mbetet i hapur.",
+      },
+      openSource: {
+        title: "Helpovi tani është me kod të hapur",
+        body: "Licenca e tij tani është Apache 2.0, prandaj mund ta përdorësh, ta ndryshosh dhe ta ndash me të tjerë, edhe për biznesin tënd.",
+      },
       remoteBack: {
         title: "Qasja në distancë kthehet vetë",
         body: "Nëse ndalet lidhja që e hap Helpovi nga vende të tjera, ajo nis përsëri vetë. E kthen edhe riparimi.",

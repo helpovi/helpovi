@@ -1170,6 +1170,7 @@ export const company: Translated = {
       undo: "Anulează",
       failed: "Nu s-a putut salva prețul. Încearcă din nou.",
       footer: "O sumă fixă, pe lângă cheltuiala de mai sus. Niciun buget nu o ia în calcul.",
+      only: "Folosește doar ce acoperă abonamentele",
     },
     limits: {
       measure: "Ce să limitezi",
@@ -1658,6 +1659,15 @@ export const company: Translated = {
   changes: {
     title: "Istoricul modificărilor",
     noneHere: "Nicio modificare aici încă.",
+    kinds: "Tipul modificării",
+    kind: {
+      all: "Toate",
+      settings: "Reguli și setări",
+      money: "Bani",
+      work: "Muncă",
+      people: "Persoane și acces",
+    },
+    noneOfKind: "Nu există încă modificări de acest tip.",
     intro:
       "Ce s-a modificat în felul în care funcționează spațiul tău de lucru și cine a făcut-o. Poți anula ultima modificare.",
     loadError:
@@ -1927,8 +1937,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} a stabilit ca Boții să lucreze doar pe computerul lor",
     ownComputerOff: "{{name}} le-a permis din nou Boților să lucreze și pe alte computere",
     helpoviUpdate: {
-      automaticOn: "{{name}} a activat actualizările automate de securitate Helpovi",
-      automaticOff: "{{name}} a dezactivat actualizările automate de securitate Helpovi",
+      automaticOn: "{{name}} a activat actualizările automate Helpovi",
+      automaticOff: "{{name}} a dezactivat actualizările automate Helpovi",
       postponed: "{{name}} a amânat actualizarea la Helpovi {{version}}",
       asked: "{{name}} a pornit instalarea Helpovi {{version}}",
       installed: "S-a instalat Helpovi {{version}} în locul versiunii {{from}}",

@@ -19,8 +19,7 @@ export const computer: Translated = {
   setup: {
     title: "Siapkan komputer untuk Bot Anda",
     body: "Setiap Bot mendapat desktop kecil sendiri di server, sekitar 200 MB, cukup diinstal sekali. Setelah itu, Anda bisa memantau Bot bekerja dan mengambil alih saat diperlukan.",
-    member:
-      "{{name}} belum punya komputer. Orang yang menyiapkan Helpovi bisa menambahkannya dari halaman ini.",
+    member: "{{name}} belum punya komputer. Pemilik bisa menambahkannya dari halaman ini.",
     whatTitle: "Yang diinstal",
     what: "Layar virtual dan desktop ringan (TigerVNC dan Xfce) dari pengelola paket server. Tidak ada yang berjalan sampai komputer salah satu Bot dinyalakan.",
     start: "Siapkan",

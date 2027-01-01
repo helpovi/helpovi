@@ -28,6 +28,8 @@ export const shell: Translated = {
     count_other: "Ohun {{count}} ń dúró dè ọ́",
     waiting: "Ń dúró dè ọ́",
     waitingNone: "Kò sí ohun mìíràn tó ń dúró dè ọ́.",
+    next_other: "Èyí tó kàn (ó ku {{count}})",
+    gone: "Èyí kò dúró dè ọ́ mọ́.",
     request: {
       title: "{{person}} fẹ́ kọ̀wé sí {{name}}",
       ifAllowed: "Tí o bá gbà á láàyè",
@@ -289,6 +291,16 @@ export const shell: Translated = {
   columns: {
     hide: "Bo mẹ́nù ẹ̀gbẹ́ mọ́lẹ̀",
     show: "Fi mẹ́nù ẹ̀gbẹ́ hàn",
+  },
+  thisComputer: {
+    offer: "Orí kọ̀ǹpútà yìí ni Helpovi ti ń ṣiṣẹ́. Ṣí i níbí, á máa ṣiṣẹ́ láìsí ayélujára pàápàá.",
+    open: "Ṣí i níbí",
+    later: "Kì í ṣe báyìí",
+    opened: "Helpovi ti ṣí nínú táàbù tuntun. O lè pa èyí dé.",
+    failed: "Kò ṣí. Ó lè jẹ́ pé orí kọ̀ǹpútà mìíràn ni Helpovi ti ń ṣiṣẹ́.",
+    done: "Ó dáa",
+    expired: "Líǹkì yìí kò ṣiṣẹ́ mọ́",
+    goOn: "Ṣí Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

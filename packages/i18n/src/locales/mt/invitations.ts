@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Qed jinħoloq…",
   readyTitle: "Il-link tal-istedina lest",
   readyNote: "Ikkopjah u ibagħtu lill-persuna. Ma jerġax jidher.",
+  onlyHere:
+    "Dan il-link jinfetaħ fuq dan il-kompjuter biss. Issettja l-aċċess mill-bogħod qabel ma tistieden lil xi ħadd, biex il-link jaħdem għalih ukoll.",
   link: "Link tal-istedina",
   copy: "Ikkopja l-link",
   copied: "Ikkupjat",

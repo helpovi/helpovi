@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "روتین‌ها",
   botIntro: "کارهایی که {{name}} سر وقت و خودکار انجام می‌دهد. نتیجه‌ها در گفتگو می‌آید.",
   allIntro: "همهٔ کارهایی که ربات‌ها خودکار انجام می‌دهند",
+  find: {
+    label: "جستجوی روتین‌ها",
+    noMatch: "روتینی پیدا نشد.",
+    clear: "پاک کردن فیلترها",
+  },
   count_one: "{{count}} روتین",
   count_other: "{{count}} روتین",
   onCount: "{{count}} روشن",

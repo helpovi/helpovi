@@ -10,7 +10,7 @@ export const accounts: Translated = {
   },
   loadError:
     "Malleja ei voi ladata juuri nyt. Tarkista, että Hermes on käynnissä, ja yritä uudelleen.",
-  readOnly: "Vain Helpovin asentaja voi muuttaa malleja ja palveluja.",
+  readOnly: "Vain omistaja voi muuttaa malleja ja palveluja.",
   defaultTitle: "Oletusmalli",
   defaultNone: "Ei vielä mallia",
   defaultFooter:

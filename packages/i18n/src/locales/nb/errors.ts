@@ -2,7 +2,7 @@ import type { Translated } from "../../translation";
 
 export const errors: Translated = {
   signUpClosed:
-    "Du trenger en invitasjon for å opprette konto. Be den som satte opp Helpovi, om en lenke.",
+    "Du trenger en invitasjon for å opprette konto. Be en eier av arbeidsområdet om en lenke.",
   invitationInvalid:
     "Denne invitasjonslenken fungerer ikke. Sjekk at du kopierte hele, eller be om en ny.",
   invitationExpired: "Invitasjonen er utløpt. Be om en ny lenke.",

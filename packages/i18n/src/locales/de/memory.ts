@@ -200,8 +200,7 @@ export const memory: Translated = {
     offSteps:
       "Wähle dafür zuerst die Modelle des Gedächtnisses. Richte es dann auf diesem Computer ein oder nutze ein Honcho, das bei dir schon läuft.",
     ownHoncho: "Eigenes laufendes Honcho nutzen",
-    offNotAdmin:
-      "Das Gedächtnis ist aus. Die Person, die Helpovi eingerichtet hat, kann es hier einschalten.",
+    offNotAdmin: "Das Gedächtnis ist aus. Ein Admin kann es hier einschalten.",
     connect: "Einschalten",
     address: "Honcho-Adresse",
     addressHint: "Unter dieser Adresse antwortet dein Honcho, z. B. https://honcho.example.com.",
@@ -227,6 +226,8 @@ export const memory: Translated = {
     notReachable: "Unter dieser Adresse hat kein Honcho geantwortet.",
     ownAddress:
       "Das ist die Adresse von Helpovi, die Honcho bekommt. Gib die Adresse ein, unter der Honcho selbst antwortet.",
+    searchFailed:
+      "Dieses Honcho antwortet, aber seine Suche funktioniert nicht. Prüfe das Embedding-Modell, das es nutzt, und versuch es noch einmal.",
     failed: "Das Gedächtnis konnte nicht eingeschaltet werden. Versuch es noch einmal.",
     linked: {
       title: "Andere Computer",
@@ -321,6 +322,40 @@ export const memory: Translated = {
         undid: "Zuletzt: Änderung rückgängig gemacht von {{who}}",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Der Gedächtnisdienst nimmt den Schlüssel von Helpovi nicht mehr an.",
+    unreachable: "Der Gedächtnisdienst ist nicht erreichbar.",
+    slow: "Der Gedächtnisdienst braucht zu lange für eine Antwort.",
+    failing: "Der Gedächtnisdienst antwortet mit einem Fehler.",
+    credit: "Das Guthaben auf dem Konto beim Gedächtnisdienst ist aufgebraucht.",
+    stopped: "Der Gedächtnisdienst läuft auf dem Computer von Helpovi nicht mehr.",
+    dockerStopped:
+      "Das Gedächtnis läuft in Docker, und Docker läuft auf dem Computer von Helpovi gerade nicht.",
+    noModel: "Für das Gedächtnis ist kein Suchmodell ausgewählt.",
+    paused: "Alle Arbeit ist pausiert, auch das Gedächtnis.",
+    limit: "Das Gedächtnis wartet, weil der Workspace sein Budget erreicht hat.",
+    modelCredit: "Beim Dienst des Suchmodells für das Gedächtnis ist das Guthaben aufgebraucht.",
+    modelRefused:
+      "Der Dienst des Suchmodells für das Gedächtnis lehnt die Anmeldung oder den Schlüssel ab.",
+    modelFailing: "Das Suchmodell des Gedächtnisses antwortet nicht.",
+    start: "Gedächtnis neu starten",
+    started: "Gedächtnis neu gestartet",
+    open: {
+      accounts: "Modellkonten öffnen",
+      budget: "Budget öffnen",
+    },
+  },
+  notLearning: {
+    noModel: "Für das Gedächtnis ist kein Sprachmodell ausgewählt, deshalb lernt es nichts Neues.",
+    paused: "Alle Arbeit ist pausiert, deshalb lernt das Gedächtnis nichts Neues.",
+    limit: "Der Workspace hat sein Budget erreicht, deshalb lernt das Gedächtnis nichts Neues.",
+    modelCredit:
+      "Beim Dienst des Sprachmodells für das Gedächtnis ist das Guthaben aufgebraucht, deshalb lernt es nichts Neues.",
+    modelRefused:
+      "Der Dienst des Sprachmodells für das Gedächtnis lehnt die Anmeldung oder den Schlüssel ab, deshalb lernt es nichts Neues.",
+    modelFailing:
+      "Das Sprachmodell des Gedächtnisses antwortet nicht, deshalb lernt es nichts Neues.",
   },
   host: {
     title: "Gedächtnis auf diesem Computer",

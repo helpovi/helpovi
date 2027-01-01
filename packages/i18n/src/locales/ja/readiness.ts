@@ -8,6 +8,12 @@ export const readiness: Translated = {
   ask: "残りのセットアップを{{main}}に依頼",
   draft:
     "Helpoviのセットアップを仕上げて。準備の状況を確認して、できるものはセットアップして、私にしかできないことを教えて。",
+  server: {
+    ask: "{{name}}に聞く",
+    background:
+      "Hermesのメッセージアプリ機能とルーティンが止まっています。もう一度起動して、止まった理由を教えて。",
+    plugin: "Hermesのhelpoviプラグインがオフになっています。オンにして、動いたら教えて。",
+  },
   failed: "現在、準備の状況を読み込めません。",
   allSet: "必要なセットアップはすべて終わっています。",
   todo_other: "残り{{count}}件",

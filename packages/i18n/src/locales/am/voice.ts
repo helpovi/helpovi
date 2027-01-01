@@ -141,7 +141,7 @@ export const voice: Translated = {
     saved: "ለ{{name}} ድምፁ ተቀምጧል · {{voice}}",
     savedAll: "ለሁሉም ቦቶች ድምፁ ተቀምጧል · {{voice}}",
     hello: "ሰላም፣ {{name}} ነኝ። ድምፄ ይህን ይመስላል።",
-    member: "ድምፁን የሚመርጡት Helpoviን ያዋቀሩት ሰው ናቸው።",
+    member: "ድምፁን የሚመርጡት ባለቤቶች ናቸው።",
     loadError: "የድምፅ ቅንብሮቹን ማንበብ አልተቻለም። Hermes እየሠራ መሆኑን ያረጋግጡና እንደገና ይሞክሩ።",
   },
 };

@@ -441,6 +441,10 @@ export const files: Translated = {
     empty: "Ingen Bot har levert en fil ennå.",
     partial: "Noen av chattene med Botene kunne ikke leses, så filer kan mangle i listen.",
     loadError: "Kunne ikke lese hva Botene har levert.",
+    search: "Søk etter navn",
+    bot: "Bot",
+    anyBot: "Alle Boter",
+    noMatch: "Ingen treff blant filene.",
     by: "Fra {{bot}}",
   },
   versions: {

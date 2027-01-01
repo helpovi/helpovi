@@ -8,6 +8,13 @@ export const readiness: Translated = {
   ask: "Fág an socrú ag {{main}}",
   draft:
     "Críochnaigh socrú Helpovi: féach cé chomh réidh is atá an tsuiteáil, socraigh an méid is féidir leat, agus abair liom cad iad na rudaí nach féidir ach liomsa a dhéanamh.",
+  server: {
+    ask: "Iarr ar an mBot {{name}}",
+    background:
+      "Stop na haipeanna teachtaireachtaí agus na gnáthaimh ag rith in Hermes. Atosaigh iad agus inis dom cén fáth ar stop siad.",
+    plugin:
+      "Tá an breiseán helpovi múchta in Hermes. Cuir ar siúl é agus inis dom nuair a bheidh sé ag obair.",
+  },
   failed: "Ní féidir a fháil amach faoi láthair cé chomh réidh is atá an tsuiteáil.",
   allSet: "Tá gach rud a bhí le socrú socraithe.",
   todo_one: "Rud amháin le déanamh",

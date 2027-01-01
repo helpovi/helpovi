@@ -1066,6 +1066,7 @@ export const company: Translated = {
       undo: "Urungkan",
       failed: "Gagal menyimpan harga. Coba lagi.",
       footer: "Jumlah tetap di samping pengeluaran di atas. Tidak ada anggaran yang menghitungnya.",
+      only: "Pakai yang tercakup paket saja",
     },
     limits: {
       measure: "Yang dibatasi",
@@ -1526,6 +1527,15 @@ export const company: Translated = {
   changes: {
     title: "Riwayat perubahan",
     noneHere: "Belum ada perubahan di sini.",
+    kinds: "Jenis perubahan",
+    kind: {
+      all: "Semua",
+      settings: "Aturan dan pengaturan",
+      money: "Uang",
+      work: "Pekerjaan",
+      people: "Orang dan akses",
+    },
+    noneOfKind: "Belum ada perubahan jenis ini.",
     intro:
       "Perubahan pada cara ruang kerja Anda berjalan, dan siapa yang membuatnya. Perubahan terakhir bisa diurungkan.",
     loadError:
@@ -1763,8 +1773,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} mengatur agar Bot hanya bekerja di komputernya sendiri",
     ownComputerOff: "{{name}} mengizinkan lagi Bot bekerja di komputer lain",
     helpoviUpdate: {
-      automaticOn: "{{name}} mengaktifkan pembaruan keamanan otomatis Helpovi",
-      automaticOff: "{{name}} menonaktifkan pembaruan keamanan otomatis Helpovi",
+      automaticOn: "{{name}} mengaktifkan pembaruan otomatis Helpovi",
+      automaticOff: "{{name}} menonaktifkan pembaruan otomatis Helpovi",
       postponed: "{{name}} menunda pembaruan ke Helpovi {{version}}",
       asked: "{{name}} mulai menginstal Helpovi {{version}}",
       installed: "Helpovi {{version}} diinstal, menggantikan versi {{from}}",

@@ -4,7 +4,8 @@ export const auth: Translated = {
   signIn: "Idħol",
   signOut: "Oħroġ",
   welcomeBack: "Merħba mill-ġdid",
-  signInHint: "L-ewwel darba hawn? Itlob link ta’ stedina lil min installa Helpovi.",
+  signInHint:
+    "L-ewwel darba hawn? Itlob link ta’ stedina lil wieħed mis-sidien tal-ispazju tax-xogħol.",
   ownerTitle: "Issettja Helpovi",
   ownerIntro:
     "Int l-ewwel persuna hawn. Tista’ tmexxi dan l-ispazju tax-xogħol u tistieden lil ħaddieħor.",

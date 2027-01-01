@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Inaunda…",
   readyTitle: "Kiungo chako cha mwaliko kiko tayari",
   readyNote: "Kinakili na umtumie mtu huyo. Hakitaonyeshwa tena.",
+  onlyHere:
+    "Kiungo hiki hufunguka kwenye kompyuta hii pekee. Weka ufikiaji wa mbali kabla ya kumwalika mtu, ili kiungo kifanye kazi kwake pia.",
   link: "Kiungo cha mwaliko",
   copy: "Nakili kiungo",
   copied: "Kimenakiliwa",

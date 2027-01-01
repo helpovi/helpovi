@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} ነገሮች እርስዎን ይጠብቃሉ",
     waiting: "እርስዎን የሚጠብቁ",
     waitingNone: "እርስዎን የሚጠብቅ ሌላ ነገር የለም።",
+    next_one: "ቀጣይ ({{count}} ቀርቷል)",
+    next_other: "ቀጣይ ({{count}} ቀርተዋል)",
+    gone: "ይህ ከእንግዲህ እርስዎን አይጠብቅም።",
     request: {
       title: "{{person}} ለ{{name}} መልዕክት መላክ ይፈልጋሉ",
       ifAllowed: "ከፈቀዱ",
@@ -300,6 +303,16 @@ export const shell: Translated = {
   columns: {
     hide: "የጎን አሞሌዎችን ደብቅ",
     show: "የጎን አሞሌዎችን አሳይ",
+  },
+  thisComputer: {
+    offer: "Helpovi የሚሠራው በዚህ ኮምፒውተር ላይ ነው። ከዚህ ቢከፍቱት ያለ ኢንተርኔትም ይሠራል።",
+    open: "ከዚህ ክፈት",
+    later: "አሁን አይደለም",
+    opened: "Helpovi በአዲስ ትር ተከፍቷል። ይህን ትር መዝጋት ይችላሉ።",
+    failed: "አልተከፈተም። Helpovi በሌላ ኮምፒውተር ላይ እየሠራ ሊሆን ይችላል።",
+    done: "እሺ",
+    expired: "ይህ ሊንክ ከእንግዲህ አያገለግልም",
+    goOn: "Helpoviን ክፈት",
   },
   withKeys: "{{label}} ({{keys}})",
 };

@@ -645,6 +645,9 @@ export const installer: Translated = {
     gatewayFailed: "Layanan gateway Hermes gagal dijalankan",
     noGatewayService:
       "Tidak ada layanan gateway di folder data Hermes ini; server Helpovi yang menjalankan gateway",
+    memory: "Memulai ulang memori",
+    memoryStarted: "Memori berjalan lagi",
+    memoryFailed: "Memori gagal dijalankan. {{reason}}",
     done: "Diperbaiki: Helpovi terhubung ke Hermes.",
     notDone:
       "Helpovi masih tidak bisa terhubung ke Hermes; penyebabnya ada di pesan Hermes di atas.",

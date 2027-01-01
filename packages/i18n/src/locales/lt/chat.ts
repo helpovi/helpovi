@@ -1244,6 +1244,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Atmintis neatsako. Kol kas {{name}} dirba be jos.",
+      because: "{{why}} {{name}} kol kas dirba be atminties.",
+      unsure:
+        "Atmintis nepatvirtino dalies pokalbio su Botu {{name}}, todėl ji galėjo būti neišsaugota.",
       lost: "Atmintis vėl atsako, bet dalis to, kas per tą laiką pasakyta Botui {{name}}, neišsaugota.",
       open: "Patikrinti atmintį",
     },

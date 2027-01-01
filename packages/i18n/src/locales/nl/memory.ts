@@ -198,8 +198,7 @@ export const memory: Translated = {
     offSteps:
       "Kies eerst de modellen voor het geheugen. Stel het geheugen daarna in op deze computer of gebruik een Honcho die je al hebt draaien.",
     ownHoncho: "Een Honcho gebruiken die al draait",
-    offNotAdmin:
-      "Het geheugen staat uit. Degene die Helpovi heeft geïnstalleerd, kan het hier aanzetten.",
+    offNotAdmin: "Het geheugen staat uit. Een eigenaar kan het hier aanzetten.",
     connect: "Aanzetten",
     address: "Adres van Honcho",
     addressHint: "Het adres waarop je Honcho bereikbaar is, zoals https://honcho.example.com.",
@@ -224,6 +223,8 @@ export const memory: Translated = {
     notReachable: "Op dat adres antwoordt geen Honcho.",
     ownAddress:
       "Dat is het adres van Helpovi dat je aan Honcho geeft. Vul het adres in waarop Honcho zelf bereikbaar is.",
+    searchFailed:
+      "Die Honcho antwoordt, maar het zoeken werkt niet. Controleer welk embeddingmodel Honcho gebruikt en probeer het opnieuw.",
     failed: "Het geheugen aanzetten is niet gelukt. Probeer het opnieuw.",
     linked: {
       title: "Andere computers",
@@ -316,6 +317,39 @@ export const memory: Translated = {
         undid: "Laatste: {{who}} heeft een wijziging ongedaan gemaakt",
       },
     },
+  },
+  trouble: {
+    keyRefused: "De geheugendienst accepteert de sleutel van Helpovi niet meer.",
+    unreachable: "De geheugendienst is niet bereikbaar.",
+    slow: "De geheugendienst doet te lang over een antwoord.",
+    failing: "De geheugendienst antwoordt met een fout.",
+    credit: "Het tegoed op het account bij de geheugendienst is op.",
+    stopped: "De geheugendienst is gestopt op de computer waarop Helpovi draait.",
+    dockerStopped:
+      "Het geheugen draait in Docker, en Docker draait nu niet op de computer van Helpovi.",
+    noModel: "Er is geen zoekmodel gekozen voor het geheugen.",
+    paused: "Het geheugen is gepauzeerd, net als al het werk.",
+    limit: "Het geheugen wacht, omdat de werkruimte de budgetlimiet heeft bereikt.",
+    modelCredit: "Het tegoed bij de dienst van het zoekmodel van het geheugen is op.",
+    modelRefused: "De dienst van het zoekmodel van het geheugen weigert de inlog of de sleutel.",
+    modelFailing: "Het zoekmodel van het geheugen antwoordt niet.",
+    start: "Geheugen opnieuw starten",
+    started: "Geheugen opnieuw gestart",
+    open: {
+      accounts: "Modelaccounts openen",
+      budget: "Budget openen",
+    },
+  },
+  notLearning: {
+    noModel: "Er is geen denkmodel gekozen voor het geheugen, dus het leert niets nieuws.",
+    paused: "Al het werk is gepauzeerd, dus het geheugen leert niets nieuws.",
+    limit: "De werkruimte heeft de budgetlimiet bereikt, dus het geheugen leert niets nieuws.",
+    modelCredit:
+      "Het tegoed bij de dienst van het denkmodel is op, dus het geheugen leert niets nieuws.",
+    modelRefused:
+      "De dienst van het denkmodel weigert de inlog of de sleutel, dus het geheugen leert niets nieuws.",
+    modelFailing:
+      "Het denkmodel van het geheugen antwoordt niet, dus het geheugen leert niets nieuws.",
   },
   host: {
     title: "Geheugen op deze computer",

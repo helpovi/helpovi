@@ -24,6 +24,11 @@ export const board: Translated = {
   all: "Visi",
   byColumn: "Stulpelis",
   laneEmpty: "{{column}}, tuščias stulpelis",
+  kept: {
+    line: "Tai, ką rašėte anksčiau, tebėra čia.",
+    clash: "Tuo metu kažkas pakeitė tą pačią vietą. Jei išsaugosite, liks jūsų variantas.",
+    discard: "Atmesti",
+  },
   search: {
     label: "Ieškoti užduočių",
     close: "Uždaryti paiešką",

@@ -18,7 +18,7 @@ export const settings: Translated = {
     failed: "Stop an deisiú sular críochnaíodh é. Bain triail eile as.",
     notInstalled: "Níl an freastalaí seo ag rith ó shuiteáil ar féidir le Helpovi í a dheisiú.",
   },
-  readOnly: "Ní féidir ach leis an duine a shuiteáil Helpovi é seo a athrú.",
+  readOnly: "Ní féidir ach le húinéir é seo a athrú.",
   mainBot: {
     fallback: "An príomh-Bhot",
   },
@@ -35,8 +35,25 @@ export const settings: Translated = {
     backups: "Cúltacaí",
     memory: "Cuimhne",
     server: "Freastalaí",
+    changes: "Stair na n-athruithe",
     deleted: "Scriosta",
     about: "Maidir leis",
+  },
+  groups: {
+    you: "Tusa",
+    workspace: "Spás oibre agus Botanna",
+    server: "Freastalaí agus rochtain",
+  },
+  search: {
+    label: "Cuardaigh na socruithe",
+    results: "Socruithe a aimsíodh",
+    found_one: "Aimsíodh socrú amháin",
+    found_two: "Aimsíodh {{count}} shocrú",
+    found_few: "Aimsíodh {{count}} shocrú",
+    found_many: "Aimsíodh {{count}} socrú",
+    found_other: "Aimsíodh {{count}} socrú",
+    none: "Níl aon socrú ag teacht leis seo. Bain triail as focal eile.",
+    everywhere: "Cuardaigh Helpovi ar fad",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -175,6 +192,9 @@ export const settings: Translated = {
       title: "Déan cúltaca den spás oibre de réir sceidil",
       body: "Criptítear gach cúltaca le heochair athshlánaithe nach bhfuil ag aon duine ach tusa. Gan an eochair, ní féidir le haon duine cúltaca a oscailt, Helpovi san áireamh.",
       start: "Cuir cúltacaí ar siúl",
+      bodyKept:
+        "Leanfaidh na cúltacaí ar aghaidh leis an eochair athshlánaithe a shábháil tú cheana. Mura bhfuil sí agat a thuilleadh, déan ceann nua.",
+      resume: "Cuir ar siúl leis an eochair shábháilte",
     },
     key: {
       title: "D’eochair athshlánaithe",
@@ -190,7 +210,9 @@ export const settings: Translated = {
       saved: "Shábháil mé an eochair athshlánaithe",
       turnOn: "Cuir cúltacaí ar siúl",
       useNew: "Úsáid an eochair nua",
+      cancel: "Cealaigh",
       failed: "Níorbh fhéidir eochair a dhéanamh. Bain triail eile as.",
+      gone: "Rinneadh eochair athshlánaithe eile i ndiaidh na heochrach seo, agus mar sin ní úsáideann na cúltacaí í. Déan eochair nua agus sábháil í.",
     },
     status: {
       title: "Stádas",
@@ -267,6 +289,8 @@ export const settings: Translated = {
       sixHours: "Gach 6 huaire an chloig",
       hourly: "Gach uair an chloig",
       weekly: "Gach Domhnach ag 04:00",
+      custom: "Saincheaptha",
+      clock: "De réir chlog an fhreastalaí ({{zone}}).",
       label: "Slonn cron",
       hint: "Nóiméad, uair, lá den mhí, mí agus lá den tseachtain, de réir chlog an fhreastalaí ({{zone}}).",
       next: "Le teacht: {{runs}}.",
@@ -327,6 +351,18 @@ export const settings: Translated = {
       newKeyHint: "Más féidir go bhfaca duine eile an ceann atá agat",
     },
     turnOff: "Múch cúltacaí",
+    turnedOff: "Tá na cúltacaí múchta",
+    undo: "Cuir ar ceal",
+    saved: "Sábháladh socruithe na gcúltacaí",
+    row: {
+      failed: "Theip ar an gcúltaca deireanach",
+      copyFailed: "Theip ar an gcóip dheireanach",
+    },
+    tell: {
+      title: "Níl na cúltacaí ag obair",
+      copyTitle: "Níl na cúltacaí á gcóipeáil",
+      body: "{{why}} Bainfidh Helpovi triail eile as ag an gcéad am eile sa sceideal. Féach cad atá de dhíth in [Socruithe > Cúltacaí](/settings/backups).",
+    },
     restore: {
       title: "Athchóiriú",
       footer:
@@ -445,6 +481,23 @@ export const settings: Translated = {
       "An chaoi a gceanglaíonn gutháin agus ríomhairí eile leis an Helpovi seo, sa bhaile, san oifig nó áit ar bith.",
     now: "Anois",
     alsoAt: "Freagraíonn sé anseo freisin: {{addresses}}.",
+    reach: {
+      checking: "Á sheiceáil an osclaíonn sé",
+      open: "Osclaíonn sé",
+      silent: "Ní osclaíonn sé",
+      silentWith: {
+        cloudflare:
+          "Rinne Helpovi iarracht an tollán a atosú. Seiceáil ceangal idirlín an ríomhaire seo agus an fearann i do chuntas Cloudflare.",
+        cloudflareToken:
+          "Féach i ndeais Cloudflare an bhfuil an tollán ceangailte agus an dtéann a public hostname chuig an ríomhaire seo.",
+        tailscale: "Féach an bhfuil Tailscale ceangailte ar an ríomhaire seo.",
+        proxy:
+          "Féach an bhfuil an seachfhreastalaí ag rith agus an gcuireann sé an seoladh seo ar aghaidh chuig Helpovi.",
+        local: "Ní osclaíonn sé ach ar an ríomhaire seo.",
+        lan: "Ní osclaíonn sé ach ar ghléasanna ar an líonra céanna.",
+      },
+      again: "Seiceáil arís",
+    },
     choose: "Athraigh go",
     kinds: {
       local: "An ríomhaire seo amháin",
@@ -848,6 +901,8 @@ export const settings: Translated = {
       ordinary: "Leagan nua",
     },
     when: "Suiteálfar go huathoibríoch é nuair a bheidh do chuid Botanna críochnaithe lena bhfuil idir lámha acu. Ní roimh: {{from}}. Ar a dhéanaí: {{latest}}.",
+    whenQuiet:
+      "Suiteálfar go huathoibríoch é nuair nach mbeidh aon duine ag úsáid Helpovi agus do chuid Botanna críochnaithe lena bhfuil idir lámha acu. Ní roimh: {{from}}. Ar a dhéanaí: {{latest}}.",
     postponed:
       "Curtha siar go dtí: {{from}}. Suiteálfar go huathoibríoch é ina dhiaidh sin. Ar a dhéanaí: {{latest}}.",
     hold: {
@@ -894,9 +949,9 @@ export const settings: Translated = {
       interrupted:
         "Stopadh an tsuiteáil sular críochnaíodh í, agus tá an leagan roimhe fós ag rith.",
     },
-    automatic: "Suiteáil nuashonruithe slándála go huathoibríoch",
+    automatic: "Suiteáil nuashonruithe go huathoibríoch",
     automaticHint:
-      "Gheobhaidh tú teachtaireacht roimh gach ceann agus ina dhiaidh. Fanfaidh nuashonruithe eile go dtí go suiteálfaidh tú iad.",
+      "Ullmhaíonn Helpovi leaganacha nua sa chúlra agus aistríonn sé chucu nuair nach bhfuil aon duine á úsáid. Gheobhaidh tú teachtaireacht roimh nuashonrú slándála agus ina dhiaidh.",
     automaticFailed: "Níorbh fhéidir é seo a athrú. Bain triail eile as.",
     tell: {
       willTitle: "Réitíonn Helpovi {{version}} fadhb shlándála",
@@ -1024,6 +1079,30 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      quietUpdates: {
+        title: "Suiteálann nuashonruithe iad féin",
+        body: "Suiteáiltear leaganacha nua anois nuair nach bhfuil aon duine ag úsáid Helpovi ná aon Bhot ag obair, gan aon rud le déanamh agatsa. Tá úinéir in ann é seo a mhúchadh.",
+      },
+      worksLocally: {
+        title: "Gan bhriseadh ar ríomhaire Helpovi féin",
+        body: "Ní theastaíonn an ceangal seachtrach ón aip deisce ansin a thuilleadh. I mbrabhsálaí, tairgtear duit an leathanach céanna a oscailt gan é, le clic amháin.",
+      },
+      everyDevice: {
+        title: "Tagann fógraí chuig do ghléasanna ar fad",
+        body: "Faigheann do ghuthán, do bhrabhsálaithe agus d’aip deisce an scéal céanna le chéile anois, agus seoltar arís aon fhógra nár tháinig.",
+      },
+      findSettings: {
+        title: "Aimsigh socrú ar bith",
+        body: "Tá na socruithe i dtrí ghrúpa, agus osclaíonn an cuardach os a gcionn an ceann atá uait, díreach san áit a bhfuil sé.",
+      },
+      keptForms: {
+        title: "Fanann an méid a thosaigh tú a scríobh",
+        body: "Dún tasc nua, gnáthamh nó nóta tráchta leath bealaigh, agus beidh sé ann nuair a fhillfidh tú, fad a fhanann an aip ar oscailt.",
+      },
+      openSource: {
+        title: "Is bogearra foinse oscailte é Helpovi",
+        body: "Is é Apache 2.0 a cheadúnas anois, agus mar sin is féidir leat é a úsáid, a athrú agus a chomhroinnt, do do ghnó freisin.",
+      },
       remoteBack: {
         title: "Tagann an chianrochtain ar ais uaithi féin",
         body: "Má stopann an nasc a osclaíonn Helpovi ó áiteanna eile, tosaíonn sé arís uaidh féin. Tugann an deisiúchán ar ais é freisin.",

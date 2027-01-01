@@ -15,7 +15,7 @@ export const settings: Translated = {
     failed: "修复中途停止，请重试。",
     notInstalled: "这台服务器的安装方式不支持由 Helpovi 修复。",
   },
-  readOnly: "只有安装 Helpovi 的人可以更改此项。",
+  readOnly: "仅所有者可以更改此项。",
   mainBot: {
     fallback: "你的主 Bot",
   },
@@ -32,8 +32,21 @@ export const settings: Translated = {
     backups: "备份",
     memory: "记忆",
     server: "服务器",
+    changes: "变更记录",
     deleted: "已删除",
     about: "关于",
+  },
+  groups: {
+    you: "你",
+    workspace: "工作区和 Bot",
+    server: "服务器和访问",
+  },
+  search: {
+    label: "搜索设置",
+    results: "找到的设置",
+    found_other: "找到 {{count}} 项设置",
+    none: "没有匹配的设置。换个词试试。",
+    everywhere: "在整个 Helpovi 中搜索",
   },
   frame: {
     person: "{{name}}，{{title}}",
@@ -157,6 +170,8 @@ export const settings: Translated = {
       title: "定时备份工作区",
       body: "每个备份都用恢复密钥加密，密钥只由你保管。没有密钥，包括 Helpovi 在内，谁也打不开备份。",
       start: "开启备份",
+      bodyKept: "备份会继续使用你之前保存的恢复密钥。如果密钥已不在手上，请生成新的。",
+      resume: "用已保存的密钥开启",
     },
     key: {
       title: "你的恢复密钥",
@@ -171,7 +186,9 @@ export const settings: Translated = {
       saved: "我已保存恢复密钥",
       turnOn: "开启备份",
       useNew: "使用新密钥",
+      cancel: "取消",
       failed: "密钥生成失败，请重试。",
+      gone: "在这之后又生成了另一个恢复密钥，所以备份不使用这一个。请生成新密钥并保存。",
     },
     status: {
       title: "状态",
@@ -232,6 +249,8 @@ export const settings: Translated = {
       sixHours: "每 6 小时",
       hourly: "每小时",
       weekly: "每周日 04:00",
+      custom: "自定义",
+      clock: "以服务器时间为准（{{zone}}）。",
       label: "cron 表达式",
       hint: "依次为分钟、小时、日期、月份和星期，以服务器时间为准（{{zone}}）。",
       next: "接下来：{{runs}}。",
@@ -287,6 +306,18 @@ export const settings: Translated = {
       newKeyHint: "如果旧密钥可能已被别人看到",
     },
     turnOff: "关闭备份",
+    turnedOff: "已关闭备份",
+    undo: "撤销",
+    saved: "已保存备份设置",
+    row: {
+      failed: "上次备份失败",
+      copyFailed: "上次复制失败",
+    },
+    tell: {
+      title: "备份无法完成",
+      copyTitle: "备份无法复制",
+      body: "{{why}}Helpovi 会在下次备份时间重试。需要做什么，请在[设置 > 备份](/settings/backups)中查看。",
+    },
     restore: {
       title: "恢复",
       footer:
@@ -389,6 +420,21 @@ export const settings: Translated = {
     intro: "设置手机和其他电脑怎样连接这个 Helpovi，在家、在办公室或在外面都能用。",
     now: "当前方式",
     alsoAt: "也可以通过 {{addresses}} 访问。",
+    reach: {
+      checking: "正在检查能否打开",
+      open: "可以打开",
+      silent: "打不开",
+      silentWith: {
+        cloudflare:
+          "Helpovi 已尝试重启隧道。请检查这台电脑的网络连接，以及 Cloudflare 账号中的域名。",
+        cloudflareToken: "请在 Cloudflare 控制台中确认隧道已连接，并且公共主机名指向这台电脑。",
+        tailscale: "请确认这台电脑上的 Tailscale 已连接。",
+        proxy: "请确认代理正在运行，并将这个网址转发到 Helpovi。",
+        local: "只有这台电脑可以打开。",
+        lan: "只有同一网络中的设备可以打开。",
+      },
+      again: "重新检查",
+    },
     choose: "更改为",
     kinds: {
       local: "仅这台电脑",
@@ -737,6 +783,8 @@ export const settings: Translated = {
       ordinary: "新版本",
     },
     when: "{{from}} 之后，等 Bot 完成手头的工作就会自动安装。最迟安装时间：{{latest}}。",
+    whenQuiet:
+      "{{from}} 之后，等没有人使用 Helpovi，并且 Bot 完成手头的工作，就会自动安装。最迟安装时间：{{latest}}。",
     postponed: "已推迟到 {{from}}，之后会自动安装。最迟安装时间：{{latest}}。",
     hold: {
       hermes:
@@ -778,8 +826,9 @@ export const settings: Translated = {
       update: "之前的版本仍在运行。",
       interrupted: "安装中断了，之前的版本仍在运行。",
     },
-    automatic: "自动安装安全更新",
-    automaticHint: "每次安装前后，你都会收到消息。其他更新会等你来安装。",
+    automatic: "自动安装更新",
+    automaticHint:
+      "Helpovi 会在后台准备好新版本，等没有人使用时再切换。安全更新前后，你都会收到消息。",
     automaticFailed: "更改失败，请重试。",
     tell: {
       willTitle: "Helpovi {{version}} 修复了一个安全问题",
@@ -888,6 +937,30 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      quietUpdates: {
+        title: "更新会自动安装",
+        body: "现在，新版本会在没有人使用 Helpovi、也没有 Bot 工作时安装，不需要你操作。所有者可以关闭这项功能。",
+      },
+      worksLocally: {
+        title: "在 Helpovi 所在的电脑上使用不中断",
+        body: "那台电脑上的桌面应用不再需要外部连接。在浏览器中，也可以一键打开同一页面，不经过外部连接。",
+      },
+      everyDevice: {
+        title: "通知会发到你的所有设备",
+        body: "现在，手机、浏览器和桌面应用会同时收到同样的消息，没有送达的通知会重新发送。",
+      },
+      findSettings: {
+        title: "任何设置都能找到",
+        body: "设置分成了三组，用上方的搜索可以直接打开你要找的那一项。",
+      },
+      keptForms: {
+        title: "写到一半的内容会保留",
+        body: "新任务、定时任务或评论写到一半就关闭也没关系，只要应用还开着，回来时内容都在。",
+      },
+      openSource: {
+        title: "Helpovi 开源了",
+        body: "许可证现在是 Apache 2.0，你可以使用、修改和分享，用于自己的生意也可以。",
+      },
       remoteBack: {
         title: "远程访问会自动恢复",
         body: "用来从其他地方打开 Helpovi 的连接如果中断，会自动重新启动。修复也能让它恢复。",

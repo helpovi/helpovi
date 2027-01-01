@@ -62,6 +62,8 @@ export const botPage: Translated = {
     title: "Kamanni da ɗabi’a",
     save: "Ajiye canje-canje",
     discard: "Yi watsi",
+    overtaken:
+      "Kafin ku ajiye, wani ya canza wannan ɓangaren. “Ajiye canje-canje” zai sa naku a maimakonsa, “Yi watsi” zai nuna nasu.",
   },
   initiative: {
     title: "Abin da yake kawowa da kansa",

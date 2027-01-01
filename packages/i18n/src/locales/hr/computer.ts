@@ -20,8 +20,7 @@ export const computer: Translated = {
   setup: {
     title: "Postavite računala za svoje Botove",
     body: "Svaki Bot dobiva malu vlastitu radnu površinu na poslužitelju, oko 200 MB, a instalira se samo jednom. Zatim možete gledati kako rade i preuzeti upravljanje kad vas zatrebaju.",
-    member:
-      "{{name}} još nema računalo. Može ga dodati osoba koja je postavila Helpovi, s ove stranice.",
+    member: "{{name}} još nema računalo. Vlasnik ga može dodati s ove stranice.",
     whatTitle: "Što se instalira",
     what: "Virtualni zaslon i lagana radna površina (TigerVNC i Xfce) iz upravitelja paketa na poslužitelju. Ništa ne radi dok se ne uključi računalo nekog Bota.",
     start: "Postavi",

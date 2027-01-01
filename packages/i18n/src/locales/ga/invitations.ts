@@ -17,6 +17,8 @@ export const invitations: Translated = {
   creating: "Á chruthú…",
   readyTitle: "Tá an nasc cuiridh réidh",
   readyNote: "Cóipeáil é agus seol chuig an duine é. Ní thaispeánfar arís é.",
+  onlyHere:
+    "Ní osclaíonn an nasc seo ach ar an ríomhaire seo. Socraigh cianrochtain sula dtugann tú cuireadh do dhuine, ionas go n-oibreoidh an nasc don duine sin freisin.",
   link: "Nasc cuiridh",
   copy: "Cóipeáil an nasc",
   copied: "Cóipeáilte",

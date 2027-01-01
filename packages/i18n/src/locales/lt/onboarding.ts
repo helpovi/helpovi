@@ -133,7 +133,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Darbo erdvė dar ruošiama",
-    body: "„Helpovi“ įdiegęs žmogus dar nebaigė sąrankos. Kai baigs, šis puslapis persijungs pats.",
+    body: "Savininkas dar nustato darbo erdvę. Kai baigs, šis puslapis persijungs pats.",
     model: "Dar trūksta modelio, kurį naudos Botai.",
     bot: "Pagrindinis Botas dar ruošiamas.",
     lookAround: "Apsidairyti jau dabar",

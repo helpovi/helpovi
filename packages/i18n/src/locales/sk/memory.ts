@@ -208,7 +208,7 @@ export const memory: Translated = {
     offSteps:
       "Najprv vyberte modely pre pamäť. Potom ju nastavte na tomto počítači alebo použite Honcho, ktoré vám už beží.",
     ownHoncho: "Použiť Honcho, ktoré už beží",
-    offNotAdmin: "Pamäť je vypnutá. Zapnúť ju tu môže ten, kto nainštaloval Helpovi.",
+    offNotAdmin: "Pamäť je vypnutá. Zapnúť ju tu môže vlastník.",
     connect: "Zapnúť",
     address: "Adresa služby Honcho",
     addressHint: "Kde vaše Honcho odpovedá, napríklad https://honcho.example.com.",
@@ -234,6 +234,8 @@ export const memory: Translated = {
     notReachable: "Na tejto adrese neodpovedá žiadne Honcho.",
     ownAddress:
       "Toto je adresa Helpovi, ktorú dostáva Honcho. Zadajte adresu, na ktorej odpovedá samotné Honcho.",
+    searchFailed:
+      "Toto Honcho odpovedá, ale vyhľadávanie v ňom nefunguje. Skontrolujte, aký model na embedding používa, a skúste to znova.",
     failed: "Nepodarilo sa zapnúť pamäť. Skúste to znova.",
     linked: {
       title: "Iné počítače",
@@ -337,6 +339,37 @@ export const memory: Translated = {
         undid: "Naposledy {{who}}: vrátená zmena",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Služba pamäti už neprijíma kľúč od Helpovi.",
+    unreachable: "So službou pamäti sa nedá spojiť.",
+    slow: "Služba pamäti odpovedá príliš pomaly.",
+    failing: "Služba pamäti odpovedá chybou.",
+    credit: "Na účte v službe pamäti sa minul kredit.",
+    stopped: "Služba pamäti sa na počítači, kde beží Helpovi, zastavila.",
+    dockerStopped: "Pamäť beží v Dockeri a ten na počítači s Helpovi nie je spustený.",
+    noModel: "Pre pamäť nie je vybraný model na vyhľadávanie.",
+    paused: "Pamäť je pozastavená spolu so všetkou prácou.",
+    limit: "Pamäť čaká, lebo pracovný priestor vyčerpal rozpočet.",
+    modelCredit: "V službe s modelom na vyhľadávanie pre pamäť sa minul kredit.",
+    modelRefused: "Služba s modelom na vyhľadávanie pre pamäť odmieta prihlásenie alebo kľúč.",
+    modelFailing: "Model na vyhľadávanie pre pamäť neodpovedá.",
+    start: "Znova spustiť pamäť",
+    started: "Pamäť je znova spustená.",
+    open: {
+      accounts: "Otvoriť účty modelov",
+      budget: "Otvoriť rozpočet",
+    },
+  },
+  notLearning: {
+    noModel: "Pre pamäť nie je vybraný model na premýšľanie, preto sa neučí nič nové.",
+    paused: "Všetka práca je pozastavená, preto sa pamäť neučí nič nové.",
+    limit: "Pracovný priestor vyčerpal rozpočet, preto sa pamäť neučí nič nové.",
+    modelCredit:
+      "V službe s modelom na premýšľanie pre pamäť sa minul kredit, preto sa pamäť neučí nič nové.",
+    modelRefused:
+      "Služba s modelom na premýšľanie pre pamäť odmieta prihlásenie alebo kľúč, preto sa pamäť neučí nič nové.",
+    modelFailing: "Model na premýšľanie pre pamäť neodpovedá, preto sa neučí nič nové.",
   },
   host: {
     title: "Pamäť na tomto počítači",

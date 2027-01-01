@@ -34,6 +34,11 @@ export const shell: Translated = {
     count_other: "{{count}} справи чекає на вас",
     waiting: "Чекають на вас",
     waitingNone: "Більше на вас нічого не чекає.",
+    next_one: "Далі (ще {{count}})",
+    next_few: "Далі (ще {{count}})",
+    next_many: "Далі (ще {{count}})",
+    next_other: "Далі (ще {{count}})",
+    gone: "Це більше на вас не чекає.",
     request: {
       title: "{{person}} хоче написати Боту {{name}}",
       ifAllowed: "Якщо дозволити",
@@ -334,6 +339,17 @@ export const shell: Translated = {
   columns: {
     hide: "Сховати бічні панелі",
     show: "Показати бічні панелі",
+  },
+  thisComputer: {
+    offer:
+      "Helpovi працює на цьому комп’ютері. Відкрийте його тут, і він буде доступний навіть без інтернету.",
+    open: "Відкрити тут",
+    later: "Не зараз",
+    opened: "Helpovi відкрито в новій вкладці. Цю можна закрити.",
+    failed: "Не відкрилося. Можливо, Helpovi працює на іншому комп’ютері.",
+    done: "Гаразд",
+    expired: "Це посилання більше не діє",
+    goOn: "Відкрити Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

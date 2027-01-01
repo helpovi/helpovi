@@ -1202,6 +1202,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Das Gedächtnis antwortet nicht. {{name}} arbeitet vorerst ohne.",
+      because: "{{why}} {{name}} arbeitet vorerst ohne Gedächtnis.",
+      unsure:
+        "Das Gedächtnis hat nicht alles bestätigt, was {{name}} gesagt wurde. Vielleicht wurde ein Teil nicht gespeichert.",
       lost: "Das Gedächtnis antwortet wieder, aber ein Teil dessen, was {{name}} inzwischen gesagt wurde, wurde nicht gespeichert.",
       open: "Gedächtnis prüfen",
     },

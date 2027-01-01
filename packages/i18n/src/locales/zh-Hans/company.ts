@@ -1023,6 +1023,7 @@ export const company: Translated = {
       undo: "撤销",
       failed: "价格保存失败，请重试。",
       footer: "与上方支出并列的固定金额，不计入任何预算。",
+      only: "只用订阅包含的服务",
     },
     limits: {
       measure: "限制什么",
@@ -1462,6 +1463,15 @@ export const company: Translated = {
   changes: {
     title: "变更记录",
     noneHere: "这里还没有更改。",
+    kinds: "更改类型",
+    kind: {
+      all: "全部",
+      settings: "规则和设置",
+      money: "费用",
+      work: "工作",
+      people: "成员和权限",
+    },
+    noneOfKind: "还没有这类更改。",
     intro: "工作区运作方式的更改，以及是谁改的。最近一次更改可以撤销。",
     loadError: "暂时无法加载变更记录，请确认服务器正在运行，然后重试。",
     empty: "还没有更改。授权范围、预算、目标和组织架构的更改会显示在这里。",
@@ -1685,8 +1695,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} 设定 Bot 只在自己的电脑上工作",
     ownComputerOff: "{{name}} 重新允许 Bot 在其他电脑上工作",
     helpoviUpdate: {
-      automaticOn: "{{name}} 开启了 Helpovi 安全更新的自动安装",
-      automaticOff: "{{name}} 关闭了 Helpovi 安全更新的自动安装",
+      automaticOn: "{{name}} 开启了 Helpovi 的自动更新",
+      automaticOff: "{{name}} 关闭了 Helpovi 的自动更新",
       postponed: "{{name}} 推迟了 Helpovi {{version}} 的安装",
       asked: "{{name}} 开始安装 Helpovi {{version}}",
       installed: "Helpovi 已从 {{from}} 更新到 {{version}}",

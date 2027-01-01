@@ -493,6 +493,10 @@ export const files: Translated = {
     empty: "Žádný Bot zatím nepředal soubor.",
     partial: "Chaty některých Botů se nepodařilo načíst, takže tu některé soubory můžou chybět.",
     loadError: "Soubory, které Boti předali, se nepodařilo načíst.",
+    search: "Hledat podle názvu",
+    bot: "Bot",
+    anyBot: "Všichni Boti",
+    noMatch: "Nenašel se žádný soubor.",
     by: "Od: {{bot}}",
   },
   versions: {

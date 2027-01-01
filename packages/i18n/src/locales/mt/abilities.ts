@@ -87,7 +87,7 @@ export const abilities: Translated = {
     installFailed: "Il-ħila ma ġietx installata. Erġa’ pprova.",
     blocked: "Hermes sab xi ħaġa perikoluża fiha, għalhekk ma tistax tiġi installata.",
     ownerOnly:
-      "Il-ħiliet jista’ jinstallahom biss min installa Helpovi, għax iżidu fajls miktuba minn oħrajn.",
+      "Il-ħiliet jista’ jinstallahom biss wieħed mis-sidien, għax iżidu fajls miktuba minn oħrajn.",
     trust: {
       builtin: "Tiġi ma’ Hermes",
       trusted: "Minn sors fdat",
@@ -112,7 +112,7 @@ export const abilities: Translated = {
       "Għad m’hemmx plugins. Il-plugins mill-katalgu ta’ Hermes jagħtu għodod ġodda lil {{name}}.",
     open: "Sib plugins",
     ownerOnly:
-      "Il-plugins jista’ jixgħelhom jew jitfihom biss min installa Helpovi, għax iħaddmu l-kodiċi tagħhom fuq is-server.",
+      "Il-plugins jista’ jixgħelhom jew jitfihom biss wieħed mis-sidien, għax iħaddmu l-kodiċi tagħhom fuq is-server.",
     changeFailed: "“{{plugin}}” ma nbidilx. Erġa’ pprova.",
     removed: "Tneħħa mill-katalgu ta’ Hermes wara li ġie installat",
     fromGit: "Installat mill-indirizz tiegħu, mhux mill-katalgu",
@@ -185,7 +185,7 @@ export const abilities: Translated = {
       refused: "Hermes ma installahx: {{reason}}",
       tooNew: "Jeħtieġ Hermes iktar ġdid minn dak ta’ dan is-server.",
       ownerOnly:
-        "Il-plugins jista’ jinstallahom biss min installa Helpovi, għax iħaddmu kodiċi miktub minn oħrajn.",
+        "Il-plugins jista’ jinstallahom biss wieħed mis-sidien, għax iħaddmu kodiċi miktub minn oħrajn.",
       tier: {
         official: "Magħmul minn Hermes",
         verified: "Iċċekkjat minn Hermes",
@@ -247,8 +247,7 @@ export const abilities: Translated = {
     shared: "Hija test wieħed: bidla tasal għand kull Bot li jużaha.",
     sharedByOwner:
       "Hija test wieħed għal kull Bot li jużaha, għalhekk jista’ jibdilha biss sid ta’ dan l-ispazju tax-xogħol. Xorta tista’ tixgħelha jew titfiha għall-Bots tiegħek.",
-    ownerOnly:
-      "Din jista’ jixgħelha għal iktar Bots biss min installa Helpovi, għax kitbuha oħrajn.",
+    ownerOnly: "Din jista’ jixgħelha għal iktar Bots biss wieħed mis-sidien, għax kitbuha oħrajn.",
   },
   skill: {
     content: "X’tgħid",
@@ -287,7 +286,7 @@ export const abilities: Translated = {
     setUp: "Issettjaha",
     setUpInModels: "Issettjaha minn Mudelli",
     ownerOnly:
-      "Din jista’ jixgħelha biss min installa Helpovi, għax tinstalla programm fuq is-server.",
+      "Din jista’ jixgħelha biss wieħed mis-sidien, għax tinstalla programm fuq is-server.",
     settingUp: "Il-Bot {{name}} qed iħejji l-għodda “{{tool}}”. Dan jista’ jieħu ftit minuti.",
     changeFailed: "“{{tool}}” ma nbidlitx. Erġa’ pprova.",
     detail: "{{tool}}: {{toolset}} ({{tools}})",
@@ -322,7 +321,7 @@ export const abilities: Translated = {
     save: "Issejvja",
     saving: "Qed jissejvja…",
     ownerOnly:
-      "Servizz jista’ jikkonnettjah biss min installa Helpovi, għax l-użu taċ-ċwievet tiegħu jista’ jiswa l-flus.",
+      "Servizz jista’ jikkonnettjah biss wieħed mis-sidien, għax l-użu taċ-ċwievet tiegħu jista’ jiswa l-flus.",
     refused: "Hermes ma aċċettax wieħed mill-valuri. Iċċekkjah u erġa’ pprova.",
     failed: "Is-servizz ma ġiex issettjat. Erġa’ pprova.",
     stillNeeds: "{{service}} għadu jeħtieġ iċ-ċwievet tiegħu.",

@@ -18,7 +18,7 @@ export const settings: Translated = {
     failed: "Taisymas nutrūko nebaigtas. Bandykite dar kartą.",
     notInstalled: "Šis serveris veikia ne iš tokio diegimo, kurį „Helpovi“ galėtų sutaisyti.",
   },
-  readOnly: "Tai pakeisti gali tik „Helpovi“ įdiegęs žmogus.",
+  readOnly: "Tai pakeisti gali tik savininkas.",
   mainBot: {
     fallback: "Pagrindinis Botas",
   },
@@ -35,8 +35,24 @@ export const settings: Translated = {
     backups: "Atsarginės kopijos",
     memory: "Atmintis",
     server: "Serveris",
+    changes: "Pakeitimų istorija",
     deleted: "Ištrinta",
     about: "Apie",
+  },
+  groups: {
+    you: "Jūs",
+    workspace: "Darbo erdvė ir Botai",
+    server: "Serveris ir prieiga",
+  },
+  search: {
+    label: "Ieškoti nustatymų",
+    results: "Rasti nustatymai",
+    found_one: "Rastas {{count}} nustatymas",
+    found_few: "Rasti {{count}} nustatymai",
+    found_many: "Rasta {{count}} nustatymo",
+    found_other: "Rasta {{count}} nustatymų",
+    none: "Tokio nustatymo nėra. Pabandykite kitą žodį.",
+    everywhere: "Ieškoti visame „Helpovi“",
   },
   frame: {
     person: "{{name}}, {{title}}",
@@ -170,6 +186,9 @@ export const settings: Translated = {
       title: "Kopijuokite darbo erdvę pagal tvarkaraštį",
       body: "Kiekviena kopija užšifruojama atkūrimo raktu, kurį turite tik jūs. Be rakto kopijos neatvers niekas, net „Helpovi“.",
       start: "Įjungti atsargines kopijas",
+      bodyKept:
+        "Atsarginės kopijos toliau bus kuriamos su anksčiau išsaugotu atkūrimo raktu. Jei jo nebeturite, sukurkite naują.",
+      resume: "Įjungti su išsaugotu raktu",
     },
     key: {
       title: "Jūsų atkūrimo raktas",
@@ -185,7 +204,9 @@ export const settings: Translated = {
       saved: "Atkūrimo raktą išsaugojau",
       turnOn: "Įjungti atsargines kopijas",
       useNew: "Naudoti naują raktą",
+      cancel: "Atšaukti",
       failed: "Nepavyko sukurti rakto. Bandykite dar kartą.",
+      gone: "Po šio atkūrimo rakto buvo sukurtas kitas, todėl atsarginėms kopijoms šis nenaudojamas. Sukurkite naują raktą ir jį išsaugokite.",
     },
     status: {
       title: "Būsena",
@@ -258,6 +279,8 @@ export const settings: Translated = {
       sixHours: "Kas 6 val.",
       hourly: "Kas valandą",
       weekly: "Sekmadieniais 04:00",
+      custom: "Savas tvarkaraštis",
+      clock: "Serverio laiku ({{zone}}).",
       label: "Cron išraiška",
       hint: "Minutė, valanda, mėnesio diena, mėnuo ir savaitės diena serverio laiku ({{zone}}).",
       next: "Toliau: {{runs}}.",
@@ -318,6 +341,18 @@ export const settings: Translated = {
       newKeyHint: "Jei senąjį raktą galėjo pamatyti kas nors kitas",
     },
     turnOff: "Išjungti atsargines kopijas",
+    turnedOff: "Atsarginės kopijos išjungtos",
+    undo: "Anuliuoti",
+    saved: "Atsarginių kopijų nustatymai išsaugoti",
+    row: {
+      failed: "Nepavyko sukurti paskutinės kopijos",
+      copyFailed: "Paskutinis kopijavimas nepavyko",
+    },
+    tell: {
+      title: "Atsarginės kopijos nekuriamos",
+      copyTitle: "Nepavyksta nukopijuoti atsarginių kopijų",
+      body: "{{why}} „Helpovi“ bandys dar kartą kitu tvarkaraštyje numatytu laiku. Ko tam reikia, žiūrėkite puslapyje [Nustatymai > Atsarginės kopijos](/settings/backups).",
+    },
     restore: {
       title: "Atkūrimas",
       footer:
@@ -429,6 +464,22 @@ export const settings: Translated = {
       "Kaip telefonai ir kiti kompiuteriai pasiekia šį „Helpovi“ namuose, biure ar bet kur kitur.",
     now: "Dabar",
     alsoAt: "Taip pat pasiekiamas adresu {{addresses}}.",
+    reach: {
+      checking: "Tikrinama, ar adresas atsidaro",
+      open: "Adresas atsidaro",
+      silent: "Adresas neatsidaro",
+      silentWith: {
+        cloudflare:
+          "„Helpovi“ bandė iš naujo paleisti tunelį. Patikrinkite šio kompiuterio interneto ryšį ir domeną savo „Cloudflare“ paskyroje.",
+        cloudflareToken:
+          "„Cloudflare“ valdymo skydelyje patikrinkite, ar tunelis prijungtas ir ar jo public hostname nukreiptas į šį kompiuterį.",
+        tailscale: "Patikrinkite, ar „Tailscale“ šiame kompiuteryje prijungtas.",
+        proxy: "Patikrinkite, ar proxy serveris veikia ir ar perduoda šį adresą „Helpovi“.",
+        local: "Atsidaro tik šiame kompiuteryje.",
+        lan: "Atsidaro tik to paties tinklo įrenginiuose.",
+      },
+      again: "Patikrinti dar kartą",
+    },
     choose: "Pakeisti į",
     kinds: {
       local: "Tik šis kompiuteris",
@@ -821,6 +872,8 @@ export const settings: Translated = {
       ordinary: "Nauja versija",
     },
     when: "Naujinys bus įdiegtas automatiškai, kai Botai baigs pradėtus darbus. Anksčiausiai: {{from}}. Vėliausiai: {{latest}}.",
+    whenQuiet:
+      "Bus įdiegta savaime, kai niekas nesinaudos „Helpovi“ ir jūsų Botai baigs pradėtus darbus (anksčiausiai: {{from}}, vėliausiai: {{latest}}).",
     postponed:
       "Atidėta iki: {{from}}. Tada naujinys bus įdiegtas automatiškai. Vėliausiai: {{latest}}.",
     hold: {
@@ -863,9 +916,9 @@ export const settings: Translated = {
       update: "Toliau veikia ankstesnė versija.",
       interrupted: "Diegimas nutrūko, toliau veikia ankstesnė versija.",
     },
-    automatic: "Automatiškai diegti saugos naujinius",
+    automatic: "Automatiškai diegti naujinius",
     automaticHint:
-      "Prieš kiekvieną diegimą ir po jo gausite žinutę. Kiti naujiniai lauks, kol juos įdiegsite.",
+      "„Helpovi“ paruošia naujas versijas fone ir persijungia, kai niekas juo nesinaudoja. Prieš saugos naujinį ir po jo gausite žinutę.",
     automaticFailed: "Nepavyko pakeisti. Bandykite dar kartą.",
     tell: {
       willTitle: "„Helpovi {{version}}“ ištaiso saugos problemą",
@@ -989,6 +1042,30 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      quietUpdates: {
+        title: "Naujiniai įdiegiami savaime",
+        body: "Naujos versijos dabar įdiegiamos, kai niekas nesinaudoja „Helpovi“ ir nedirba nė vienas Botas. Jums nieko daryti nereikia. Savininkas gali tai išjungti.",
+      },
+      worksLocally: {
+        title: "Jokių trikdžių „Helpovi“ kompiuteryje",
+        body: "Ten darbalaukio programai nebereikia išorinio ryšio. O naršyklė pasiūlys vienu paspaudimu atidaryti tą patį puslapį be jo.",
+      },
+      everyDevice: {
+        title: "Pranešimai pasiekia visus jūsų įrenginius",
+        body: "Telefonas, naršyklės ir darbalaukio programa dabar gauna naujienas vienu metu. Jei pranešimo pristatyti nepavyksta, bandoma dar kartą.",
+      },
+      findSettings: {
+        title: "Raskite bet kurį nustatymą",
+        body: "Nustatymai suskirstyti į tris grupes, o paieška virš jų atidaro ieškomą nustatymą tiesiai jo vietoje.",
+      },
+      keptForms: {
+        title: "Pradėtas tekstas nedingsta",
+        body: "Uždarykite pusiau parašytą užduotį, rutiną ar pastabą, ir grįžę viską rasite vietoje, kol programėlė atidaryta.",
+      },
+      openSource: {
+        title: "„Helpovi“ dabar yra atvirojo kodo",
+        body: "Dabar jo licencija yra „Apache 2.0“, todėl galite jį naudoti, keisti ir bendrinti, taip pat ir savo verslui.",
+      },
       remoteBack: {
         title: "Nuotolinė prieiga atsistato pati",
         body: "Jei ryšys, per kurį „Helpovi“ atsidaro iš kitur, sustoja, jis pats pasileidžia iš naujo. Jį atkuria ir taisymas.",

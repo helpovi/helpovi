@@ -7,6 +7,13 @@ export const readiness: Translated = {
   ask: "Pyydä {{main}}-bottia viimeistelemään",
   draft:
     "Viimeistele Helpovin käyttöönotto: tarkista, kuinka valmis asennus on, ota käyttöön se, minkä voit, ja kerro, minkä vain minä voin tehdä.",
+  server: {
+    ask: "Kysy {{name}}-botilta",
+    background:
+      "Viestisovellukset ja rutiinit eivät ole enää käynnissä Hermeksessä. Käynnistä ne uudelleen ja kerro, miksi ne pysähtyivät.",
+    plugin:
+      "Lisäosa helpovi on poissa käytöstä Hermeksessä. Ota se käyttöön ja kerro, kun se toimii.",
+  },
   failed: "Asennuksen valmiutta ei voi lukea juuri nyt.",
   allSet: "Kaikki tarvittava on otettu käyttöön.",
   todo_one: "{{count}} tekemättä",

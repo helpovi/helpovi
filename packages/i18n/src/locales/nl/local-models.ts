@@ -6,7 +6,7 @@ export const localModels: Translated = {
     "Draai een model op de computer die je instelt. Dat is privé en gratis, maar wel langzamer dan de meeste onlinediensten.",
   loadError: "Hermes is nu niet bereikbaar. Controleer of Hermes draait en probeer het opnieuw.",
   unsupported: "Deze versie van Hermes kan geen modellen op deze computer draaien.",
-  readOnly: "Alleen degene die Helpovi heeft geïnstalleerd, kan deze modellen wijzigen.",
+  readOnly: "Alleen een eigenaar kan deze modellen wijzigen.",
   empty: "Hermes heeft geen modellen voor deze computer.",
   machine: "Deze computer",
   graphics: "Grafische kaart",

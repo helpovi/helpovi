@@ -1072,6 +1072,7 @@ export const company: Translated = {
       undo: "ቀልብስ",
       failed: "ዋጋውን ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",
       footer: "ከላይ ካለው ወጪ ጎን ያለ ቋሚ መጠን ነው። በየትኛውም በጀት ውስጥ አይቆጠርም።",
+      only: "ጥቅሎች የሚሸፍኑትን ብቻ ተጠቀም",
     },
     limits: {
       measure: "የሚገደበው",
@@ -1524,6 +1525,15 @@ export const company: Translated = {
   changes: {
     title: "የለውጦች መዝገብ",
     noneHere: "እዚህ እስካሁን ምንም ለውጥ የለም።",
+    kinds: "የለውጥ ዓይነት",
+    kind: {
+      all: "ሁሉም",
+      settings: "ደንቦች እና ቅንብሮች",
+      money: "ገንዘብ",
+      work: "ሥራ",
+      people: "ሰዎች እና መዳረሻ",
+    },
+    noneOfKind: "እስካሁን የዚህ ዓይነት ለውጥ የለም።",
     intro: "በሥራ ቦታዎ አሠራር ላይ የተደረጉ ለውጦች እና ማን እንዳደረጋቸው። የመጨረሻውን ለውጥ መቀልበስ ይችላሉ።",
     loadError: "አሁን የለውጦች መዝገቡን መጫን አልተቻለም። ሰርቨሩ እየሠራ መሆኑን ያረጋግጡና እንደገና ይሞክሩ።",
     empty: "እስካሁን ምንም ለውጥ የለም። በአሠራር ፖሊሲው፣ በበጀቶች፣ በግቦች እና በቡድን መዋቅሩ ላይ የሚደረጉ ለውጦች እዚህ ይታያሉ።",
@@ -1759,8 +1769,8 @@ export const company: Translated = {
     ownComputerOn: "ቦቶች በራሳቸው ኮምፒውተር ላይ ብቻ እንዲሠሩ በ{{name}} ተወስኗል",
     ownComputerOff: "ቦቶች በሌሎች ኮምፒውተሮች ላይም እንዲሠሩ በ{{name}} እንደገና ተፈቅዷል",
     helpoviUpdate: {
-      automaticOn: "የHelpovi ራስ-ሰር የደህንነት ዝማኔዎች በ{{name}} በርተዋል",
-      automaticOff: "የHelpovi ራስ-ሰር የደህንነት ዝማኔዎች በ{{name}} ጠፍተዋል",
+      automaticOn: "የHelpovi ራስ-ሰር ዝማኔዎች በ{{name}} በርተዋል",
+      automaticOff: "የHelpovi ራስ-ሰር ዝማኔዎች በ{{name}} ጠፍተዋል",
       postponed: "የHelpovi {{version}} ዝማኔ በ{{name}} ለሌላ ጊዜ ተላልፏል",
       asked: "የHelpovi {{version}} ጭነት በ{{name}} ተጀምሯል",
       installed: "በስሪት {{from}} ምትክ Helpovi {{version}} ተጭኗል",

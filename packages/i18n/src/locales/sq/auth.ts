@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Hyr",
   signOut: "Dil",
   welcomeBack: "Mirë se u ktheve",
-  signInHint: "Nuk ke llogari? Kërkoji një link ftese personit që instaloi Helpovi.",
+  signInHint: "Nuk ke llogari? Kërkoji një link ftese një pronari të hapësirës së punës.",
   ownerTitle: "Konfiguro Helpovi",
   ownerIntro:
     "Je personi i parë këtu. Mund ta administrosh këtë hapësirë pune dhe të ftosh të tjerë.",

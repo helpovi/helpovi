@@ -1,7 +1,7 @@
 import type { Translated } from "../../translation";
 
 export const errors: Translated = {
-  signUpClosed: "За нова сметка треба покана. Побарајте линк од лицето што го постави Helpovi.",
+  signUpClosed: "За нова сметка треба покана. Побарајте линк од сопственик на работниот простор.",
   invitationInvalid:
     "Линкот за покана не работи. Проверете дали сте го копирале цел или побарајте нов.",
   invitationExpired: "Поканата истече. Побарајте нов линк.",

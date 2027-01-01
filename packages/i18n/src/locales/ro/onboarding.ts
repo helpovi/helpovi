@@ -126,7 +126,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Spațiul tău de lucru încă se configurează",
-    body: "Persoana care a instalat Helpovi nu a terminat încă. Pagina trece mai departe automat când totul este gata.",
+    body: "Un proprietar încă configurează spațiul de lucru. Pagina trece mai departe automat când totul este gata.",
     model: "Mai lipsește un model cu care să gândească Boții.",
     bot: "Botul principal încă se pregătește.",
     lookAround: "Explorează oricum",

@@ -204,7 +204,7 @@ export const memory: Translated = {
     offSteps:
       "Per attivarla scegli i modelli della memoria, poi configurala su questo computer oppure usa un Honcho che hai già.",
     ownHoncho: "Usa un Honcho che hai già",
-    offNotAdmin: "La memoria è disattivata. Può attivarla qui chi ha installato Helpovi.",
+    offNotAdmin: "La memoria è disattivata. Può attivarla qui un proprietario.",
     connect: "Attiva",
     address: "Indirizzo di Honcho",
     addressHint: "Dove risponde il tuo Honcho, per esempio https://honcho.example.com.",
@@ -230,6 +230,8 @@ export const memory: Translated = {
     notReachable: "Nessun Honcho risponde a questo indirizzo.",
     ownAddress:
       "Questo è l’indirizzo di Helpovi, quello da dare a Honcho. Inserisci l’indirizzo a cui risponde Honcho.",
+    searchFailed:
+      "Questo Honcho risponde, ma la ricerca non funziona. Controlla il modello di embedding che usa e riprova.",
     failed: "Impossibile attivare la memoria. Riprova.",
     linked: {
       title: "Altri computer",
@@ -332,6 +334,41 @@ export const memory: Translated = {
         undid: "Ultima: {{who}} ha annullato una modifica",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Il servizio della memoria non accetta più la chiave di Helpovi.",
+    unreachable: "Il servizio della memoria non è raggiungibile.",
+    slow: "Il servizio della memoria impiega troppo tempo a rispondere.",
+    failing: "Il servizio della memoria risponde con un errore.",
+    credit: "L’account del servizio della memoria ha finito il credito.",
+    stopped: "Il servizio della memoria si è fermato sul computer di Helpovi.",
+    dockerStopped:
+      "La memoria funziona con Docker, che non è in esecuzione sul computer di Helpovi.",
+    noModel: "Non è stato scelto un modello di ricerca per la memoria.",
+    paused: "La memoria è in pausa, come tutto il lavoro.",
+    limit: "La memoria è in attesa perché il budget dello spazio di lavoro è esaurito.",
+    modelCredit: "Il servizio del modello di ricerca della memoria ha finito il credito.",
+    modelRefused: "Il servizio del modello di ricerca della memoria rifiuta l’accesso o la chiave.",
+    modelFailing: "Il modello di ricerca della memoria non risponde.",
+    start: "Riavvia la memoria",
+    started: "La memoria è stata riavviata.",
+    open: {
+      accounts: "Apri gli account dei modelli",
+      budget: "Apri il budget",
+    },
+  },
+  notLearning: {
+    noModel:
+      "Non è stato scelto un modello di ragionamento per la memoria, quindi non impara nulla di nuovo.",
+    paused: "Tutto il lavoro è in pausa, quindi la memoria non impara nulla di nuovo.",
+    limit:
+      "Il budget dello spazio di lavoro è esaurito, quindi la memoria non impara nulla di nuovo.",
+    modelCredit:
+      "Il servizio del modello di ragionamento della memoria ha finito il credito, quindi la memoria non impara nulla di nuovo.",
+    modelRefused:
+      "Il servizio del modello di ragionamento della memoria rifiuta l’accesso o la chiave, quindi la memoria non impara nulla di nuovo.",
+    modelFailing:
+      "Il modello di ragionamento della memoria non risponde, quindi la memoria non impara nulla di nuovo.",
   },
   host: {
     title: "Memoria su questo computer",

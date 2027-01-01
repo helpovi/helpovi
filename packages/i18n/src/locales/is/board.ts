@@ -23,6 +23,11 @@ export const board: Translated = {
   all: "Allt",
   byColumn: "Dálkur",
   laneEmpty: "{{column}}, tómt",
+  kept: {
+    line: "Það sem þú skrifaðir áður er hér enn.",
+    clash: "Einhver annar breytti sama hluta á meðan. Ef þú vistar kemur þín útgáfa í staðinn.",
+    discard: "Fleygja",
+  },
   search: {
     label: "Leita í verkefnum",
     close: "Loka leit",

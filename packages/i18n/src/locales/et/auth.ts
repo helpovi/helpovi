@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "Logi sisse",
   signOut: "Logi välja",
   welcomeBack: "Tere tulemast tagasi",
-  signInHint: "Oled siin esimest korda? Küsi Helpovi seadistajalt kutselinki.",
+  signInHint: "Oled siin esimest korda? Küsi tööruumi omanikult kutselinki.",
   ownerTitle: "Seadista Helpovi",
   ownerIntro: "Oled siin esimene. Saad seda tööruumi hallata ja teisi kutsuda.",
   dataMissing:

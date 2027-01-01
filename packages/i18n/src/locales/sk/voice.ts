@@ -149,7 +149,7 @@ export const voice: Translated = {
     saved: "Hlas uložený · {{name}} · {{voice}}",
     savedAll: "Hlas uložený pre všetky Boty · {{voice}}",
     hello: "Dobrý deň, som {{name}}. Takto zniem.",
-    member: "Hlas vyberá ten, kto nainštaloval Helpovi.",
+    member: "Hlas vyberá vlastník.",
     loadError:
       "Nastavenia hlasu sa nedajú načítať. Skontrolujte, či Hermes beží, a skúste to znova.",
   },

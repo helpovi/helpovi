@@ -4,6 +4,11 @@ export const routines: Translated = {
   title: "Rutiner",
   botIntro: "Dette gjør {{name}} på egen hånd, etter en tidsplan. Resultatene kommer i chatten.",
   allIntro: "Alt Botene dine gjør på egen hånd",
+  find: {
+    label: "Søk i rutiner",
+    noMatch: "Ingen treff blant rutinene.",
+    clear: "Fjern filtre",
+  },
   count_one: "{{count}} rutine",
   count_other: "{{count}} rutiner",
   onCount: "{{count}} på",

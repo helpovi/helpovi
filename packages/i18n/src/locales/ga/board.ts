@@ -26,6 +26,12 @@ export const board: Translated = {
   all: "Gach ceann",
   byColumn: "Colún",
   laneEmpty: "{{column}}, folamh",
+  kept: {
+    line: "Tá an méid a scríobh tú roimhe seo anseo fós.",
+    clash:
+      "D’athraigh duine éigin eile an chuid chéanna idir an dá linn. Má shábhálann tú, rachaidh do leagan féin ina áit.",
+    discard: "Ná sábháil",
+  },
   search: {
     label: "Cuardaigh tascanna",
     close: "Dún an cuardach",

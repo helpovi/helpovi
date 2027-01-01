@@ -20,6 +20,8 @@
   "forYou.count": "96df4f3a",
   "forYou.waiting": "a1117118",
   "forYou.waitingNone": "d4963bd6",
+  "forYou.next": "ba22c5dd",
+  "forYou.gone": "872a5991",
   "forYou.request.title": "15720877",
   "forYou.request.ifAllowed": "9cb61975",
   "forYou.request.body": "4c068c24",
@@ -222,5 +224,13 @@
   "list.unfold": "41fb0b4c",
   "columns.hide": "14e26a27",
   "columns.show": "350a9cdc",
+  "thisComputer.offer": "23d7d53d",
+  "thisComputer.open": "21785330",
+  "thisComputer.later": "357d49a2",
+  "thisComputer.opened": "a978821a",
+  "thisComputer.failed": "4be0a6f8",
+  "thisComputer.done": "98c4922b",
+  "thisComputer.expired": "84872355",
+  "thisComputer.goOn": "b54026c7",
   "withKeys": "40b7c9ed"
 }

@@ -1126,6 +1126,7 @@ export const company: Translated = {
       undo: "Ongedaan maken",
       failed: "De prijs opslaan is niet gelukt. Probeer het opnieuw.",
       footer: "Een vast bedrag naast de uitgaven hierboven. Geen budget telt het mee.",
+      only: "Alleen gebruiken wat abonnementen dekken",
     },
     limits: {
       measure: "Wat beperken",
@@ -1599,6 +1600,15 @@ export const company: Translated = {
   changes: {
     title: "Logboek",
     noneHere: "Hier zijn nog geen wijzigingen.",
+    kinds: "Soort wijziging",
+    kind: {
+      all: "Alles",
+      settings: "Regels en instellingen",
+      money: "Geld",
+      work: "Werk",
+      people: "Mensen en toegang",
+    },
+    noneOfKind: "Nog geen wijzigingen van deze soort.",
     intro:
       "Wijzigingen in hoe je werkruimte werkt en wie ze heeft gemaakt. De laatste wijziging kun je ongedaan maken.",
     loadError:
@@ -1860,8 +1870,8 @@ export const company: Translated = {
     ownComputerOn: "{{name}} laat Bots alleen nog op hun eigen computer werken",
     ownComputerOff: "{{name}} laat Bots weer op andere computers werken",
     helpoviUpdate: {
-      automaticOn: "{{name}} heeft automatische beveiligingsupdates van Helpovi aangezet",
-      automaticOff: "{{name}} heeft automatische beveiligingsupdates van Helpovi uitgezet",
+      automaticOn: "{{name}} heeft automatische updates van Helpovi aangezet",
+      automaticOff: "{{name}} heeft automatische updates van Helpovi uitgezet",
       postponed: "{{name}} heeft Helpovi {{version}} uitgesteld",
       asked: "{{name}} heeft de installatie van Helpovi {{version}} gestart",
       installed: "Helpovi {{version}} is geïnstalleerd en vervangt {{from}}",

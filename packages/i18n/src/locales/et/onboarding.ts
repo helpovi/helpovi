@@ -120,7 +120,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Sinu tööruumi alles seadistatakse",
-    body: "Helpovi seadistaja pole veel lõpetanud. Kui ta on valmis, läheb see leht ise edasi.",
+    body: "Omanik alles seadistab tööruumi. Kui see on valmis, läheb see leht ise edasi.",
     model: "Veel puudu: mudel, millega Botid mõtlevad.",
     bot: "Põhibot valmistub alles.",
     lookAround: "Vaata ikkagi ringi",

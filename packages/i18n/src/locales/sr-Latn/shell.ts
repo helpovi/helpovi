@@ -32,6 +32,10 @@ export const shell: Translated = {
     count_other: "Čeka vas {{count}} stvari",
     waiting: "Čeka vas",
     waitingNone: "Ništa više vas ne čeka.",
+    next_one: "Sledeće (još {{count}})",
+    next_few: "Sledeće (još {{count}})",
+    next_other: "Sledeće (još {{count}})",
+    gone: "Ovo vas više ne čeka.",
     request: {
       title: "{{person}} želi da piše Botu {{name}}",
       ifAllowed: "Ako dozvolite",
@@ -323,6 +327,16 @@ export const shell: Translated = {
   columns: {
     hide: "Sakrij bočne trake",
     show: "Prikaži bočne trake",
+  },
+  thisComputer: {
+    offer: "Helpovi radi na ovom računaru. Otvorite ga ovde i radiće i bez interneta.",
+    open: "Otvori ovde",
+    later: "Ne sada",
+    opened: "Helpovi je otvoren u novom tabu. Ovaj možete da zatvorite.",
+    failed: "Nije se otvorilo. Helpovi možda radi na drugom računaru.",
+    done: "Važi",
+    expired: "Ovaj link više ne važi",
+    goOn: "Otvori Helpovi",
   },
   withKeys: "{{label}} ({{keys}})",
 };

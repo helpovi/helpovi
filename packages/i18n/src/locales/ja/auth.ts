@@ -4,7 +4,7 @@ export const auth: Translated = {
   signIn: "ログイン",
   signOut: "ログアウト",
   welcomeBack: "おかえりなさい",
-  signInHint: "初めての場合は、Helpoviをセットアップした人に招待リンクを送ってもらってください。",
+  signInHint: "初めての場合は、ワークスペースのオーナーに招待リンクを送ってもらってください。",
   ownerTitle: "Helpoviをセットアップ",
   ownerIntro: "最初のメンバーとして、このワークスペースの管理や、ほかの人の招待ができます。",
   dataMissing:

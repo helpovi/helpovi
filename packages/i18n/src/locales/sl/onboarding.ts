@@ -132,7 +132,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Vaš delovni prostor se še pripravlja",
-    body: "Oseba, ki je namestila Helpovi, še ni končala. Ko bo, se ta stran nadaljuje sama.",
+    body: "Lastnik še nastavlja delovni prostor. Ko bo vse pripravljeno, se ta stran nadaljuje sama.",
     model: "Manjka še model, s katerim bodo Boti razmišljali.",
     bot: "Glavni Bot se še pripravlja.",
     lookAround: "Vseeno se razglej",

@@ -150,7 +150,7 @@ export const desktop: Translated = {
     connect: "接続",
     connecting: "接続中…",
     back: "{{host}}に戻る",
-    hint: "アドレスは、Helpoviをセットアップした人に確認してください。ブラウザで開くアドレスと同じです。",
+    hint: "アドレスは、ワークスペースのオーナーに確認してください。ブラウザで開くアドレスと同じです。",
     invalid: "helpovi.example.comのようなWebアドレスを入力してください。",
     insecure: "httpsのアドレスを使ってください。httpは自分のネットワーク内でのみ使えます。",
     unreachable: "{{host}}から応答がありません。アドレスと接続を確認してください。",

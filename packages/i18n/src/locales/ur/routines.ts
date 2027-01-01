@@ -5,6 +5,11 @@ export const routines: Translated = {
   botIntro:
     "وہ کام جو {{name}} کے شیڈول میں ہیں اور خود بخود ہو جاتے ہیں۔ نتائج چیٹ میں آ جاتے ہیں۔",
   allIntro: "وہ سب کام جو آپ کے بوٹس خود کر لیتے ہیں",
+  find: {
+    label: "روٹینز میں تلاش کریں",
+    noMatch: "ایسی کوئی روٹین نہیں ملی۔",
+    clear: "فلٹرز ہٹائیں",
+  },
   count_one: "{{count}} روٹین",
   count_other: "{{count}} روٹینز",
   onCount: "{{count}} آن",

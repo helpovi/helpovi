@@ -205,8 +205,7 @@ export const memory: Translated = {
     offSteps:
       "Pour l’activer, choisissez les modèles de la mémoire, puis configurez-la sur cet ordinateur ou utilisez un serveur Honcho que vous avez déjà.",
     ownHoncho: "Utiliser un serveur Honcho existant",
-    offNotAdmin:
-      "La mémoire est désactivée. La personne qui a installé Helpovi peut l’activer ici.",
+    offNotAdmin: "La mémoire est désactivée. Un propriétaire peut l’activer ici.",
     connect: "Activer",
     address: "Adresse de Honcho",
     addressHint:
@@ -233,6 +232,8 @@ export const memory: Translated = {
     notReachable: "Aucun serveur Honcho n’a répondu à cette adresse.",
     ownAddress:
       "C’est l’adresse de Helpovi, celle que l’on donne à Honcho. Saisissez l’adresse à laquelle répond Honcho lui-même.",
+    searchFailed:
+      "Ce serveur Honcho répond, mais sa recherche ne fonctionne pas. Vérifiez le modèle d’embeddings qu’il utilise, puis réessayez.",
     failed: "Impossible d’activer la mémoire. Réessayez.",
     linked: {
       title: "Autres ordinateurs",
@@ -335,6 +336,40 @@ export const memory: Translated = {
         undid: "Dernière : {{who}} a annulé une modification",
       },
     },
+  },
+  trouble: {
+    keyRefused: "Le service de la mémoire n’accepte plus la clé de Helpovi.",
+    unreachable: "Le service de la mémoire est injoignable.",
+    slow: "Le service de la mémoire met trop de temps à répondre.",
+    failing: "Le service de la mémoire renvoie une erreur.",
+    credit: "Le compte du service de la mémoire n’a plus de crédit.",
+    stopped: "Le service de la mémoire s’est arrêté sur l’ordinateur où fonctionne Helpovi.",
+    dockerStopped:
+      "La mémoire fonctionne dans Docker, qui n’est pas lancé sur l’ordinateur de Helpovi.",
+    noModel: "Aucun modèle de recherche n’est choisi pour la mémoire.",
+    paused: "La mémoire est en pause, comme tout le travail.",
+    limit: "La mémoire attend, car le budget de l’espace de travail est épuisé.",
+    modelCredit: "Le service du modèle de recherche de la mémoire n’a plus de crédit.",
+    modelRefused: "Le service du modèle de recherche de la mémoire refuse la connexion ou la clé.",
+    modelFailing: "Le modèle de recherche de la mémoire ne répond pas.",
+    start: "Redémarrer la mémoire",
+    started: "La mémoire a redémarré.",
+    open: {
+      accounts: "Ouvrir les services de modèles",
+      budget: "Ouvrir le budget",
+    },
+  },
+  notLearning: {
+    noModel:
+      "Aucun modèle de réflexion n’est choisi pour la mémoire : elle n’apprend rien de nouveau.",
+    paused: "Tout le travail est en pause : la mémoire n’apprend rien de nouveau.",
+    limit: "Le budget de l’espace de travail est épuisé : la mémoire n’apprend rien de nouveau.",
+    modelCredit:
+      "Le service du modèle de réflexion de la mémoire n’a plus de crédit : la mémoire n’apprend rien de nouveau.",
+    modelRefused:
+      "Le service du modèle de réflexion de la mémoire refuse la connexion ou la clé : la mémoire n’apprend rien de nouveau.",
+    modelFailing:
+      "Le modèle de réflexion de la mémoire ne répond pas : la mémoire n’apprend rien de nouveau.",
   },
   host: {
     title: "La mémoire sur cet ordinateur",

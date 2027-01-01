@@ -16,6 +16,8 @@ export const invitations: Translated = {
   creating: "Skapar…",
   readyTitle: "Inbjudningslänken är klar",
   readyNote: "Kopiera länken och skicka den till personen. Den visas inte igen.",
+  onlyHere:
+    "Länken går bara att öppna på den här datorn. Ställ in fjärråtkomst innan du bjuder in någon, så fungerar länken även för den personen.",
   link: "Inbjudningslänk",
   copy: "Kopiera länk",
   copied: "Kopierat",

@@ -23,6 +23,12 @@ export const board: Translated = {
   all: "Todos",
   byColumn: "Columna",
   laneEmpty: "{{column}}, vacía",
+  kept: {
+    line: "Lo que escribiste antes sigue aquí.",
+    clash:
+      "Mientras tanto, alguien cambió la misma parte. Si guardas, tu versión reemplaza la suya.",
+    discard: "Descartar",
+  },
   search: {
     label: "Buscar tareas",
     close: "Cerrar la búsqueda",

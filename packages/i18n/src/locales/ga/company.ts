@@ -1284,6 +1284,7 @@ export const company: Translated = {
       undo: "Cuir ar ceal",
       failed: "Níorbh fhéidir an praghas a shábháil. Bain triail eile as.",
       footer: "Suim sheasta taobh leis an gcaiteachas thuas. Ní chomhaireann aon bhuiséad í.",
+      only: "Ná húsáid ach an méid a chlúdaíonn síntiús",
     },
     limits: {
       measure: "Cad a chuirfear faoi theorainn",
@@ -1803,6 +1804,15 @@ export const company: Translated = {
   changes: {
     title: "Stair na n-athruithe",
     noneHere: "Níl aon athrú anseo fós.",
+    kinds: "Cineál athraithe",
+    kind: {
+      all: "Gach ceann",
+      settings: "Rialacha agus socruithe",
+      money: "Airgead",
+      work: "Obair",
+      people: "Daoine agus rochtain",
+    },
+    noneOfKind: "Níl aon athrú den chineál seo ann fós.",
     intro:
       "Athruithe ar an gcaoi a ritear do spás oibre, agus cé a rinne iad. Is féidir leat an t-athrú is déanaí a chur ar ceal.",
     loadError:
@@ -2092,8 +2102,8 @@ export const company: Translated = {
     ownComputerOn: "Shocraigh {{name}} nach n-oibríonn Botanna ach ar a ríomhaire féin",
     ownComputerOff: "Lig {{name}} do Bhotanna oibriú ar ríomhairí eile arís",
     helpoviUpdate: {
-      automaticOn: "Chuir {{name}} nuashonruithe slándála uathoibríocha Helpovi ar siúl",
-      automaticOff: "Mhúch {{name}} nuashonruithe slándála uathoibríocha Helpovi",
+      automaticOn: "Chuir {{name}} nuashonruithe uathoibríocha Helpovi ar siúl",
+      automaticOff: "Mhúch {{name}} nuashonruithe uathoibríocha Helpovi",
       postponed: "Chuir {{name}} suiteáil Helpovi {{version}} siar",
       asked: "Thosaigh {{name}} ag suiteáil Helpovi {{version}}",
       installed: "Suiteáladh Helpovi {{version}} in áit {{from}}",

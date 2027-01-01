@@ -121,7 +121,7 @@ export const onboarding: Translated = {
   },
   waiting: {
     title: "Arbeidsområdet ditt er ikke helt klart ennå",
-    body: "Den som satte opp Helpovi, er ikke ferdig ennå. Når alt er klart, går denne siden videre av seg selv.",
+    body: "En eier holder fortsatt på å sette opp arbeidsområdet. Når alt er klart, går denne siden videre av seg selv.",
     model: "Dette gjenstår: en modell Botene kan tenke med.",
     bot: "Hovedboten gjør seg fortsatt klar.",
     lookAround: "Se deg rundt likevel",

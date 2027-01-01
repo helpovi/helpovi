@@ -30,6 +30,9 @@ export const shell: Translated = {
     count_other: "{{count}} Sachen warten auf dich",
     waiting: "Wartet auf dich",
     waitingNone: "Sonst wartet nichts auf dich.",
+    next_one: "Weiter (noch {{count}})",
+    next_other: "Weiter (noch {{count}})",
+    gone: "Das wartet nicht mehr auf dich.",
     request: {
       title: "{{person}} möchte {{name}} schreiben",
       ifAllowed: "Wenn du es erlaubst",
@@ -311,6 +314,17 @@ export const shell: Translated = {
   columns: {
     hide: "Seitenleisten ausblenden",
     show: "Seitenleisten anzeigen",
+  },
+  thisComputer: {
+    offer:
+      "Helpovi läuft auf diesem Computer. Öffne es direkt hier, dann funktioniert es auch ohne Internet.",
+    open: "Hier öffnen",
+    later: "Jetzt nicht",
+    opened: "Helpovi ist in einem neuen Tab geöffnet. Du kannst diesen schließen.",
+    failed: "Helpovi hat sich nicht geöffnet. Vielleicht läuft es auf einem anderen Computer.",
+    done: "OK",
+    expired: "Dieser Link ist nicht mehr gültig",
+    goOn: "Helpovi öffnen",
   },
   withKeys: "{{label}} ({{keys}})",
 };

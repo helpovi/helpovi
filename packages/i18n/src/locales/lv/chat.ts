@@ -1205,6 +1205,9 @@ export const chat: Translated = {
     },
     memory: {
       silent: "Atmiņa neatbild. {{name}} pagaidām strādā bez tās.",
+      because: "{{why}} {{name}} pagaidām strādā bez atmiņas.",
+      unsure:
+        "Atmiņa neapstiprināja daļu no sarunas ar Botu {{name}}, tāpēc tā, iespējams, nav saglabāta.",
       lost: "Atmiņa atkal atbild, bet daļa no tā, ko pa to laiku teica Botam {{name}}, netika saglabāta.",
       open: "Pārbaudīt atmiņu",
     },

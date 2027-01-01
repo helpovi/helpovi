@@ -67,6 +67,8 @@ export const botPage: Translated = {
     title: "Visual e comportamento",
     save: "Salvar alterações",
     discard: "Descartar",
+    overtaken:
+      "Alguém alterou a mesma parte nesse meio-tempo. “Salvar alterações” coloca a sua versão no lugar, “Descartar” mostra a outra.",
   },
   initiative: {
     title: "O que ele traz",
