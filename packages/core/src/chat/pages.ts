@@ -22,6 +22,7 @@ const PAGES = {
   "/settings": "settings",
   "/settings/setup": "settings-setup",
   "/settings/company": "settings-company",
+  "/settings/assistants": "settings-assistants",
   "/settings/notifications": "settings-notifications",
   "/settings/remote-access": "settings-remote-access",
   "/settings/backups": "settings-backups",

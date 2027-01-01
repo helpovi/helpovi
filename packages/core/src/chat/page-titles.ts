@@ -10,6 +10,7 @@ export const PAGE_TITLES = {
   settings: "settings.title",
   "settings-setup": "settings.sections.setup",
   "settings-company": "settings.company.title",
+  "settings-assistants": "assistants.title",
   "settings-notifications": "notifications.settings.title",
   "settings-notifications-device": "chat.pages.device",
   "settings-remote-access": "settings.remoteAccess.title",
