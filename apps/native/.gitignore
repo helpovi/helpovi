@@ -29,6 +29,8 @@ yarn-error.*
 # macOS
 .DS_Store
 *.pem
+# The app checks its code against this certificate, and a release is built from what is committed.
+!/certificate.pem
 
 # local env files
 .env*.local

@@ -205,7 +205,7 @@ Publishing needs the maintainer's authorization each time. The release channel i
 
 - **Who signs.** Each release is signed on the maintainer's machine, by an agent there too once its publication is authorized. The key is named by its path and never printed or copied, and never reaches GitHub.
 - **Release key.** `pnpm release:key <path>` makes the Ed25519 key pair once, outside the repository, and prints the public half for `RELEASE_KEYS`. To replace a key, ship a release signed with the old key whose `RELEASE_KEYS` lists both, then sign with the new one.
-- **Phone key.** `pnpm release:phone-key <new folder>` makes the RSA key that signs the phone app's code, and `apps/native/certificate.pem`, which the app is built with. Until that certificate exists, releases hold no code for the phone and `--phone-key` is not needed.
+- **Phone key.** `pnpm release:phone-key <new folder>` makes the RSA key that signs the phone app's code, and `apps/native/certificate.pem`, which the app is built with. The certificate is committed, so every release needs `--phone-key` with its private key; without the certificate in the commit a release would hold no code for the phone. A lost key means a new certificate, which every installed app gets only with a new build.
 - **Marks.** `pnpm release:package` keeps the last manifest it signed beside the key, so an old release served by the channel cannot drop the `--security` and `--urgent` marks.
 - **Age.** The signed manifest says when it was signed. Installations tell their owners when the newest one is older than 120 days, so run `pnpm release:package --again` and publish the file before then when no release is due.
 
