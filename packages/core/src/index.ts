@@ -32,6 +32,7 @@ export * from "./company/policy.ts";
 export * from "./company/team.ts";
 export * from "./company/decisions.ts";
 export * from "./company/budget.ts";
+export * from "./company/change-kinds.ts";
 export * from "./company/forecast.ts";
 export * from "./company/goals.ts";
 export * from "./company/reports.ts";

@@ -1,4 +1,5 @@
 import type { AuditEntry, AuditSubject } from "@helpovi/api/schemas/company";
+import { changeKindOf } from "@helpovi/core";
 import {
   useChangeText,
   useRecentChanges,
@@ -99,6 +100,7 @@ export function RecentChanges({
   const words = useRosterWords();
   const lines = useChangeLines();
   const changes = useRecentChanges(subjects);
+  const kind = changeKindOf(subjects);
   const undo = useUndoChange();
   const access = useQuery({ ...orpc.access.status.queryOptions(), meta: { ownErrorState: true } });
   const canUndo = access.data?.superadmin === true;
@@ -115,6 +117,7 @@ export function RecentChanges({
         {footLink ? null : (
           <Link
             to="/settings/changes"
+            search={{ kind }}
             className="text-footnote text-ink-2 hover:text-ink compact:text-subhead"
           >
             {link}
@@ -177,6 +180,7 @@ export function RecentChanges({
       {footLink ? (
         <Link
           to="/settings/changes"
+          search={{ kind }}
           className="mt-1 flex h-11 items-center gap-2.5 rounded-2xl px-3 text-footnote font-medium transition-colors hover:bg-fill-1 compact:text-subhead"
         >
           <History aria-hidden className="size-4.5 text-ink-2" />

@@ -254,7 +254,7 @@ test("the operating policy in the window: the sidebar opens it, a change that ho
       timeout: 60_000,
     });
     expect((await policyNow(stack, cookies)).policy).toMatchObject({ holdSends: true });
-    await form.locator('a[href="/settings/changes"]').first().click();
+    await form.locator('a[href^="/settings/changes"]').first().click();
     const changes = page.locator('main li[id^="change-"]');
     await changes.first().locator("button").click();
     await expect(changes.nth(1).locator("button"), "the change is undone").toHaveCount(0, {

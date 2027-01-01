@@ -1548,6 +1548,15 @@ export const company = {
   changes: {
     title: "Change log",
     noneHere: "No changes here yet.",
+    kinds: "Kind of change",
+    kind: {
+      all: "All",
+      settings: "Rules and settings",
+      money: "Money",
+      work: "Work",
+      people: "People and access",
+    },
+    noneOfKind: "No changes of this kind yet.",
     intro: "Changes to how your workspace runs and who made them. You can undo the latest change.",
     loadError:
       "Can’t load the change log right now. Check that the server is running, then try again.",

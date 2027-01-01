@@ -1,6 +1,8 @@
+import { CHANGE_KINDS, parseChangeKind, type ChangeKind } from "@helpovi/core";
 import { useAccessStatus, useChangeLog } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui/components/button";
+import { FilterPills } from "@helpovi/ui/components/filter-pills";
 import { createFileRoute } from "@tanstack/react-router";
 import { ScrollText, Undo2 } from "lucide-react";
 
@@ -11,23 +13,41 @@ import { SettingsPage } from "@/components/settings/settings-page";
 import { EmptyState, ListSkeleton, LoadError } from "@/components/states";
 
 export const Route = createFileRoute("/_auth/settings/changes")({
+  validateSearch: (search: Record<string, unknown>): { kind?: ChangeKind } => ({
+    kind: parseChangeKind(search.kind),
+  }),
   component: ChangesScreen,
 });
 
 /**
- * The audit log (ADR-004): every company-layer change with who made it, newest first. The latest
- * change can be undone, and the undo shows as a change of its own. Only the superadmin reads it.
+ * The audit log (ADR-004): every company-layer change with who made it, newest first, or those of
+ * one kind, which the address keeps. The latest change can be undone, and the undo shows as a change of its own. Only the superadmin reads it.
  */
 function ChangesScreen() {
   const { t } = useTranslation();
   const words = useRosterWords();
+  const { kind } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const access = useAccessStatus();
-  const { log, entries } = useChangeLog(access.owner);
+  const { log, entries } = useChangeLog(access.owner, kind);
   const lines = useChangeLines();
   const undo = useUndoChange();
 
   return (
     <SettingsPage title={t("company.changes.title")} intro={t("company.changes.intro")}>
+      {access.owner ? (
+        <FilterPills
+          label={t("company.changes.kinds")}
+          value={kind ?? "all"}
+          options={(["all", ...CHANGE_KINDS] as const).map((value) => ({
+            value,
+            label: t(`company.changes.kind.${value}`),
+          }))}
+          onChange={(next) =>
+            void navigate({ search: { kind: next === "all" ? undefined : next }, replace: true })
+          }
+        />
+      ) : null}
       {access.data?.superadmin === false ? (
         <EmptyState id="changes-owner">{t("common.ownerOnly")}</EmptyState>
       ) : log.isPending ? (
@@ -39,7 +59,9 @@ function ChangesScreen() {
           onRetry={() => void log.refetch()}
         />
       ) : entries.length === 0 ? (
-        <EmptyState id="changes-empty">{t("company.changes.empty")}</EmptyState>
+        <EmptyState id="changes-empty">
+          {t(kind ? "company.changes.noneOfKind" : "company.changes.empty")}
+        </EmptyState>
       ) : (
         <ListGroup>
           {entries.map((entry) => {

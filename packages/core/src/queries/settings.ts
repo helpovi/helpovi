@@ -3,6 +3,7 @@ import { joinList, useTranslation } from "@helpovi/i18n";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { changeSubjects, type ChangeKind } from "../company/change-kinds.ts";
 import { readinessGroups } from "../onboarding/readiness.ts";
 import { dateFormat, deviceZone, zoneCity } from "../index.ts";
 import { hostOf } from "../server-address.ts";
@@ -324,12 +325,16 @@ export function useCompanySpending(money: (cents: number) => string) {
 
 const CHANGES_PAGE = 30;
 
-/** Every company-layer change with who made it, newest first (ADR-004); only an owner reads it. */
-export function useChangeLog(owner: boolean) {
+/** Company-layer changes with who made them, newest first (ADR-004); only an owner reads them. */
+export function useChangeLog(owner: boolean, kind?: ChangeKind) {
   const { orpc } = useApi();
   const log = useInfiniteQuery({
     ...orpc.company.audit.infiniteOptions({
-      input: (cursor: string | undefined) => ({ cursor, limit: CHANGES_PAGE }),
+      input: (cursor: string | undefined) => ({
+        cursor,
+        limit: CHANGES_PAGE,
+        ...(kind ? { subjects: changeSubjects(kind) } : {}),
+      }),
       initialPageParam: undefined,
       getNextPageParam: (page) => page.next ?? undefined,
     }),

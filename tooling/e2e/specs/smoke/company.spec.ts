@@ -200,7 +200,7 @@ test("the superadmin's policy change is saved, shows in the change log, and is u
       ]),
     );
 
-    await form(page).locator('a[href="/settings/changes"]').first().click();
+    await form(page).locator('a[href^="/settings/changes"]').first().click();
     const latest = changes(page).first();
     await expect(latest.locator("button")).toBeVisible({ timeout: 60_000 });
     await capture("changes", async (each) => {
@@ -216,6 +216,11 @@ test("the superadmin's policy change is saved, shows in the change log, and is u
     await expect(changes(page).nth(1)).toHaveAttribute("id", undone);
     await expect(changes(page).nth(1).locator("button")).toHaveCount(0);
     expect((await policyNow(stack, cookies)).policy).toEqual(initial);
+    await page.locator('main [data-filter="people"]').click();
+    await expect(page).toHaveURL(/kind=people/);
+    await expect(page.locator(`#${undone}`), "a policy is no change to people").toHaveCount(0);
+    await page.locator('main [data-filter="settings"]').click();
+    await expect(page.locator(`#${undone}`)).toBeVisible();
   } finally {
     await restorePolicy(stack, cookies, initial);
   }

@@ -19,7 +19,7 @@ test("Back returns to the page the person came from, and a page opened first goe
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/company/policy");
   // A phone's policy page links to the change log from its bar.
-  const changes = page.locator('header a[href="/settings/changes"]');
+  const changes = page.locator('header a[href^="/settings/changes"]');
   await expect(changes).toBeVisible({ timeout: 60_000 });
   await changes.click();
   await expect(changeLog(page)).toBeVisible({ timeout: 60_000 });

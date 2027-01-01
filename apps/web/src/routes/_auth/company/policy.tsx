@@ -529,6 +529,7 @@ function PolicyForm({
         wide || !canEdit ? undefined : (
           <Link
             to="/settings/changes"
+            search={{ kind: "settings" }}
             aria-label={t("company.policy.changes")}
             title={t("company.policy.changes")}
             className={iconButtonVariants({ variant: "raised" })}

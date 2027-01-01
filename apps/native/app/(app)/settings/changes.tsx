@@ -1,10 +1,13 @@
+import { CHANGE_KINDS, type ChangeKind } from "@helpovi/core";
 import { useAccessStatus, useChangeLog } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
+import { FilterPills } from "@helpovi/ui-native/components/filter-pills";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 import { Text } from "@helpovi/ui-native/components/text";
 import { ScrollText, Undo2 } from "lucide-react-native";
+import { useState } from "react";
 import { View } from "react-native";
 
 import { useChangeLines, useUndoChange } from "@/components/company/changes";
@@ -13,19 +16,31 @@ import { AccessUnread } from "@/components/settings/owner-only";
 import { SettingsPage } from "@/components/settings/settings-page";
 
 /**
- * The audit log (ADR-004): every company-layer change with who made it, newest first. The latest
- * change can be undone, and the undo shows as a change of its own. Only the superadmin reads it.
+ * The audit log (ADR-004): every company-layer change with who made it, newest first, or those of
+ * one kind. The latest change can be undone, and the undo shows as a change of its own. Only the superadmin reads it.
  */
 export default function ChangesScreen() {
   const { t } = useTranslation();
   const words = useRosterWords();
+  const [kind, setKind] = useState<ChangeKind | "all">("all");
   const access = useAccessStatus();
-  const { log, entries } = useChangeLog(access.owner);
+  const { log, entries } = useChangeLog(access.owner, kind === "all" ? undefined : kind);
   const lines = useChangeLines();
   const undo = useUndoChange();
 
   return (
     <SettingsPage title={t("company.changes.title")} intro={t("company.changes.intro")}>
+      {access.owner ? (
+        <FilterPills
+          label={t("company.changes.kinds")}
+          value={kind}
+          options={(["all", ...CHANGE_KINDS] as const).map((value) => ({
+            value,
+            label: t(`company.changes.kind.${value}`),
+          }))}
+          onChange={setKind}
+        />
+      ) : null}
       {access.data?.superadmin === false ? (
         <EmptyState title={t("common.ownerOnly")} />
       ) : access.unread ? (
@@ -35,7 +50,9 @@ export default function ChangesScreen() {
       ) : log.isError ? (
         <LoadError message={t("company.changes.loadError")} onRetry={() => void log.refetch()} />
       ) : entries.length === 0 ? (
-        <EmptyState title={t("company.changes.empty")} />
+        <EmptyState
+          title={t(kind === "all" ? "company.changes.empty" : "company.changes.noneOfKind")}
+        />
       ) : (
         <ListGroup>
           {entries.map((entry) => {

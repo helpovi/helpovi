@@ -39,6 +39,7 @@ function BotSettings({ botId, title }: { botId: string; title: string }) {
             <ListGroup>
               <LinkRow
                 to="/settings/changes"
+                search={{ kind: "settings" }}
                 icon={
                   <Tile>
                     <History />

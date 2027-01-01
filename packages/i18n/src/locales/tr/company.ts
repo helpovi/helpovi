@@ -1552,6 +1552,15 @@ export const company: Catalog["company"] = {
   changes: {
     title: "Değişiklik kaydı",
     noneHere: "Burada henüz değişiklik yok.",
+    kinds: "Değişikliğin türü",
+    kind: {
+      all: "Hepsi",
+      settings: "Kurallar ve ayarlar",
+      money: "Para",
+      work: "İş",
+      people: "Kişiler ve erişim",
+    },
+    noneOfKind: "Bu türden değişiklik henüz yok.",
     intro:
       "Çalışma alanının işleyişinde nelerin değiştiğini ve kimin değiştirdiğini gör. Son değişikliği geri alabilirsin.",
     loadError:
