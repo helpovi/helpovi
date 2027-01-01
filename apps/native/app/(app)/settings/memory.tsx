@@ -11,6 +11,7 @@ import {
   useMemoryTurnOn,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Icon } from "@helpovi/ui-native/components/icon";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
@@ -198,18 +199,20 @@ function MemoryOn({
       <Holdings />
       {owner ? (
         <>
-          <View testID="memory-recall" className="gap-2">
-            <Text size="footnote" tone="ink-2" strong accessibilityRole="header" className="px-1">
-              {t("memory.setup.recall")}
-            </Text>
-            <Segmented
-              legend={t("memory.setup.recall")}
-              value={recall.value}
-              onChange={recall.set}
-              options={recall.options}
-            />
-            <Aside>{t("memory.setup.recallNote")}</Aside>
-          </View>
+          <Landing mark="memory-recall" card>
+            <View testID="memory-recall" className="gap-2">
+              <Text size="footnote" tone="ink-2" strong accessibilityRole="header" className="px-1">
+                {t("memory.setup.recall")}
+              </Text>
+              <Segmented
+                legend={t("memory.setup.recall")}
+                value={recall.value}
+                onChange={recall.set}
+                options={recall.options}
+              />
+              <Aside>{t("memory.setup.recallNote")}</Aside>
+            </View>
+          </Landing>
           <View testID="memory-team-learning" className="gap-2">
             <ChoiceList
               legend={t("memory.setup.teamLearning")}

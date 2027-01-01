@@ -1,13 +1,11 @@
 import type { CatalogPlugin, InstalledPlugin } from "@helpovi/api/schemas/plugins";
 import {
-  pluginFrom,
   pluginTitle,
   type useInstalledPlugins,
-  useOwner,
+  usePluginBots,
   usePluginEntry,
-  usePluginForNewBots,
+  usePluginFacts,
   type usePluginInstalls,
-  useStoreWords,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { hueForBot } from "@helpovi/tokens";
@@ -15,7 +13,7 @@ import { Button, buttonVariants, IconButton } from "@helpovi/ui/components/butto
 import { Switch } from "@helpovi/ui/components/switch";
 import { cn } from "@helpovi/ui/lib/utils";
 import { Ellipsis, ExternalLink } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 
 import { BotFace } from "@/components/bot-face";
 import { Sheet } from "@/components/bot-page/sheet";
@@ -53,25 +51,16 @@ export function PluginDetailSheet({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const { tier } = useStoreWords();
+  const { meta } = usePluginFacts();
   const entry = usePluginEntry(name);
   const plugin = entry.data;
-  const meta = plugin
-    ? [
-        tier(plugin),
-        plugin.maintainer
-          ? t("abilities.plugins.store.by", { maintainer: plugin.maintainer })
-          : null,
-        plugin.version ? t("abilities.plugins.store.version", { version: plugin.version }) : null,
-      ].filter(Boolean)
-    : [];
   return (
     <Sheet
       open={name !== undefined}
       onOpenChange={(open) => !open && onClose()}
       width="wide"
       title={plugin ? <span lang="en">{pluginTitle(plugin)}</span> : t("plugins.title")}
-      description={meta.join(" · ") || undefined}
+      description={plugin ? meta(plugin) : undefined}
     >
       {entry.isPending ? (
         <ListSkeleton rows={4} />
@@ -187,19 +176,8 @@ function About({ plugin }: { plugin: CatalogPlugin }) {
 }
 
 function Adds({ plugin }: { plugin: CatalogPlugin }) {
-  const { t, i18n } = useTranslation();
-  const list = (items: string[]) =>
-    new Intl.ListFormat(i18n.language, { type: "unit" }).format(items);
-  const lines = [
-    plugin.tools.length > 0
-      ? t("abilities.plugins.store.tools", {
-          count: plugin.tools.length,
-          tools: list(plugin.tools),
-        })
-      : null,
-    plugin.hooks > 0 ? t("plugins.hooks", { count: plugin.hooks }) : null,
-    plugin.needsKeys.length > 0 ? t("plugins.keys", { keys: list(plugin.needsKeys) }) : null,
-  ].filter((line) => line !== null);
+  const { t } = useTranslation();
+  const lines = usePluginFacts().adds(plugin);
   if (lines.length === 0) return null;
   return (
     <div className="rounded-xl bg-fill-1 px-4 py-3">
@@ -216,7 +194,7 @@ function Adds({ plugin }: { plugin: CatalogPlugin }) {
 function PluginBots({
   plugin,
   first,
-  installed: { installed, bots, pending, turn },
+  installed,
   installs,
   onOptions,
 }: {
@@ -227,59 +205,26 @@ function PluginBots({
   onOptions: (botId: string, plugin: InstalledPlugin) => void;
 }) {
   const { t } = useTranslation();
-  const { owner, known } = useOwner();
   const { rows } = useShell().roster;
   const machines = useBotMachines();
   const botName = useBotNames();
-  const title = pluginTitle(plugin);
-  const later = usePluginForNewBots(plugin);
-  /** The Bots marked while the person picks several; null while each has its switch. */
-  const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
+  const { owner, title, note, each, change, all, newBots, pick } = usePluginBots({
+    plugin,
+    first,
+    rows,
+    installed,
+    installs,
+  });
+  const { picked } = pick;
+  const { installed: query, bots } = installed;
 
-  if (installed.isPending) return <ListSkeleton rows={2} />;
-  if (installed.isError)
-    return <LoadError message={t("plugins.botsFailed")} onRetry={() => void installed.refetch()} />;
+  if (query.isPending) return <ListSkeleton rows={2} />;
+  if (query.isError)
+    return <LoadError message={t("plugins.botsFailed")} onRetry={() => void query.refetch()} />;
   if (bots.length === 0)
     return <p className="px-1 text-subhead text-pretty text-ink-2">{t("plugins.noBots")}</p>;
 
-  // The Bot the person came from, then the order of their own list.
-  const place = new Map(rows.map((row, index) => [row.id, index]));
-  const at = (botId: string) => (botId === first ? -1 : (place.get(botId) ?? rows.length));
-  const sorted = [...bots].sort((a, b) => at(a.botId) - at(b.botId));
-  const note = plugin.tooNew
-    ? t("abilities.plugins.store.tooNew")
-    : known && !owner
-      ? t("abilities.plugins.store.ownerOnly")
-      : t("plugins.consent");
-
-  const each = sorted.map(({ botId, plugins }) => {
-    const bot = rows.find((row) => row.id === botId)?.bot;
-    const has = pluginFrom(plugin.name, plugins);
-    const install = installs.of(botId, plugin.name);
-    const running = !has && install !== undefined && !install.failed;
-    // The catalog knows this server's system; a Bot on another computer may run it.
-    const wrongSystem = !plugin.runsHere && (bot?.machine?.primary ?? true);
-    return {
-      botId,
-      plugins,
-      bot,
-      has,
-      install,
-      running,
-      wrongSystem,
-      on: has ? has.on : running,
-      busy: running || (has !== undefined && pending(botId, has.name)),
-      // Turning it on installs it first where the Bot does not have it.
-      can: owner && (has !== undefined || (plugins !== null && !plugin.tooNew && !wrongSystem)),
-    };
-  });
-  const change = ({ botId, has }: (typeof each)[number], on: boolean) => {
-    if (has) turn(botId, has.name, on);
-    else if (on) void installs.start(botId, plugin);
-  };
-  const able = each.filter((row) => row.can);
-  const onCount = each.filter((row) => row.on).length;
-  const newBots = (
+  const newBotsRow = (
     <Row
       id="plugin-new-bots"
       title={t("plugins.newBots")}
@@ -287,11 +232,11 @@ function PluginBots({
       wrap
       trailing={
         <Switch
-          checked={later.on === true}
+          checked={newBots.on}
           label={t("plugins.switchNew", { plugin: title })}
-          disabled={!owner || later.on === undefined || (plugin.tooNew && !later.on)}
-          busy={later.busy}
-          onCheckedChange={later.turn}
+          disabled={!newBots.can}
+          busy={newBots.busy}
+          onCheckedChange={newBots.turn}
         />
       }
     />
@@ -304,20 +249,18 @@ function PluginBots({
           <Row
             id="plugin-all-bots"
             title={t("plugins.allBots")}
-            subtitle={t("plugins.onCount", { count: onCount, total: each.length })}
+            subtitle={t("plugins.onCount", { count: all.count, total: each.length })}
             trailing={
               <Switch
-                checked={able.length > 0 && able.every((row) => row.on)}
+                checked={all.on}
                 label={t("plugins.switchAll", { plugin: title })}
-                disabled={able.length === 0}
-                busy={able.some((row) => row.busy)}
-                onCheckedChange={(on) => {
-                  for (const row of able) if (row.on !== on) change(row, on);
-                }}
+                disabled={!all.can}
+                busy={all.busy}
+                onCheckedChange={all.turn}
               />
             }
           />
-          {newBots}
+          {newBotsRow}
           {picked ? null : (
             <Row
               id="plugin-some-bots"
@@ -329,10 +272,8 @@ function PluginBots({
                   data-action="pick-plugin-bots"
                   variant="secondary"
                   size="sm"
-                  disabled={able.length === 0 || able.some((row) => row.busy)}
-                  onClick={() =>
-                    setPicked(new Set(each.filter((row) => row.on).map((row) => row.botId)))
-                  }
+                  disabled={!pick.can}
+                  onClick={pick.start}
                 >
                   {t("plugins.pick")}
                 </Button>
@@ -354,58 +295,43 @@ function PluginBots({
                   locked={!can}
                   reason={can ? null : t("plugins.cannotPick")}
                   last={index === each.length - 1}
-                  onToggle={() => {
-                    const next = new Set(picked);
-                    if (!next.delete(botId)) next.add(botId);
-                    setPicked(next);
-                  }}
+                  onToggle={() => pick.toggle(botId)}
                 />
               ) : null,
             )}
           </ul>
           <div className="flex justify-end gap-2">
-            <Button variant="secondary" onClick={() => setPicked(null)}>
+            <Button variant="secondary" onClick={pick.cancel}>
               {t("accounts.cancel")}
             </Button>
-            <Button
-              data-action="apply-plugin-bots"
-              variant="primary"
-              onClick={() => {
-                for (const row of able) if (row.on !== picked.has(row.botId)) change(row, !row.on);
-                setPicked(null);
-              }}
-            >
+            <Button data-action="apply-plugin-bots" variant="primary" onClick={pick.apply}>
               {t("plugins.apply")}
             </Button>
           </div>
         </section>
       ) : (
         <ListGroup title={t("plugins.bots")} footer={each.length > 1 ? undefined : note}>
-          {each.length > 1 ? null : newBots}
+          {each.length > 1 ? null : newBotsRow}
           {each.map((entry) => {
-            const { botId, plugins, bot, has, install, running, wrongSystem } = entry;
+            const { botId, bot, has, failed } = entry;
             const machine = machines.get(botId);
             const name = machine?.botName ?? botName(botId);
-            let state: ReactNode;
-            if (has) state = t(has.on ? "plugins.on" : "plugins.off");
-            else if (plugins === null) state = t("plugins.offline");
-            else if (running) state = t("plugins.installing");
-            else if (install?.failed)
-              state = (
-                <span role="alert" className="text-danger">
-                  {install.why ? (
-                    <>
-                      {t("abilities.plugins.store.refused", { reason: "" }).trim()}{" "}
-                      <span lang="en" className="[overflow-wrap:anywhere]">
-                        {install.why}
-                      </span>
-                    </>
-                  ) : (
-                    t("abilities.plugins.store.installFailed")
-                  )}
-                </span>
-              );
-            else if (wrongSystem) state = t("plugins.wrongSystem");
+            const state = failed ? (
+              <span role="alert" className="text-danger">
+                {failed.why ? (
+                  <>
+                    {t("abilities.plugins.store.refused", { reason: "" }).trim()}{" "}
+                    <span lang="en" className="[overflow-wrap:anywhere]">
+                      {failed.why}
+                    </span>
+                  </>
+                ) : (
+                  t("abilities.plugins.store.installFailed")
+                )}
+              </span>
+            ) : (
+              entry.state
+            );
             return (
               <Row
                 key={botId}

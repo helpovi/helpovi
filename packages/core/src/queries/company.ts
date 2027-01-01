@@ -199,7 +199,9 @@ export type CompanyAreaPath =
   | "/company/views"
   | "/company/apps"
   | "/company/plan"
-  | "/company/templates";
+  | "/company/templates"
+  | "/company/plugins"
+  | "/company/activity";
 
 /** One of the company's pages, with one line of where it stands (undefined until it is read). */
 export interface CompanyArea {
@@ -462,5 +464,17 @@ export function useCompanyAreas({
           : t("apps.rowDetail"),
     },
     { id: "company-plan", to: plan.to, title: plan.title, line: plan.line },
+    {
+      id: "company-plugins",
+      to: "/company/plugins",
+      title: t("plugins.title"),
+      line: t("plugins.rowDetail"),
+    },
+    {
+      id: "company-activity",
+      to: "/company/activity",
+      title: t("activity.title"),
+      line: t("activity.intro"),
+    },
   ];
 }

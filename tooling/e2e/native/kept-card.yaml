@@ -1,0 +1,36 @@
+# What was filled in for a new task is there again after its sheet was closed, and goes when the person
+# discards it.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+- openLink: helpovi://board
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "add-card"
+    timeout: 20000
+- tapOn:
+    id: "add-card"
+- tapOn:
+    id: "card-title"
+- inputText: "Varnish the oars"
+- pressKey: Enter
+- tapOn:
+    id: "sheet-close"
+- tapOn:
+    id: "add-card"
+- extendedWaitUntil:
+    visible:
+      text: "Varnish the oars"
+    timeout: 20000
+- takeScreenshot: kept-card
+- tapOn:
+    id: "discard-kept"
+- assertNotVisible:
+    text: "Varnish the oars"

@@ -1,6 +1,8 @@
 import { Platform, Switch as NativeSwitch, View } from "react-native";
 import { useCSSVariable } from "uniwind";
 
+import { useMark } from "./arrival";
+
 /**
  * On or off, as the phone's own switch in the ink. `busy` shows the new state while the change is on
  * its way and takes no press. `label` names what it switches.
@@ -20,6 +22,7 @@ export function Switch({
   busy?: boolean;
   testID?: string;
 }) {
+  useMark(testID);
   // Android's knob is wider than its track and lies on the row, so it takes a colour of its own
   // there: one like the row's would leave half a switch.
   const android = Platform.OS === "android";

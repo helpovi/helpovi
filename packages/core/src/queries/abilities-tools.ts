@@ -408,46 +408,6 @@ export function useStoreWords() {
   };
 }
 
-/** Hermes's plugin catalog searched for `term`; an empty one asks nothing. */
-export function usePluginSearch(term: string) {
-  const { orpc } = useApi();
-  return useQuery({
-    ...orpc.plugins.catalog.queryOptions({ input: { query: term, limit: 40 } }),
-    select: (page) => page.plugins,
-    enabled: term !== "",
-    staleTime: 5 * 60_000,
-    meta: { ownErrorState: true },
-  });
-}
-
-/** Installs a plugin of the catalog into the Bot. */
-export function usePluginInstall(botId: string, plugin: CatalogPlugin) {
-  const { orpc } = useApi();
-  const { owner, known } = useOwner();
-  const has = useQuery({
-    ...orpc.abilities.plugins.queryOptions({ input: { botId } }),
-    meta: { ownErrorState: true },
-  }).data?.some((each) => each.name === plugin.name);
-  const install = useMutation(orpc.abilities.pluginInstall.mutationOptions());
-  const job = install.data?.job;
-  const progress = useQuery({
-    ...orpc.abilities.pluginInstallState.queryOptions({ input: { botId, job: job ?? "-" } }),
-    ...followed(job),
-  });
-  const state = progress.data?.state;
-  usePluginsChanged(botId, state);
-  return {
-    owner,
-    ownerOnly: known && !owner,
-    installed: has === true || state === "done",
-    installing: install.isPending || (job !== undefined && (!state || state === "running")),
-    failed: install.isError || state === "failed" || progress.isError,
-    /** Why Hermes refused it, in its words, when it said. */
-    why: progress.data?.why ?? null,
-    install: () => install.mutate({ botId, name: plugin.name }),
-  };
-}
-
 /** Hermes's skills hub searched for `term`; an empty one asks nothing. */
 export function useHubSearch(botId: string, term: string) {
   const { orpc } = useApi();

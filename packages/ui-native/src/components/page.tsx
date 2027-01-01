@@ -6,6 +6,7 @@ import { KeyboardAwareScrollView, KeyboardStickyView } from "react-native-keyboa
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { withUniwind } from "uniwind";
 
+import { type Arrival, ArrivalsProvider, useArrivals } from "./arrival";
 import { IconButton } from "./button";
 import { Text } from "./text";
 
@@ -29,6 +30,7 @@ export function Page({
   full = false,
   below = 0,
   footer,
+  arrive,
   children,
 }: {
   title: string;
@@ -51,14 +53,18 @@ export function Page({
   below?: number;
   /** Stays in view at the foot while the sections scroll, as the button that saves a long form. */
   footer?: ReactNode;
+  /** The part to open on: a row, a switch or a button by its `testID`, or a `Landing` by its mark. */
+  arrive?: Arrival | undefined;
   children: ReactNode;
 }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const [foot, setFoot] = useState(0);
+  const { arrivals, content, follow } = useArrivals(arrive, insets.top);
   return (
     <View className="flex-1 bg-bg">
       <Scroll
+        {...follow}
         className="flex-1 bg-bg"
         contentContainerStyle={{
           paddingTop: insets.top,
@@ -68,7 +74,7 @@ export function Page({
         // The foot stands on the keyboard, so the field in use stays above both.
         bottomOffset={24 + (footer ? foot : 0)}
       >
-        <View className={`w-full self-center px-4 ${full ? "" : "max-w-2xl"}`}>
+        <View ref={content} className={`w-full self-center px-4 ${full ? "" : "max-w-2xl"}`}>
           <View className="min-h-13 flex-row items-center justify-between">
             {field ? (
               <View className="flex-1">{field}</View>
@@ -103,7 +109,9 @@ export function Page({
             </View>
           )}
           {lead ? <View className="pb-4">{lead}</View> : null}
-          <View className="gap-4">{children}</View>
+          <ArrivalsProvider value={arrivals}>
+            <View className="gap-4">{children}</View>
+          </ArrivalsProvider>
         </View>
       </Scroll>
       {footer ? (

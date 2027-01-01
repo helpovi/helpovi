@@ -38,6 +38,7 @@ export function DevicesSection({
           return (
             <Row
               key={device.token}
+              testID={here ? "this-device" : undefined}
               leading={<Tile icon={phone ? Smartphone : Monitor} />}
               title={label}
               subtitle={

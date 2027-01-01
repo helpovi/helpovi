@@ -1,4 +1,4 @@
-import { CHANGE_KINDS, type ChangeKind } from "@helpovi/core";
+import { CHANGE_KINDS, parseChangeKind } from "@helpovi/core";
 import { useAccessStatus, useChangeLog } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
@@ -6,8 +6,8 @@ import { FilterPills } from "@helpovi/ui-native/components/filter-pills";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { EmptyState, ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 import { Text } from "@helpovi/ui-native/components/text";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { ScrollText, Undo2 } from "lucide-react-native";
-import { useState } from "react";
 import { View } from "react-native";
 
 import { useChangeLines, useUndoChange } from "@/components/company/changes";
@@ -17,14 +17,17 @@ import { SettingsPage } from "@/components/settings/settings-page";
 
 /**
  * The audit log (ADR-004): every company-layer change with who made it, newest first, or those of
- * one kind. The latest change can be undone, and the undo shows as a change of its own. Only the superadmin reads it.
+ * one kind, which the address names. The latest change can be undone, and the undo shows as a change
+ * of its own. Only the superadmin reads it.
  */
 export default function ChangesScreen() {
   const { t } = useTranslation();
   const words = useRosterWords();
-  const [kind, setKind] = useState<ChangeKind | "all">("all");
+  const router = useRouter();
+  const asked = parseChangeKind(useLocalSearchParams().kind);
+  const kind = asked ?? "all";
   const access = useAccessStatus();
-  const { log, entries } = useChangeLog(access.owner, kind === "all" ? undefined : kind);
+  const { log, entries } = useChangeLog(access.owner, asked);
   const lines = useChangeLines();
   const undo = useUndoChange();
 
@@ -38,7 +41,7 @@ export default function ChangesScreen() {
             value,
             label: t(`company.changes.kind.${value}`),
           }))}
-          onChange={setKind}
+          onChange={(next) => router.setParams({ kind: next === "all" ? undefined : next })}
         />
       ) : null}
       {access.data?.superadmin === false ? (

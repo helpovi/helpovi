@@ -1,3 +1,4 @@
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Icon } from "@helpovi/ui-native/components/icon";
 import { Text } from "@helpovi/ui-native/components/text";
 import { ChevronDown, ChevronUp } from "lucide-react-native";
@@ -31,21 +32,23 @@ export function NoteRow({
   testID?: string;
 }) {
   return (
-    <View testID={testID} className="min-h-12 justify-center gap-1 px-4 py-3">
-      <View className="flex-row items-center gap-2">
-        {tone ? <StatusDot tone={tone} /> : null}
-        <Text size="subhead" className="flex-1">
-          {title}
-        </Text>
+    <Landing mark={testID}>
+      <View testID={testID} className="min-h-12 justify-center gap-1 px-4 py-3">
+        <View className="flex-row items-center gap-2">
+          {tone ? <StatusDot tone={tone} /> : null}
+          <Text size="subhead" className="flex-1">
+            {title}
+          </Text>
+        </View>
+        {typeof children === "string" ? (
+          <Text size="footnote" tone="ink-2">
+            {children}
+          </Text>
+        ) : (
+          children
+        )}
       </View>
-      {typeof children === "string" ? (
-        <Text size="footnote" tone="ink-2">
-          {children}
-        </Text>
-      ) : (
-        children
-      )}
-    </View>
+    </Landing>
   );
 }
 

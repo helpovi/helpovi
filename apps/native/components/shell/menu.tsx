@@ -43,7 +43,7 @@ import { useSession } from "@/lib/session";
 
 import { AccountSheet } from "./account-sheet";
 import { CountPill } from "./count";
-import { PAGE_ICONS, WEB_ONLY_PAGES } from "./page-icons";
+import { PAGE_ICONS } from "./page-icons";
 import { useShell } from "./shell-context";
 
 /** One row of the menu: its icon, its name while the menu is open, and what waits there. */
@@ -128,7 +128,7 @@ export function MenuList({ folded = false, onLeave }: { folded?: boolean; onLeav
   const path = usePathname();
   const { view } = useGlobalSearchParams<{ view?: string }>();
   const shell = useShell();
-  const menu = useRailMenu(WEB_ONLY_PAGES);
+  const menu = useRailMenu();
   const { count: waiting } = useForYou();
   const [more, setMore] = useState(false);
   const [account, setAccount] = useState(false);

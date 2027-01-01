@@ -17,6 +17,7 @@ import {
   useSendTrust,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { type Arrival, Landing } from "@helpovi/ui-native/components/arrival";
 import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { Field } from "@helpovi/ui-native/components/field";
 import { Icon } from "@helpovi/ui-native/components/icon";
@@ -40,6 +41,7 @@ import { useRosterWords } from "@/components/roster/words";
 import { useShell } from "@/components/shell/shell-context";
 import { useRoomy } from "@/lib/device";
 import { back, go } from "@/lib/go";
+import { useSettingArrival } from "@/lib/setting-arrival";
 
 /**
  * The operating policy every Bot works under: who decides what, the spending limit,
@@ -49,6 +51,7 @@ import { back, go } from "@/lib/go";
 export default function PolicyRoute() {
   const { t } = useTranslation();
   const { view, canEdit, saved, onSaved } = usePolicy();
+  const arrive = useSettingArrival();
   if (view.data)
     return (
       // A saved change from elsewhere starts the form again from what is saved.
@@ -58,6 +61,7 @@ export default function PolicyRoute() {
         canEdit={canEdit}
         saved={saved}
         onSaved={onSaved}
+        arrive={arrive}
       />
     );
   return (
@@ -78,11 +82,13 @@ function PolicyForm({
   canEdit,
   saved,
   onSaved,
+  arrive,
 }: {
   view: PolicyView;
   canEdit: boolean;
   saved: string | null;
   onSaved: (saved: PolicySaved | null) => void;
+  arrive: Arrival | undefined;
 }) {
   const { t } = useTranslation();
   const { wide } = useShell();
@@ -106,7 +112,9 @@ function PolicyForm({
     <>
       <Choice {...autonomy} canEdit={canEdit && autonomy.ready} />
       <Levels form={form} canEdit={canEdit} />
-      <SpendLimit form={form} canEdit={canEdit} />
+      <Landing mark="policy-spend" card>
+        <SpendLimit form={form} canEdit={canEdit} />
+      </Landing>
       <Choice {...choices.reserve} canEdit={canEdit} />
       <Toggle
         id="plans-only"
@@ -126,7 +134,9 @@ function PolicyForm({
       <ClosedList form={form} canEdit={canEdit} used={view.chars} />
       <Choice {...choices.advice} canEdit={canEdit} />
       <Choice {...choices.safety} canEdit={canEdit} />
-      <NeverRules canEdit={canEdit} />
+      <Landing mark="never" card>
+        <NeverRules canEdit={canEdit} />
+      </Landing>
       <Toggle
         id="file-snapshots"
         heading={t("company.policy.snapshots.heading")}
@@ -192,11 +202,12 @@ function PolicyForm({
             icon={History}
             variant="raised"
             label={t("company.policy.changes")}
-            onPress={() => go("/settings/changes")}
+            onPress={() => go("/settings/changes?kind=settings")}
           />
         ) : undefined
       }
       footer={canEdit && (form.changed || saved) ? <SaveBar form={form} /> : undefined}
+      arrive={arrive}
     >
       {roomy && canEdit ? (
         <View className="flex-row items-start gap-4">
@@ -261,19 +272,21 @@ function Part({
   children: ReactNode;
 }) {
   return (
-    <View testID={testID} className="gap-2.5 rounded-3xl bg-elevated p-4 shadow-card">
-      <View className="gap-0.5">
-        <Text size="title" accessibilityRole="header">
-          {title}
-        </Text>
-        {note ? (
-          <Text size="footnote" tone="ink-2">
-            {note}
+    <Landing mark={testID} card>
+      <View testID={testID} className="gap-2.5 rounded-3xl bg-elevated p-4 shadow-card">
+        <View className="gap-0.5">
+          <Text size="title" accessibilityRole="header">
+            {title}
           </Text>
-        ) : null}
+          {note ? (
+            <Text size="footnote" tone="ink-2">
+              {note}
+            </Text>
+          ) : null}
+        </View>
+        {children}
       </View>
-      {children}
-    </View>
+    </Landing>
   );
 }
 
@@ -639,27 +652,29 @@ function Toggle({
   onChange: (on: boolean) => void;
 }) {
   return (
-    <View testID={id} className="gap-1 rounded-3xl bg-elevated p-4 shadow-card">
-      <Text size="caption" tone="ink-3">
-        {heading}
-      </Text>
-      <View className="flex-row items-center gap-2">
-        <Text size="subhead" className="flex-1">
-          {title}
+    <Landing mark={id} card>
+      <View testID={id} className="gap-1 rounded-3xl bg-elevated p-4 shadow-card">
+        <Text size="caption" tone="ink-3">
+          {heading}
         </Text>
-        <Switch
-          testID={`switch-${id}`}
-          checked={checked}
-          label={title}
-          disabled={disabled}
-          onCheckedChange={onChange}
-        />
+        <View className="flex-row items-center gap-2">
+          <Text size="subhead" className="flex-1">
+            {title}
+          </Text>
+          <Switch
+            testID={`switch-${id}`}
+            checked={checked}
+            label={title}
+            disabled={disabled}
+            onCheckedChange={onChange}
+          />
+        </View>
+        <Text size="footnote" tone="ink-2">
+          {footer}
+        </Text>
+        {children}
       </View>
-      <Text size="footnote" tone="ink-2">
-        {footer}
-      </Text>
-      {children}
-    </View>
+    </Landing>
   );
 }
 

@@ -1,0 +1,44 @@
+# Delete in the menu of a Bot's row opens the question on its page, and closing it keeps the Bot. The
+# main Bot's menu has no Delete.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+- extendedWaitUntil:
+    visible:
+      id: "bot-.*"
+    timeout: 20000
+- longPressOn:
+    id: "bot-.*"
+    text: "bora.*"
+- tapOn:
+    text: "Delete…|Sil…"
+- extendedWaitUntil:
+    visible:
+      id: "confirm-delete"
+    timeout: 20000
+- takeScreenshot: delete-from-row
+- tapOn:
+    id: "sheet-close"
+- extendedWaitUntil:
+    notVisible:
+      id: "confirm-delete"
+    timeout: 10000
+- openLink: helpovi://
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "bot-.*"
+      text: "bora.*"
+    timeout: 20000
+- longPressOn:
+    id: "bot-.*"
+    index: 0
+- waitForAnimationToEnd
+- assertNotVisible:
+    text: "Delete…|Sil…"

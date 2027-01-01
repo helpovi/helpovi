@@ -1,5 +1,5 @@
 import {
-  type CompanyArea as SharedArea,
+  type CompanyArea,
   type CompanyAreaPath,
   useCompanyAreas as useAreas,
   usePlanRow,
@@ -24,12 +24,9 @@ import { useDecisionWords } from "./decisions";
 import { useBotNames } from "./rule-change";
 import { OpensDisc } from "./summary";
 
-/** The pages the shared list names, and who worked and what Bots said to each other. */
-type AreaPath = CompanyAreaPath | "/company/activity";
-type Area = Omit<SharedArea, "to"> & { to: AreaPath };
-
-const ICONS: Record<AreaPath, LucideIcon> = {
+const ICONS: Record<CompanyAreaPath, LucideIcon> = {
   "/company/activity": PAGE_ICONS.activity,
+  "/company/plugins": PAGE_ICONS.plugins,
   "/company/decisions": PAGE_ICONS.decisions,
   "/company/goals": PAGE_ICONS.goals,
   "/company/organization": PAGE_ICONS.organization,
@@ -45,25 +42,15 @@ const ICONS: Record<AreaPath, LucideIcon> = {
   "/company/templates": PAGE_ICONS.templates,
 };
 
-function useCompanyAreas(): Area[] {
-  const { t } = useTranslation();
+function useCompanyAreas(): CompanyArea[] {
   const { roster } = useShell();
   const words = useDecisionWords();
-  const shared = useAreas({
+  return useAreas({
     rows: roster.rows,
     botName: useBotNames(),
     decisionLine: (view) => [words.title(view), words.amount(view)].filter(Boolean).join(" · "),
     plan: usePlanRow(useMainName(), useRosterWords().time),
   });
-  return [
-    ...shared,
-    {
-      id: "company-activity",
-      to: "/company/activity",
-      title: t("activity.title"),
-      line: t("activity.intro"),
-    },
-  ];
 }
 
 /** The company's pages on a phone, each a row with one line of where it stands. */

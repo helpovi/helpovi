@@ -13,6 +13,7 @@ import {
   type SpendDay,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Segmented } from "@helpovi/ui-native/components/segmented";
 import { Sheet } from "@helpovi/ui-native/components/sheet";
@@ -158,9 +159,11 @@ export function SpendPlate({
 }) {
   return (
     <ScopedTheme theme="dark">
-      <View testID={testID} className={`rounded-3xl bg-plate ${className ?? ""}`}>
-        {children}
-      </View>
+      <Landing mark={testID} card>
+        <View testID={testID} className={`rounded-3xl bg-plate ${className ?? ""}`}>
+          {children}
+        </View>
+      </Landing>
     </ScopedTheme>
   );
 }

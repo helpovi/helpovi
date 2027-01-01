@@ -6,6 +6,7 @@ import {
   type WaitingUpdate as Waiting,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
@@ -154,23 +155,25 @@ export function HelpoviUpdatePanel() {
   return (
     <View testID="helpovi-update">
       <ListGroup title={t("settings.updates.title")}>
-        <Row
-          leading={<Tile icon={PackageCheck} />}
-          title={t("settings.updates.waitingTitle", { version: found.version })}
-          subtitle={status}
-          trailing={
-            checks && !running ? (
-              <Button
-                testID="helpovi-update-check"
-                size="sm"
-                disabled={actions.check.isPending}
-                onPress={() => actions.check.mutate({})}
-              >
-                {t("settings.updates.check")}
-              </Button>
-            ) : undefined
-          }
-        />
+        <Landing mark="helpovi-update">
+          <Row
+            leading={<Tile icon={PackageCheck} />}
+            title={t("settings.updates.waitingTitle", { version: found.version })}
+            subtitle={status}
+            trailing={
+              checks && !running ? (
+                <Button
+                  testID="helpovi-update-check"
+                  size="sm"
+                  disabled={actions.check.isPending}
+                  onPress={() => actions.check.mutate({})}
+                >
+                  {t("settings.updates.check")}
+                </Button>
+              ) : undefined
+            }
+          />
+        </Landing>
         {setUp ? null : <Said>{t("settings.updates.notSetUp")}</Said>}
         {running ? (
           <Block>

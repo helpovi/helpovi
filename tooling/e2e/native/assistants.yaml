@@ -1,0 +1,29 @@
+# The outside assistants of the person: the address to give one, or why there is none, and the list
+# while none is connected.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+- openLink: helpovi://settings/assistants
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "assistant-address|assistant-no-address"
+    timeout: 20000
+- extendedWaitUntil:
+    visible:
+      id: "assistants-empty"
+    timeout: 20000
+- takeScreenshot: assistants
+- runFlow:
+    when:
+      visible:
+        id: "copy-assistant-address"
+    commands:
+      - tapOn:
+          id: "copy-assistant-address"

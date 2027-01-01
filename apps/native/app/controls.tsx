@@ -33,9 +33,13 @@ function Gallery() {
   const [state, setState] = useState<BotFaceState>("idle");
   const [language, setLanguage] = useState<string | null>("tr");
   const [menu, setMenu] = useState(false);
+  const [visits, setVisits] = useState(0);
   const look = wornLook(defaultAvatar(BOT), 265);
   return (
     <Page
+      // Opened anew on its button, as a page is that a search opens on one setting.
+      key={visits}
+      arrive={visits === 0 ? undefined : { marks: ["switch"], onEnd: () => {} }}
       title={t("desktop.setup.title")}
       intro={t("desktop.setup.intro")}
       onBack={() => leaveFor("/")}
@@ -119,6 +123,9 @@ function Gallery() {
         />
         <Row title={t("common.search")} leading={<Tile icon={Info} />} opens onPress={() => {}} />
       </ListGroup>
+      <Button testID="arrive" onPress={() => setVisits((count) => count + 1)}>
+        {t("common.search")}
+      </Button>
       <Notice icon={Info}>{t("common.loadFailed")}</Notice>
       <Notice icon={Info} tone="danger">
         {t("common.loadFailed")}

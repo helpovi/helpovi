@@ -1,0 +1,92 @@
+# Two pictures of one reply: the open one leads to the next, and nothing comes after the last.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: place
+      PATH: helpovi-scratch/pier-one.png
+      FROM: harbour.png
+- evalScript: ${output.one = output.placed}
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: place
+      PATH: helpovi-scratch/pier-two.png
+      FROM: harbour.png
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: say
+      BOT: bora
+      TEXT: "Send the pier [[scenario: deliver ${output.one} ${output.placed}]]"
+- extendedWaitUntil:
+    visible:
+      id: "bot-.*"
+    timeout: 20000
+# The Bot that answers moves up the list, and a press on its old row opens another.
+- waitForAnimationToEnd
+- tapOn:
+    id: "bot-.*"
+    text: "bora.*"
+- extendedWaitUntil:
+    visible:
+      id: "picture"
+    timeout: 60000
+# The offer of notifications may lie over the upper picture.
+- tapOn:
+    text: "Not now|Şimdi değil"
+    optional: true
+- waitForAnimationToEnd
+- tapOn:
+    id: "picture"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "lightbox"
+    timeout: 20000
+# The chat may draw only the newest one yet, so the way starts from the last picture.
+- tapOn:
+    id: "picture-next"
+    enabled: true
+    optional: true
+- extendedWaitUntil:
+    visible:
+      text: "pier-two.png"
+    timeout: 10000
+- assertVisible:
+    id: "picture-next"
+    enabled: false
+- tapOn:
+    id: "picture-previous"
+- extendedWaitUntil:
+    visible:
+      text: "pier-one.png"
+    timeout: 10000
+- takeScreenshot: picture-steps
+
+# A comment on a spot of the open picture: its field opens over the picture, and the message has it.
+- tapOn:
+    id: "comment"
+- waitForAnimationToEnd
+- tapOn:
+    point: "50%,50%"
+- extendedWaitUntil:
+    visible:
+      id: "quote-words"
+    timeout: 10000
+- waitForAnimationToEnd
+- inputText: "Crop this side"
+- tapOn:
+    id: "quote-done"
+- tapOn:
+    id: "lightbox-close"
+- extendedWaitUntil:
+    visible:
+      text: "(?s).*Crop this side.*"
+    timeout: 10000

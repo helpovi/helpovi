@@ -13,7 +13,7 @@ import type {
 import type { Bot } from "@helpovi/api/schemas/bots";
 import { joinList, useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 import {
   addDays,
@@ -26,6 +26,7 @@ import {
   dateFormat,
   dayKey,
   doneInput,
+  doneProblem,
   fileSize,
   findIn,
   joinSource,
@@ -837,14 +838,89 @@ const EMPTY_CARD: NewCardForm = {
   waits: [],
 };
 
-/** The new task's form, kept while it is closed until the task is made or the person discards it. */
-export function useNewCardForm() {
+/** The files of a new task as a client's own picker holds them. */
+interface NewCardFiles {
+  files: readonly { key: string; file: File }[];
+  remove: (key: string) => void;
+}
+
+/**
+ * The form of a new task and making it. What was filled in is kept while the form is closed, until
+ * the task is made or the person discards it; `keptFiles` says that files were kept too. `onCreated`
+ * and `sender` are those of the making.
+ */
+export function useNewCard({
+  bots,
+  picked,
+  keptFiles,
+  onCreated,
+  sender,
+}: {
+  bots: readonly Pick<Bot, "id">[];
+  picked: NewCardFiles;
+  keptFiles: boolean;
+  onCreated: (id: string) => void;
+  sender?: BoardClient;
+}) {
   const { client } = useApi();
+  const kept = useUnsavedForm(NEW_CARD, EMPTY_CARD);
+  const { title, body, goalMode, check, priority, handling, moment, waits } = kept.form;
+  const asked = kept.form.botId;
+  const botId =
+    asked === "" || bots.some(({ id }) => id === asked) ? (asked ?? "") : (bots[0]?.id ?? "");
+  const [missing, setMissing] = useState(false);
+  const [late, setLate] = useState(false);
+  const [foundFiles, setFoundFiles] = useState(keptFiles);
+  // What was sent, so that words typed while it was on its way stay.
+  const sent = useRef({ title: "", files: [] as string[] });
+  const { pending, create } = useCreateCard((id) => {
+    dropUnsaved<NewCardForm>(client, NEW_CARD, (now) => now.title === sent.current.title);
+    for (const key of sent.current.files) picked.remove(key);
+    onCreated(id);
+  }, sender);
+
   return {
-    ...useUnsavedForm(NEW_CARD, EMPTY_CARD),
-    /** Lets go of the words once the task of that title was made. */
-    made: (title: string) =>
-      dropUnsaved<NewCardForm>(client, NEW_CARD, (now) => now.title === title),
+    form: { ...kept.form, botId },
+    change: (part: Partial<NewCardForm>) => {
+      if (part.moment !== undefined) setLate(false);
+      kept.change(part);
+    },
+    /** Whether the form opened with what an earlier opening left in it. */
+    found: kept.found || (foundFiles && picked.files.length > 0),
+    /** Whether it was sent without a title. */
+    missing: missing && !title.trim(),
+    /** Whether it was sent with a moment that is past. */
+    late,
+    pending,
+    submit: () => {
+      if (pending) return;
+      const until = moment ? instantOf(moment) : undefined;
+      const past = until !== undefined && !(until > Date.now());
+      setMissing(!title.trim());
+      setLate(past);
+      if (!title.trim() || past || doneProblem(check.text)) return;
+      sent.current = { title, files: picked.files.map(({ key }) => key) };
+      create({
+        title,
+        body,
+        botId,
+        goalMode,
+        // The Bot picked last may be the one that was to check it.
+        check: check.checker === botId ? { ...check, checker: "" } : check,
+        priority,
+        handling,
+        waits,
+        files: picked.files.map(({ file }) => file),
+        ...(until === undefined ? {} : { until }),
+      });
+    },
+    discard: () => {
+      kept.discard();
+      for (const { key } of picked.files) picked.remove(key);
+      setFoundFiles(false);
+      setMissing(false);
+      setLate(false);
+    },
   };
 }
 
@@ -852,7 +928,7 @@ export function useNewCardForm() {
  * Makes a task and then adds its files one at a time; one with files waits until they are all
  * there. `onCreated` gets the new task's id; `sender` sends the files where a client has its own way.
  */
-export function useCreateCard(onCreated: (id: string) => void, sender?: BoardClient) {
+function useCreateCard(onCreated: (id: string) => void, sender?: BoardClient) {
   const { t } = useTranslation();
   const { client, orpc, tell } = useApi();
   const queryClient = useQueryClient();

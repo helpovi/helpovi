@@ -3,6 +3,7 @@ import { Children, type ReactNode } from "react";
 import { I18nManager, Pressable, View } from "react-native";
 
 import { useLargeText } from "../large-text";
+import { Landing } from "./arrival";
 import { Icon } from "./icon";
 import { Text, type TextTone } from "./text";
 
@@ -161,9 +162,11 @@ export function Row({
   } ${disabled ? "opacity-50" : ""}`;
   if (!onPress)
     return (
-      <View testID={testID} className={box}>
-        {content}
-      </View>
+      <Landing mark={testID}>
+        <View testID={testID} className={box}>
+          {content}
+        </View>
+      </Landing>
     );
   const pressed = (
     <Pressable
@@ -178,12 +181,17 @@ export function Row({
       {content}
     </Pressable>
   );
-  if (!beside) return pressed;
-  // A control inside the button would be out of a screen reader's reach.
   return (
-    <View className="flex-row items-center pe-4">
-      <View className="flex-1">{pressed}</View>
-      {beside}
-    </View>
+    <Landing mark={testID}>
+      {beside ? (
+        // A control inside the button would be out of a screen reader's reach.
+        <View className="flex-row items-center pe-4">
+          <View className="flex-1">{pressed}</View>
+          {beside}
+        </View>
+      ) : (
+        pressed
+      )}
+    </Landing>
   );
 }

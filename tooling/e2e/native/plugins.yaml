@@ -1,0 +1,42 @@
+# The plugin catalog on a phone: a search that finds nothing, the whole list again, and a plugin with
+# the Bots that could have it.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+- openLink: helpovi://company/plugins
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "catalog-plugin-.*"
+    timeout: 40000
+- takeScreenshot: plugins-catalog
+- tapOn:
+    id: "plugin-search"
+- inputText: "xylophone"
+- extendedWaitUntil:
+    visible:
+      id: "plugins-no-match"
+    timeout: 20000
+- takeScreenshot: plugins-none
+- eraseText: 20
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: "catalog-plugin-.*"
+    timeout: 20000
+- tapOn:
+    id: "catalog-plugin-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "plugin-detail"
+    timeout: 20000
+- takeScreenshot: plugins-detail
+- tapOn:
+    id: "sheet-close"

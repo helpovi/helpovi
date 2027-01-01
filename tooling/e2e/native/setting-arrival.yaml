@@ -1,0 +1,56 @@
+# A search of Settings opens a page on the setting's own row; a word Settings lacks is looked for
+# everywhere.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+- openLink: helpovi://settings
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "settings-search"
+    timeout: 20000
+- tapOn:
+    id: "settings-search"
+- inputText: "Time zone"
+- extendedWaitUntil:
+    visible:
+      id: "settings-result-.*"
+    timeout: 20000
+- takeScreenshot: setting-arrival-found
+- tapOn:
+    id: "settings-result-.*"
+- extendedWaitUntil:
+    visible:
+      id: "settings-time-zone"
+    timeout: 20000
+- takeScreenshot: setting-arrival-row
+
+- openLink: helpovi://settings
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "settings-search"
+    timeout: 20000
+- tapOn:
+    id: "settings-search"
+- eraseText: 40
+- inputText: "xylophone"
+- extendedWaitUntil:
+    visible:
+      id: "settings-no-result"
+    timeout: 20000
+- tapOn:
+    id: "search-everywhere"
+- extendedWaitUntil:
+    visible:
+      id: "search-field"
+    timeout: 20000
+- takeScreenshot: setting-arrival-everywhere

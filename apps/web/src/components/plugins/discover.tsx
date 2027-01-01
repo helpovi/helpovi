@@ -1,11 +1,12 @@
 import type { CatalogPlugin } from "@helpovi/api/schemas/plugins";
 import {
   type PluginFilter,
-  pluginFrom,
   pluginTitle,
   type useInstalledPlugins,
+  usePluginCardLine,
   usePluginCatalog,
-  useStoreWords,
+  usePluginKinds,
+  usePluginWords,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui/components/button";
@@ -14,24 +15,12 @@ import { SearchField } from "@helpovi/ui/components/search-field";
 import { Switch } from "@helpovi/ui/components/switch";
 import { cn } from "@helpovi/ui/lib/utils";
 import { Check } from "lucide-react";
-import { useDeferredValue, useEffect, useEffectEvent, useId, useState } from "react";
+import { useDeferredValue, useId } from "react";
 
 import { EmptyState, ListSkeleton, LoadError } from "@/components/states";
 import { useBotNames } from "@/lib/use-bot-names";
 
 import { PluginPicture } from "./picture";
-
-const KINDS = new Set([
-  "tools",
-  "models",
-  "automation",
-  "memory",
-  "general",
-  "web",
-  "platform",
-  "voice",
-]);
-const TYPING_MS = 250;
 
 /** Hermes's catalog as cards: searched, narrowed to a kind or to what Hermes stands behind. */
 export function DiscoverPlugins({
@@ -48,30 +37,10 @@ export function DiscoverPlugins({
   const { t } = useTranslation();
   const hint = useId();
   const reviewedLabel = useId();
-  const [typed, setTyped] = useState(filter.query);
+  const [typed, setTyped] = usePluginWords(filter, onFilter);
   const { catalog, plugins, total, categories } = usePluginCatalog(filter);
   const stale = useDeferredValue(catalog.isPlaceholderData);
-
-  const search = useEffectEvent((query: string) => {
-    if (query !== filter.query) onFilter({ ...filter, query });
-  });
-  useEffect(() => {
-    const timer = setTimeout(() => search(typed.trim().slice(0, 100)), TYPING_MS);
-    return () => clearTimeout(timer);
-  }, [typed]);
-
-  const kinds = categories.map(({ name, count }) => ({
-    value: name,
-    label: KINDS.has(name) ? t(`plugins.kind.${name}`) : name,
-    count,
-  }));
-  // The chosen kind stays pressable when the words leave nothing in it.
-  if (filter.category && !kinds.some((kind) => kind.value === filter.category))
-    kinds.push({
-      value: filter.category,
-      label: KINDS.has(filter.category) ? t(`plugins.kind.${filter.category}`) : filter.category,
-      count: 0,
-    });
+  const kinds = usePluginKinds(categories, filter.category);
 
   return (
     <div className="space-y-4">
@@ -104,7 +73,7 @@ export function DiscoverPlugins({
         <FilterPills
           label={t("plugins.kinds")}
           value={filter.category ?? "all"}
-          options={[{ value: "all", label: t("plugins.kind.all") }, ...kinds]}
+          options={kinds}
           onChange={(kind) => onFilter({ ...filter, category: kind === "all" ? undefined : kind })}
         />
       ) : null}
@@ -164,15 +133,7 @@ function PluginCard({
   bots: ReturnType<typeof useInstalledPlugins>["bots"];
   onOpen: () => void;
 }) {
-  const { t, i18n } = useTranslation();
-  const { tier } = useStoreWords();
-  const botName = useBotNames();
-  const having = bots.filter((bot) => pluginFrom(plugin.name, bot.plugins));
-  const blocked = plugin.tooNew
-    ? t("abilities.plugins.store.tooNew")
-    : plugin.runsHere
-      ? null
-      : t("plugins.wrongSystem");
+  const line = usePluginCardLine(bots, useBotNames())(plugin);
   return (
     <li className="min-w-0">
       <button
@@ -192,21 +153,14 @@ function PluginCard({
             </span>
           ) : null}
           <span className="mt-auto pt-1.5 text-caption text-pretty text-ink-2">
-            {blocked ??
-              (having.length > 0 ? (
-                <span className="flex items-center gap-1 font-medium text-ink">
-                  <Check className="size-3.5 shrink-0 text-success" aria-hidden />
-                  {having.length > 2
-                    ? t("plugins.haveCount", { count: having.length })
-                    : t("plugins.has", {
-                        names: new Intl.ListFormat(i18n.language, { type: "unit" }).format(
-                          having.map((bot) => botName(bot.botId)),
-                        ),
-                      })}
-                </span>
-              ) : (
-                tier(plugin)
-              ))}
+            {line.has ? (
+              <span className="flex items-center gap-1 font-medium text-ink">
+                <Check className="size-3.5 shrink-0 text-success" aria-hidden />
+                {line.text}
+              </span>
+            ) : (
+              line.text
+            )}
           </span>
         </span>
       </button>

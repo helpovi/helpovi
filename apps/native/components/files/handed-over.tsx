@@ -1,6 +1,6 @@
 import type { Bot } from "@helpovi/api/schemas/bots";
 import type { HandedOver as HandedFiles } from "@helpovi/api/schemas/files";
-import { errorCode, fileSize } from "@helpovi/core";
+import { errorCode, fileSize, findIn } from "@helpovi/core";
 import {
   useApi,
   useFileBots,
@@ -10,8 +10,10 @@ import {
   useVersionSpace,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { hueForBot } from "@helpovi/tokens";
 import { ListGroup } from "@helpovi/ui-native/components/list";
 import { Page } from "@helpovi/ui-native/components/page";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
 import { Select } from "@helpovi/ui-native/components/select";
 import { EmptyState, ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
 import { Text } from "@helpovi/ui-native/components/text";
@@ -22,6 +24,7 @@ import { useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
 
 import { useWorkTitle, WorkSwitch } from "@/components/board/work-switch";
+import { BotFace } from "@/components/bot-face";
 import { useChatFileDownload } from "@/components/chat/chat-file";
 import { useShell } from "@/components/shell/shell-context";
 import { TabPage } from "@/components/shell/tab-page";
@@ -106,6 +109,88 @@ export function HandedRow({ file, bot }: { file: HandedFile; bot: Bot | undefine
   );
 }
 
+/** A list up to this long is read at a glance, without a search. */
+const SHORT = 8;
+
+/** The handed-over files as one card, found by name or by the Bot that made them once many. */
+function HandedList({ files }: { files: readonly HandedFile[] }) {
+  const { t } = useTranslation();
+  const bots = useFileBots();
+  const sayBot = useSayBot();
+  const [query, setQuery] = useState("");
+  const [by, setBy] = useState("");
+  const [all, setAll] = useState(false);
+  const long = files.length > SHORT;
+  const makers = [...new Set(files.map((file) => file.botId))];
+  const words = query.trim();
+  const found = long
+    ? files.filter(
+        (file) => (!by || file.botId === by) && (!words || findIn(file.name, words).length > 0),
+      )
+    : files;
+  const { shown, more } = useFirst(found, all);
+  return (
+    <>
+      {long ? (
+        <View className="gap-2">
+          <SearchField
+            testID="handed-search"
+            surface="ground"
+            label={t("files.handedOver.search")}
+            value={query}
+            onChange={setQuery}
+          />
+          {makers.length > 1 ? (
+            <Select
+              testID="handed-bot"
+              label={t("files.handedOver.bot")}
+              value={by}
+              onChange={setBy}
+              options={[
+                { value: "", label: t("files.handedOver.anyBot") },
+                ...makers.map((id) => ({
+                  value: id,
+                  label: sayBot(bots.get(id)?.name, id),
+                  art: (
+                    <BotFace botId={id} hue={hueForBot(bots.get(id) ?? { id })} size={28} still />
+                  ),
+                })),
+              ]}
+            />
+          ) : null}
+        </View>
+      ) : null}
+      {found.length === 0 ? (
+        <View testID="handed-no-match" className="items-center">
+          <EmptyState title={t("files.handedOver.noMatch")} />
+          <Button
+            testID="clear-handed"
+            onPress={() => {
+              setQuery("");
+              setBy("");
+            }}
+          >
+            {t("files.filter.clear")}
+          </Button>
+        </View>
+      ) : (
+        <>
+          <ListGroup>
+            {shown.map((file) => (
+              <HandedRow
+                key={`${file.botId}:${file.path}`}
+                file={file}
+                bot={bots.get(file.botId)}
+              />
+            ))}
+          </ListGroup>
+          {more ? <MoreButton onPress={() => setAll(true)} /> : null}
+        </>
+      )}
+    </>
+  );
+}
+
 /** How much the versions of handed-over files may take on the server, for an owner. */
 function VersionSpace() {
   const { t } = useTranslation();
@@ -134,13 +219,10 @@ export function HandedOver({ section = false }: { section?: boolean }) {
   const { wide } = useShell();
   const title = useWorkTitle(t("files.title"));
   const { orpc } = useApi();
-  const bots = useFileBots();
   const handed = useQuery({
     ...orpc.files.handedOver.queryOptions(),
     meta: { ownErrorState: true },
   });
-  const [all, setAll] = useState(false);
-  const { shown, more } = useFirst(handed.data?.files ?? [], all);
 
   const Frame = section ? TabPage : Page;
 
@@ -171,18 +253,7 @@ export function HandedOver({ section = false }: { section?: boolean }) {
           {handed.data.files.length === 0 ? (
             <EmptyState title={t("files.handedOver.empty")} />
           ) : (
-            <>
-              <ListGroup>
-                {shown.map((file) => (
-                  <HandedRow
-                    key={`${file.botId}:${file.path}`}
-                    file={file}
-                    bot={bots.get(file.botId)}
-                  />
-                ))}
-              </ListGroup>
-              {more ? <MoreButton onPress={() => setAll(true)} /> : null}
-            </>
+            <HandedList files={handed.data.files} />
           )}
           <VersionSpace />
         </>

@@ -1,0 +1,23 @@
+# The change log keeps to the kind its address names, and shows every change again.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+- openLink: helpovi://settings/changes?kind=settings
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "filter-settings"
+    timeout: 20000
+- takeScreenshot: changes-kind
+- tapOn:
+    id: "filter-all"
+- extendedWaitUntil:
+    visible:
+      id: "change-.*"
+    timeout: 20000

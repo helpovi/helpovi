@@ -64,7 +64,6 @@ const BOX = "size-28";
 
 function SentPicture({ file }: { file: SentFile }) {
   const { t } = useTranslation();
-  const save = useSave(file);
   const picture = useOnPhone({ ...sourceOf(file), elsewhere: null });
   if (picture.isError)
     return (
@@ -86,10 +85,15 @@ function SentPicture({ file }: { file: SentFile }) {
       name={file.name}
       box={BOX}
       cover
-      download={
-        <LightboxDownload name={file.name} busy={save.isPending} onDownload={() => save.mutate()} />
-      }
+      download={<SentShare file={file} />}
     />
+  );
+}
+
+function SentShare({ file }: { file: SentFile }) {
+  const save = useSave(file);
+  return (
+    <LightboxDownload name={file.name} busy={save.isPending} onDownload={() => save.mutate()} />
   );
 }
 

@@ -5,11 +5,12 @@ import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { ImageOff } from "lucide-react-native";
-import { type ReactNode, useState } from "react";
+import { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { saveBlob } from "@/components/files/shared";
 import { Lightbox, LightboxDownload } from "@/components/lightbox";
+import { type ChatPicture, type StepPicture, usePictureSteps } from "@/lib/picture-steps";
 import { openedFile, useOpenedRound } from "@/lib/temporary-files";
 
 import { useChatFileDownload, useReadChatFile } from "./chat-file";
@@ -52,7 +53,6 @@ export function StepImage({
   size?: "sm" | "md";
 }) {
   const { t } = useTranslation();
-  const download = useChatFileDownload(botId);
   const read = useReadChatFile();
   const round = useOpenedRound();
   const name = nameOf(path);
@@ -68,6 +68,10 @@ export function StepImage({
     retry: 1,
     meta: { ownErrorState: true },
   });
+  const chat = useMemo<ChatPicture>(
+    () => ({ botId, file: { kind: "chat", door: "image", path, name, size: null } }),
+    [botId, path, name],
+  );
   // One box from placeholder to picture or failure: a picture that took its own size on load would
   // move everything above it in a chat that keeps to its newest line. 4:3 is a default chart's shape.
   const box = size === "sm" ? "size-28" : "aspect-4/3 w-72 max-w-full";
@@ -102,16 +106,27 @@ export function StepImage({
       name={name}
       box={box}
       cover={size === "sm"}
-      download={
-        <LightboxDownload
-          name={name}
-          busy={download.isPending}
-          onDownload={() => download.mutate({ door: "image", path, name })}
-        />
-      }
+      download={<ImageShare botId={botId} path={path} name={name} />}
+      chat={chat}
     />
   );
 }
+
+/** The share sheet of one picture, which a window that goes on to the next one keeps apart. */
+function ImageShare({ botId, path, name }: { botId: string; path: string; name: string }) {
+  const download = useChatFileDownload(botId);
+  return (
+    <LightboxDownload
+      name={name}
+      busy={download.isPending}
+      onDownload={() => download.mutate({ door: "image", path, name })}
+    />
+  );
+}
+
+/** The picture library keeps no copy of what came through the session on the phone's disk. */
+const imageOf = ({ src, headers }: StepPicture) =>
+  ({ source: { uri: src, headers }, cachePolicy: "memory" }) as const;
 
 /** A picture in its box that opens over the screen, with a download where the page can give one. */
 export function Picture({
@@ -122,45 +137,53 @@ export function Picture({
   box,
   cover,
   download,
+  chat,
   onError,
-}: {
-  /** A file on this phone, or an address of the server with the session's `headers`. */
-  src: string;
-  headers?: Record<string, string>;
-  alt: string;
-  name: string;
+}: StepPicture & {
   box: string;
   cover: boolean;
-  download?: ReactNode;
   onError?: () => void;
 }) {
   const { t } = useTranslation();
-  const [full, setFull] = useState(false);
-  // The picture library keeps no copy of what came through the session on the phone's disk.
-  const shared = { source: { uri: src, headers }, cachePolicy: "memory" } as const;
+  const picture = useMemo<StepPicture>(
+    () => ({ src, headers, alt, name, download, chat }),
+    [src, headers, alt, name, download, chat],
+  );
+  const { view, shown, open, close, steps } = usePictureSteps(picture);
+  // The window fades out with the picture it last showed.
+  const [last, setLast] = useState(picture);
+  if (shown && shown !== last) setLast(shown);
+  const large = shown ?? last;
   return (
     <>
       <Pressable
+        ref={view}
         testID="picture"
         accessibilityRole="imagebutton"
         accessibilityLabel={alt}
         accessibilityHint={t("common.fullScreen")}
-        onPress={() => setFull(true)}
+        onPress={open}
         className={`overflow-hidden rounded-xl bg-elevated shadow-card active:opacity-80 ${box}`}
       >
         <Image
-          {...shared}
+          {...imageOf(picture)}
           onError={onError}
           // The whole picture shows, never enlarged; a photo a person attached fills its square.
           contentFit={cover ? "cover" : "scale-down"}
           style={{ width: "100%", height: "100%" }}
         />
       </Pressable>
-      <Lightbox open={full} onClose={() => setFull(false)} title={name} actions={download}>
+      <Lightbox
+        open={shown !== null}
+        onClose={close}
+        title={large.name}
+        actions={large.download}
+        steps={steps}
+      >
         <Image
-          {...shared}
+          {...imageOf(large)}
           accessible
-          accessibilityLabel={alt}
+          accessibilityLabel={large.alt}
           contentFit="contain"
           style={{ width: "100%", height: "100%" }}
         />

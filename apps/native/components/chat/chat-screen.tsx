@@ -81,6 +81,7 @@ import {
 } from "@/components/topics/use-topics";
 import { useOnline } from "@/lib/device";
 import { go } from "@/lib/go";
+import { type ChatPicture, ChatPicturesContext, usePictureRow } from "@/lib/picture-steps";
 import { useSession } from "@/lib/session";
 import { removeTemporary } from "@/lib/temporary-files";
 import type { LocalFile } from "@/lib/local-file";
@@ -117,7 +118,7 @@ import {
   RunningCommands,
 } from "./notes";
 import { OpenQuestions } from "./open-questions";
-import { type PanelFile, PanelFileContext, panelFileName, type PanelItem } from "./panel-file";
+import { PanelFileContext, panelFileName, type PanelItem } from "./panel-file";
 import { PictureLightbox } from "./panel-reader";
 import { ChatRunsContext, type PanelReading, PanelRunContext } from "./panel-run";
 import { PinsProvider, useChatPins } from "./pins";
@@ -189,14 +190,19 @@ export function ChatScreen({
   const [panel, setPanel] = useState<PanelTab | null>(null);
   const [panelFile, setPanelFile] = useState<PanelItem | null>(null);
   const [panelRun, setPanelRun] = useState<PanelReading | null>(null);
-  const [picture, setPicture] = useState<PanelFile | null>(null);
-  const showFile = useCallback((file: PanelItem | null) => {
-    if (file === null) return setPanelFile(null);
-    if (file.kind !== "app" && viewerOf(panelFileName(file)) === "image") return setPicture(file);
-    setPanelRun(null);
-    setPanelFile(file);
-    setPanel((tab) => tab ?? "work");
-  }, []);
+  const pictures = usePictureRow<ChatPicture>();
+  const { show: showPictures } = pictures;
+  const showFile = useCallback(
+    (file: PanelItem | null) => {
+      if (file === null) return setPanelFile(null);
+      if (file.kind !== "app" && viewerOf(panelFileName(file)) === "image")
+        return showPictures({ all: [{ botId, file }], at: 0 });
+      setPanelRun(null);
+      setPanelFile(file);
+      setPanel((tab) => tab ?? "work");
+    },
+    [botId, showPictures],
+  );
   const showRun = useCallback((run: PanelReading | null) => {
     if (run === null) return setPanelRun(null);
     setPanelFile(null);
@@ -713,11 +719,11 @@ export function ChatScreen({
   ];
   // A sheet shows over whatever full-screen page holds it: a comment's field stands in the picture,
   // the panel or the chat, whichever is on top.
-  const onTop = picture ? (
+  const onTop = pictures.shown ? (
     <PictureLightbox
-      botId={botId}
-      file={picture}
-      onClose={() => setPicture(null)}
+      {...pictures.shown}
+      steps={pictures.steps}
+      onClose={pictures.close}
       over={quoting.surface}
     />
   ) : (
@@ -1054,7 +1060,9 @@ export function ChatScreen({
             <BranchContext.Provider value={talks ? branch : null}>
               <MarkingContext.Provider value={talks ? quoting.marking : null}>
                 <SentMarkContext.Provider value={showSentMark}>
-                  <TakingContext.Provider value={taking}>{screen}</TakingContext.Provider>
+                  <ChatPicturesContext.Provider value={showPictures}>
+                    <TakingContext.Provider value={taking}>{screen}</TakingContext.Provider>
+                  </ChatPicturesContext.Provider>
                 </SentMarkContext.Provider>
               </MarkingContext.Provider>
             </BranchContext.Provider>

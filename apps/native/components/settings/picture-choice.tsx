@@ -1,5 +1,6 @@
 import { MARK_PICTURE, type PictureSize } from "@helpovi/api/schemas/picture";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { ListGroup } from "@helpovi/ui-native/components/list";
 import { Menu } from "@helpovi/ui-native/components/select";
@@ -48,7 +49,7 @@ export function PictureChoice({
   /** Words for a save that failed; null after the next pick. */
   failed: string | null;
   note: string;
-  /** A stable hook for the smoke spec. */
+  /** Names the choice for the smoke spec and for an address that opens on it. */
   action: string;
   onPick: (picture: string | null) => void;
 }) {
@@ -88,33 +89,35 @@ export function PictureChoice({
   const error = problem ?? failed;
   return (
     <>
-      <ListGroup title={label}>
-        <View className="flex-row items-center gap-4 p-3">
-          {mark}
-          <View className="flex-1 flex-row flex-wrap gap-2">
-            <Button
-              testID={`${action}-choose`}
-              busy={job !== null || saving}
-              onPress={() => setAsking(true)}
-            >
-              {chosen ? t("settings.picture.change") : t("settings.picture.choose")}
-            </Button>
-            {chosen ? (
+      <Landing mark={action} card>
+        <ListGroup title={label}>
+          <View className="flex-row items-center gap-4 p-3">
+            {mark}
+            <View className="flex-1 flex-row flex-wrap gap-2">
               <Button
-                testID={`${action}-remove`}
-                variant="quiet"
-                disabled={job !== null || saving}
-                onPress={() => {
-                  setProblem(null);
-                  onPick(null);
-                }}
+                testID={`${action}-choose`}
+                busy={job !== null || saving}
+                onPress={() => setAsking(true)}
               >
-                {t("settings.picture.remove")}
+                {chosen ? t("settings.picture.change") : t("settings.picture.choose")}
               </Button>
-            ) : null}
+              {chosen ? (
+                <Button
+                  testID={`${action}-remove`}
+                  variant="quiet"
+                  disabled={job !== null || saving}
+                  onPress={() => {
+                    setProblem(null);
+                    onPick(null);
+                  }}
+                >
+                  {t("settings.picture.remove")}
+                </Button>
+              ) : null}
+            </View>
           </View>
-        </View>
-      </ListGroup>
+        </ListGroup>
+      </Landing>
       <Text
         size="footnote"
         tone={error ? "danger" : "ink-2"}

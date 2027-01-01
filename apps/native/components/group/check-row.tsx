@@ -12,6 +12,7 @@ export function CheckRow({
   on,
   disabled = false,
   faded = false,
+  whole = false,
   onToggle,
   testID,
 }: {
@@ -23,6 +24,8 @@ export function CheckRow({
   disabled?: boolean;
   /** Draws a row that cannot be picked quieter, when no line of it says why. */
   faded?: boolean;
+  /** Shows every line whole, where what is cut off would hide what the person agrees to. */
+  whole?: boolean;
   onToggle: () => void;
   testID: string;
 }) {
@@ -45,7 +48,7 @@ export function CheckRow({
           {name}
         </Text>
         {said.map((line) => (
-          <Text key={line} size="footnote" tone="ink-2" numberOfLines={3}>
+          <Text key={line} size="footnote" tone="ink-2" numberOfLines={whole ? undefined : 3}>
             {line}
           </Text>
         ))}

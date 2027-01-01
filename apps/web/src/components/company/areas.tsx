@@ -1,6 +1,6 @@
 import {
   useCompanyAreas as useAreas,
-  type CompanyArea as SharedArea,
+  type CompanyArea,
   type CompanyAreaPath,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
@@ -33,11 +33,7 @@ import { CountPill } from "@/components/shell/chats-badge";
 import { useShell } from "@/components/shell/shell-context";
 import { useBotNames } from "@/lib/use-bot-names";
 
-/** The pages every client has, and the one only this app has so far. */
-type AreaPath = CompanyAreaPath | "/company/activity" | "/company/plugins";
-type Area = Omit<SharedArea, "to"> & { to: AreaPath };
-
-const ICONS: Record<AreaPath, ReactNode> = {
+const ICONS: Record<CompanyAreaPath, ReactNode> = {
   "/company/activity": <Activity />,
   "/company/decisions": <Scale />,
   "/company/goals": <Target />,
@@ -55,34 +51,18 @@ const ICONS: Record<AreaPath, ReactNode> = {
   "/company/templates": <ClipboardList />,
 };
 
-function useCompanyAreas(): Area[] {
-  const { t } = useTranslation();
+function useCompanyAreas(): CompanyArea[] {
   const words = useDecisionWords();
-  const shared = useAreas({
+  return useAreas({
     rows: useShell().roster.rows,
     botName: useBotNames(),
     decisionLine: (view) => [words.title(view), words.amount(view)].filter(Boolean).join(" · "),
     plan: usePlanRow(),
   });
-  return [
-    ...shared,
-    {
-      id: "company-plugins",
-      to: "/company/plugins",
-      title: t("plugins.title"),
-      line: t("plugins.rowDetail"),
-    },
-    {
-      id: "company-activity",
-      to: "/company/activity",
-      title: t("activity.title"),
-      line: t("activity.intro"),
-    },
-  ];
 }
 
 /** An area's line; while a Bot writes a review there, it shimmers as running work does. */
-const lineOf = (area: Area, line: string | undefined): ReactNode =>
+const lineOf = (area: CompanyArea, line: string | undefined): ReactNode =>
   area.writer ? <span className="text-shimmer">{line}</span> : line;
 
 /** The company's pages on a phone, each a row with one line of where it stands. */

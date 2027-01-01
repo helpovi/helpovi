@@ -9,6 +9,7 @@ import {
   useBackupTimes,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { EmptyState, Notice } from "@helpovi/ui-native/components/states";
@@ -87,37 +88,39 @@ function Backups({ status }: { status: BackupStatus }) {
   if (!status.on)
     return (
       <>
-        <EmptyState
-          art={<Tile icon={DatabaseBackup} />}
-          title={t("settings.backups.off.title")}
-          body={t(status.hasKey ? "settings.backups.off.bodyKept" : "settings.backups.off.body")}
-          action={
-            status.hasKey ? (
-              <View className="gap-2">
+        <Landing mark="backups-off" card>
+          <EmptyState
+            art={<Tile icon={DatabaseBackup} />}
+            title={t("settings.backups.off.title")}
+            body={t(status.hasKey ? "settings.backups.off.bodyKept" : "settings.backups.off.body")}
+            action={
+              status.hasKey ? (
+                <View className="gap-2">
+                  <Button
+                    testID="backup-resume"
+                    variant="primary"
+                    busy={backups.turningOn}
+                    onPress={backups.resume}
+                  >
+                    {t("settings.backups.off.resume")}
+                  </Button>
+                  <Button testID="backup-new-key" busy={backups.making} onPress={backups.makeKey}>
+                    {t("settings.backups.recovery.newKey")}
+                  </Button>
+                </View>
+              ) : (
                 <Button
-                  testID="backup-resume"
+                  testID="backups-start"
                   variant="primary"
-                  busy={backups.turningOn}
-                  onPress={backups.resume}
+                  busy={backups.making}
+                  onPress={backups.makeKey}
                 >
-                  {t("settings.backups.off.resume")}
+                  {t("settings.backups.off.start")}
                 </Button>
-                <Button testID="backup-new-key" busy={backups.making} onPress={backups.makeKey}>
-                  {t("settings.backups.recovery.newKey")}
-                </Button>
-              </View>
-            ) : (
-              <Button
-                testID="backups-start"
-                variant="primary"
-                busy={backups.making}
-                onPress={backups.makeKey}
-              >
-                {t("settings.backups.off.start")}
-              </Button>
-            )
-          }
-        />
+              )
+            }
+          />
+        </Landing>
         {missingMachines}
         {status.backups.length > 0 ? <Kept status={status} /> : null}
         <Restore status={status} />

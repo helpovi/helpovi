@@ -1,5 +1,6 @@
 import { useAccessStatus, useCompanyContents, useCompanySpending } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import {
   ArrowLeftRight,
@@ -31,7 +32,9 @@ export default function CompanySettingsScreen() {
           <CompanyName />
           <CompanyColour />
           <CompanyLogo />
-          <CompanyTimeZone />
+          <Landing mark="company-time-zone" card>
+            <CompanyTimeZone />
+          </Landing>
         </>
       ) : null}
       <Contents invites={may("invite")} />

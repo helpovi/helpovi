@@ -1,0 +1,64 @@
+# After a decision is answered on a phone, its page leads to the next thing that waits, or says that
+# nothing else does.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+
+- evalScript: ${output.tag = "" + Date.now()}
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: raise
+      BOT: ada
+      TEXT: "Paint the pier ${output.tag}?"
+- evalScript: ${output.decision = ""}
+- runScript:
+    file: elsewhere.js
+    env:
+      DO: raise
+      BOT: ada
+      TEXT: "Paint the gate ${output.tag}?"
+- openLink: helpovi://waiting
+- tapOn:
+    text: "Open|Aç"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "waits-decision"
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      text: "Paint the pier.*"
+    centerElement: true
+- tapOn:
+    text: "Paint the pier.*"
+- scrollUntilVisible:
+    element:
+      id: "option-.*"
+    centerElement: true
+- assertNotVisible:
+    id: "next-waiting"
+- tapOn:
+    id: "option-.*"
+    index: 0
+# An iPad keeps the list beside the decision, so it needs no way to the next one.
+- scrollUntilVisible:
+    element:
+      id: "next-waiting"
+    centerElement: true
+    optional: true
+- takeScreenshot: next-waiting
+- runFlow:
+    when:
+      visible:
+        id: "next-waiting"
+    commands:
+      - tapOn:
+          id: "next-waiting"
+      - extendedWaitUntil:
+          visible:
+            id: "option-.*"
+          timeout: 20000

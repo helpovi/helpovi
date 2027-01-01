@@ -9,6 +9,7 @@ import {
   useRepair,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { Text } from "@helpovi/ui-native/components/text";
@@ -147,11 +148,13 @@ export function HermesUpdatePanel() {
   const { found, untested, offer, start, progress, ending, choose, line } = useHermesUpdatePanel();
   return (
     <ListGroup>
-      <Row
-        leading={<Tile icon={RefreshCw} />}
-        title={t("settings.server.update")}
-        subtitle={line}
-      />
+      <Landing mark="hermes-update">
+        <Row
+          leading={<Tile icon={RefreshCw} />}
+          title={t("settings.server.update")}
+          subtitle={line}
+        />
+      </Landing>
       {offer ? (
         <Block>
           {untested ? (

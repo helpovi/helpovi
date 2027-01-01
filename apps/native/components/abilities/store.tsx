@@ -10,9 +10,6 @@ import { ChevronLeft } from "lucide-react-native";
 import { type ReactNode, useState } from "react";
 import { View } from "react-native";
 
-/** What a store says around its search: `abilities.hub` or `abilities.plugins.store`. */
-type Words = "abilities.hub" | "abilities.plugins.store";
-
 /** A store's sheet, and the Bot that gets what is installed from it. */
 export interface StoreSheetProps {
   botId: string;
@@ -23,23 +20,21 @@ export interface StoreSheetProps {
 
 /** The sheet a store opens in; its search or the page of the one picked goes inside. */
 export function StoreSheet({
-  words,
   open,
   onOpenChange,
   children,
-}: Pick<StoreSheetProps, "open" | "onOpenChange"> & { words: Words; children: ReactNode }) {
+}: Pick<StoreSheetProps, "open" | "onOpenChange"> & { children: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <Sheet open={open} onClose={() => onOpenChange(false)} title={t(`${words}.title`)}>
+    <Sheet open={open} onClose={() => onOpenChange(false)} title={t("abilities.hub.title")}>
       <View className="gap-4 px-5 pt-1">{children}</View>
     </Sheet>
   );
 }
 
-/** Searching a store of know-how or plugins for a Bot from a sheet. */
+/** Searching the store of know-how for a Bot from a sheet. */
 export function StoreSearch<T>({
   id,
-  words,
   name,
   term,
   onSearch,
@@ -48,7 +43,6 @@ export function StoreSearch<T>({
   onPick,
 }: {
   id: string;
-  words: Words;
   /** The Bot's name. */
   name: string;
   /** What was searched; empty before the first search. */
@@ -73,26 +67,26 @@ export function StoreSearch<T>({
   return (
     <View className="gap-4">
       <Text size="subhead" tone="ink-2" className="px-1">
-        {t(`${words}.subtitle`, { name })}
+        {t("abilities.hub.subtitle", { name })}
       </Text>
       <SearchField
         testID={`${id}-search`}
-        label={t(`${words}.search`)}
+        label={t("abilities.hub.search")}
         value={draft}
         onChange={(text) => setDraft(text.slice(0, 100))}
         onSubmit={() => onSearch(draft.trim())}
       />
       {term === "" ? (
-        said(t(`${words}.hint`))
+        said(t("abilities.hub.hint"))
       ) : results.isPending ? (
         <>
-          {said(t(`${words}.searching`))}
+          {said(t("abilities.hub.searching"))}
           <ListSkeleton rows={4} />
         </>
       ) : results.isError ? (
-        said(t(`${words}.searchFailed`), true)
+        said(t("abilities.hub.searchFailed"), true)
       ) : results.data.length === 0 ? (
-        said(t(`${words}.noMatch`, { query: term }))
+        said(t("abilities.hub.noMatch", { query: term }))
       ) : (
         <ListGroup>
           {results.data.map((item) => {

@@ -1,9 +1,8 @@
 import type { ConnectedAssistant } from "@helpovi/api/schemas/assistants";
-import { useAccessStatus } from "@helpovi/core/queries";
-import { outsideAddress } from "@helpovi/core/server-address";
+import { useAccessStatus, useAssistantLine, useAssistants } from "@helpovi/core/queries";
+import { addressForAssistants } from "@helpovi/core/server-address";
 import { useTranslation } from "@helpovi/i18n";
 import { Button, buttonVariants, IconButton } from "@helpovi/ui/components/button";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Cable, Check, Copy, Globe, Link2 } from "lucide-react";
 
@@ -13,7 +12,6 @@ import { ListGroup, NoteRow, Row, Tile } from "@/components/settings/list";
 import { SettingsPage } from "@/components/settings/settings-page";
 import { Loaded, Notice } from "@/components/states";
 import { SERVER_URL } from "@/lib/server-url";
-import { orpc } from "@/utils/orpc";
 
 export const Route = createFileRoute("/_auth/settings/assistants")({
   component: AssistantsScreen,
@@ -25,7 +23,7 @@ export const Route = createFileRoute("/_auth/settings/assistants")({
  */
 function AssistantsScreen() {
   const { t } = useTranslation();
-  const list = useQuery(orpc.assistants.list.queryOptions());
+  const { list, disconnect } = useAssistants();
   return (
     <SettingsPage title={t("assistants.title")} intro={t("assistants.intro")}>
       <Loaded query={list} failed={t("assistants.loadFailed")}>
@@ -40,7 +38,7 @@ function AssistantsScreen() {
                 {t("assistants.steps.others")}
               </NoteRow>
             </ListGroup>
-            <ConnectedSection assistants={assistants} />
+            <ConnectedSection assistants={assistants} disconnect={disconnect} />
           </>
         )}
       </Loaded>
@@ -53,9 +51,7 @@ function AddressSection({ addresses }: { addresses: readonly string[] }) {
   const { t } = useTranslation();
   const { owner } = useAccessStatus();
   const { copied, copy } = useCopy(t("common.copyFailed"));
-  const outside = outsideAddress(SERVER_URL, addresses);
-  const address =
-    outside ?? addresses.find((each) => each.startsWith(`${SERVER_URL}/`)) ?? addresses[0];
+  const { address, outside } = addressForAssistants(SERVER_URL, addresses);
   return (
     <div className="space-y-2">
       {address ? (
@@ -108,16 +104,15 @@ function AddressSection({ addresses }: { addresses: readonly string[] }) {
   );
 }
 
-function ConnectedSection({ assistants }: { assistants: ConnectedAssistant[] }) {
+function ConnectedSection({
+  assistants,
+  disconnect,
+}: {
+  assistants: ConnectedAssistant[];
+  disconnect: ReturnType<typeof useAssistants>["disconnect"];
+}) {
   const { t } = useTranslation();
-  const words = useRosterWords();
-  const queryClient = useQueryClient();
-  const disconnect = useMutation(
-    orpc.assistants.disconnect.mutationOptions({
-      onSettled: () => queryClient.invalidateQueries({ queryKey: orpc.assistants.list.key() }),
-    }),
-  );
-  const now = Date.now();
+  const lineOf = useAssistantLine(useRosterWords().time);
   if (assistants.length === 0) {
     return (
       <ListGroup title={t("assistants.connected.title")}>
@@ -132,39 +127,29 @@ function ConnectedSection({ assistants }: { assistants: ConnectedAssistant[] }) 
   return (
     <div className="space-y-2">
       <ListGroup title={t("assistants.connected.title")} footer={t("assistants.connected.footer")}>
-        {assistants.map((assistant) => {
-          const used =
-            assistant.lastUsedAt === null
-              ? t("assistants.connected.neverUsed")
-              : t("assistants.connected.lastUsed", { time: words.time(assistant.lastUsedAt, now) });
-          return (
-            <Row
-              key={assistant.clientId}
-              icon={
-                <Tile>
-                  <Cable />
-                </Tile>
-              }
-              title={assistant.name}
-              subtitle={
-                assistant.host
-                  ? t("assistants.connected.where", { host: assistant.host, used })
-                  : used
-              }
-              trailing={
-                <Button
-                  size="sm"
-                  data-action="disconnect-assistant"
-                  disabled={disconnect.isPending}
-                  onClick={() => disconnect.mutate({ clientId: assistant.clientId })}
-                >
-                  {t("assistants.connected.disconnect")}
-                  <span className="sr-only"> {assistant.name}</span>
-                </Button>
-              }
-            />
-          );
-        })}
+        {assistants.map((assistant) => (
+          <Row
+            key={assistant.clientId}
+            icon={
+              <Tile>
+                <Cable />
+              </Tile>
+            }
+            title={assistant.name}
+            subtitle={lineOf(assistant)}
+            trailing={
+              <Button
+                size="sm"
+                data-action="disconnect-assistant"
+                disabled={disconnect.isPending}
+                onClick={() => disconnect.mutate({ clientId: assistant.clientId })}
+              >
+                {t("assistants.connected.disconnect")}
+                <span className="sr-only"> {assistant.name}</span>
+              </Button>
+            }
+          />
+        ))}
       </ListGroup>
       {disconnect.isError ? (
         <p role="alert" className="px-1 text-footnote text-danger">

@@ -39,7 +39,8 @@ import { back, backTo } from "@/lib/go";
  * A Bot's page, the one place for everything about it: who it is, the way back to its one chat,
  * what else it can do (each feature's tile), its week, its look and behaviour edited in place,
  * its technical details and what is done with the Bot as a whole. Whoever sees the Bot without
- * managing it gets who it is and what they may do with it.
+ * managing it gets who it is and what they may do with it. `?delete=true`, as a row's menu asks,
+ * opens it with the question whether to delete the Bot.
  */
 export default function BotPageRoute() {
   const { botId } = useLocalSearchParams<{ botId: string }>();
@@ -113,6 +114,7 @@ function LoadedBotPage({
 }) {
   const { bot } = details;
   const owner = useBotRights(bot.id).may("owner");
+  const params = useLocalSearchParams<{ delete?: string }>();
   const [picking, setPicking] = useState(false);
   const edit = useBotEdit(details);
   const others = useMemo(
@@ -149,7 +151,9 @@ function LoadedBotPage({
         <InitiativeSection botId={bot.id} name={bot.name} />
         <LookSection edit={edit} botId={bot.id} takenNames={others} />
         <BotDetailsSection details={details} />
-        {owner ? <ManageSection bot={bot} takenNames={takenNames} /> : null}
+        {owner ? (
+          <ManageSection bot={bot} takenNames={takenNames} deleting={params.delete === "true"} />
+        ) : null}
       </PageFrame>
       <ModelSheet
         open={picking}

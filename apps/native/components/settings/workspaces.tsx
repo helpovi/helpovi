@@ -1,5 +1,6 @@
 import { useApi, useServerWorkspaces } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
@@ -44,48 +45,50 @@ export function Workspaces() {
     return <LoadError message={t("settings.workspaces.loadFailed")} onRetry={refresh} />;
   return (
     <View testID="workspaces" className="gap-3">
-      <ListGroup
-        title={t("settings.workspaces.title")}
-        aside={
-          <IconButton
-            icon={RefreshCw}
-            label={t("settings.workspaces.refresh")}
-            disabled={list.isFetching}
-            onPress={refresh}
-          />
-        }
-      >
-        {!list.isError && list.data.length === 0 ? (
-          <Row title={t("settings.workspaces.empty")} />
-        ) : null}
-        {list.data.map((workspace) => (
-          <Row
-            key={workspace.id}
-            leading={<Tile icon={PanelsTopLeft} />}
-            title={workspace.name}
-            subtitle={
-              !workspace.available
-                ? t("settings.workspaces.unavailable")
-                : failed === workspace.id
-                  ? t("settings.workspaces.openFailed")
-                  : undefined
-            }
-            subtitleTone={workspace.available ? "danger" : "ink-2"}
-            trailing={
-              <Button
-                testID={`workspace-open-${workspace.id}`}
-                size="sm"
-                accessibilityLabel={t("settings.workspaces.openNamed", { name: workspace.name })}
-                busy={opening === workspace.id}
-                disabled={!workspace.available || opening !== null}
-                onPress={() => open(workspace.id)}
-              >
-                {t("settings.workspaces.open")}
-              </Button>
-            }
-          />
-        ))}
-      </ListGroup>
+      <Landing mark="workspaces" card>
+        <ListGroup
+          title={t("settings.workspaces.title")}
+          aside={
+            <IconButton
+              icon={RefreshCw}
+              label={t("settings.workspaces.refresh")}
+              disabled={list.isFetching}
+              onPress={refresh}
+            />
+          }
+        >
+          {!list.isError && list.data.length === 0 ? (
+            <Row title={t("settings.workspaces.empty")} />
+          ) : null}
+          {list.data.map((workspace) => (
+            <Row
+              key={workspace.id}
+              leading={<Tile icon={PanelsTopLeft} />}
+              title={workspace.name}
+              subtitle={
+                !workspace.available
+                  ? t("settings.workspaces.unavailable")
+                  : failed === workspace.id
+                    ? t("settings.workspaces.openFailed")
+                    : undefined
+              }
+              subtitleTone={workspace.available ? "danger" : "ink-2"}
+              trailing={
+                <Button
+                  testID={`workspace-open-${workspace.id}`}
+                  size="sm"
+                  accessibilityLabel={t("settings.workspaces.openNamed", { name: workspace.name })}
+                  busy={opening === workspace.id}
+                  disabled={!workspace.available || opening !== null}
+                  onPress={() => open(workspace.id)}
+                >
+                  {t("settings.workspaces.open")}
+                </Button>
+              }
+            />
+          ))}
+        </ListGroup>
+      </Landing>
       <Button
         testID="create-workspace"
         size="lg"

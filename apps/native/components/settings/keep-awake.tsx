@@ -1,5 +1,6 @@
 import { useKeepAwake } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { ListGroup } from "@helpovi/ui-native/components/list";
 import { ListSkeleton, LoadError } from "@helpovi/ui-native/components/states";
 import { Text } from "@helpovi/ui-native/components/text";
@@ -22,17 +23,21 @@ export function KeepAwake({ home }: { home: string }) {
   if (!query.data.applies)
     return (
       <ListGroup>
-        <NoteRow title={t("settings.keepAwake.title")}>{t("settings.keepAwake.notHere")}</NoteRow>
+        <NoteRow testID="keep-awake" title={t("settings.keepAwake.title")}>
+          {t("settings.keepAwake.notHere")}
+        </NoteRow>
       </ListGroup>
     );
   return (
     <View testID="keep-awake" accessibilityState={{ busy }} className="gap-1.5">
-      <ChoiceList
-        legend={t("settings.keepAwake.title")}
-        value={value}
-        options={options}
-        onChange={set}
-      />
+      <Landing mark="keep-awake" card>
+        <ChoiceList
+          legend={t("settings.keepAwake.title")}
+          value={value}
+          options={options}
+          onChange={set}
+        />
+      </Landing>
       <Text size="footnote" tone="ink-2" accessibilityLiveRegion="polite" className="px-1">
         {line}
       </Text>

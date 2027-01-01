@@ -27,6 +27,7 @@ import { FileContent, type FileSource } from "@/components/files/viewers";
 import { Lightbox, LightboxDownload } from "@/components/lightbox";
 import { type MarkableFile, MarkingContext, useFileMarks } from "@/components/marks/marking";
 import { usePictureMarks } from "@/components/marks/picture";
+import type { PictureSteps } from "@/lib/picture-steps";
 import { useSession } from "@/lib/session";
 import { openedFile, removeTemporary, useOpenedRound } from "@/lib/temporary-files";
 
@@ -224,6 +225,8 @@ interface PictureLightboxProps {
   onClose: () => void;
   /** What opens over the picture: the field of a comment on it. */
   over?: ReactNode;
+  /** The pictures before and after it in the conversation. */
+  steps?: PictureSteps | null;
 }
 
 /**
@@ -247,6 +250,7 @@ function PictureShown({
   mark,
   onClose,
   over,
+  steps,
 }: PictureLightboxProps & { mark: MarkableFile | null }) {
   const { t } = useTranslation();
   const save = useSavePanelFile(botId, file);
@@ -255,9 +259,9 @@ function PictureShown({
   const marks = usePictureMarks(useFileMarks(mark), name);
   const folderDownload = useDownload();
   const chatDownload = useChatFileDownload(botId);
-  const [broken, setBroken] = useState(false);
   const [room, setRoom] = useState({ width: 0, height: 0 });
-  const [ratio, setRatio] = useState<number | null>(null);
+  // The shape of the copy at `uri`, null when it cannot be drawn: the next picture has its own.
+  const [read, setRead] = useState<{ uri: string; ratio: number | null } | null>(null);
   const picture = useQuery({
     queryKey: [
       ...(file.kind === "folder"
@@ -273,6 +277,9 @@ function PictureShown({
     refetchOnReconnect: false,
     meta: { ownErrorState: true },
   });
+  const uri = picture.data;
+  const ratio = read && read.uri === uri ? read.ratio : null;
+  const broken = read !== null && read.uri === uri && read.ratio === null;
   // The box has the picture's own shape, so a comment's place is a part of the picture.
   const width = ratio === null ? room.width : Math.min(room.width, room.height * ratio);
   const height = ratio === null ? room.height : width / ratio;
@@ -281,11 +288,12 @@ function PictureShown({
       open
       onClose={onClose}
       title={name}
+      steps={steps}
       // A finger that marks a place would move the picture too.
       zooms={!marks.picking}
       actions={
         <>
-          {picture.data && !broken && ratio !== null ? marks.button : null}
+          {ratio !== null ? marks.button : null}
           <LightboxDownload
             name={name}
             busy={folderDownload.isPending || chatDownload.isPending}
@@ -300,21 +308,23 @@ function PictureShown({
         <View className="flex-1 items-center justify-center px-6">
           <Text tone="ink-2">{t("files.view.loadError")}</Text>
         </View>
-      ) : picture.data ? (
+      ) : uri ? (
         <View
           onLayout={({ nativeEvent }) => setRoom(nativeEvent.layout)}
           className="size-full flex-1 items-center justify-center"
         >
           <View style={{ width, height }}>
             <Image
-              source={{ uri: picture.data }}
+              key={uri}
+              source={{ uri }}
               accessible
               accessibilityLabel={name}
               resizeMode="contain"
               onLoad={({ nativeEvent: { source } }) => {
-                if (source.width > 0 && source.height > 0) setRatio(source.width / source.height);
+                if (source.width > 0 && source.height > 0)
+                  setRead({ uri, ratio: source.width / source.height });
               }}
-              onError={() => setBroken(true)}
+              onError={() => setRead({ uri, ratio: null })}
               className="size-full"
             />
             {ratio === null ? null : marks.overlay}

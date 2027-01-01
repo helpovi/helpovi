@@ -8,7 +8,7 @@ import {
   type RosterNest,
   type RosterRow,
 } from "@helpovi/core";
-import { useRowTopicList, useSectionChanges } from "@helpovi/core/queries";
+import { mayDeleteBot, useRowTopicList, useSectionChanges } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Field } from "@helpovi/ui-native/components/field";
@@ -248,8 +248,13 @@ function BotMenu({ row, open, onClose }: { row: RosterRow; open: boolean; onClos
             onPress: () => sections.startNew([row.id]),
           },
     );
-  if (row.bot.profileName !== "default" && roster.owner)
-    actions.push({ label: t("roster.menu.delete"), icon: Trash2, danger: true, onPress: about });
+  if (roster.owner && mayDeleteBot(row.bot))
+    actions.push({
+      label: t("roster.menu.delete"),
+      icon: Trash2,
+      danger: true,
+      onPress: () => go(`/bots/${row.id}/about?delete=true`),
+    });
   return (
     <>
       <Menu open={open} onClose={onClose} title={row.bot.name} actions={actions} />

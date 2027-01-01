@@ -27,7 +27,11 @@ export function OwnComputerNotice() {
       tone={notice.warns ? "warning" : "info"}
       icon={notice.warns ? TriangleAlert : Info}
       action={
-        <Button testID="open-own-computer" size="sm" onPress={() => go("/company/policy")}>
+        <Button
+          testID="open-own-computer"
+          size="sm"
+          onPress={() => go("/company/policy?at=own-computer")}
+        >
           {t("company.policy.ownComputer.open")}
         </Button>
       }

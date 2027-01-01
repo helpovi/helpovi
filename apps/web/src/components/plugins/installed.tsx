@@ -1,6 +1,11 @@
 import type { InstalledPlugin } from "@helpovi/api/schemas/plugins";
 import { readableName } from "@helpovi/core";
-import { useOwner, type useInstalledPlugins } from "@helpovi/core/queries";
+import {
+  pluginBotsInOrder,
+  useInstalledPluginLine,
+  type useInstalledPlugins,
+  useOwner,
+} from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { hueForBot } from "@helpovi/tokens";
 import { Button, IconButton } from "@helpovi/ui/components/button";
@@ -29,15 +34,14 @@ export function InstalledPluginsList({
   const { rows } = useShell().roster;
   const machines = useBotMachines();
   const botName = useBotNames();
+  const lineOf = useInstalledPluginLine();
 
   if (installed.isPending) return <ListSkeleton rows={4} />;
   if (installed.isError)
     return <LoadError message={t("plugins.botsFailed")} onRetry={() => void installed.refetch()} />;
-  const place = new Map(rows.map((row, index) => [row.id, index]));
-  const at = (botId: string) => place.get(botId) ?? rows.length;
-  const shown = bots
-    .filter((bot) => bot.plugins === null || bot.plugins.length > 0)
-    .sort((a, b) => at(a.botId) - at(b.botId));
+  const shown = pluginBotsInOrder(bots, rows).filter(
+    (bot) => bot.plugins === null || bot.plugins.length > 0,
+  );
   if (shown.length === 0)
     return (
       <EmptyState
@@ -81,17 +85,7 @@ export function InstalledPluginsList({
                     key={plugin.name}
                     wrap
                     title={title}
-                    subtitle={
-                      plugin.removed
-                        ? t("abilities.plugins.removed")
-                        : plugin.update
-                          ? t("abilities.plugins.hasUpdate")
-                          : !plugin.fromCatalog
-                            ? t("abilities.plugins.fromGit")
-                            : plugin.version
-                              ? t("abilities.plugins.store.version", { version: plugin.version })
-                              : undefined
-                    }
+                    subtitle={lineOf(plugin)}
                     trailing={
                       <span
                         className="flex items-center gap-1"

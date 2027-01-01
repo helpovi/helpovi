@@ -1,4 +1,5 @@
 import { isImageType } from "@helpovi/core";
+import type { useUnsaved } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Icon } from "@helpovi/ui-native/components/icon";
 import { Menu } from "@helpovi/ui-native/components/select";
@@ -23,29 +24,45 @@ export interface PickedFile {
   transfer?: Transfer;
 }
 
+/** Where a form keeps its files past its own closing, as `useUnsaved` returns it. */
+type KeptFiles = ReturnType<typeof useUnsaved<PickedFile[]>>;
+
+const NONE: PickedFile[] = [];
+// Kept files outlive their form, so their keys never start again.
 let picked = 0;
 
-/** The files a form holds until it is sent, and the places on the phone they come from. */
-export function usePickedFiles() {
-  const [files, setFiles] = useState<PickedFile[]>([]);
-  const add = useCallback((chosen: readonly LocalFile[]) => {
-    const added = chosen.map((file): PickedFile => {
-      picked += 1;
-      return {
-        key: `${picked}-${file.name}`,
-        file,
-        ...(isImageType(file.type) ? { preview: file.uri } : {}),
-      };
-    });
-    setFiles((all) => [...all, ...added]);
-  }, []);
+/**
+ * The files a form holds until it is sent, or in `kept` until it lets go of them, and the places on
+ * the phone they come from.
+ */
+export function usePickedFiles(kept?: KeptFiles) {
+  const own = useState<PickedFile[] | null>(null);
+  const [picks, setFiles] = kept ?? own;
+  const files = picks ?? NONE;
+  const add = useCallback(
+    (chosen: readonly LocalFile[]) => {
+      const added = chosen.map((file): PickedFile => {
+        picked += 1;
+        return {
+          key: `${picked}-${file.name}`,
+          file,
+          ...(isImageType(file.type) ? { preview: file.uri } : {}),
+        };
+      });
+      if (added.length) setFiles((all) => [...(all ?? NONE), ...added]);
+    },
+    [setFiles],
+  );
   const remove = (key: string) => {
     const gone = files.find((each) => each.key === key);
     if (gone) removeTemporary(gone.file.uri);
-    setFiles((all) => all.filter((each) => each.key !== key));
+    setFiles((all) => {
+      const left = (all ?? NONE).filter((each) => each.key !== key);
+      return left.length ? left : null;
+    });
   };
   /** Empties the list; the previews go on with whoever takes the files. */
-  const take = useCallback(() => setFiles([]), []);
+  const take = useCallback(() => setFiles(null), [setFiles]);
   return { files, add, remove, take, sources: useFileSources(add) };
 }
 

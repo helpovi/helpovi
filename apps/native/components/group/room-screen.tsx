@@ -32,7 +32,6 @@ import { AskCard } from "@/components/chat/ask-card";
 import { LaterStrip } from "@/components/chat/later-strip";
 import { LatestButton } from "@/components/chat/latest-button";
 import { ConnectionLine, ErrorNote } from "@/components/chat/notes";
-import type { PanelFile } from "@/components/chat/panel-file";
 import { PictureLightbox } from "@/components/chat/panel-reader";
 import { useQuotes } from "@/components/chat/quotes";
 import { useReaderMark } from "@/components/chat/speaker";
@@ -44,6 +43,7 @@ import { useBotMachines } from "@/components/roster/machines";
 import { useShell } from "@/components/shell/shell-context";
 import { useOnline } from "@/lib/device";
 import { swap } from "@/lib/go";
+import { type ChatPicture, ChatPicturesContext, usePictureRow } from "@/lib/picture-steps";
 import { useDraft } from "@/lib/use-draft";
 
 import { AudienceLine } from "./audience";
@@ -119,17 +119,18 @@ export function RoomScreen({ groupId, view: side, at }: RoomScreenProps) {
   );
   const focus = useCallback(() => composer.current?.focus(), []);
   // A group shows its Bots' pictures and has no panel for other files, so only pictures are marked.
-  const [picture, setPicture] = useState<PanelFile | null>(null);
-  const showMarked = useCallback(({ file, name: called, version }: FileMark) => {
-    if (file.kind === "chat")
-      setPicture({
-        kind: "chat",
-        door: file.door,
-        path: file.path,
-        name: called,
-        size: version.size,
-      });
-  }, []);
+  const pictures = usePictureRow<ChatPicture>();
+  const { show: showPictures } = pictures;
+  const showMarked = useCallback(
+    ({ file, name: called, version }: FileMark) => {
+      if (file.kind !== "chat") return;
+      const { door, path } = file;
+      const botId = readFileRef(path)?.botId ?? "";
+      const picture = { kind: "chat" as const, door, path, name: called, size: version.size };
+      showPictures({ all: [{ botId, file: picture }], at: 0 });
+    },
+    [showPictures],
+  );
   const readTakeable = useCallback(
     () =>
       takeableInRoom(entries, {
@@ -302,7 +303,6 @@ export function RoomScreen({ groupId, view: side, at }: RoomScreenProps) {
             </ScrollView>
           )}
         </View>
-        {quoting.surface}
         {/* Kept while the notes are read: it holds the files picked for the message. */}
         <View
           style={{
@@ -382,20 +382,26 @@ export function RoomScreen({ groupId, view: side, at }: RoomScreenProps) {
           })
         }
       />
-      {picture ? (
+      {/* A comment's field shows over the open picture, which covers the room. */}
+      {pictures.shown ? (
         <PictureLightbox
-          botId={readFileRef(picture.path)?.botId ?? ""}
-          file={picture}
-          onClose={() => setPicture(null)}
+          {...pictures.shown}
+          steps={pictures.steps}
+          onClose={pictures.close}
+          over={quoting.surface}
         />
-      ) : null}
+      ) : (
+        quoting.surface
+      )}
     </View>
   );
   return (
     <MarkingContext.Provider value={quoting.marking}>
       <SentMarkContext.Provider value={showSentMark}>
         <ReplyNotesContext.Provider value={replyNotes}>
-          <TakingContext.Provider value={taking}>{screen}</TakingContext.Provider>
+          <ChatPicturesContext.Provider value={showPictures}>
+            <TakingContext.Provider value={taking}>{screen}</TakingContext.Provider>
+          </ChatPicturesContext.Provider>
         </ReplyNotesContext.Provider>
       </SentMarkContext.Provider>
     </MarkingContext.Provider>

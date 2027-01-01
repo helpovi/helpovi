@@ -4,6 +4,7 @@ import { usePathname } from "expo-router";
 import type { ReactNode } from "react";
 
 import { back } from "@/lib/go";
+import { useSettingArrival } from "@/lib/setting-arrival";
 
 /** A page of Settings. Opened from a link, its Back goes up to its section, or to Settings. */
 export function SettingsPage({
@@ -22,6 +23,7 @@ export function SettingsPage({
   children: ReactNode;
 }) {
   const path = usePathname();
+  const arrive = useSettingArrival();
   return (
     <Page
       title={title}
@@ -29,6 +31,7 @@ export function SettingsPage({
       onBack={() => back(settingsBack(path))}
       actions={actions}
       action={aside}
+      arrive={arrive}
     >
       {children}
     </Page>

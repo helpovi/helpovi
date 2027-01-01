@@ -122,7 +122,7 @@ function UpdatePart({
 }
 
 /** The keys an installed plugin reads, each saved or with a field to add it. */
-export function PluginKeys({ botId, plugin }: { botId: string; plugin: string }) {
+function PluginKeys({ botId, plugin }: { botId: string; plugin: string }) {
   const { t } = useTranslation();
   const keys = usePluginKeys(botId, plugin);
   if (keys.isError)

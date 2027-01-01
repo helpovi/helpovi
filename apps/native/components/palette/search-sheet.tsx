@@ -33,8 +33,6 @@ import { useCSSVariable } from "uniwind";
 import { AppIcon } from "@/components/app-icon";
 import { BotFace } from "@/components/bot-face";
 import { MachineLabel, MachineStatus, useBotMachines } from "@/components/roster/machines";
-import { LACKED_SECTIONS } from "@/components/settings/sections";
-import { WEB_ONLY_PAGES } from "@/components/shell/page-icons";
 import { useShell } from "@/components/shell/shell-context";
 import { go, type Path } from "@/lib/go";
 import { useSession } from "@/lib/session";
@@ -83,8 +81,6 @@ export function SearchSheet({ open, onClose }: { open: boolean; onClose: () => v
   );
 }
 
-const LACKS = [...WEB_ONLY_PAGES.map((id) => `menu.${id}` as const), ...LACKED_SECTIONS];
-
 function SearchBody({
   onChoose,
   onAsk,
@@ -113,7 +109,6 @@ function SearchBody({
     language,
     // The help it offers is of the web's shortcuts, which the phone app does not have.
     keyboard: false,
-    lacks: LACKS,
   });
   const filtered = filterable && paletteFiltered(filter);
   const { typed, loading, choosable, pending, missing, nothing, count } = usePaletteView({

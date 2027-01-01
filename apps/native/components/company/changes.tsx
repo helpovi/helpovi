@@ -1,4 +1,5 @@
 import type { AuditEntry, AuditSubject } from "@helpovi/api/schemas/company";
+import { changeKindOf } from "@helpovi/core";
 import {
   useApi,
   useChangeText,
@@ -91,6 +92,7 @@ export function RecentChanges({
   const undo = useUndoChange();
   const access = useQuery({ ...orpc.access.status.queryOptions(), meta: { ownErrorState: true } });
   const entries = changes.data?.entries ?? [];
+  const kind = changeKindOf(subjects);
   if (access.data?.superadmin !== true) return null;
   const note = changes.isError
     ? t("company.changes.loadError")
@@ -157,7 +159,7 @@ export function RecentChanges({
         title={t("company.policy.changes")}
         leading={<Icon icon={History} tone="ink-2" />}
         opens
-        onPress={() => go("/settings/changes")}
+        onPress={() => go(kind ? `/settings/changes?kind=${kind}` : "/settings/changes")}
       />
     </View>
   );

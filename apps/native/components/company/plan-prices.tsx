@@ -56,7 +56,7 @@ export function PlanPrices() {
       </Text>
       {canEdit ? (
         <View className="items-start pt-1">
-          <Button testID="plans-only" size="sm" onPress={() => go("/company/policy")}>
+          <Button testID="plans-only" size="sm" onPress={() => go("/company/policy?at=plans-only")}>
             {t("company.budget.plans.only")}
           </Button>
         </View>

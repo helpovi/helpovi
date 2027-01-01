@@ -1,6 +1,7 @@
 import type { MemoryModel } from "@helpovi/api/schemas/memory";
 import { useMemoryModel, useMemoryModelNames } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { IconButton } from "@helpovi/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { Sheet } from "@helpovi/ui-native/components/sheet";
@@ -45,24 +46,26 @@ function Models({ botId, data }: { botId: string; data: MemoryModel }) {
 
   return (
     <>
-      <ListGroup title={t("memory.models.title")} footer={t("memory.models.note")}>
-        <Row
-          testID="memory-model-chat"
-          leading={<Tile icon={Sparkles} />}
-          title={t("memory.models.chat")}
-          subtitle={named(data.chat)}
-          opens
-          onPress={() => setPicking("chat")}
-        />
-        <Row
-          testID="memory-model-embedding"
-          leading={<Tile icon={Search} />}
-          title={t("memory.models.embedding")}
-          subtitle={named(data.embedding)}
-          opens
-          onPress={() => setPicking("embedding")}
-        />
-      </ListGroup>
+      <Landing mark="memory-models" card>
+        <ListGroup title={t("memory.models.title")} footer={t("memory.models.note")}>
+          <Row
+            testID="memory-model-chat"
+            leading={<Tile icon={Sparkles} />}
+            title={t("memory.models.chat")}
+            subtitle={named(data.chat)}
+            opens
+            onPress={() => setPicking("chat")}
+          />
+          <Row
+            testID="memory-model-embedding"
+            leading={<Tile icon={Search} />}
+            title={t("memory.models.embedding")}
+            subtitle={named(data.embedding)}
+            opens
+            onPress={() => setPicking("embedding")}
+          />
+        </ListGroup>
+      </Landing>
 
       <ModelPicker
         open={picking === "chat"}

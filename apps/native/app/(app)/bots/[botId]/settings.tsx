@@ -44,7 +44,7 @@ function BotSettings({ botId }: { botId: string }) {
                 leading={<Tile icon={History} />}
                 title={t("botSettings.changes")}
                 opens
-                onPress={() => go("/settings/changes")}
+                onPress={() => go("/settings/changes?kind=settings")}
               />
             </ListGroup>
             <AdvancedSettings botId={botId} />

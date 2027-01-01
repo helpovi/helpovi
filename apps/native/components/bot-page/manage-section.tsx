@@ -48,7 +48,16 @@ function useExport(bot: Bot) {
  * (its keys and sign-ins stay here), the Bot as a template to share, a copy under a new name and,
  * for Bots outside the default profile of each computer, Delete, which can be undone for 30 days.
  */
-export function ManageSection({ bot, takenNames }: { bot: Bot; takenNames: readonly string[] }) {
+export function ManageSection({
+  bot,
+  takenNames,
+  deleting = false,
+}: {
+  bot: Bot;
+  takenNames: readonly string[];
+  /** Starts with the question whether to delete the Bot. */
+  deleting?: boolean;
+}) {
   const { t } = useTranslation();
   const { tell } = useApi();
   const { roster } = useShell();
@@ -71,7 +80,7 @@ export function ManageSection({ bot, takenNames }: { bot: Bot; takenNames: reado
   const exported = useExport(bot);
   const canDelete = mayDeleteBot(bot);
   const [sharing, setSharing] = useState(false);
-  const [confirming, setConfirming] = useState(false);
+  const [confirming, setConfirming] = useState(deleting);
   const name = botButtonName(bot.name);
   const spinner = <ActivityIndicator size="small" color={ink} />;
 

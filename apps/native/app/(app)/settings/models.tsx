@@ -20,6 +20,7 @@ import {
   useServiceWords,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { Menu } from "@helpovi/ui-native/components/select";
@@ -138,23 +139,25 @@ function Models({
 
       {services.length === 0 ? (
         <>
-          <EmptyState
-            art={<Tile icon={Sparkles} />}
-            title={t("accounts.empty")}
-            body={t("accounts.emptyBody")}
-            action={
-              canChange ? (
-                <Button
-                  testID="add-service"
-                  variant="primary"
-                  size="lg"
-                  onPress={() => setAdding(true)}
-                >
-                  {t("accounts.add")}
-                </Button>
-              ) : undefined
-            }
-          />
+          <Landing card>
+            <EmptyState
+              art={<Tile icon={Sparkles} />}
+              title={t("accounts.empty")}
+              body={t("accounts.emptyBody")}
+              action={
+                canChange ? (
+                  <Button
+                    testID="add-service"
+                    variant="primary"
+                    size="lg"
+                    onPress={() => setAdding(true)}
+                  >
+                    {t("accounts.add")}
+                  </Button>
+                ) : undefined
+              }
+            />
+          </Landing>
           {main ? (
             <ListGroup>
               <VoiceRow botId={main.id} name={main.name} />
@@ -164,12 +167,14 @@ function Models({
         </>
       ) : (
         <>
-          <DefaultModelCard
-            overview={overview.data}
-            mainName={mainName}
-            onChange={() => setPicking(true)}
-            onOpen={setOpened}
-          />
+          <Landing card>
+            <DefaultModelCard
+              overview={overview.data}
+              mainName={mainName}
+              onChange={() => setPicking(true)}
+              onOpen={setOpened}
+            />
+          </Landing>
           <PlanLimits home={home} />
           <ListGroup
             title={t("accounts.servicesTitle")}

@@ -39,7 +39,7 @@ import { AccessibilityInfo, View } from "react-native";
 
 import { AppIcon } from "@/components/app-icon";
 
-import { PAGE_ICONS, WEB_ONLY_PAGES } from "./page-icons";
+import { PAGE_ICONS } from "./page-icons";
 
 type Choice = MenuChoice & { icon: ReactNode };
 
@@ -54,7 +54,7 @@ const iconOf = (entry: RailEntry): ReactNode =>
 export function MenuEditor({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(true);
-  const { entries, state, loading, retry } = useRailMenu(WEB_ONLY_PAGES);
+  const { entries, state, loading, retry } = useRailMenu();
   const leave = () => setOpen(false);
   if (!state)
     return (
@@ -102,7 +102,7 @@ function MenuDraft({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
-  const draft = useMenuDraft(initial, choices, onClose, WEB_ONLY_PAGES);
+  const draft = useMenuDraft(initial, choices, onClose);
   const { groups, named, shown, canAdd, canUndo, busy, invalid, notice } = draft;
   const [acting, setActing] = useState<{ name: string; actions: MenuAction[] } | null>(null);
   const [options, setOptions] = useState(false);

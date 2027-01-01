@@ -52,6 +52,7 @@ import { useShell } from "@/components/shell/shell-context";
 import { backTo, go, type Path } from "@/lib/go";
 import { speak } from "@/lib/preferences";
 import { useSession } from "@/lib/session";
+import { settingPath } from "@/lib/setting-arrival";
 
 type OtherPage = Exclude<PalettePage, `${"menu" | "section"}.${string}`>;
 
@@ -122,8 +123,10 @@ export function paletteAddress(target: PaletteTarget): Path | null {
   switch (target.kind) {
     case "page":
       return palettePlace(target.page).to;
-    case "setting":
-      return paletteSetting(target.setting).to;
+    case "setting": {
+      const { to, marks } = paletteSetting(target.setting);
+      return settingPath(to, marks[0]);
+    }
     case "chat": {
       const search = new URLSearchParams();
       if (target.topic) search.set("topic", target.topic);

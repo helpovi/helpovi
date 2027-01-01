@@ -3,6 +3,7 @@ import {
   Archive,
   Bell,
   Building2,
+  Cable,
   Globe,
   History,
   Info,
@@ -16,15 +17,10 @@ import {
   UserRound,
 } from "lucide-react-native";
 
-/** A section of Settings this app has; outside assistants are connected on the web. */
-export type Section = Exclude<SettingsPlace["id"], "assistants">;
-
-/** The pages of Settings the searches leave out here. */
-export const LACKED_SECTIONS = ["section.assistants"] as const;
-
-export const SECTION_ICONS: Record<Section, LucideIcon> = {
+export const SECTION_ICONS: Record<SettingsPlace["id"], LucideIcon> = {
   setup: ListChecks,
   account: UserRound,
+  assistants: Cable,
   notifications: Bell,
   security: ShieldCheck,
   company: Building2,

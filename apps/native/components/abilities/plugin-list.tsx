@@ -12,15 +12,14 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { failureOf, LoadProblem } from "@/components/memory/load-state";
+import { go } from "@/lib/go";
 
 import { PluginSheet } from "./plugin-sheet";
-import { PluginStoreSheet } from "./plugin-store-sheet";
 import { Lines, NothingYet, Section } from "./section";
 
 /** The plugins installed into the Bot, each on or off, and the way to Hermes's plugin catalog. */
 export function PluginList({ botId, name }: { botId: string; name: string }) {
   const { t } = useTranslation();
-  const [storeOpen, setStoreOpen] = useState(false);
   const page = useBotPlugins(botId);
   const { plugins, owner, updateOf } = page;
   // The plugin stays while its sheet leaves.
@@ -124,7 +123,8 @@ export function PluginList({ botId, name }: { botId: string; name: string }) {
             testID="plugin-store"
             leading={<Tile icon={Plus} />}
             title={t("abilities.plugins.open")}
-            onPress={() => setStoreOpen(true)}
+            opens
+            onPress={() => go(`/company/plugins?bot=${encodeURIComponent(botId)}`)}
           />
         </ListGroup>
       )}
@@ -139,7 +139,6 @@ export function PluginList({ botId, name }: { botId: string; name: string }) {
           onClose={() => setOpen(false)}
         />
       ) : null}
-      <PluginStoreSheet botId={botId} name={name} open={storeOpen} onOpenChange={setStoreOpen} />
     </Section>
   );
 }

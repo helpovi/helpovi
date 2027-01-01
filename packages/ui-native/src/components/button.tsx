@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ActivityIndicator, type PressableProps, View } from "react-native";
 import { useCSSVariable } from "uniwind";
 
+import { useMark } from "./arrival";
 import { Icon, type IconTone } from "./icon";
 import { Pressable } from "./pressable";
 import { Text } from "./text";
@@ -52,6 +53,7 @@ export function Button({
   busy?: boolean;
   disabled?: boolean;
 }) {
+  useMark(props.testID);
   const [idleWords, setIdleWords] = useState(children);
   if (!busy && children !== idleWords) setIdleWords(children);
   const covers = busy && !icon && children === idleWords;

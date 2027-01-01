@@ -1,10 +1,7 @@
 import type { Bot } from "@helpovi/api/schemas/bots";
-import { doneProblem } from "@helpovi/core";
 import {
-  instantOf,
   tomorrowMorning,
-  useCreateCard,
-  useNewCardForm,
+  useNewCard,
   useTakeFiles,
   useUnsaved,
   waitableCards,
@@ -18,7 +15,7 @@ import { cn } from "@helpovi/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Paperclip, X } from "lucide-react";
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState } from "react";
 
 import { useBotOptions } from "@/components/bot-options";
 import { Sheet } from "@/components/bot-page/sheet";
@@ -50,64 +47,25 @@ export function NewCardSheet({
   const formId = useId();
   const navigate = useNavigate();
   const wide = useWide();
-  const kept = useNewCardForm();
-  const { change } = kept;
-  const { title, body, goalMode, check, priority, handling, moment, waits } = kept.form;
-  const asked = kept.form.botId;
-  const botId =
-    asked === "" || bots.some(({ id }) => id === asked) ? (asked ?? "") : (bots[0]?.id ?? "");
   const botOptions = useBotOptions(bots);
-  const [missing, setMissing] = useState(false);
-  const [late, setLate] = useState(false);
   const [dragging, setDragging] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   const keptFiles = useUnsaved<PickedFile[]>("new-card/files");
   const picked = usePickedFiles(keptFiles);
-  const [foundFiles, setFoundFiles] = useState(keptFiles[0] !== null);
-  // What was sent, so that words typed while it was on its way stay.
-  const sent = useRef({ title: "", files: [] as string[] });
+  const { form, change, found, missing, late, pending, submit, discard } = useNewCard({
+    bots,
+    picked,
+    keptFiles: keptFiles[0] !== null,
+    onCreated: (id) => {
+      onOpenChange(false);
+      void (wide
+        ? navigate({ to: "/board", search: (prev) => ({ ...prev, card: id }) })
+        : navigate({ to: "/board/$cardId", params: { cardId: id } }));
+    },
+  });
+  const { title, body, botId, goalMode, check, priority, handling, moment, waits } = form;
   const takeFiles = useTakeFiles();
   const board = useQuery({ ...orpc.board.list.queryOptions(), meta: { ownErrorState: true } });
-  const { pending, create } = useCreateCard((id) => {
-    kept.made(sent.current.title);
-    for (const key of sent.current.files) picked.remove(key);
-    onOpenChange(false);
-    void (wide
-      ? navigate({ to: "/board", search: (prev) => ({ ...prev, card: id }) })
-      : navigate({ to: "/board/$cardId", params: { cardId: id } }));
-  });
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    if (pending) return;
-    const until = moment ? instantOf(moment) : undefined;
-    const past = until !== undefined && !(until > Date.now());
-    setMissing(!title.trim());
-    setLate(past);
-    if (title.trim() && !past && !doneProblem(check.text)) {
-      sent.current = { title, files: picked.files.map(({ key }) => key) };
-      create({
-        title,
-        body,
-        botId,
-        goalMode,
-        // The Bot picked last may be the one that was to check it.
-        check: check.checker === botId ? { ...check, checker: "" } : check,
-        priority,
-        handling,
-        waits,
-        files: picked.files.map(({ file }) => file),
-        until,
-      });
-    }
-  };
-  const discard = () => {
-    kept.discard();
-    for (const { key } of picked.files) picked.remove(key);
-    setFoundFiles(false);
-    setMissing(false);
-    setLate(false);
-  };
   const add = (files: File[]) => {
     const taken = takeFiles(files, picked.files.length);
     if (taken.length && !pending) picked.add(taken);
@@ -127,7 +85,10 @@ export function NewCardSheet({
     >
       <form
         id={formId}
-        onSubmit={submit}
+        onSubmit={(event) => {
+          event.preventDefault();
+          submit();
+        }}
         className={cn("space-y-5 rounded-xl", dragging && "outline-2 outline-focus-ring")}
         noValidate
         onDragOver={(event) => {
@@ -145,12 +106,10 @@ export function NewCardSheet({
           add([...event.dataTransfer.files]);
         }}
       >
-        {kept.found || (foundFiles && picked.files.length > 0) ? (
-          <KeptWords onDiscard={discard} />
-        ) : null}
+        {found ? <KeptWords onDiscard={discard} /> : null}
         <Field
           label={t("board.newCard.name")}
-          error={missing && !title.trim() ? t("board.newCard.nameRequired") : null}
+          error={missing ? t("board.newCard.nameRequired") : null}
         >
           {({ id, describedBy, invalid }) => (
             <Input
@@ -279,22 +238,13 @@ export function NewCardSheet({
             </div>
             <Switch
               checked={moment !== null}
-              onCheckedChange={(on) => {
-                setLate(false);
-                change({ moment: on ? tomorrowMorning() : null });
-              }}
+              onCheckedChange={(on) => change({ moment: on ? tomorrowMorning() : null })}
               label={t("board.putOff.title")}
             />
           </div>
           {moment ? (
             <div className="pt-2.5 pb-1.5">
-              <MomentFields
-                value={moment}
-                onChange={(next) => {
-                  setLate(false);
-                  change({ moment: next });
-                }}
-              />
+              <MomentFields value={moment} onChange={(next) => change({ moment: next })} />
             </div>
           ) : null}
         </div>

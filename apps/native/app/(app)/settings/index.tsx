@@ -1,5 +1,6 @@
 import { settingsGroups, type SettingsPlace } from "@helpovi/core";
 import {
+  type SettingsMatch,
   useAboutDetail,
   useAccessStatus,
   useBackupsDetail,
@@ -13,11 +14,14 @@ import {
   useSetupDetail,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Button } from "@helpovi/ui-native/components/button";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { Page } from "@helpovi/ui-native/components/page";
 import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { EmptyState } from "@helpovi/ui-native/components/states";
 import { Contrast } from "lucide-react-native";
 import { useState } from "react";
+import { View } from "react-native";
 
 import { useCompanyName } from "@/components/company/appearance";
 import { PersonMark } from "@/components/marks";
@@ -25,9 +29,13 @@ import { useMemoryService } from "@/components/memory/use-memory-service";
 import { useDevices } from "@/components/security/queries";
 import { StatusDot, type StatusTone } from "@/components/settings/frame";
 import { ThemeChoice } from "@/components/settings/look";
-import { LACKED_SECTIONS, SECTION_ICONS, type Section } from "@/components/settings/sections";
+import { SECTION_ICONS } from "@/components/settings/sections";
+import { useShell } from "@/components/shell/shell-context";
 import { back, go } from "@/lib/go";
 import { useSession } from "@/lib/session";
+import { settingPath } from "@/lib/setting-arrival";
+
+type Section = SettingsPlace["id"];
 
 /**
  * Settings: the search, the person's account with their theme, then each group's sections as rows
@@ -37,8 +45,10 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
   const { owner } = useAccessStatus();
   const [query, setQuery] = useState("");
-  const matches = useSettingsSearch(query, { wide: false, lacks: LACKED_SECTIONS });
+  const { search } = useShell();
+  const matches = useSettingsSearch(query, { wide: false });
   const [first] = matches;
+  const open = ({ to, mark }: SettingsMatch) => go(settingPath(to, mark));
   return (
     <Page title={t("settings.title")} onBack={() => back("/")}>
       <SearchField
@@ -47,7 +57,7 @@ export default function SettingsScreen() {
         surface="ground"
         value={query}
         onChange={setQuery}
-        onSubmit={() => first && go(first.to)}
+        onSubmit={() => first && open(first)}
       />
       {query.trim() === "" ? (
         <>
@@ -59,29 +69,34 @@ export default function SettingsScreen() {
             >
               {places.map(({ id, to }) =>
                 // The card above opens the account.
-                id === "account" || id === "assistants" ? null : (
-                  <SectionRow key={id} id={id} to={to} />
-                ),
+                id === "account" ? null : <SectionRow key={id} id={id} to={to} />,
               )}
             </ListGroup>
           ))}
         </>
+      ) : matches.length === 0 ? (
+        <View testID="settings-no-result">
+          <EmptyState
+            title={t("settings.search.none")}
+            action={
+              <Button testID="search-everywhere" onPress={search}>
+                {t("settings.search.everywhere")}
+              </Button>
+            }
+          />
+        </View>
       ) : (
         <ListGroup title={t("settings.search.found", { count: matches.length })}>
-          {matches.length === 0 ? (
-            <Row title={t("settings.search.none")} />
-          ) : (
-            matches.map((match) => (
-              <Row
-                key={match.id}
-                testID={`settings-result-${match.id}`}
-                title={match.title}
-                subtitle={match.detail}
-                opens
-                onPress={() => go(match.to)}
-              />
-            ))
-          )}
+          {matches.map((match) => (
+            <Row
+              key={match.id}
+              testID={`settings-result-${match.id}`}
+              title={match.title}
+              subtitle={match.detail}
+              opens
+              onPress={() => open(match)}
+            />
+          ))}
         </ListGroup>
       )}
     </Page>

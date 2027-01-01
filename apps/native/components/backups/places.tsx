@@ -1,6 +1,7 @@
 import type { BackupStatus } from "@helpovi/api/schemas/backups";
 import { useBackupFolder, useBackupStorage } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Field } from "@helpovi/ui-native/components/field";
 import { Card } from "@helpovi/ui-native/components/list";
@@ -44,9 +45,11 @@ export function Place({
       <Text size="footnote" tone="ink-2" strong accessibilityRole="header" className="px-1">
         {title}
       </Text>
-      <Card>
-        <View className="gap-4 px-4 py-3">{children}</View>
-      </Card>
+      <Landing mark={testID} card>
+        <Card>
+          <View className="gap-4 px-4 py-3">{children}</View>
+        </Card>
+      </Landing>
       {footer ? (
         <Text size="footnote" tone="ink-2" className="px-1">
           {footer}

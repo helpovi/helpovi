@@ -1,5 +1,6 @@
 import { PERSON_NAME_MAX, useProfileName, useProfilePicture } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Field } from "@helpovi/ui-native/components/field";
 import { Card, ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
@@ -33,15 +34,29 @@ export default function ProfileScreen() {
     <SettingsPage title={t("settings.account.title")} intro={t("settings.account.intro")}>
       <ProfilePicture />
       {/* Keyed, so the field starts from a name saved elsewhere. */}
-      <ProfileName key={person.name} name={person.name} />
+      <Landing key={person.name} mark="settings-name" card>
+        <ProfileName name={person.name} />
+      </Landing>
       <ListGroup>
         <Row title={t("settings.profile.email")} detail={person.email} />
       </ListGroup>
       <ListGroup title={t("settings.appearance.title")} footer={t("settings.appearance.note")}>
-        <Row title={t("settings.appearance.theme")} trailing={<ThemeChoice />} />
-        <Row title={t("settings.appearance.textSize")} subtitle={t("phone.settings.textSize")} />
-        <LanguageChoice />
-        <TimeZoneChoice />
+        <Row
+          testID="settings-theme"
+          title={t("settings.appearance.theme")}
+          trailing={<ThemeChoice />}
+        />
+        <Row
+          testID="settings-text-size"
+          title={t("settings.appearance.textSize")}
+          subtitle={t("phone.settings.textSize")}
+        />
+        <Landing mark="settings-language">
+          <LanguageChoice />
+        </Landing>
+        <Landing mark="settings-time-zone">
+          <TimeZoneChoice />
+        </Landing>
         <Row
           testID="edit-menu"
           leading={<Tile icon={ListFilter} />}
@@ -52,7 +67,9 @@ export default function ProfileScreen() {
       </ListGroup>
       <ChatChoices />
       <ListGroup title={t("voice.title")} footer={t("voice.language.note")}>
-        <SpeechLanguageChoice />
+        <Landing mark="settings-speech-language">
+          <SpeechLanguageChoice />
+        </Landing>
         <SpeechWordsRow />
       </ListGroup>
       <ListGroup>

@@ -3,9 +3,9 @@ import { IconButton } from "@helpovi/ui-native/components/button";
 import { Text } from "@helpovi/ui-native/components/text";
 import { SheetToast } from "@helpovi/ui-native/components/toast";
 import { useOpenSheet } from "@helpovi/ui-native/open-sheets";
-import { Share, X } from "lucide-react-native";
-import { type ReactNode, useState } from "react";
-import { ActivityIndicator, Modal, View } from "react-native";
+import { ChevronLeft, ChevronRight, Share, X } from "lucide-react-native";
+import { Fragment, type ReactNode, useState } from "react";
+import { ActivityIndicator, I18nManager, Modal, View } from "react-native";
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, {
   useAnimatedStyle,
@@ -14,6 +14,8 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import type { PictureSteps } from "@/lib/picture-steps";
 
 /** How close a picture comes: as far as a pinch goes, and where a double tap stops. */
 const CLOSEST = 8;
@@ -59,6 +61,8 @@ interface LightboxProps {
   actions?: ReactNode;
   /** A picture, which fingers bring closer; false for a page that scrolls by itself. */
   zooms?: boolean;
+  /** The pictures before and after this one, which two buttons go to. */
+  steps?: PictureSteps | null;
   children: ReactNode;
 }
 
@@ -67,7 +71,15 @@ interface LightboxProps {
  * and one finger then moves it. The close button, Android's Back and the screen reader's own
  * gesture close it.
  */
-export function Lightbox({ open, onClose, title, actions, zooms = true, children }: LightboxProps) {
+export function Lightbox({
+  open,
+  onClose,
+  title,
+  actions,
+  zooms = true,
+  steps = null,
+  children,
+}: LightboxProps) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const still = useReducedMotion();
@@ -99,7 +111,25 @@ export function Lightbox({ open, onClose, title, actions, zooms = true, children
             >
               {title}
             </Text>
-            {actions}
+            {steps ? (
+              <>
+                <IconButton
+                  testID="picture-previous"
+                  icon={I18nManager.isRTL ? ChevronRight : ChevronLeft}
+                  label={t("common.previousPicture")}
+                  disabled={steps.first}
+                  onPress={() => steps.go(-1)}
+                />
+                <IconButton
+                  testID="picture-next"
+                  icon={I18nManager.isRTL ? ChevronLeft : ChevronRight}
+                  label={t("common.nextPicture")}
+                  disabled={steps.last}
+                  onPress={() => steps.go(1)}
+                />
+              </>
+            ) : null}
+            <Fragment key={steps?.at}>{actions}</Fragment>
             <IconButton
               testID="lightbox-close"
               icon={X}
@@ -109,7 +139,10 @@ export function Lightbox({ open, onClose, title, actions, zooms = true, children
           </View>
           {zooms ? (
             <View style={{ paddingBottom: insets.bottom }} className="flex-1">
-              <Zoom hint={t("phone.files.zoom")}>{children}</Zoom>
+              {/* The next picture starts whole again. */}
+              <Zoom key={steps?.at} hint={t("phone.files.zoom")}>
+                {children}
+              </Zoom>
             </View>
           ) : (
             <View className="flex-1">{children}</View>

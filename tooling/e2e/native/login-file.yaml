@@ -1,0 +1,58 @@
+# The page that takes logins from a file, reached from the form of a new one. Leaving the system's picker
+# without a file changes nothing. A fresh simulator holds no file to choose, so what one gives is not here.
+appId: com.helpovi.bot
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: parts/pair.yaml
+- tapOn:
+    id: "bot-.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: "composer"
+    timeout: 30000
+- tapOn:
+    id: "chat-title"
+- scrollUntilVisible:
+    element:
+      id: "tile-passwords"
+- tapOn:
+    id: "tile-passwords"
+- extendedWaitUntil:
+    visible:
+      id: "password-add"
+    timeout: 20000
+- tapOn:
+    id: "password-add"
+- extendedWaitUntil:
+    visible:
+      id: "logins-from-file"
+    timeout: 20000
+- tapOn:
+    id: "logins-from-file"
+- extendedWaitUntil:
+    visible:
+      id: "choose-login-file"
+    timeout: 20000
+- takeScreenshot: login-file
+- tapOn:
+    id: "choose-login-file"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Cancel|Vazgeç|İptal"
+- extendedWaitUntil:
+    visible:
+      id: "choose-login-file"
+    timeout: 20000
+- assertNotVisible:
+    id: "login-file-problem"

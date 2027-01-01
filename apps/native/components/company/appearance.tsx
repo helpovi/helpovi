@@ -8,6 +8,7 @@ import {
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { BOT_HUES, hueHex } from "@helpovi/tokens";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button } from "@helpovi/ui-native/components/button";
 import { Field } from "@helpovi/ui-native/components/field";
 import { ListGroup } from "@helpovi/ui-native/components/list";
@@ -31,7 +32,11 @@ export function CompanyName() {
   const look = useCompanyLook();
   if (look === null) return null;
   // Keyed on the stored name, so a name saved elsewhere starts the field over.
-  return <NameForm key={look.name ?? ""} saved={look.name ?? ""} />;
+  return (
+    <Landing key={look.name ?? ""} mark="company-name" card>
+      <NameForm saved={look.name ?? ""} />
+    </Landing>
+  );
 }
 
 function NameForm({ saved }: { saved: string }) {
@@ -73,33 +78,35 @@ export function CompanyColour() {
   const { hue, colour } = look;
   return (
     <View className="gap-1.5">
-      <ListGroup title={t("settings.appearance.companyColour")}>
-        <View className="gap-2 p-3">
-          <RadioGrid
-            legend={t("settings.appearance.companyColour")}
-            options={BOT_HUES}
-            // A colour of the owner's own checks no palette hue.
-            value={colour === null ? hue : -1}
-            onChange={pickHue}
-            label={(option) => t(`botEditor.colours.${hueName(option)}`)}
-            render={(option, selected) => (
-              <View
-                className={`size-9 items-center justify-center rounded-full border-2 ${selected ? "border-ink" : "border-transparent"}`}
-              >
+      <Landing mark="company-colour" card>
+        <ListGroup title={t("settings.appearance.companyColour")}>
+          <View className="gap-2 p-3">
+            <RadioGrid
+              legend={t("settings.appearance.companyColour")}
+              options={BOT_HUES}
+              // A colour of the owner's own checks no palette hue.
+              value={colour === null ? hue : -1}
+              onChange={pickHue}
+              label={(option) => t(`botEditor.colours.${hueName(option)}`)}
+              render={(option, selected) => (
                 <View
-                  className="size-5.5 rounded-full"
-                  style={{ backgroundColor: hueHex(option) }}
-                />
-              </View>
-            )}
-          />
-          <ColourEntry
-            colour={colour ?? hueHex(hue)}
-            chosen={colour !== null}
-            onPick={pickColour}
-          />
-        </View>
-      </ListGroup>
+                  className={`size-9 items-center justify-center rounded-full border-2 ${selected ? "border-ink" : "border-transparent"}`}
+                >
+                  <View
+                    className="size-5.5 rounded-full"
+                    style={{ backgroundColor: hueHex(option) }}
+                  />
+                </View>
+              )}
+            />
+            <ColourEntry
+              colour={colour ?? hueHex(hue)}
+              chosen={colour !== null}
+              onPick={pickColour}
+            />
+          </View>
+        </ListGroup>
+      </Landing>
       <Text
         size="footnote"
         tone={failed ? "danger" : "ink-2"}

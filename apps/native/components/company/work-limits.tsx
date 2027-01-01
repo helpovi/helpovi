@@ -2,6 +2,7 @@ import type { BudgetScope, BudgetState } from "@helpovi/api/schemas/budget";
 import type { WorkLimits } from "@helpovi/api/schemas/work-limits";
 import { useStartsLimit, useUseLimit, useWorkLimits } from "@helpovi/core/queries";
 import { joinList, useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { Segmented } from "@helpovi/ui-native/components/segmented";
 import { ListSkeleton, LoadError, Notice } from "@helpovi/ui-native/components/states";
@@ -163,12 +164,14 @@ function UseLimitForm({
 export function StartsLimit() {
   const { t } = useTranslation();
   return (
-    <View testID="starts-limit" className="gap-3 rounded-3xl bg-elevated px-4 py-3.5 shadow-card">
-      <Limits>{(limits) => <StartsForm limits={limits} />}</Limits>
-      <Text size="footnote" tone="ink-2">
-        {t("company.budget.limits.startsExplain")}
-      </Text>
-    </View>
+    <Landing mark="starts-limit" card>
+      <View testID="starts-limit" className="gap-3 rounded-3xl bg-elevated px-4 py-3.5 shadow-card">
+        <Limits>{(limits) => <StartsForm limits={limits} />}</Limits>
+        <Text size="footnote" tone="ink-2">
+          {t("company.budget.limits.startsExplain")}
+        </Text>
+      </View>
+    </Landing>
   );
 }
 

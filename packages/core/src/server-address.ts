@@ -75,6 +75,18 @@ export function outsideAddress(here: string, addresses: readonly string[]): stri
   return outside.find((address) => new URL(address).origin === here) ?? outside[0] ?? null;
 }
 
+/**
+ * The address to give an assistant, for a page read at `here`, and whether assistants on the
+ * internet reach it. One that they do not reach is still shown, for an assistant nearby.
+ */
+export function addressForAssistants(here: string, addresses: readonly string[]) {
+  const outside = outsideAddress(here, addresses);
+  return {
+    address: outside ?? addresses.find((each) => each.startsWith(`${here}/`)) ?? addresses[0],
+    outside: outside !== null,
+  };
+}
+
 /** An http(s) origin Helpovi may open: https anywhere, http only on the person's own network. */
 export function isAllowedOrigin(origin: string): boolean {
   if (!URL.canParse(origin)) return false;

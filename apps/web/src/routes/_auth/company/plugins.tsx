@@ -1,5 +1,12 @@
 import type { InstalledPlugin } from "@helpovi/api/schemas/plugins";
-import { type PluginFilter, useInstalledPlugins, usePluginInstalls } from "@helpovi/core/queries";
+import {
+  parsePluginsSearch,
+  pluginFilterOf,
+  pluginFilterSearch,
+  type PluginsSearch,
+  useInstalledPlugins,
+  usePluginInstalls,
+} from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Segmented } from "@helpovi/ui/components/segmented";
 import { createFileRoute } from "@tanstack/react-router";
@@ -12,32 +19,8 @@ import { DiscoverPlugins } from "@/components/plugins/discover";
 import { InstalledPluginsList } from "@/components/plugins/installed";
 import { useBotNames } from "@/lib/use-bot-names";
 
-const text = (value: unknown) => (typeof value === "string" && value !== "" ? value : undefined);
-const PLUGIN = /^[a-z0-9][a-z0-9._-]{0,99}$/;
-
-interface PluginsSearch {
-  view?: "installed";
-  q?: string;
-  kind?: string;
-  reviewed?: true;
-  /** The open plugin, by its name in the catalog. */
-  plugin?: string;
-  /** The Bot the person came from. */
-  bot?: string;
-}
-
 export const Route = createFileRoute("/_auth/company/plugins")({
-  validateSearch: (search: Record<string, unknown>): PluginsSearch => {
-    const plugin = text(search.plugin);
-    return {
-      view: search.view === "installed" ? "installed" : undefined,
-      q: text(search.q)?.slice(0, 100),
-      kind: text(search.kind)?.slice(0, 40),
-      reviewed: search.reviewed === true ? true : undefined,
-      plugin: plugin && PLUGIN.test(plugin) ? plugin : undefined,
-      bot: text(search.bot),
-    };
-  },
+  validateSearch: parsePluginsSearch,
   component: PluginsScreen,
 });
 
@@ -91,18 +74,8 @@ function PluginsScreen() {
         />
       ) : (
         <DiscoverPlugins
-          filter={{
-            query: search.q ?? "",
-            category: search.kind,
-            reviewed: search.reviewed === true,
-          }}
-          onFilter={(filter: PluginFilter) =>
-            change({
-              q: filter.query || undefined,
-              kind: filter.category,
-              reviewed: filter.reviewed || undefined,
-            })
-          }
+          filter={pluginFilterOf(search)}
+          onFilter={(filter) => change(pluginFilterSearch(filter))}
           onOpen={(plugin) => change({ plugin }, false)}
           bots={installed.bots}
         />

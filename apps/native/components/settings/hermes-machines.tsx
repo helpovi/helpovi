@@ -1,6 +1,7 @@
 import type { Machine } from "@helpovi/api/schemas/enrollment";
 import { useMachinePanel, useMachines, usePluginLine } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
+import { Landing } from "@helpovi/ui-native/components/arrival";
 import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { Field } from "@helpovi/ui-native/components/field";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
@@ -59,38 +60,40 @@ export function HermesMachines() {
     ].join("\n");
   return (
     <View testID="hermes-machines" className="gap-3">
-      <ListGroup
-        title={t("settings.machines.title")}
-        aside={
-          <IconButton
-            icon={RefreshCw}
-            label={t("settings.machines.refresh")}
-            disabled={machines.isFetching}
-            onPress={refresh}
-          />
-        }
-      >
-        {machines.data.length === 0 ? <Row title={t("settings.machines.empty")} /> : null}
-        {machines.data.map((machine) => (
+      <Landing mark="hermes-machines" card>
+        <ListGroup
+          title={t("settings.machines.title")}
+          aside={
+            <IconButton
+              icon={RefreshCw}
+              label={t("settings.machines.refresh")}
+              disabled={machines.isFetching}
+              onPress={refresh}
+            />
+          }
+        >
+          {machines.data.length === 0 ? <Row title={t("settings.machines.empty")} /> : null}
+          {machines.data.map((machine) => (
+            <Row
+              key={machine.id}
+              testID={`machine-${machine.id}`}
+              leading={<Tile icon={machine.primary ? Server : Monitor} />}
+              title={nameOf(machine)}
+              subtitle={state(machine)}
+              detail={machine.primary ? (machine.version ?? undefined) : undefined}
+              trailing={<StatusDot tone={DOT[machine.state]} />}
+              {...(machine.primary ? {} : { opens: true, onPress: () => show(machine.id) })}
+            />
+          ))}
           <Row
-            key={machine.id}
-            testID={`machine-${machine.id}`}
-            leading={<Tile icon={machine.primary ? Server : Monitor} />}
-            title={nameOf(machine)}
-            subtitle={state(machine)}
-            detail={machine.primary ? (machine.version ?? undefined) : undefined}
-            trailing={<StatusDot tone={DOT[machine.state]} />}
-            {...(machine.primary ? {} : { opens: true, onPress: () => show(machine.id) })}
+            testID="pair-machine"
+            leading={<Tile icon={Plus} />}
+            title={t("settings.machines.add")}
+            disabled={ownOnly}
+            onPress={() => show("new")}
           />
-        ))}
-        <Row
-          testID="pair-machine"
-          leading={<Tile icon={Plus} />}
-          title={t("settings.machines.add")}
-          disabled={ownOnly}
-          onPress={() => show("new")}
-        />
-      </ListGroup>
+        </ListGroup>
+      </Landing>
       {machines.isError ? (
         <Notice tone="danger" icon={TriangleAlert}>
           {t("settings.machines.loadFailed")}

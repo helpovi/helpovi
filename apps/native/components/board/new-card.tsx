@@ -1,14 +1,10 @@
-import type { CardHandling, CardPriority } from "@helpovi/api/schemas/board";
 import type { Bot } from "@helpovi/api/schemas/bots";
-import { checkDraft, doneProblem } from "@helpovi/core";
 import {
-  instantOf,
-  type Moment,
   tomorrowMorning,
   useApi,
-  useCreateCard,
+  useNewCard,
   useTakeFiles,
-  type Waitable,
+  useUnsaved,
   waitableCards,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
@@ -20,12 +16,12 @@ import { Switch } from "@helpovi/ui-native/components/switch";
 import { Text } from "@helpovi/ui-native/components/text";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react-native";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
 import { View } from "react-native";
 
 import { useBotOptions } from "@/components/bot-options";
-import { PickedFiles, usePickedFiles } from "@/components/files/picked-files";
-import { removeTemporary } from "@/lib/temporary-files";
+import { type PickedFile, PickedFiles, usePickedFiles } from "@/components/files/picked-files";
+import { KeptWords } from "@/components/kept-words";
 import { useSession } from "@/lib/session";
 
 import { CheckFields } from "./check";
@@ -36,6 +32,8 @@ import { AddWait, HandlingChoice, MomentFields, PriorityChoice } from "./plan-fi
  * A new task: what it is, what to do, its files, which Bot does it, how soon, after which tasks and
  * whether the Bot keeps going until it is done. A task for a Bot starts as soon as Hermes's
  * dispatcher hands it over; one with files waits until they are all there. `onAdded` gets its id.
+ * What was filled in, files included, is there again at the next opening until the task is made or
+ * the person discards it.
  */
 export function NewCardSheet({
   bots,
@@ -48,47 +46,19 @@ export function NewCardSheet({
 }) {
   const { t } = useTranslation();
   const { orpc } = useApi();
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
-  const [botId, setBotId] = useState<string>(bots[0]?.id ?? "");
   const botOptions = useBotOptions(bots);
-  const [goalMode, setGoalMode] = useState(false);
-  const [check, setCheck] = useState(checkDraft);
-  const [priority, setPriority] = useState<CardPriority>("normal");
-  const [handling, setHandling] = useState<CardHandling>("handle");
-  const [moment, setMoment] = useState<Moment | null>(null);
-  const [waits, setWaits] = useState<Waitable[]>([]);
-  const [missing, setMissing] = useState(false);
-  const [late, setLate] = useState(false);
-  const picked = usePickedFiles();
+  const keptFiles = useUnsaved<PickedFile[]>("new-card/files");
+  const picked = usePickedFiles(keptFiles);
+  const { form, change, found, missing, late, pending, submit, discard } = useNewCard({
+    bots,
+    picked,
+    keptFiles: keptFiles[0] !== null,
+    onCreated: onAdded,
+    sender: useSession().client,
+  });
+  const { title, body, botId, goalMode, check, priority, handling, moment, waits } = form;
   const takeFiles = useTakeFiles();
   const board = useQuery({ ...orpc.board.list.queryOptions(), meta: { ownErrorState: true } });
-  const { pending, create } = useCreateCard((id) => {
-    for (const { file } of picked.files) removeTemporary(file.uri);
-    onAdded(id);
-  }, useSession().client);
-
-  const submit = () => {
-    if (pending) return;
-    const until = moment ? instantOf(moment) : undefined;
-    const past = until !== undefined && !(until > Date.now());
-    setMissing(!title.trim());
-    setLate(past);
-    if (title.trim() && !past && !doneProblem(check.text))
-      create({
-        title,
-        body,
-        botId,
-        goalMode,
-        // The Bot picked last may be the one that was to check it.
-        check: check.checker === botId ? { ...check, checker: "" } : check,
-        priority,
-        handling,
-        waits,
-        files: picked.files.map(({ file }) => file),
-        ...(until === undefined ? {} : { until }),
-      });
-  };
   const except = new Set(waits.map(({ id }) => id));
 
   return (
@@ -105,13 +75,14 @@ export function NewCardSheet({
       }
     >
       <View className="gap-5 px-5">
+        {found ? <KeptWords onDiscard={discard} /> : null}
         <Field
           testID="card-title"
           label={t("board.newCard.name")}
           placeholder={t("board.newCard.namePlaceholder")}
-          error={missing && !title.trim() ? t("board.newCard.nameRequired") : undefined}
+          error={missing ? t("board.newCard.nameRequired") : undefined}
           value={title}
-          onChangeText={setTitle}
+          onChangeText={(next) => change({ title: next })}
           maxLength={200}
         />
         <View className="gap-1.5">
@@ -120,7 +91,7 @@ export function NewCardSheet({
             label={t("board.newCard.details")}
             hint={t("board.newCard.detailsHint")}
             value={body}
-            onChangeText={setBody}
+            onChangeText={(next) => change({ body: next })}
             maxLength={10_000}
             multiline
           />
@@ -141,20 +112,25 @@ export function NewCardSheet({
           label={t("board.newCard.bot")}
           value={botId}
           options={[...botOptions, { value: "", label: t("board.newCard.nobody") }]}
-          onChange={setBotId}
+          onChange={(next) => change({ botId: next })}
         />
         <View className="gap-1.5">
           <Text size="subhead" strong>
             {t("board.handling.label")}
           </Text>
-          <HandlingChoice value={handling} onChange={setHandling} />
+          <HandlingChoice value={handling} onChange={(next) => change({ handling: next })} />
         </View>
-        <CheckFields value={check} onChange={setCheck} maker={botId} bots={bots} />
+        <CheckFields
+          value={check}
+          onChange={(next) => change({ check: next })}
+          maker={botId}
+          bots={bots}
+        />
         <View className="gap-1.5">
           <Text size="subhead" strong>
             {t("board.priority.label")}
           </Text>
-          <PriorityChoice value={priority} onChange={setPriority} />
+          <PriorityChoice value={priority} onChange={(next) => change({ priority: next })} />
         </View>
         <View className="gap-1.5">
           <Text size="subhead" strong>
@@ -170,7 +146,7 @@ export function NewCardSheet({
                   <IconButton
                     icon={X}
                     label={t("board.waits.remove", { title: card.title })}
-                    onPress={() => setWaits((all) => all.filter(({ id }) => id !== card.id))}
+                    onPress={() => change({ waits: waits.filter(({ id }) => id !== card.id) })}
                   />
                 </View>
               ))}
@@ -182,7 +158,7 @@ export function NewCardSheet({
           )}
           <AddWait
             cards={waitableCards(board.data, except)}
-            onAdd={(card) => setWaits((all) => [...all, card])}
+            onAdd={(card) => change({ waits: [...waits, card] })}
           />
         </View>
         <Choice
@@ -193,22 +169,13 @@ export function NewCardSheet({
             <Switch
               testID="put-off"
               checked={moment !== null}
-              onCheckedChange={(on) => {
-                setLate(false);
-                setMoment(on ? tomorrowMorning() : null);
-              }}
+              onCheckedChange={(on) => change({ moment: on ? tomorrowMorning() : null })}
               label={t("board.putOff.title")}
             />
           }
         >
           {moment ? (
-            <MomentFields
-              value={moment}
-              onChange={(next) => {
-                setLate(false);
-                setMoment(next);
-              }}
-            />
+            <MomentFields value={moment} onChange={(next) => change({ moment: next })} />
           ) : null}
         </Choice>
         <Choice
@@ -218,7 +185,7 @@ export function NewCardSheet({
             <Switch
               testID="goal-mode"
               checked={goalMode}
-              onCheckedChange={setGoalMode}
+              onCheckedChange={(on) => change({ goalMode: on })}
               label={t("board.newCard.goal")}
             />
           }

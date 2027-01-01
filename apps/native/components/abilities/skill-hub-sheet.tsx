@@ -15,7 +15,7 @@ import { StoreItem, StoreSearch, StoreSheet, type StoreSheetProps } from "./stor
 /** Finds know-how in Hermes's skills hub and installs it into this Bot after Hermes's scan. */
 export function SkillHubSheet({ botId, name, ...sheet }: StoreSheetProps) {
   return (
-    <StoreSheet words="abilities.hub" {...sheet}>
+    <StoreSheet {...sheet}>
       <HubBody botId={botId} name={name} />
     </StoreSheet>
   );
@@ -33,7 +33,6 @@ function HubBody({ botId, name }: { botId: string; name: string }) {
   ) : (
     <StoreSearch
       id="hub"
-      words="abilities.hub"
       name={name}
       term={term}
       onSearch={setTerm}

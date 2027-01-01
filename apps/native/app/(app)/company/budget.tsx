@@ -50,6 +50,7 @@ import { PersonMark } from "@/components/marks";
 import { useShell } from "@/components/shell/shell-context";
 import { useRoomy } from "@/lib/device";
 import { back, go } from "@/lib/go";
+import { useSettingArrival } from "@/lib/setting-arrival";
 
 /** Whose budget is open: the company's, a Bot's by id or a team's by its lead. */
 type Chosen = "company" | `bot:${string}` | `team:${string}`;
@@ -80,6 +81,7 @@ export default function BudgetRoute() {
       intro={t("company.budget.intro")}
       onBack={() => back("/company")}
       full={roomy}
+      arrive={useSettingArrival()}
       actions={
         <>
           <PauseAllButton wide={wide} />
