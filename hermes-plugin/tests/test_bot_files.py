@@ -30,6 +30,7 @@ class BotFilesTest(unittest.TestCase):
         self.assertIn(f"/srv/acme/work/bots/{ADA}", text)
         self.assertNotIn("/bots/ada", text)
         self.assertNotIn(BORA, text)
+        self.assertIn("apps/<app name>/", text)
         self.write_workspace("/srv/acme/work", {"renamed": ADA, "ada": BORA})
         self.assertEqual(self.told("renamed"), text)
         self.assertIn(f"/srv/acme/work/bots/{BORA}", self.told("ada"))

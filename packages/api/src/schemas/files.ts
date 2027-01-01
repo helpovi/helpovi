@@ -14,6 +14,9 @@ import { FOLDER_PATH_MAX, isFolderPath } from "./folder-path.ts";
  */
 export const BOTS_FOLDER = "bots";
 
+/** The folder that holds the projects of the company's apps, whichever Bot works on them. */
+export const APPS_FOLDER = "apps";
+
 /** The folder a Bot saves the files it makes in. */
 export const botFolder = (botId: string) => `${BOTS_FOLDER}/${botId}`;
 

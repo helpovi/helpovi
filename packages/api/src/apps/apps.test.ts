@@ -207,6 +207,11 @@ test("the manifest names a company Bot, and a replacement profile never takes ov
   );
   assert.equal(app.by.id, ada.id);
   assert.equal(app.bot, target);
+  // A project in a Bot's own folder would leave with its Bot, so the refusal says where it goes.
+  await assert.rejects(
+    call(appRouter.apps.publish, { folder: `bots/${target}/notes` }, { context }),
+    (error: unknown) => refused(error) && /Move .* to apps\/notes /.test(String(error)),
+  );
 
   const discovery = await hub.discover();
   hub.discover = async () => ({

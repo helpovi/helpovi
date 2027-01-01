@@ -12,6 +12,8 @@ from pathlib import Path
 WORKSPACE_FILE = "workspace.json"
 # The same folder name as BOTS_FOLDER in packages/api/src/schemas/files.ts, which the Files page reads.
 BOTS_FOLDER = "bots"
+# The same folder name as APPS_FOLDER there: the projects of the company's apps, which outlive their Bots.
+APPS_FOLDER = "apps"
 _PROFILE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 _BOT_ID = re.compile(r"b~[a-f0-9]{32}")
 # How the company looks and sounds to people outside. Its logo and font files lie beside it.
@@ -21,13 +23,14 @@ BRAND = """
 
 TEXT = """## Your files
 
-Save every file you make for people (reports, documents, sheets, slides, pictures, charts, exports) in your own folder, {folder}, and make it first if it is missing. Each Bot keeps its work in {bots}/<its company Bot ID>/ inside the company's working folder, {root}, so people find files by the Bot that made them.
+Save every file you make for people (reports, documents, sheets, slides, pictures, charts, exports) in your own folder, {folder}, and make it first if it is missing. Each Bot has one, {bots}/<its company Bot ID>/ in the company's working folder, {root}, so people find files by their Bot.
 
-A file a person calls yours, or names without a place, lies there too: open it by that path first. Not there: files.search finds it in the whole workspace.
+A file a person calls yours, or names without a place, lies there too: open it by that path first. Otherwise files.search finds it.
 
 - Give one piece of work a subfolder of its own when it has several files, and name files plainly, such as q3-revenue-report.pdf.
-- Edit shared text through run_helpovi_action. Use files.readText, then files.writeText with the version you read. On conflict, read again and reconcile both edits. Write only in your own Bot folder or an authorized shared file.
-- Scratch files nobody will read go in a temporary folder, not in the working folder."""
+- Keep the project of an app for the menu in {apps}/<app name>/ there.
+- Edit shared text through run_helpovi_action. Use files.readText, then files.writeText with the version you read. On conflict, read again and reconcile both edits. Write only in your own folder, an app's or an authorized shared file.
+- Scratch files go in a temporary folder, not in the working folder."""
 
 
 LOCAL_TEXT = """## Your files
@@ -36,6 +39,7 @@ Keep local output in {folder}, and look there first for a file a person calls yo
 
 - Use run_helpovi_action with files.list or files.search to find shared company files by relative path. Use files.readText, then files.writeText with the version you read. If the read is incomplete, do not overwrite the file. On conflict, read again and reconcile both edits.
 - Work for people outside follows the shared file company/brand.md where the company has one. Look for it with files.readText before you start, and go on as usual when it is not there.
+- The project of an app for Helpovi's menu goes in {apps}/<app name>/ on this machine, where it stays and another Bot can carry it on.
 - Share local output only when asked. Give the person a MEDIA: line for the intended file. Never send machine configuration, credentials or other local files."""
 
 
@@ -59,8 +63,10 @@ def workspace_for(hermes_root: Path, profile: str) -> tuple[str, str]:
     if not isinstance(data.get("shared"), bool):
         return bot_id, ""
     if not data["shared"]:
-        return bot_id, LOCAL_TEXT.format(folder=folder)
-    text = TEXT.format(folder=folder, bots=BOTS_FOLDER, root=root)
+        return bot_id, LOCAL_TEXT.format(folder=folder, apps=Path(root) / APPS_FOLDER)
+    text = TEXT.format(
+        folder=folder, bots=BOTS_FOLDER, root=root, apps=APPS_FOLDER
+    )
     brand = Path(root) / BRAND_FILE
     # Told only once the file is there, so nobody is asked for a record the company does without.
     return bot_id, text + BRAND.format(brand=brand) if brand.is_file() else text

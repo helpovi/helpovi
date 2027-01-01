@@ -1,6 +1,6 @@
 import { ORPCError } from "@orpc/server";
 import { createHash, randomBytes } from "node:crypto";
-import { extname } from "node:path";
+import { basename, extname } from "node:path";
 
 import type { Database } from "@helpovi/db";
 import { openAccount } from "@helpovi/auth/people";
@@ -40,6 +40,7 @@ import {
   type AppSummary,
 } from "../schemas/apps";
 import type { AppAskLimits, AppAudienceValues, AppValues } from "../schemas/company";
+import { APPS_FOLDER, BOTS_FOLDER } from "../schemas/files";
 import {
   decides,
   knows,
@@ -674,6 +675,13 @@ export class AppDesk extends CompanyDesk {
     viewer: AppViewer,
     home?: string,
   ): Promise<{ app: AppSummary; changed: boolean }> {
+    // A Bot's own folder is its own work, and the project of an app has to outlive its Bot.
+    if ("folder" in from && from.folder.split("/")[0] === BOTS_FOLDER) {
+      const kept = `${APPS_FOLDER}/${basename(from.folder)}`;
+      throw new AppRefused(
+        `An app's project is kept in ${APPS_FOLDER}/, where it stays when its Bot is deleted. Move ${from.folder} to ${kept} and publish that folder.`,
+      );
+    }
     const { page, manifest, built, server, bot, selected, main } = await publication(
       source,
       actor,
