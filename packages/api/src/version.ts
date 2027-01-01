@@ -1,5 +1,5 @@
 /** The Helpovi version this installation runs: shown in settings and sent to Hermes as the client. */
-export const HELPOVI_VERSION = "0.5.0";
+export const HELPOVI_VERSION = "0.5.1";
 
 /**
  * The oldest phone app this server answers. Raise it only with a change older apps cannot live

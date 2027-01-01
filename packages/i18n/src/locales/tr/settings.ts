@@ -1005,6 +1005,14 @@ export const settings: Catalog["settings"] = {
     done: "Tamam",
     open: "Aç",
     notes: {
+      restingFaces: {
+        title: "Telefonun daha az çalışıyor",
+        body: "Bir şey olmadığında Bot’un yüzü artık dinleniyor. Böylece açık bir sohbet telefonunu daha az yoruyor.",
+      },
+      accessAtHome: {
+        title: "Uzaktan erişimi değiştirmek daha güvenli",
+        body: "Artık yalnızca Helpovi’nin kurulu olduğu bilgisayardan değişiyor. Kimse yanlışlıkla kendi telefonunun bağlantısını kesmiyor.",
+      },
       quietUpdates: {
         title: "Güncellemeler kendiliğinden kuruluyor",
         body: "Yeni sürümler artık kimse Helpovi’yi kullanmıyor ve hiçbir Bot çalışmıyorken kuruluyor, izleyeceğin adım yok. Bir sahip bunu kapatabilir.",

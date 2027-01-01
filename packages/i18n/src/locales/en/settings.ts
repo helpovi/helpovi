@@ -1002,6 +1002,14 @@ export const settings = {
     done: "Got it",
     open: "Open",
     notes: {
+      restingFaces: {
+        title: "Less work for your phone",
+        body: "A Bot’s face now rests while nothing happens, so the phone app works less while a chat is open.",
+      },
+      accessAtHome: {
+        title: "Remote access is safer to change",
+        body: "It now changes only on the computer Helpovi runs on, so nobody cuts off their own phone by mistake.",
+      },
       quietUpdates: {
         title: "Updates install themselves",
         body: "New versions now go in while nobody uses Helpovi and no Bot works, without steps to follow. An owner can turn this off.",

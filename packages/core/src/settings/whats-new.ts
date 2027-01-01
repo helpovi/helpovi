@@ -20,6 +20,23 @@ export interface Release {
  */
 export const RELEASES: readonly Release[] = [
   {
+    version: "0.5.1",
+    notes: [
+      {
+        id: "resting-faces",
+        title: "settings.whatsNew.notes.restingFaces.title",
+        body: "settings.whatsNew.notes.restingFaces.body",
+        page: null,
+      },
+      {
+        id: "access-at-home",
+        title: "settings.whatsNew.notes.accessAtHome.title",
+        body: "settings.whatsNew.notes.accessAtHome.body",
+        page: "/settings/remote-access",
+      },
+    ],
+  },
+  {
     version: "0.5.0",
     notes: [
       {
