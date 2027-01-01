@@ -110,7 +110,7 @@ export interface Arrival {
 }
 
 /** Scrolls a page opened on one of its parts there, and lights the part for a moment. */
-export function useArrivals(opened: Arrival | undefined, top: number) {
+export function useArrivals(opened: Arrival | undefined) {
   const scroll = useRef<KeyboardAwareScrollViewRef>(null);
   const content = useRef<Box>(null);
   const height = useRef(0);
@@ -120,8 +120,8 @@ export function useArrivals(opened: Arrival | undefined, top: number) {
     const center = (place: Place) =>
       content.current?.measureInWindow((_left, start) =>
         place.current?.measureInWindow((_x, y, _width, tall) => {
-          const room = Math.max(top + 8, (height.current - tall) / 2);
-          scroll.current?.scrollTo({ y: Math.max(0, y - start + top - room), animated: false });
+          const room = Math.max(8, (height.current - tall) / 2);
+          scroll.current?.scrollTo({ y: Math.max(0, y - start - room), animated: false });
         }),
       );
     const { marks, onEnd } = opened;

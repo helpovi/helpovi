@@ -71,62 +71,63 @@ export function RosterPane() {
   const today = useToday();
   const [pulled, setPulled] = useState(false);
   const list = (
-    <ScrollView
-      testID="roster"
-      className="flex-1 bg-bg"
-      keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{
-        paddingTop: insets.top,
-        paddingBottom: insets.bottom + (wide ? 24 : TAB_ROOM + 24),
-      }}
-      refreshControl={
-        <RefreshControl
-          refreshing={pulled}
-          onRefresh={() => {
-            setPulled(true);
-            roster.retry();
-            setTimeout(() => setPulled(false), 700);
-          }}
-          progressViewOffset={insets.top}
-        />
-      }
-    >
-      <View className="w-full max-w-2xl gap-4 self-center">
-        <View className="min-h-13 flex-row items-center justify-between px-4">
-          {wide ? (
-            <Text size="headline" accessibilityRole="header">
-              {t("bots.title")}
-            </Text>
-          ) : (
-            <MenuButton />
-          )}
-          <View className="flex-row gap-2">
-            {wide ? null : <SearchButton />}
-            <UpdateButton />
-            <NewButton />
-          </View>
-        </View>
-        {wide ? null : (
-          <View className="px-5">
-            <Text size="footnote" tone="ink-2">
-              {today}
-            </Text>
-            <Text size="large" accessibilityRole="header">
-              {t("bots.title")}
-            </Text>
-          </View>
+    <View style={{ paddingTop: insets.top }} className="flex-1 bg-bg">
+      <View className="min-h-13 w-full max-w-2xl flex-row items-center justify-between self-center px-4">
+        {wide ? (
+          <Text size="headline" accessibilityRole="header">
+            {t("bots.title")}
+          </Text>
+        ) : (
+          <MenuButton />
         )}
-        <View className="gap-4 px-4">
-          <SecurityUpdateNotice />
-          <TodayWork />
-        </View>
-        <ListFilter />
-        <View className="gap-4 px-4">
-          <RosterBody />
-          <Suggestion />
+        <View className="flex-row gap-2">
+          {wide ? null : <SearchButton />}
+          <UpdateButton />
+          <NewButton />
         </View>
       </View>
-    </ScrollView>
+      <ScrollView
+        testID="roster"
+        className="flex-1"
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{
+          paddingTop: 16,
+          paddingBottom: insets.bottom + (wide ? 24 : TAB_ROOM + 24),
+        }}
+        refreshControl={
+          <RefreshControl
+            refreshing={pulled}
+            onRefresh={() => {
+              setPulled(true);
+              roster.retry();
+              setTimeout(() => setPulled(false), 700);
+            }}
+          />
+        }
+      >
+        <View className="w-full max-w-2xl gap-4 self-center">
+          {wide ? null : (
+            <View className="px-5">
+              <Text size="footnote" tone="ink-2">
+                {today}
+              </Text>
+              <Text size="large" accessibilityRole="header">
+                {t("bots.title")}
+              </Text>
+            </View>
+          )}
+          <View className="gap-4 px-4">
+            <SecurityUpdateNotice />
+            <TodayWork />
+          </View>
+          <ListFilter />
+          <View className="gap-4 px-4">
+            <RosterBody />
+            <Suggestion />
+          </View>
+        </View>
+      </ScrollView>
+    </View>
   );
   return wide ? list : <MenuEdge>{list}</MenuEdge>;
 }

@@ -60,17 +60,8 @@ export function StepFrame({
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   return (
-    <Scroll
-      className="flex-1 bg-bg"
-      contentContainerStyle={{
-        flexGrow: 1,
-        paddingTop: insets.top,
-        paddingBottom: Math.max(insets.bottom, 24),
-      }}
-      keyboardShouldPersistTaps="handled"
-      bottomOffset={24}
-    >
-      <View className="w-full max-w-120 flex-1 self-center px-5">
+    <View style={{ paddingTop: insets.top }} className="flex-1 bg-bg">
+      <View className="w-full max-w-120 self-center px-5">
         <View className="h-14 flex-row items-center justify-between">
           {onBack ? <BackButton onPress={onBack} /> : <View />}
           {onSkip ? (
@@ -79,25 +70,37 @@ export function StepFrame({
             </Button>
           ) : null}
         </View>
-        <View className="gap-2 pt-4 pb-7">
-          <Moment>
-            <StepTitle>{title}</StepTitle>
-          </Moment>
-          <Moment delay={50}>
-            <Text tone="ink-2" className="text-center">
-              {body}
-            </Text>
-          </Moment>
-          {status}
-        </View>
-        {children}
-        {footer ? (
-          <Moment delay={150} className="mt-auto gap-2 pt-8">
-            {footer}
-          </Moment>
-        ) : null}
       </View>
-    </Scroll>
+      <Scroll
+        className="flex-1"
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingBottom: Math.max(insets.bottom, 24),
+        }}
+        keyboardShouldPersistTaps="handled"
+        bottomOffset={24}
+      >
+        <View className="w-full max-w-120 flex-1 self-center px-5">
+          <View className="gap-2 pt-4 pb-7">
+            <Moment>
+              <StepTitle>{title}</StepTitle>
+            </Moment>
+            <Moment delay={50}>
+              <Text tone="ink-2" className="text-center">
+                {body}
+              </Text>
+            </Moment>
+            {status}
+          </View>
+          {children}
+          {footer ? (
+            <Moment delay={150} className="mt-auto gap-2 pt-8">
+              {footer}
+            </Moment>
+          ) : null}
+        </View>
+      </Scroll>
+    </View>
   );
 }
 

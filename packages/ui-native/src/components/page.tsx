@@ -14,8 +14,9 @@ const Scroll = withUniwind(KeyboardAwareScrollView);
 
 /**
  * A page on the grey ground: a bar with Back and its icon actions, the large title with an optional
- * line and main action, then its sections. The field in use stays above the keyboard. On an iPad the
- * column keeps the width of a page that is read, unless `full` gives it the screen's.
+ * line and main action, then its sections. The bar stays in place and the rest scrolls under it; the
+ * field in use stays above the keyboard. On an iPad the column keeps the width of a page that is
+ * read, unless `full` gives it the screen's.
  */
 export function Page({
   title,
@@ -60,21 +61,12 @@ export function Page({
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const [foot, setFoot] = useState(0);
-  const { arrivals, content, follow } = useArrivals(arrive, insets.top);
+  const { arrivals, content, follow } = useArrivals(arrive);
+  const held = Boolean(field || start || onBack || actions);
   return (
-    <View className="flex-1 bg-bg">
-      <Scroll
-        {...follow}
-        className="flex-1 bg-bg"
-        contentContainerStyle={{
-          paddingTop: insets.top,
-          paddingBottom: (footer ? 0 : insets.bottom) + 24 + below,
-        }}
-        keyboardShouldPersistTaps="handled"
-        // The foot stands on the keyboard, so the field in use stays above both.
-        bottomOffset={24 + (footer ? foot : 0)}
-      >
-        <View ref={content} className={`w-full self-center px-4 ${full ? "" : "max-w-2xl"}`}>
+    <View style={{ paddingTop: insets.top }} className="flex-1 bg-bg">
+      {held ? (
+        <View className={`w-full self-center px-4 ${full ? "" : "max-w-2xl"}`}>
           <View className="min-h-13 flex-row items-center justify-between">
             {field ? (
               <View className="flex-1">{field}</View>
@@ -93,6 +85,20 @@ export function Page({
             )}
             {field ? null : <View className="flex-row gap-2">{actions}</View>}
           </View>
+        </View>
+      ) : null}
+      <Scroll
+        {...follow}
+        className="flex-1 bg-bg"
+        contentContainerStyle={{
+          paddingBottom: (footer ? 0 : insets.bottom) + 24 + below,
+        }}
+        keyboardShouldPersistTaps="handled"
+        // The foot stands on the keyboard, so the field in use stays above both.
+        bottomOffset={24 + (footer ? foot : 0)}
+      >
+        <View ref={content} className={`w-full self-center px-4 ${full ? "" : "max-w-2xl"}`}>
+          {held ? null : <View className="h-13" />}
           {hero ?? (
             <View className="flex-row flex-wrap items-center justify-between gap-3 px-1 pt-2 pb-4">
               <View className="shrink gap-1">
@@ -129,12 +135,6 @@ export function Page({
           </View>
         </KeyboardStickyView>
       ) : null}
-      {/* What scrolls goes under the page's ground there, not under the clock. */}
-      <View
-        pointerEvents="none"
-        style={{ height: insets.top }}
-        className="absolute inset-x-0 top-0 bg-bg"
-      />
     </View>
   );
 }
