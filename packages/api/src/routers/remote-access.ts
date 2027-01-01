@@ -1,3 +1,5 @@
+import { setTimeout as sleep } from "node:timers/promises";
+
 import {
   AccessError,
   changeAccess,
@@ -5,6 +7,7 @@ import {
   readAccess,
   restartLater,
   serviceHome,
+  wakeTunnel,
 } from "@helpovi/installer/access";
 import { eventIterator } from "@orpc/server";
 import { z } from "zod";
@@ -14,10 +17,12 @@ import { superadminProcedure } from "../index";
 import {
   accessChangeEventSchema,
   accessChoiceSchema,
+  accessReachSchema,
   remoteAccessSchema,
   type AccessChangeEvent,
   type AccessChoice,
   type AccessProblem,
+  type AccessReach,
   type RemoteAccess,
 } from "../schemas/remote-access";
 
@@ -41,6 +46,39 @@ const exactChoice = z.discriminatedUnion("kind", [
 
 /** Sibling address changes compete for the same hostnames and service restart. */
 const changing = new Set<string>();
+
+const healthSchema = z.object({ ok: z.literal(true) });
+/** A tunnel just started needs some seconds to connect. */
+const TUNNEL_TRIES = 5;
+const TUNNEL_WAIT_MS = 2_000;
+
+/** Whether a Helpovi answers at `address`, asked the way a phone elsewhere asks. */
+async function answersAt(address: string): Promise<boolean> {
+  try {
+    const response = await fetch(new URL("/api/health", address), {
+      redirect: "error",
+      signal: AbortSignal.timeout(8_000),
+    });
+    return healthSchema.safeParse(await response.json()).success;
+  } catch {
+    return false;
+  }
+}
+
+async function reachOf(home: string | undefined): Promise<AccessReach> {
+  const found = home ? await readAccess(home) : null;
+  if (!home || !found || found.access.kind === "local" || found.access.kind === "lan") return null;
+  if (await answersAt(found.url)) return "open";
+  // A change under way starts the tunnel itself.
+  if (found.access.kind !== "cloudflare" || changing.has(serviceHome(home))) return "silent";
+  // @allow-console
+  await wakeTunnel(home, (line) => console.error(line));
+  for (let tries = 0; tries < TUNNEL_TRIES; tries++) {
+    await sleep(TUNNEL_WAIT_MS);
+    if (await answersAt(found.url)) return "open";
+  }
+  return "silent";
+}
 
 /** Says why a change failed in the person's words; the server's log keeps the tool's own. */
 function problemOf(error: unknown): AccessProblem {
@@ -154,6 +192,14 @@ export const remoteAccessRouter = {
       startedAt: STARTED_AT,
     } satisfies RemoteAccess;
   }),
+
+  /**
+   * Whether the address people open from elsewhere answers, asked from this server; a tunnel of
+   * Helpovi's that stopped is started again first. Null where only this network reaches it.
+   */
+  check: superadminProcedure
+    .output(accessReachSchema)
+    .handler(({ context }) => reachOf(context.installation)),
 
   /**
    * Sets up another way of access step by step, as `helpovi connect` does, saves it and restarts

@@ -12,7 +12,7 @@ import {
 import { detectTailscale, lanAddresses, type TailscaleReport } from "./detect/network";
 import { listeningPort } from "./finish";
 import { layoutOf, serverSocket, serviceHome, type Layout } from "./layout";
-import { installTunnel, tunnelNeedsPort } from "./listening";
+import { installTunnel, keepTunnels, tunnelNeedsPort } from "./listening";
 import { trustedOrigins, writeAccessEnv } from "./server-env";
 import { readInstallation, writeState, type Access, type InstallState } from "./state";
 import { originCert } from "./steps/cloudflare";
@@ -100,6 +100,10 @@ export async function readAccess(home: string): Promise<AccessOverview | null> {
     cloudflareSignedIn: existsSync(originCert()),
   };
 }
+
+/** Starts the tunnel of the installation that holds `home` again when it stopped. */
+export const wakeTunnel = (home: string, log: (line: string) => void): Promise<void> =>
+  keepTunnels(layoutOf(serviceHome(home)), log);
 
 /**
  * Sets up `choice` for the installation at `home` and makes it its way of access; nothing changes

@@ -443,6 +443,23 @@ export const settings = {
     intro: "How phones and other computers reach this Helpovi, at home, in the office or anywhere.",
     now: "Now",
     alsoAt: "Also answers at {{addresses}}.",
+    /** Whether the address answers, asked from the server the way a phone elsewhere asks. */
+    reach: {
+      checking: "Checking whether it opens",
+      open: "It opens",
+      silent: "It doesn’t open",
+      silentWith: {
+        cloudflare:
+          "Helpovi tried to start the tunnel again. Check this computer’s internet connection and the domain in your Cloudflare account.",
+        cloudflareToken:
+          "Check in Cloudflare’s dashboard that the tunnel is connected and its public hostname points to this computer.",
+        tailscale: "Check that Tailscale is connected on this computer.",
+        proxy: "Check that the proxy is running and passes this address to Helpovi.",
+        local: "Only this computer opens it.",
+        lan: "Only devices on the same network open it.",
+      },
+      again: "Check again",
+    },
     choose: "Change it to",
     kinds: {
       local: "Only this computer",

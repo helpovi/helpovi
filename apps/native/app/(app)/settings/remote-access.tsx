@@ -3,6 +3,7 @@ import {
   type InstalledAccess,
   useAccessChange,
   useAccessNow,
+  useAccessReach,
   useAccessStatus,
   useApi,
   useRemoteAccess,
@@ -57,9 +58,12 @@ export default function RemoteAccessScreen() {
   );
 }
 
+const REACH_ICONS = { checking: Globe, open: Check, silent: TriangleAlert } as const;
+
 function Current({ status }: { status: InstalledAccess }) {
   const { t } = useTranslation();
   const { kind, also } = useAccessNow(status);
+  const reach = useAccessReach(status);
   return (
     <ListGroup title={t("settings.remoteAccess.now")} footer={also}>
       <Row
@@ -68,6 +72,21 @@ function Current({ status }: { status: InstalledAccess }) {
         title={kind}
         subtitle={status.url}
       />
+      {reach ? (
+        <Row
+          testID="remote-access-reach"
+          leading={<Tile icon={REACH_ICONS[reach.state]} />}
+          title={reach.text}
+          subtitle={reach.note ?? undefined}
+          trailing={
+            reach.state === "silent" ? (
+              <Button size="sm" onPress={reach.again}>
+                {t("settings.remoteAccess.reach.again")}
+              </Button>
+            ) : undefined
+          }
+        />
+      ) : null}
     </ListGroup>
   );
 }

@@ -1290,6 +1290,8 @@ export const ACTION_LINES: {
     about: "How people reach this installation from outside (tunnel or private network).",
     actions: {
       status: "Read how people reach Helpovi from outside: its address and tunnel.",
+      check:
+        "Check whether the address people open from outside answers, and start its tunnel again when it stopped.",
       change:
         "Change how people reach Helpovi from outside: a tunnel, a private network, a domain. An owner does it on their own device, never a Bot.",
     },

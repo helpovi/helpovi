@@ -442,6 +442,22 @@ export const settings: Catalog["settings"] = {
       "Telefonların ve başka bilgisayarların bu Helpovi’ye evden, ofisten ya da her yerden nasıl ulaşacağı.",
     now: "Şu an",
     alsoAt: "Şu adreslerden de açılır: {{addresses}}.",
+    reach: {
+      checking: "Açılıp açılmadığına bakılıyor",
+      open: "Açılıyor",
+      silent: "Açılmıyor",
+      silentWith: {
+        cloudflare:
+          "Helpovi tüneli yeniden başlatmayı denedi. Bu bilgisayarın internet bağlantısını ve Cloudflare hesabındaki alan adını kontrol et.",
+        cloudflareToken:
+          "Cloudflare panelinde tünelin bağlı olduğunu ve herkese açık adresin bu bilgisayarı gösterdiğini kontrol et.",
+        tailscale: "Tailscale’in bu bilgisayarda bağlı olduğunu kontrol et.",
+        proxy: "Ara sunucunun çalıştığını ve bu adresi Helpovi’ye ilettiğini kontrol et.",
+        local: "Yalnızca bu bilgisayar açar.",
+        lan: "Yalnızca aynı ağdaki cihazlar açar.",
+      },
+      again: "Yeniden bak",
+    },
     choose: "Şuna geçir",
     kinds: {
       local: "Yalnızca bu bilgisayar",

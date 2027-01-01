@@ -47,6 +47,10 @@ export const remoteAccessSchema = z.discriminatedUnion("installed", [
 ]);
 export type RemoteAccess = z.infer<typeof remoteAccessSchema>;
 
+/** Whether the address people open from elsewhere answers; null for a way with no such address. */
+export const accessReachSchema = z.enum(["open", "silent"]).nullable();
+export type AccessReach = z.infer<typeof accessReachSchema>;
+
 const hostname = z.string().trim().toLowerCase().min(1).max(253);
 
 /** A way of access with what it needs; the installer checks each answer's form. */

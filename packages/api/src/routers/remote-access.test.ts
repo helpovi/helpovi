@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
+import { once } from "node:events";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
@@ -108,6 +111,29 @@ async function events(stream: AsyncIterable<AccessChangeEvent>): Promise<AccessC
   for await (const event of stream) seen.push(event);
   return seen;
 }
+
+test("the owner learns whether the address people open answers", async () => {
+  const session = await owner();
+  const check = () =>
+    call(appRouter.remoteAccess.check, undefined, { context: context(session, home) });
+  assert.equal(await check(), null, "only this computer opens it");
+
+  let body = '{"ok":true}';
+  const server = createServer((_, response) => response.end(body)).listen(0, "127.0.0.1");
+  try {
+    await once(server, "listening");
+    const { port } = server.address() as AddressInfo;
+    const file = join(home, "install.json");
+    const state = JSON.parse(readFileSync(file, "utf8"));
+    const url = `http://127.0.0.1:${port}`;
+    writeFileSync(file, JSON.stringify({ ...state, access: { kind: "proxy", url } }));
+    assert.equal(await check(), "open");
+    body = "<h1>Another site</h1>";
+    assert.equal(await check(), "silent");
+  } finally {
+    server.close();
+  }
+});
 
 test("the owner switches an installation to an own domain and learns where it answers", async () => {
   const session = await owner();

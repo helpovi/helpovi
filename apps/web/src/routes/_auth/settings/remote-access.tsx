@@ -3,6 +3,7 @@ import {
   type InstalledAccess as Installed,
   useAccessChange,
   useAccessNow,
+  useAccessReach,
   useAccessStatus,
   useRemoteAccess,
 } from "@helpovi/core/queries";
@@ -65,6 +66,7 @@ function RemoteAccessScreen() {
 function Current({ status }: { status: Installed }) {
   const { t } = useTranslation();
   const { kind, also } = useAccessNow(status);
+  const reach = useAccessReach(status);
   return (
     <ListGroup title={t("settings.remoteAccess.now")} footer={also}>
       <Row
@@ -78,6 +80,32 @@ function Current({ status }: { status: Installed }) {
         wrap
         subtitle={<span className="[overflow-wrap:anywhere]">{status.url}</span>}
       />
+      {reach ? (
+        <Row
+          id="remote-access-reach"
+          icon={
+            <Tile>
+              {reach.state === "checking" ? (
+                <Spinner />
+              ) : reach.state === "open" ? (
+                <Check />
+              ) : (
+                <TriangleAlert />
+              )}
+            </Tile>
+          }
+          title={<span role="status">{reach.text}</span>}
+          wrap
+          subtitle={reach.note ?? undefined}
+          trailing={
+            reach.state === "silent" ? (
+              <Button size="sm" onClick={reach.again}>
+                {t("settings.remoteAccess.reach.again")}
+              </Button>
+            ) : undefined
+          }
+        />
+      ) : null}
     </ListGroup>
   );
 }

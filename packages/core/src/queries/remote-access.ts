@@ -62,6 +62,30 @@ export function useRemoteAccess() {
   });
 }
 
+/** Whether the address people open from elsewhere answers, in words; null where there is none to ask. */
+export function useAccessReach(status: InstalledAccess) {
+  const { t } = useTranslation();
+  const { orpc } = useApi();
+  const check = useQuery({
+    ...orpc.remoteAccess.check.queryOptions(),
+    enabled: status.kind !== "local" && status.kind !== "lan",
+    retry: false,
+    meta: { ownErrorState: true },
+  });
+  if (!check.isEnabled || check.data === null) return null;
+  const state: "checking" | "open" | "silent" = check.isFetching
+    ? "checking"
+    : (check.data ?? "silent");
+  return {
+    state,
+    text: t(`settings.remoteAccess.reach.${state}`),
+    /** What the owner looks at, while it does not answer. */
+    note:
+      state === "silent" ? t(`settings.remoteAccess.reach.silentWith.${KEY[status.kind]}`) : null,
+    again: () => void check.refetch(),
+  };
+}
+
 /** The way in use, in words, and the other addresses the server answers at. */
 export function useAccessNow(status: InstalledAccess) {
   const { t, i18n } = useTranslation();

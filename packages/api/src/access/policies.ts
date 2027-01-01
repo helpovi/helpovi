@@ -822,7 +822,7 @@ export const ACCESS_POLICIES: Policies<typeof appRouter> = {
     scorecard: filtered(BY_BOT),
   },
   live: { watch: filtered("the recipient of each event") },
-  remoteAccess: { status: owner, change: owner },
+  remoteAccess: { status: owner, check: owner, change: owner },
   secrets: { request: chat, submit: chat },
   scans: { request: chat, start: chat },
   offers: { request: chat, answer: chat },
