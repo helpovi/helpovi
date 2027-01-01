@@ -1,8 +1,9 @@
 import { usePlanPriceForm, usePlanPrices, type PricedPlan } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
-import { Button } from "@helpovi/ui/components/button";
+import { Button, buttonVariants } from "@helpovi/ui/components/button";
 import { Select } from "@helpovi/ui/components/select";
 import { cn } from "@helpovi/ui/lib/utils";
+import { Link } from "@tanstack/react-router";
 import { useId, useState } from "react";
 
 /** What the plans cost each month, beside the estimated spend; no budget counts it. */
@@ -51,6 +52,15 @@ export function PlanPrices({ className }: { className?: string }) {
       <p className="mt-2 text-footnote text-pretty text-ink-2">
         {t("company.budget.plans.footer")}
       </p>
+      {canEdit ? (
+        <Link
+          to="/company/policy"
+          hash="plans-only"
+          className={cn(buttonVariants({ size: "sm" }), "mt-2")}
+        >
+          {t("company.budget.plans.only")}
+        </Link>
+      ) : null}
     </section>
   );
 }

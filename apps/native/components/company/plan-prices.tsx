@@ -7,6 +7,8 @@ import { Text } from "@helpovi/ui-native/components/text";
 import { useState } from "react";
 import { View } from "react-native";
 
+import { go } from "@/lib/go";
+
 /** What the plans cost each month, beside the estimated spend; no budget counts it. */
 export function PlanPrices() {
   const { t } = useTranslation();
@@ -52,6 +54,13 @@ export function PlanPrices() {
       <Text size="footnote" tone="ink-2" className="mt-1">
         {t("company.budget.plans.footer")}
       </Text>
+      {canEdit ? (
+        <View className="items-start pt-1">
+          <Button testID="plans-only" size="sm" onPress={() => go("/company/policy")}>
+            {t("company.budget.plans.only")}
+          </Button>
+        </View>
+      ) : null}
     </View>
   );
 }

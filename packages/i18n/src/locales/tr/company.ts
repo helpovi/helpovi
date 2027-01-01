@@ -1098,6 +1098,7 @@ export const company: Catalog["company"] = {
       undo: "Geri al",
       failed: "Fiyat kaydedilemedi. Yeniden dene.",
       footer: "Yukarıdaki harcamanın yanında sabit bir tutar. Hiçbir bütçe bunu saymaz.",
+      only: "Yalnızca planların karşıladığını kullan",
     },
     limits: {
       measure: "Neyi sınırlayacaksın",

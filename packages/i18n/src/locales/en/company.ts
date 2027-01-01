@@ -1095,6 +1095,7 @@ export const company = {
       undo: "Undo",
       failed: "The price could not be saved. Try again.",
       footer: "A fixed sum beside the spend above. No budget counts it.",
+      only: "Use only what plans cover",
     },
     limits: {
       measure: "What to limit",
