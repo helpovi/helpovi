@@ -1,14 +1,19 @@
 import type { Bot } from "@helpovi/api/schemas/bots";
+import { groupView } from "@helpovi/api/schemas/group-id";
+import type { Group } from "@helpovi/api/schemas/groups";
 import { topicView } from "@helpovi/api/schemas/topic-id";
 
+import { groupWaits } from "../groups/asks.ts";
 import { waitingCards, waitingTopics, type AskNeed, type RosterRow } from "../roster.ts";
 
-/** A Bot that waits on the person in its Bot Chat, or in one of their topics. */
+/** A Bot that waits on the person in its Bot Chat, in one of their topics or in a group. */
 export interface PersonNeed {
   /** The conversation it waits in, as `conversationOnScreen` names it. */
   conversation: string;
   bot: Bot;
   topic: string | null;
+  /** The group it asks in. */
+  group?: { id: string; name: string };
   /** What it needs; a topic does not say before it is opened. */
   kind: AskNeed["kind"] | null;
 }
@@ -29,6 +34,25 @@ export const needsOf = (rows: RosterRow[]): PersonNeed[] => [
     })),
   ),
 ];
+
+/** The groups in which a Bot waits on the person, each by the first that does. */
+export const groupNeedsOf = (
+  groups: readonly Group[],
+  rows: readonly RosterRow[],
+): PersonNeed[] => {
+  const asking = new Map<string, PersonNeed>();
+  for (const { bot, need, group } of groupWaits(groups, rows)) {
+    if (!group || asking.has(group.id)) continue;
+    asking.set(group.id, {
+      conversation: groupView(group.id),
+      bot,
+      topic: null,
+      group: { id: group.id, name: group.name },
+      kind: need.kind,
+    });
+  }
+  return [...asking.values()];
+};
 
 /**
  * The needs that came up since the last look, for a toast in the app. The conversation on screen

@@ -180,8 +180,30 @@ export function ForYouScreen({ open }: { open?: string }) {
 
   const until = later.find(({ item }) => item.key === target?.key)?.until ?? null;
 
-  if (!wide && named)
-    return <PhoneOpened key={named.key} item={named} until={until} onAnswered={asks.answered} />;
+  // A task or a request leaves the list once answered; on a phone its page stays, with what is next.
+  const [last, setLast] = useState<PhoneWaits | null>(null);
+  if (named && named.type !== "decision" && named.key !== last?.key) setLast(named);
+  const gone =
+    settled && !named && !loading && !unread && !boardUnread && last && last.key === open
+      ? last
+      : undefined;
+  const opened = named ?? gone;
+  if (!wide && opened) {
+    const answeredIt = !("open" in opened) || !opened.open || gone !== undefined;
+    return (
+      <PhoneOpened
+        key={opened.key}
+        item={opened}
+        until={until}
+        gone={gone !== undefined}
+        onAnswered={asks.answered}
+      >
+        {answeredIt && !loading ? (
+          <NextWaiting left={items.filter((each) => each.open && each.key !== opened.key)} />
+        ) : null}
+      </PhoneOpened>
+    );
+  }
 
   if (!settled)
     return (
@@ -868,18 +890,61 @@ function OpenRequest({ request, titled }: { request: ShownRequest; titled: boole
   );
 }
 
-/** The open item as a page of its own on a phone, its title on the page and Back to the list. */
-function PhoneOpened({ item, until, onAnswered }: Omit<OpenItemProps, "titled">) {
-  if (item.type === "decision") return <PhoneDecision item={item} until={until} />;
-  return <PhoneWait item={item} until={until} onAnswered={onAnswered} />;
+type PhoneWaits = Extract<Waits, { type: "ask" | "card" | "request" }>;
+
+/**
+ * The open item as a page of its own on a phone, its title on the page and Back to the list. `gone`
+ * says that it left the list while open; `children` follow it.
+ */
+function PhoneOpened({
+  item,
+  until,
+  gone,
+  onAnswered,
+  children,
+}: Omit<OpenItemProps, "titled"> & { gone: boolean; children: ReactNode }) {
+  if (item.type === "decision")
+    return (
+      <PhoneDecision item={item} until={until}>
+        {children}
+      </PhoneDecision>
+    );
+  return (
+    <PhoneWait item={item} until={until} gone={gone} onAnswered={onAnswered}>
+      {children}
+    </PhoneWait>
+  );
+}
+
+/** After an answer on a phone: the way to the next thing that waits, or that nothing else does. */
+function NextWaiting({ left }: { left: readonly Waits[] }) {
+  const { t } = useTranslation();
+  const next = left[0];
+  return next ? (
+    <Link
+      to="/waiting"
+      search={{ open: next.key }}
+      replace
+      data-action="next-waiting"
+      className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full")}
+    >
+      {t("shell.forYou.next", { count: left.length })}
+    </Link>
+  ) : (
+    <p role="status" className="px-1 text-center text-footnote text-ink-2">
+      {t("shell.forYou.waitingNone")}
+    </p>
+  );
 }
 
 function PhoneDecision({
   item,
   until,
+  children,
 }: {
   item: Extract<Opened, { type: "decision" }>;
   until: number | null;
+  children: ReactNode;
 }) {
   const { t } = useTranslation();
   const words = useDecisionWords();
@@ -893,6 +958,7 @@ function PhoneDecision({
         {(loaded) => <DecisionDetail view={loaded} titled={false} />}
       </DecisionLoaded>
       {"open" in item ? <ItemLater item={item} until={until} /> : null}
+      {children}
     </Page>
   );
 }
@@ -900,11 +966,15 @@ function PhoneDecision({
 function PhoneWait({
   item,
   until,
+  gone,
   onAnswered,
+  children,
 }: {
-  item: Extract<Waits, { type: "ask" | "card" | "request" }>;
+  item: PhoneWaits;
   until: number | null;
+  gone: boolean;
   onAnswered: OnAnswered;
+  children: ReactNode;
 }) {
   const { t } = useTranslation();
   const messaging = useMessagingWords();
@@ -920,7 +990,12 @@ function PhoneWait({
           });
   return (
     <Page title={title} back={{ to: "/waiting" }}>
-      <OpenItem item={item} until={until} titled={false} onAnswered={onAnswered} />
+      {gone ? (
+        <Notice role="status">{t("shell.forYou.gone")}</Notice>
+      ) : (
+        <OpenItem item={item} until={until} titled={false} onAnswered={onAnswered} />
+      )}
+      {children}
     </Page>
   );
 }

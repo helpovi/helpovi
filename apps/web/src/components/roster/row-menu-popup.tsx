@@ -1,4 +1,5 @@
 import type { RosterRow } from "@helpovi/core";
+import { mayDeleteBot } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { useNavigate } from "@tanstack/react-router";
 import {
@@ -47,7 +48,8 @@ export function RowMenuPopup({
   const startTopic = useStartTopic(row.id);
   const markUnread = useMarkUnread();
   const here = roster.sections.find((section) => section.id === row.sectionId);
-  const toPage = () => void navigate({ to: "/bots/$botId/about", params: { botId: row.id } });
+  const toPage = (search: { delete?: true } = {}) =>
+    void navigate({ to: "/bots/$botId/about", params: { botId: row.id }, search });
   const onHome = roster.primaryId === row.id;
   const toggleHome = () =>
     void roster
@@ -84,7 +86,7 @@ export function RowMenuPopup({
           </>
         ) : null}
         {row.can.manage ? (
-          <MenuItem data-action="edit" icon={<Pencil aria-hidden />} onClick={toPage}>
+          <MenuItem data-action="edit" icon={<Pencil aria-hidden />} onClick={() => toPage()}>
             {t("roster.menu.edit")}
           </MenuItem>
         ) : null}
@@ -132,10 +134,15 @@ export function RowMenuPopup({
             </MenuItem>
           )
         ) : null}
-        {row.bot.profileName === "default" || !roster.owner ? null : (
+        {!roster.owner || !mayDeleteBot(row.bot) ? null : (
           <>
             <MenuSeparator />
-            <MenuItem data-action="delete" danger icon={<Trash2 aria-hidden />} onClick={toPage}>
+            <MenuItem
+              data-action="delete"
+              danger
+              icon={<Trash2 aria-hidden />}
+              onClick={() => toPage({ delete: true })}
+            >
               {t("roster.menu.delete")}
             </MenuItem>
           </>

@@ -36,7 +36,15 @@ import { AutonomyField } from "@/components/company/autonomy";
 import { RulesRow } from "@/components/company/rules-row";
 import { ListGroup } from "@/components/settings/list";
 
+export interface BotPageSearch {
+  /** The page opens with the question whether to delete the Bot, as a row's menu asks for it. */
+  delete?: true;
+}
+
 export const Route = createFileRoute("/_auth/bots/$botId/about")({
+  validateSearch: (search: Record<string, unknown>): BotPageSearch => ({
+    delete: search.delete === true ? true : undefined,
+  }),
   component: BotPageScreen,
 });
 
@@ -151,6 +159,8 @@ function LoadedBotPage({
   const bot = details.bot;
   const botId = bot.id;
   const owner = useBotRights(botId).may("owner");
+  const deleting = Route.useSearch().delete === true;
+  const navigate = Route.useNavigate();
   const [picking, setPicking] = useState(false);
   const edit = useBotEdit(details);
   const formId = useId();
@@ -190,7 +200,20 @@ function LoadedBotPage({
         <InitiativeSection botId={botId} name={bot.name} />
         <LookSection edit={edit} formId={formId} botId={botId} takenNames={others} />
         <BotDetailsSection details={details} />
-        {owner ? <ManageSection bot={bot} takenNames={takenNames} /> : null}
+        {owner ? (
+          <ManageSection
+            bot={bot}
+            takenNames={takenNames}
+            deleting={deleting}
+            onDeleting={(open) =>
+              void navigate({
+                search: { delete: open || undefined },
+                replace: true,
+                resetScroll: false,
+              })
+            }
+          />
+        ) : null}
       </PageFrame>
       <ModelSheet
         open={picking}

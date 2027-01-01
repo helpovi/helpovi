@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { Bot } from "@helpovi/api/schemas/bots";
+import type { Group } from "@helpovi/api/schemas/groups";
 import { plainLook } from "@helpovi/avatar";
 
-import { deviceLabel, startedWaiting, type PersonNeed } from "./needs.ts";
+import type { RosterRow } from "../roster.ts";
+import { deviceLabel, groupNeedsOf, startedWaiting, type PersonNeed } from "./needs.ts";
 
 const bot = (id: string): Bot => ({
   id,
@@ -49,6 +51,20 @@ test("a question in a topic is news while another chat of the Bot is on screen",
   const waiting = [card("ada", "t1")];
   assert.equal(startedWaiting(new Set(), waiting, "ada").fresh.length, 1);
   assert.equal(startedWaiting(new Set(), waiting, "ada/t1").fresh.length, 0);
+});
+
+test("a Bot that needs an OK in a group is news once, except in that group", () => {
+  const approval = { botId: "ada", id: "a1", command: "ls", description: "" };
+  const group = { id: "g-1", name: "Launch", at: 1, approvals: [approval, approval] };
+  const rows = [{ id: "ada", bot: bot("ada") }] as unknown as RosterRow[];
+  const waiting = groupNeedsOf([group] as unknown as Group[], rows);
+  assert.deepEqual(
+    waiting.map(({ conversation, group: where }) => [conversation, where?.name]),
+    [["group/g-1", "Launch"]],
+  );
+  assert.equal(startedWaiting(new Set(), waiting, null).fresh.length, 1);
+  assert.equal(startedWaiting(new Set(), waiting, "group/g-1").fresh.length, 0);
+  assert.deepEqual(groupNeedsOf([group] as unknown as Group[], []), []);
 });
 
 test("a device is named by its browser and system", () => {

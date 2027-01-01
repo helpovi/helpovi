@@ -5,12 +5,13 @@ import { Button, IconButton } from "@helpovi/ui/components/button";
 import { cn } from "@helpovi/ui/lib/utils";
 import { Pin, PinOff } from "lucide-react";
 
-import { EmptyState } from "@/components/states";
+import { EmptyState, LoadError } from "@/components/states";
 
 interface PinsProps {
   name: string;
   pins: ChatPin[];
   failed: boolean;
+  onRetry: () => void;
   onShow: (rowId: number) => void;
   onUnpin: (pin: ChatPin) => void;
 }
@@ -20,6 +21,7 @@ export function PinsList({
   name,
   pins,
   failed,
+  onRetry,
   onShow,
   onUnpin,
   className,
@@ -27,7 +29,9 @@ export function PinsList({
   const { t, i18n } = useTranslation();
   const day = dateFormat(i18n.language, { dateStyle: "medium" });
   return failed ? (
-    <p className={cn("pb-6 text-subhead text-ink-2", className)}>{t("chat.pins.loadFailed")}</p>
+    <div className={cn("pb-6", className)}>
+      <LoadError message={t("chat.pins.loadFailed")} onRetry={onRetry} />
+    </div>
   ) : pins.length === 0 ? (
     <div className={className}>
       <EmptyState

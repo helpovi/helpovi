@@ -68,6 +68,7 @@ interface PanelProps {
   onNewTopic?: (() => void) | undefined;
   pins: ChatPin[];
   pinsFailed: boolean;
+  onPinsRetry: () => void;
   /** Goes to a message of the chat: a pin's, or one a list of the panel names. */
   onShow: ShowMessage;
   /** Several people write in this chat. */
@@ -147,6 +148,7 @@ function PanelTabs({
   onNewTopic,
   pins,
   pinsFailed,
+  onPinsRetry,
   onShow,
   shared,
   onUnpin,
@@ -299,6 +301,7 @@ function PanelTabs({
             name={name}
             pins={pins}
             failed={pinsFailed}
+            onRetry={onPinsRetry}
             onShow={toMessage}
             onUnpin={onUnpin}
           />

@@ -30,6 +30,9 @@ export const shell: Catalog["shell"] = {
     count_other: "Seni bekleyen {{count}} şey var",
     waiting: "Seni bekleyenler",
     waitingNone: "Seni bekleyen başka bir şey yok.",
+    next_one: "Sıradaki ({{count}} kaldı)",
+    next_other: "Sıradaki ({{count}} kaldı)",
+    gone: "Bu artık seni beklemiyor.",
     request: {
       title: "{{person}}, {{name}} Bot’una yazmak istiyor",
       ifAllowed: "İzin verirsen",

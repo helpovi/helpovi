@@ -28,6 +28,9 @@ export const shell = {
     count_other: "{{count}} things wait for you",
     waiting: "Waiting for you",
     waitingNone: "Nothing else waits for you.",
+    next_one: "Next ({{count}} left)",
+    next_other: "Next ({{count}} left)",
+    gone: "This no longer waits for you.",
     request: {
       title: "{{person}} wants to message {{name}}",
       ifAllowed: "If you allow it",

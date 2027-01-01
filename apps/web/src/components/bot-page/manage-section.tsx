@@ -29,8 +29,19 @@ import { client } from "@/utils/orpc";
  * What a person does with the Bot as a whole, at the foot of its page: a file of the Bot to keep
  * (its keys and sign-ins stay here), the Bot as a template to share, a copy under a new name and,
  * for Bots outside the default profile of each computer, Delete, which can be undone for 30 days.
+ * The address says whether Delete is being asked (`deleting`), so a Bot's row menu leads to it.
  */
-export function ManageSection({ bot, takenNames }: { bot: Bot; takenNames: readonly string[] }) {
+export function ManageSection({
+  bot,
+  takenNames,
+  deleting,
+  onDeleting,
+}: {
+  bot: Bot;
+  takenNames: readonly string[];
+  deleting: boolean;
+  onDeleting: (open: boolean) => void;
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { roster } = useShell();
@@ -51,7 +62,6 @@ export function ManageSection({ bot, takenNames }: { bot: Bot; takenNames: reado
   const canDelete = mayDeleteBot(bot);
   const [exporting, setExporting] = useState(false);
   const [sharing, setSharing] = useState(false);
-  const [confirming, setConfirming] = useState(false);
   const hue = hueForBot(bot);
   const name = botButtonName(bot.name);
 
@@ -138,7 +148,7 @@ export function ManageSection({ bot, takenNames }: { bot: Bot; takenNames: reado
           <ButtonRow
             id="bot-delete"
             title={<span className="text-danger">{t("botEditor.delete")}</span>}
-            onClick={() => setConfirming(true)}
+            onClick={() => onDeleting(true)}
           />
         </ListGroup>
       )}
@@ -156,8 +166,8 @@ export function ManageSection({ bot, takenNames }: { bot: Bot; takenNames: reado
       />
       {!canDelete ? null : (
         <DeleteDialog
-          open={confirming}
-          onOpenChange={setConfirming}
+          open={deleting}
+          onOpenChange={onDeleting}
           bot={{ id: bot.id, name: bot.name, hue }}
         />
       )}
@@ -177,10 +187,7 @@ function DeleteDialog({
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { deleting, remove } = useDeleteBot(bot, () => {
-    onOpenChange(false);
-    void navigate({ to: "/", replace: true });
-  });
+  const { deleting, remove } = useDeleteBot(bot, () => void navigate({ to: "/", replace: true }));
   const { roster } = useShell();
   const [successor, setSuccessor] = useState("");
   const others = useBotOptions(

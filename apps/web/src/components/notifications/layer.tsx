@@ -112,22 +112,25 @@ export function NotificationsLayer({
   }, [router, tracker, language, unknownDevice]);
 
   const ready = roster.status === "ready" && roster.connected;
-  useNeedNotices(ready ? roster : null, conversation, {
+  useNeedNotices(ready ? roster : null, groups, conversation, {
     inFront,
     dismiss: (waited) => void toast.dismiss(`needs-${waited}`),
     announce: (need) =>
       void toast(t(needNoticeKey(need), { name: need.bot.name }), {
         id: `needs-${need.conversation}`,
+        description: need.group?.name,
         duration: TOAST_MS,
         icon: <BotFace botId={need.bot.id} hue={hueForBot(need.bot)} size={24} state="waiting" />,
         action: {
           label: t("notifications.toast.view"),
           onClick: () =>
-            void navigate({
-              to: "/bots/$botId",
-              params: { botId: need.bot.id },
-              ...(need.topic ? { search: { topic: need.topic } } : {}),
-            }),
+            void (need.group
+              ? navigate({ to: "/groups/$groupId", params: { groupId: need.group.id } })
+              : navigate({
+                  to: "/bots/$botId",
+                  params: { botId: need.bot.id },
+                  ...(need.topic ? { search: { topic: need.topic } } : {}),
+                })),
         },
       }),
   });

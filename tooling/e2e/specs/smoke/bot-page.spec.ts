@@ -297,6 +297,21 @@ test("the main Bot's page offers no delete", async ({ page, capture }) => {
   await capture("bot-page-main-bot", reach);
 });
 
+test("Delete in a Bot's row menu opens the question on its page, and Cancel leaves the page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await page.goto(`/bots/${fixtures.ada}`);
+  await page.locator(`[data-row-menu="${fixtures.bora}"]`).press("Enter", { timeout: 60_000 });
+  await page.locator('[data-action="delete"]').click();
+  await expect(page).toHaveURL(new RegExp(`/bots/${fixtures.bora}/about\\?delete=true$`));
+  const question = page.locator("dialog[open]");
+  await expect(question.locator('button[name="confirm-delete"]')).toBeVisible({ timeout: 60_000 });
+  await page.keyboard.press("Escape");
+  await expect(question).toHaveCount(0);
+  await expect(page).toHaveURL(new RegExp(`/bots/${fixtures.bora}/about$`));
+});
+
 test("a Bot's name, colour, title, look and model change on its page, stay after a reload and show in the Bot list", async ({
   page,
   owner,

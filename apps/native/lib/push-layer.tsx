@@ -85,7 +85,7 @@ export function NotificationsLayer({
   useNoteOpening(roster, touched);
 
   const ready = roster.status === "ready" && roster.connected;
-  useNeedNotices(ready ? roster : null, conversation, {
+  useNeedNotices(ready ? roster : null, groups, conversation, {
     inFront,
     dismiss: nothing,
     announce: (need) =>
@@ -95,9 +95,11 @@ export function NotificationsLayer({
           label: t("notifications.toast.view"),
           onPress: () =>
             backTo(
-              need.topic
-                ? `/bots/${need.bot.id}?topic=${encodeURIComponent(need.topic)}`
-                : `/bots/${need.bot.id}`,
+              need.group
+                ? `/groups/${need.group.id}`
+                : need.topic
+                  ? `/bots/${need.bot.id}?topic=${encodeURIComponent(need.topic)}`
+                  : `/bots/${need.bot.id}`,
             ),
         },
       }),

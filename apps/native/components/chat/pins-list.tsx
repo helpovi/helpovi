@@ -3,7 +3,7 @@ import { dateFormat } from "@helpovi/core";
 import { useTranslation } from "@helpovi/i18n";
 import { Button, IconButton } from "@helpovi/ui-native/components/button";
 import { Icon } from "@helpovi/ui-native/components/icon";
-import { EmptyState } from "@helpovi/ui-native/components/states";
+import { EmptyState, LoadError } from "@helpovi/ui-native/components/states";
 import { Text } from "@helpovi/ui-native/components/text";
 import { Pin, PinOff } from "lucide-react-native";
 import { View } from "react-native";
@@ -13,12 +13,14 @@ export function PinsList({
   name,
   pins,
   failed,
+  onRetry,
   onShow,
   onUnpin,
 }: {
   name: string;
   pins: ChatPin[];
   failed: boolean;
+  onRetry: () => void;
   onShow: (rowId: number) => void;
   onUnpin: (pin: ChatPin) => void;
 }) {
@@ -26,9 +28,9 @@ export function PinsList({
   const day = dateFormat(i18n.language, { dateStyle: "medium" });
   if (failed)
     return (
-      <Text size="subhead" tone="ink-2" accessibilityRole="alert" className="px-5 pb-6">
-        {t("chat.pins.loadFailed")}
-      </Text>
+      <View className="px-5 pb-6">
+        <LoadError message={t("chat.pins.loadFailed")} onRetry={onRetry} />
+      </View>
     );
   if (pins.length === 0)
     return (

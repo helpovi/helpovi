@@ -1,6 +1,7 @@
-import { type RefObject, useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 
-import { needsOf, startedWaiting, type PersonNeed } from "../notifications/needs.ts";
+import type { GroupsState } from "../groups/use-groups.ts";
+import { groupNeedsOf, needsOf, startedWaiting, type PersonNeed } from "../notifications/needs.ts";
 import type { PresenceTracker } from "../notifications/presence.ts";
 import type { RosterState } from "../react/use-roster.ts";
 import type { RosterRow } from "../roster.ts";
@@ -39,18 +40,40 @@ export function usePresence(
 export const isReplying = (rows: readonly RosterRow[], viewing: string | null): boolean =>
   rows.some((row) => row.id === viewing && (row.face === "thinking" || row.face === "working"));
 
+interface NeedNotices {
+  inFront: () => boolean;
+  announce: (need: PersonNeed) => void;
+  dismiss: (conversation: string) => void;
+}
+
+const NO_ROWS: RosterRow[] = [];
+
 /**
- * Calls `announce` for each conversation in which a Bot starts waiting on the person, other than
- * the one on screen, and `dismiss` for each in which it no longer does. `roster` is null while it is not the server's own.
+ * Calls `announce` for each conversation in which a Bot starts waiting on the person, a group
+ * included, other than the one on screen, and `dismiss` for each in which it no longer does.
+ * `roster` is null while it is not the server's own.
  */
 export function useNeedNotices(
   roster: RosterState | null,
+  groups: GroupsState,
   viewing: string | null,
-  notices: {
-    inFront: () => boolean;
-    announce: (need: PersonNeed) => void;
-    dismiss: (conversation: string) => void;
-  },
+  notices: NeedNotices,
+): void {
+  const rows = roster?.rows ?? null;
+  const here = groups.status === "ready" ? groups.groups : null;
+  const inChats = useMemo(() => rows && needsOf(rows), [rows]);
+  const inGroups = useMemo(() => rows && here && groupNeedsOf(here, rows), [rows, here]);
+  // Apart, since groups come after the roster: what waited in them before is no news either.
+  useStartedNotices(inChats, rows ?? NO_ROWS, viewing, notices);
+  useStartedNotices(inGroups, NO_ROWS, viewing, notices);
+}
+
+/** One list of needs told as it changes; null while it is not known. */
+function useStartedNotices(
+  needs: readonly PersonNeed[] | null,
+  rows: readonly RosterRow[],
+  viewing: string | null,
+  notices: NeedNotices,
 ): void {
   const seen = useRef<Set<string> | null>(null);
   const latest = useRef(notices);
@@ -64,9 +87,9 @@ export function useNeedNotices(
     [],
   );
   useEffect(() => {
-    const { now, fresh } = startedWaiting(seen.current, needsOf(roster?.rows ?? []), viewing);
+    const { now, fresh } = startedWaiting(seen.current, needs ?? [], viewing);
     // A disconnected machine can temporarily hide an ask. Its return is not another ask.
-    for (const row of roster?.rows ?? []) {
+    for (const row of rows) {
       if (row.face !== "offline") continue;
       for (const id of seen.current ?? [])
         if (id === row.id || id.startsWith(`${row.id}/`)) now.add(id);
@@ -74,10 +97,10 @@ export function useNeedNotices(
     for (const id of seen.current ?? []) {
       if (!now.has(id)) latest.current.dismiss(id);
     }
-    seen.current = roster ? now : null;
+    seen.current = needs ? now : null;
     if (!latest.current.inFront()) return;
     for (const need of fresh) latest.current.announce(need);
-  }, [roster, viewing]);
+  }, [needs, rows, viewing]);
 }
 
 /** The offer of notifications, made once per visit right after a reply lands. */

@@ -795,6 +795,7 @@ export function ChatScreen({
     onNewTopic: startTopic,
     pins: pins.pins,
     pinsFailed: pins.failed,
+    onPinsRetry: pins.retry,
     onShow: showRow,
     shared: audience !== null,
     onUnpin: (pin: ChatPin) => void pins.unpin(pin),

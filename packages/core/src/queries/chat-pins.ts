@@ -80,5 +80,6 @@ export function useChatPins(botId: string, topic: string | null) {
     [pinned, pin, unpin],
   );
   const value = useMemo(() => ({ pinned, toggle }), [pinned, toggle]);
-  return { pins, loaded: list.isSuccess, failed: list.isError, value, unpin };
+  const retry = () => void list.refetch();
+  return { pins, loaded: list.isSuccess, failed: list.isError, retry, value, unpin };
 }
