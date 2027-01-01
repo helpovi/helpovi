@@ -18,6 +18,7 @@ import { ChevronRight } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";
+import { KeptWords } from "@/components/kept-words";
 import { Notice } from "@/components/states";
 
 import { CheckField, Choices, Field } from "./controls";
@@ -131,6 +132,7 @@ export function NewRoutineSheet({
           review={form.review}
           checks={form.owner}
           problem={problem}
+          onDiscard={form.found ? form.discard : undefined}
           onBack={() => form.pick({ page: "pick" })}
           onSubmit={form.submit}
         />
@@ -218,6 +220,7 @@ function PageForm({
   review,
   checks,
   problem,
+  onDiscard,
   onBack,
   onSubmit,
 }: {
@@ -234,6 +237,8 @@ function PageForm({
   /** Only an owner sets a check, which runs on the server itself. */
   checks: boolean;
   problem: DraftProblem | null;
+  /** Drops what was filled in on an earlier visit; missing when the form started empty. */
+  onDiscard: (() => void) | undefined;
   onBack: () => void;
   onSubmit: () => void;
 }) {
@@ -273,6 +278,7 @@ function PageForm({
         </SkeletonGroup>
       ) : (
         <>
+          {onDiscard ? <KeptWords onDiscard={onDiscard} /> : null}
           {view.page === "own" ? (
             <Field label={t("routines.form.what", { name: botName })} labelFor={what}>
               <Textarea

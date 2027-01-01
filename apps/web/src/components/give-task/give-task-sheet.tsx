@@ -19,6 +19,7 @@ import { composerField } from "@/components/chat/composer-parts";
 import { DateField } from "@/components/date-field";
 import { FILE_ICONS } from "@/components/files/icons";
 import { usePlaceName } from "@/components/for-you/reminders";
+import { KeptWords } from "@/components/kept-words";
 import { Keys } from "@/components/palette/keys";
 import { applePlatform } from "@/components/palette/state";
 import { useBotMachines } from "@/components/roster/machines";
@@ -56,8 +57,8 @@ export function GiveTaskSheet({
   start?: GiveStart;
 }) {
   const { t } = useTranslation();
-  // The sheet mounts its content on each opening and drops it on closing, so the form starts empty
-  // every time and a send still on its way is let go instead of answering the next opening.
+  // The sheet mounts its content on each opening and drops it on closing, so a send still on its way
+  // is let go instead of answering the next opening. The words not given yet are kept by the hook.
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title={t("shell.give.title")} width="wide">
       <GiveTask close={() => onOpenChange(false)} botId={botId} start={start} />
@@ -212,6 +213,7 @@ function GiveTask({
       noValidate
       className="-mx-1 flex flex-col gap-4.5 pb-[calc(4px+env(safe-area-inset-bottom))] min-[900px]:mx-1 min-[900px]:gap-5 min-[900px]:pb-1"
     >
+      {give.found ? <KeptWords onDiscard={give.discard} /> : null}
       <div>
         <label htmlFor={ids.what} className={LABEL}>
           {t("shell.give.what")}

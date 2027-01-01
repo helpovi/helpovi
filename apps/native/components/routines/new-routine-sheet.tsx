@@ -21,6 +21,7 @@ import { ChevronLeft, ChevronRight, TriangleAlert } from "lucide-react-native";
 import { useRef } from "react";
 import { I18nManager, View } from "react-native";
 
+import { KeptWords } from "@/components/kept-words";
 import { go } from "@/lib/go";
 
 import { CheckField, Choices, Field, FooterNote } from "./controls";
@@ -122,6 +123,7 @@ export function NewRoutineSheet({
             review={form.review}
             checks={form.owner}
             problem={problem}
+            onDiscard={form.found ? form.discard : undefined}
             onBack={() => form.pick({ page: "pick" })}
             onSubmit={form.submit}
           />
@@ -219,6 +221,7 @@ function PageForm({
   review,
   checks,
   problem,
+  onDiscard,
   onBack,
   onSubmit,
 }: {
@@ -235,6 +238,8 @@ function PageForm({
   /** Only an owner sets a check, which runs on the server itself. */
   checks: boolean;
   problem: DraftProblem | null;
+  /** Drops what was filled in on an earlier visit; missing when the form started empty. */
+  onDiscard: (() => void) | undefined;
   onBack: () => void;
   onSubmit: () => void;
 }) {
@@ -261,6 +266,7 @@ function PageForm({
         <ListSkeleton rows={2} />
       ) : (
         <>
+          {onDiscard ? <KeptWords onDiscard={onDiscard} /> : null}
           {view.page === "own" ? (
             <View className="gap-2">
               <TextField

@@ -5,10 +5,8 @@ import {
   cardMoves,
   cardQuestions,
   type CardSource,
-  checkDraft,
   checkStory,
   doneProblem,
-  joinSource,
   splitSource,
 } from "@helpovi/core";
 import {
@@ -23,6 +21,7 @@ import {
   useAnswerFiles,
   useAssignCard,
   useCard,
+  useCardWords,
   useCardChoices,
   useCardNote,
   useCeilingNote,
@@ -81,6 +80,7 @@ import {
 import { CardCost } from "@/components/company/work-cost";
 import { KeptAnswers } from "@/components/for-you/kept-answers";
 import { ShowInChat, usePlaceName } from "@/components/for-you/reminders";
+import { KeptWords } from "@/components/kept-words";
 import { PersonMark } from "@/components/marks";
 import { PlanLine } from "@/components/plans/plan-line";
 import { Folded } from "@/components/settings/server-parts";
@@ -239,8 +239,7 @@ function History({ card, bots }: { card: CardView; bots: Bot[] }) {
 function Comments({ card, bot, bots }: { card: CardView; bot: Bot | undefined; bots: Bot[] }) {
   const { t } = useTranslation();
   const when = useWhen();
-  const [text, setText] = useState("");
-  const { pending, send } = useCommentCard(card.id, () => setText(""));
+  const { text, setText, pending, send } = useCommentCard(card.id);
   const choices = useCardChoices(
     card.id,
     !card.transferTo && card.comments.some(({ author }) => bots.some(({ id }) => id === author)),
@@ -310,7 +309,7 @@ function Comments({ card, bot, bots }: { card: CardView; bot: Bot | undefined; b
               variant="primary"
               disabled={!text.trim()}
               busy={pending}
-              onPress={() => send(text.trim())}
+              onPress={send}
             >
               {t("board.card.send")}
             </Button>
@@ -327,23 +326,18 @@ function Comments({ card, bot, bots }: { card: CardView; bot: Bot | undefined; b
  */
 function EditSheet({ card, bots, onClose }: { card: CardView; bots: Bot[]; onClose: () => void }) {
   const { t } = useTranslation();
-  const [title, setTitle] = useState(card.title);
-  // Where the card was taken from is no part of the words a person edits, and stays.
-  const { body: kept, source } = splitSource(card.body);
-  const [body, setBody] = useState(kept);
-  const [check, setCheck] = useState(() => checkDraft(card));
-  const [checkChanged, setCheckChanged] = useState(false);
-  const [handling, setHandling] = useState(card.handling);
+  const kept = useCardWords(card);
+  const { change, words } = kept;
+  const { title, body, check, handling } = kept.form;
   const running = card.status === "running";
   const worker = bots.find((each) => each.id === card.botId);
-  const edit = useEditCard(card.id, onClose);
-  const task = useChangeTask(card.id, worker, onClose);
+  const saved = () => {
+    kept.done();
+    onClose();
+  };
+  const edit = useEditCard(card.id, saved);
+  const task = useChangeTask(card.id, worker, saved);
   const save = () => {
-    const words = {
-      title: title.trim(),
-      body: joinSource(body.trim(), source),
-      ...(checkChanged ? { check } : {}),
-    };
     if (running) task.save({ ...words, handling });
     // The run may end while the sheet is open, and the choice made in it still counts.
     else edit.save(handling === card.handling ? words : { ...words, handling });
@@ -367,6 +361,9 @@ function EditSheet({ card, bots, onClose }: { card: CardView; bots: Bot[]; onClo
       }
     >
       <View className="gap-5 px-5">
+        {kept.found || kept.clash ? (
+          <KeptWords clash={kept.clash} onDiscard={kept.discard} />
+        ) : null}
         {running ? (
           <Text size="subhead" tone="ink-2">
             {t("board.change.note", { bot: worker?.name ?? t("board.unknownBot") })}
@@ -375,26 +372,25 @@ function EditSheet({ card, bots, onClose }: { card: CardView; bots: Bot[]; onClo
         <Field
           label={t("board.newCard.name")}
           value={title}
-          onChangeText={setTitle}
+          onChangeText={(next) => change({ title: next })}
           maxLength={200}
         />
         <Field
           label={t("board.newCard.details")}
           value={body}
-          onChangeText={setBody}
+          onChangeText={(next) => change({ body: next })}
           maxLength={10_000}
           multiline
         />
         <CheckFields
           value={check}
-          onChange={(next) => {
-            setCheck(next);
-            setCheckChanged(true);
-          }}
+          onChange={(next) => change({ check: next })}
           maker={card.maker ?? card.botId ?? ""}
           bots={bots}
         />
-        {running ? <HandlingChoice value={handling} onChange={setHandling} /> : null}
+        {running ? (
+          <HandlingChoice value={handling} onChange={(next) => change({ handling: next })} />
+        ) : null}
       </View>
     </Sheet>
   );

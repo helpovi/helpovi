@@ -1,9 +1,10 @@
+import { holdsUnsaved, watchUnsaved } from "@helpovi/core/queries";
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useSyncExternalStore } from "react";
 
 /*
  * What this page would lose if it closed: a call, a recording, an upload, files waiting to be
- * sent, words typed into a form. The desktop app closes the page of a hidden window to free its
+ * sent, words typed into a form or kept from one. The desktop app closes the page of a hidden window to free its
  * memory, and leaves one that holds something open (`lib/desktop.ts`).
  */
 
@@ -43,7 +44,10 @@ function onInput(event: Event): void {
 if (typeof document !== "undefined")
   document.addEventListener("input", onInput, { capture: true, passive: true });
 
-/** Whether the page holds something now. Typed words count until the person moves to another page. */
+/**
+ * Whether the page holds something now. Typed words count until the person moves to another page,
+ * and those a form keeps until they are sent or dropped.
+ */
 export function usePageHeld(): boolean {
   const path = useRouterState({ select: ({ location }) => location.pathname });
   useEffect(() => {
@@ -54,9 +58,13 @@ export function usePageHeld(): boolean {
   return useSyncExternalStore(
     (listener) => {
       listeners.add(listener);
-      return () => listeners.delete(listener);
+      const unwatch = watchUnsaved(listener);
+      return () => {
+        listeners.delete(listener);
+        unwatch();
+      };
     },
-    () => typed || holds.size > 0,
+    () => typed || holds.size > 0 || holdsUnsaved(),
     () => false,
   );
 }

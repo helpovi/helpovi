@@ -1,4 +1,5 @@
 import { isImageType } from "@helpovi/core";
+import type { useUnsaved } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -15,40 +16,62 @@ export interface PickedFile {
   preview?: string;
 }
 
-/** The files a form holds until it is sent; the desktop app keeps the page while there are any. */
-export function usePickedFiles() {
-  const [files, setFiles] = useState<PickedFile[]>([]);
-  const counter = useRef(0);
+/** Where a form keeps its files past its own closing, as `useUnsaved` returns it. */
+type KeptFiles = ReturnType<typeof useUnsaved<PickedFile[]>>;
+
+const NONE: PickedFile[] = [];
+// Kept files outlive their form, so their keys never start again.
+let counter = 0;
+
+/**
+ * The files a form holds until it is sent, or in `kept` until it lets go of them; the desktop app
+ * keeps the page while there are any.
+ */
+export function usePickedFiles(kept?: KeptFiles) {
+  const own = useState<PickedFile[] | null>(null);
+  const [picks, setFiles] = kept ?? own;
+  const files = picks ?? NONE;
+  const stays = kept !== undefined;
   const held = useRef(files);
   held.current = files;
   usePageHold(files.length > 0);
   useEffect(
     () => () => {
+      if (stays) return;
       for (const { preview } of held.current) if (preview) URL.revokeObjectURL(preview);
     },
-    [],
+    [stays],
   );
-  const add = useCallback((picked: readonly File[]) => {
-    const added = picked.map((file): PickedFile => {
-      counter.current += 1;
-      return {
-        key: `${counter.current}-${file.name}`,
-        file,
-        ...(isImageType(file.type) ? { preview: URL.createObjectURL(file) } : {}),
-      };
-    });
-    setFiles((all) => [...all, ...added]);
-  }, []);
-  const remove = useCallback((key: string) => {
-    const gone = held.current.find((each) => each.key === key);
-    if (gone?.preview) URL.revokeObjectURL(gone.preview);
-    setFiles((all) => all.filter((each) => each.key !== key));
-  }, []);
+  const add = useCallback(
+    (picked: readonly File[]) => {
+      const added = picked.map((file): PickedFile => {
+        counter += 1;
+        return {
+          key: `${counter}-${file.name}`,
+          file,
+          ...(isImageType(file.type) ? { preview: URL.createObjectURL(file) } : {}),
+        };
+      });
+      if (added.length) setFiles((all) => [...(all ?? NONE), ...added]);
+    },
+    [setFiles],
+  );
+  const remove = useCallback(
+    (key: string) => {
+      const gone = held.current.find((each) => each.key === key);
+      if (gone?.preview) URL.revokeObjectURL(gone.preview);
+      setFiles((all) => {
+        const left = (all ?? NONE).filter((each) => each.key !== key);
+        return left.length ? left : null;
+      });
+    },
+    [setFiles],
+  );
   /** Empties the list; the previews go on with whoever takes the files. */
   const take = useCallback(() => {
     held.current = [];
-    setFiles([]);
-  }, []);
+    setFiles(null);
+  }, [setFiles]);
   return { files, add, remove, take };
 }
 

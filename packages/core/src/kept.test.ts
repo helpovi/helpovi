@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import { draftStore, syncedDrafts, type DraftContent } from "./chat/drafts.ts";
 import { asideKey, readKept, type KeptForm } from "./kept.ts";
+import { changedForm, rebasedForm } from "./queries/unsaved.ts";
 
 const store = (held: Map<string, string>) => ({
   getItem: (key: string) => held.get(key) ?? null,
@@ -26,6 +27,25 @@ const two: KeptForm<Two> = {
       : { success: false },
 };
 const fromOne = (value: unknown) => (Array.isArray(value) ? { open: null, all: value } : value);
+
+test("a form is kept from its first change until it stands as it started", () => {
+  const blank = { title: "", waitsFor: [] as string[] };
+  const typed = changedForm(null, blank, { title: "Plan" });
+  assert.deepEqual(typed, { title: "Plan", waitsFor: [] });
+  assert.equal(changedForm(typed, blank, { title: "" }), null);
+  assert.equal(changedForm(null, blank, { waitsFor: [] }), null);
+});
+
+test("an edit takes in what was saved meanwhile and says when both changed one part", () => {
+  const from = { title: "Plan", body: "", hours: [9] };
+  const mine = { ...from, title: "Budget plan" };
+  assert.deepEqual(rebasedForm(mine, from, { ...from, hours: [9, 17] }), {
+    form: { title: "Budget plan", body: "", hours: [9, 17] },
+    clash: false,
+  });
+  const clashed = rebasedForm(mine, from, { ...from, title: "Travel plan" });
+  assert.deepEqual([clashed.form.title, clashed.clash], ["Budget plan", true]);
+});
 
 test("an earlier release's value is carried over once, and going back finds it again", () => {
   const held = new Map([["list", '["ada"]']]);

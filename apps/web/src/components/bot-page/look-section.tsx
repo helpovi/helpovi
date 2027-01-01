@@ -54,6 +54,11 @@ export function SaveBar({ edit, formId }: { edit: BotEdit; formId: string }) {
             : t("botEditor.saveFailed")}
         </Notice>
       ) : null}
+      {edit.clash ? (
+        <Notice tone="warning" role="status" className="mb-3">
+          {t("botPage.look.overtaken")}
+        </Notice>
+      ) : null}
       <div className="flex gap-2">
         <Button
           variant="secondary"

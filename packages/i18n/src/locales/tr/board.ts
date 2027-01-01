@@ -22,6 +22,11 @@ export const board: Catalog["board"] = {
   all: "Tümü",
   byColumn: "Sütun",
   laneEmpty: "{{column}}, boş",
+  kept: {
+    line: "Daha önce yazdıkların duruyor.",
+    clash: "Bu arada aynı yeri başkası da değiştirdi. Kaydedersen seninki geçer.",
+    discard: "Temizle",
+  },
   search: {
     label: "Görevlerde ara",
     close: "Aramayı kapat",

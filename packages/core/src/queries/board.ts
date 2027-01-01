@@ -21,12 +21,14 @@ import {
   type CardMove,
   cardMoves,
   checkAttachments,
+  checkDraft,
   type CheckDraft,
   dateFormat,
   dayKey,
   doneInput,
   fileSize,
   findIn,
+  joinSource,
   MAX_ATTACHMENT_BYTES,
   MAX_ATTACHMENTS,
   moveOnBoard,
@@ -34,6 +36,7 @@ import {
   relativeTime,
   restoreTarget,
   rosterWords,
+  splitSource,
   todaysWork,
   useBoardTicks,
 } from "../index.ts";
@@ -41,6 +44,7 @@ import { useApi } from "./api.ts";
 import { useCardNote } from "./card-note.ts";
 import { useCheckProblem } from "./board-check.ts";
 import { errorCodeOf } from "./error-key.ts";
+import { dropUnsaved, useUnsaved, useUnsavedEdit, useUnsavedForm } from "./unsaved.ts";
 
 /** The Bots with the names their machines give them, the same on cards, filters and choices. */
 export function useNamedBots(machines: ReadonlyMap<string, { botName: string }>) {
@@ -502,21 +506,55 @@ export function useAssignCard(card: CardView, bots: readonly Bot[]) {
   };
 }
 
-/** Adds a comment to a card; `onSent` runs once it is there. */
-export function useCommentCard(id: string, onSent: () => void) {
+/** A comment on a card: its words, kept for that card until they are sent, and the sending. */
+export function useCommentCard(id: string) {
   const { t } = useTranslation();
-  const { orpc, tell } = useApi();
+  const { client, orpc, tell } = useApi();
+  const placeOf = (card: string) => `card-comment/${card}`;
+  const [text, setText] = useUnsaved<string>(placeOf(id));
   const change = useCardChange(id);
   const send = useMutation(
     orpc.board.comment.mutationOptions({
-      onSuccess: (next) => {
+      onSuccess: (next, sent) => {
         change.settle(next);
-        onSent();
+        dropUnsaved<string>(client, placeOf(sent.id), (now) => now.trim() === sent.text);
       },
       onError: () => tell({ tone: "error", text: t("board.card.commentFailed") }),
     }),
   );
-  return { pending: send.isPending, send: (text: string) => send.mutate({ id, text }) };
+  const words = text?.trim() ?? "";
+  return {
+    text: text ?? "",
+    setText: (next: string) => setText(next || null),
+    pending: send.isPending,
+    send: () => {
+      if (words && !send.isPending) send.mutate({ id, text: words });
+    },
+  };
+}
+
+/**
+ * A card's words, what done means and how its Bot handles it while a person edits them, kept for
+ * that card until they are saved or discarded. `words` is what to save.
+ */
+export function useCardWords(card: CardView) {
+  // Where the card was taken from is no part of the words a person edits, and stays.
+  const { saved, source } = useMemo(() => {
+    const { body, source } = splitSource(card.body);
+    const saved = { title: card.title, body, check: checkDraft(card), handling: card.handling };
+    return { saved, source };
+  }, [card]);
+  const edit = useUnsavedEdit(`card-edit/${card.id}`, saved);
+  const { title, body, check } = edit.form;
+  const checkChanged = JSON.stringify(check) !== JSON.stringify(saved.check);
+  return {
+    ...edit,
+    words: {
+      title: title.trim(),
+      body: joinSource(body.trim(), source),
+      ...(checkChanged ? { check } : {}),
+    },
+  };
 }
 
 /** Changes a card's words, what done means and who checks it; `onSaved` runs once Hermes has it. */
@@ -775,6 +813,39 @@ export interface NewCard {
   waits: readonly Waitable[];
   files: readonly File[];
   until?: number;
+}
+
+/** What a person filled in for a new task; its files are kept by the client that picked them. */
+export interface NewCardForm extends Pick<NewCard, "title" | "body" | "goalMode" | "priority"> {
+  /** Null while the first Bot stands picked, empty for nobody yet. */
+  botId: string | null;
+  check: CheckDraft;
+  handling: CardHandling;
+  moment: Moment | null;
+  waits: Waitable[];
+}
+const NEW_CARD = "new-card";
+const EMPTY_CARD: NewCardForm = {
+  title: "",
+  body: "",
+  goalMode: false,
+  priority: "normal",
+  botId: null,
+  check: checkDraft(),
+  handling: "handle",
+  moment: null,
+  waits: [],
+};
+
+/** The new task's form, kept while it is closed until the task is made or the person discards it. */
+export function useNewCardForm() {
+  const { client } = useApi();
+  return {
+    ...useUnsavedForm(NEW_CARD, EMPTY_CARD),
+    /** Lets go of the words once the task of that title was made. */
+    made: (title: string) =>
+      dropUnsaved<NewCardForm>(client, NEW_CARD, (now) => now.title === title),
+  };
 }
 
 /**

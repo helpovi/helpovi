@@ -58,6 +58,8 @@ export const botPage = {
     title: "Look and behaviour",
     save: "Save changes",
     discard: "Discard",
+    overtaken:
+      "Someone changed the same part meanwhile. Save puts yours in its place, Discard shows theirs.",
   },
   initiative: {
     title: "What it brings up",

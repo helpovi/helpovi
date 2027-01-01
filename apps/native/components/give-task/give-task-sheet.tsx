@@ -12,7 +12,7 @@ import { Segmented } from "@helpovi/ui-native/components/segmented";
 import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { Text } from "@helpovi/ui-native/components/text";
 import { ArrowUpRight, CornerUpLeft, X } from "lucide-react-native";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 
 import { PickFiles } from "@/components/board/pick-files";
@@ -21,6 +21,7 @@ import { BotFace } from "@/components/bot-face";
 import { DateField } from "@/components/date-field";
 import { FILE_ICONS } from "@/components/files/icons";
 import { usePlaceName } from "@/components/for-you/reminders";
+import { KeptWords } from "@/components/kept-words";
 import { useBotMachines } from "@/components/roster/machines";
 import { ClockChoice } from "@/components/routines/clock-choice";
 import { Choices } from "@/components/routines/controls";
@@ -31,9 +32,9 @@ import { removeTemporary } from "@/lib/temporary-files";
 import { LocalFile } from "@/lib/local-file";
 import { useSession } from "@/lib/session";
 
-/** Lets go of the copies this phone holds of the files. */
-const forget = (files: readonly File[]) => {
-  for (const file of files) if (file instanceof LocalFile) removeTemporary(file.uri);
+/** Lets go of the copy this phone holds of a file. */
+const forget = (file: File) => {
+  if (file instanceof LocalFile) removeTemporary(file.uri);
 };
 
 /**
@@ -56,8 +57,8 @@ export function GiveTaskSheet({
   /** What was taken from a chat, filled in for the person to change. */
   start?: GiveStart;
 }) {
-  // The form lives from one opening until its sheet has left, so each starts empty and a send still
-  // on its way is let go instead of answering the next opening.
+  // The form lives from one opening until its sheet has left, so a send still on its way is let go
+  // instead of answering the next opening. The words not given yet are kept by the hook.
   const [shown, setShown] = useState(open);
   if (open && !shown) setShown(true);
   if (!shown) return null;
@@ -114,11 +115,10 @@ function GiveTask({
     machines: useBotMachines(),
     sender: useSession().client,
     start,
+    letGo: forget,
   });
   const { options, botId, whoNote, needsTarget, nameOf, attached } = give;
   const { when, draft, setDraftPart, scheduled, late, busy, failed, given } = give;
-  const left = useEffectEvent(() => forget(attached.map(({ file }) => file)));
-  useEffect(() => () => left(), []);
   // Where the sheet leads once it has left; a page opened before that would stand behind it.
   const next = useRef<(() => void) | null>(null);
   const seeGiven = (made: Given) => {
@@ -129,10 +129,6 @@ function GiveTask({
           : `/bots/${made.botId}/routines/${made.routineId}`,
       );
     close();
-  };
-  const again = () => {
-    forget(attached.map(({ file }) => file));
-    give.reset();
   };
 
   return (
@@ -152,7 +148,7 @@ function GiveTask({
             <Button testID="give-see" size="lg" onPress={() => seeGiven(given)}>
               {given.kind === "card" ? t("shell.give.seeBoard") : t("shell.give.seeRoutine")}
             </Button>
-            <Button testID="give-again" variant="primary" size="lg" onPress={again}>
+            <Button testID="give-again" variant="primary" size="lg" onPress={give.reset}>
               {t("shell.give.again")}
             </Button>
           </View>
@@ -212,6 +208,11 @@ function GiveTask({
         </View>
       ) : (
         <View className="gap-5">
+          {give.found ? (
+            <View className="px-5">
+              <KeptWords onDiscard={give.discard} />
+            </View>
+          ) : null}
           <View className="gap-2 px-5">
             <Field
               testID="give-what"
@@ -240,10 +241,7 @@ function GiveTask({
                   icon={X}
                   label={t("shell.give.detach", { name: file.name })}
                   disabled={busy}
-                  onPress={() => {
-                    give.detach(key);
-                    forget([file]);
-                  }}
+                  onPress={() => give.detach(key)}
                 />
               </View>
             ))}

@@ -5,10 +5,8 @@ import {
   cardMoves,
   cardQuestions,
   type CardSource,
-  checkDraft,
   checkStory,
   doneProblem,
-  joinSource,
   splitSource,
 } from "@helpovi/core";
 import {
@@ -23,6 +21,7 @@ import {
   useAnswerFiles,
   useAssignCard,
   useCard,
+  useCardWords,
   useCardChoices,
   useCeilingNote,
   useCardNote,
@@ -78,6 +77,7 @@ import {
 import { CardCost } from "@/components/company/work-cost";
 import { KeptAnswers } from "@/components/for-you/kept-answers";
 import { ShowInChat, usePlaceName } from "@/components/for-you/reminders";
+import { KeptWords } from "@/components/kept-words";
 import { Page } from "@/components/page";
 import { PlanLine } from "@/components/plans/plan-line";
 import { PersonMark } from "@/components/person-mark";
@@ -240,15 +240,14 @@ function Comments({ card, bot, bots }: { card: CardView; bot: Bot | undefined; b
   const when = useWhen();
   const hintId = useId();
   const fieldId = useId();
-  const [text, setText] = useState("");
-  const { pending, send } = useCommentCard(card.id, () => setText(""));
+  const { text, setText, pending, send } = useCommentCard(card.id);
   const choices = useCardChoices(
     card.id,
     !card.transferTo && card.comments.some(({ author }) => bots.some(({ id }) => id === author)),
   );
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!card.transferTo && text.trim()) send(text.trim());
+    if (!card.transferTo) send();
   };
   return (
     <>
@@ -369,17 +368,17 @@ function EditSheet({
 }) {
   const { t } = useTranslation();
   const formId = useId();
-  const [title, setTitle] = useState(card.title);
-  // Where the card was taken from is no part of the words a person edits, and stays.
-  const { body: kept, source } = splitSource(card.body);
-  const [body, setBody] = useState(kept);
-  const [check, setCheck] = useState(() => checkDraft(card));
-  const [checkChanged, setCheckChanged] = useState(false);
-  const [handling, setHandling] = useState(card.handling);
+  const kept = useCardWords(card);
+  const { change, words } = kept;
+  const { title, body, check, handling } = kept.form;
   const running = card.status === "running";
   const worker = bots.find((each) => each.id === card.botId);
-  const edit = useEditCard(card.id, () => onOpenChange(false));
-  const task = useChangeTask(card.id, worker, () => onOpenChange(false));
+  const saved = () => {
+    kept.done();
+    onOpenChange(false);
+  };
+  const edit = useEditCard(card.id, saved);
+  const task = useChangeTask(card.id, worker, saved);
   const saveLabel = t(running ? "board.change.title" : "board.card.save");
   return (
     <Sheet
@@ -406,16 +405,14 @@ function EditSheet({
         onSubmit={(event) => {
           event.preventDefault();
           if (!title.trim()) return;
-          const words = {
-            title: title.trim(),
-            body: joinSource(body.trim(), source),
-            ...(checkChanged ? { check } : {}),
-          };
           if (running) task.save({ ...words, handling });
           // The run may end while the sheet is open, and the choice made in it still counts.
           else edit.save(handling === card.handling ? words : { ...words, handling });
         }}
       >
+        {kept.found || kept.clash ? (
+          <KeptWords clash={kept.clash} onDiscard={kept.discard} />
+        ) : null}
         {running ? (
           <p className="text-footnote text-pretty text-ink-2 compact:text-subhead">
             {t("board.change.note", { bot: worker?.name ?? t("board.unknownBot") })}
@@ -428,7 +425,7 @@ function EditSheet({
               value={title}
               maxLength={200}
               aria-describedby={describedBy}
-              onChange={(event) => setTitle(event.target.value)}
+              onChange={(event) => change({ title: event.target.value })}
             />
           )}
         </Field>
@@ -440,21 +437,20 @@ function EditSheet({
               rows={6}
               maxLength={10_000}
               aria-describedby={describedBy}
-              onChange={(event) => setBody(event.target.value)}
+              onChange={(event) => change({ body: event.target.value })}
               className="min-h-36"
             />
           )}
         </Field>
         <CheckFields
           value={check}
-          onChange={(next) => {
-            setCheck(next);
-            setCheckChanged(true);
-          }}
+          onChange={(next) => change({ check: next })}
           maker={card.maker ?? card.botId ?? ""}
           bots={bots}
         />
-        {running ? <HandlingChoice value={handling} onChange={setHandling} /> : null}
+        {running ? (
+          <HandlingChoice value={handling} onChange={(next) => change({ handling: next })} />
+        ) : null}
       </form>
     </Sheet>
   );

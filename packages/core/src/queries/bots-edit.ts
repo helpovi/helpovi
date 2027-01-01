@@ -12,26 +12,43 @@ import {
   botDraftReady,
   editedBotInput,
   isRefused,
+  rebaseBotDraft,
 } from "../index.ts";
 import { useApi } from "./api.ts";
+import { useUnsaved } from "./unsaved.ts";
 
 export type BotEdit = ReturnType<typeof useBotEdit>;
 
 /**
  * The Bot's look and what it is told as the page edits them: the draft over the Bot as it is saved,
  * whether anything changed, and the save, which reads every list again so the Bot shows its new
- * self everywhere.
+ * self everywhere. An edit stays when the page is left. When the Bot was changed meanwhile, the
+ * person's own changes go over it, and `clash` says that one of them replaces somebody else's.
  */
 export function useBotEdit(details: BotDetails) {
   const { t } = useTranslation();
   const { client, tell } = useApi();
   const queryClient = useQueryClient();
   const original = useMemo(() => botDraftFromDetails(details, hueForBot(details.bot)), [details]);
-  const [edited, setEdited] = useState<BotDraft | null>(null);
+  const [edited, setEdited] = useUnsaved<{ draft: BotDraft; from: BotDraft; clash: boolean }>(
+    `bot-edit/${details.bot.id}`,
+  );
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState<"lost" | "failed" | null>(null);
-  const draft = edited ?? original;
-  const changed = edited !== null && botDraftChanged(edited, original);
+  const over = useMemo(
+    () => edited && rebaseBotDraft(edited.draft, edited.from, original),
+    [edited, original],
+  );
+  const draft = over?.draft ?? original;
+  const changed = over !== null && botDraftChanged(over.draft, original);
+  const clash = changed && !saving && (over.clash || edited?.clash === true);
+  const change = (next: BotDraft) =>
+    // Compared to the letter, so a space typed at an end stays in its field.
+    setEdited(
+      JSON.stringify(next) === JSON.stringify(original)
+        ? null
+        : { draft: next, from: original, clash },
+    );
   const ready = botDraftReady(draft, original);
 
   const save = async () => {
@@ -60,7 +77,7 @@ export function useBotEdit(details: BotDetails) {
     setFailed(null);
   };
 
-  return { draft, original, change: setEdited, changed, ready, saving, failed, save, discard };
+  return { draft, original, change, changed, clash, ready, saving, failed, save, discard };
 }
 
 const SETTLE_MS = 650;

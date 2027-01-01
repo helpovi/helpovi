@@ -7,6 +7,8 @@ import { Field } from "@helpovi/ui-native/components/field";
 import { Sheet } from "@helpovi/ui-native/components/sheet";
 import { View } from "react-native";
 
+import { KeptWords } from "@/components/kept-words";
+
 import { CheckField, FooterNote } from "./controls";
 import { WhenFields } from "./when-fields";
 
@@ -47,6 +49,9 @@ export function EditRoutineSheet({
       }
     >
       <View className="gap-6 px-5">
+        {form.found || form.clash ? (
+          <KeptWords clash={form.clash} onDiscard={form.discard} />
+        ) : null}
         <Field
           testID="routine-name"
           label={t("routines.form.name")}

@@ -16,6 +16,7 @@ import {
   editedBotInput,
   instructionsIssue,
   newBotInput,
+  rebaseBotDraft,
 } from "./draft.ts";
 import { editStarter, halfWritten, withStarter } from "./starters.ts";
 
@@ -65,6 +66,21 @@ test("choosing how a Bot answers never touches its instructions", () => {
   const input = editedBotInput(draft, original);
   assert.equal(input.soul, undefined);
   assert.deepEqual(input.answerStyle, { tone: "direct", length: "short", rules: "No tables." });
+});
+
+test("an edit left open takes what somebody else saved, and says when both changed one part", () => {
+  const from = botDraftFromDetails(details(`${OPENING}\n\n${OWN}\n`), 265);
+  const draft = editBotDraft(from, { name: "Nora" });
+  const other = editBotDraft(from, { role: "Travel" });
+  const both = rebaseBotDraft(draft, from, other);
+  assert.equal(both.clash, false);
+  assert.equal(both.draft.name, "Nora");
+  assert.equal(both.draft.role, "Travel");
+  assert.equal(both.draft.soul, `# Nora\n\nYou are Nora. You help with: Travel.\n\n${OWN}\n`);
+
+  const clashed = rebaseBotDraft(draft, from, editBotDraft(from, { name: "Ada" }));
+  assert.equal(clashed.clash, true);
+  assert.equal(clashed.draft.name, "Nora");
 });
 
 test("a new name or purpose rewrites only the opening Helpovi wrote", () => {

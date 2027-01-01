@@ -62,6 +62,8 @@ export const botPage: Catalog["botPage"] = {
     title: "Görünüş ve davranış",
     save: "Değişiklikleri kaydet",
     discard: "Vazgeç",
+    overtaken:
+      "Bu arada aynı yeri başkası da değiştirdi. Kaydedersen seninki geçer, vazgeçersen onunkini görürsün.",
   },
   initiative: {
     title: "Kendiliğinden getirdikleri",

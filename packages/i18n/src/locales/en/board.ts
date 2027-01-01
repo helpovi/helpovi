@@ -20,6 +20,11 @@ export const board = {
   all: "All",
   byColumn: "Column",
   laneEmpty: "{{column}}, empty",
+  kept: {
+    line: "What you wrote earlier is still here.",
+    clash: "Someone changed the same part meanwhile. Saving puts yours in its place.",
+    discard: "Discard",
+  },
   search: {
     label: "Search tasks",
     close: "Close search",

@@ -7,6 +7,7 @@ import { Input, Textarea } from "@helpovi/ui/components/field";
 import { useId } from "react";
 
 import { Sheet } from "@/components/bot-page/sheet";
+import { KeptWords } from "@/components/kept-words";
 
 import { CheckField, Field } from "./controls";
 import { WhenFields } from "./when-fields";
@@ -69,6 +70,9 @@ export function EditRoutineSheet({
           form.submit();
         }}
       >
+        {form.found || form.clash ? (
+          <KeptWords clash={form.clash} onDiscard={form.discard} />
+        ) : null}
         <Field label={t("routines.form.name")} labelFor={nameId}>
           <Input
             id={nameId}

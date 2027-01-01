@@ -1,14 +1,13 @@
 import type { Bot } from "@helpovi/api/schemas/bots";
-import type { CardHandling, CardPriority } from "@helpovi/api/schemas/board";
-import { checkDraft, doneProblem } from "@helpovi/core";
+import { doneProblem } from "@helpovi/core";
 import {
   instantOf,
   tomorrowMorning,
   useCreateCard,
+  useNewCardForm,
   useTakeFiles,
+  useUnsaved,
   waitableCards,
-  type Moment,
-  type Waitable,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui/components/button";
@@ -23,7 +22,8 @@ import { useId, useRef, useState, type FormEvent } from "react";
 
 import { useBotOptions } from "@/components/bot-options";
 import { Sheet } from "@/components/bot-page/sheet";
-import { PickedFiles, usePickedFiles } from "@/components/files/picked-files";
+import { PickedFiles, usePickedFiles, type PickedFile } from "@/components/files/picked-files";
+import { KeptWords } from "@/components/kept-words";
 import { useWide } from "@/components/shell/browser";
 import { orpc } from "@/utils/orpc";
 
@@ -34,7 +34,8 @@ import { AddWait, HandlingChoice, MomentFields, PriorityChoice } from "./plan-fi
  * A new task: what it is, what to do, its files, which Bot does it, how soon, after which tasks and
  * whether the Bot keeps going until it is done. A task for a Bot starts as soon as Hermes's
  * dispatcher hands it over; one with files waits until they are all there. The new task opens,
- * beside the board in the wide frame and as its own page on a phone.
+ * beside the board in the wide frame and as its own page on a phone. What was filled in, files
+ * included, is there again at the next opening until the task is made or the person discards it.
  */
 export function NewCardSheet({
   open,
@@ -49,24 +50,27 @@ export function NewCardSheet({
   const formId = useId();
   const navigate = useNavigate();
   const wide = useWide();
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
-  const [botId, setBotId] = useState<string>(bots[0]?.id ?? "");
+  const kept = useNewCardForm();
+  const { change } = kept;
+  const { title, body, goalMode, check, priority, handling, moment, waits } = kept.form;
+  const asked = kept.form.botId;
+  const botId =
+    asked === "" || bots.some(({ id }) => id === asked) ? (asked ?? "") : (bots[0]?.id ?? "");
   const botOptions = useBotOptions(bots);
-  const [goalMode, setGoalMode] = useState(false);
-  const [check, setCheck] = useState(checkDraft);
-  const [priority, setPriority] = useState<CardPriority>("normal");
-  const [handling, setHandling] = useState<CardHandling>("handle");
-  const [moment, setMoment] = useState<Moment | null>(null);
-  const [waits, setWaits] = useState<Waitable[]>([]);
   const [missing, setMissing] = useState(false);
   const [late, setLate] = useState(false);
   const [dragging, setDragging] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
-  const picked = usePickedFiles();
+  const keptFiles = useUnsaved<PickedFile[]>("new-card/files");
+  const picked = usePickedFiles(keptFiles);
+  const [foundFiles, setFoundFiles] = useState(keptFiles[0] !== null);
+  // What was sent, so that words typed while it was on its way stay.
+  const sent = useRef({ title: "", files: [] as string[] });
   const takeFiles = useTakeFiles();
   const board = useQuery({ ...orpc.board.list.queryOptions(), meta: { ownErrorState: true } });
   const { pending, create } = useCreateCard((id) => {
+    kept.made(sent.current.title);
+    for (const key of sent.current.files) picked.remove(key);
     onOpenChange(false);
     void (wide
       ? navigate({ to: "/board", search: (prev) => ({ ...prev, card: id }) })
@@ -80,7 +84,8 @@ export function NewCardSheet({
     const past = until !== undefined && !(until > Date.now());
     setMissing(!title.trim());
     setLate(past);
-    if (title.trim() && !past && !doneProblem(check.text))
+    if (title.trim() && !past && !doneProblem(check.text)) {
+      sent.current = { title, files: picked.files.map(({ key }) => key) };
       create({
         title,
         body,
@@ -94,6 +99,14 @@ export function NewCardSheet({
         files: picked.files.map(({ file }) => file),
         until,
       });
+    }
+  };
+  const discard = () => {
+    kept.discard();
+    for (const { key } of picked.files) picked.remove(key);
+    setFoundFiles(false);
+    setMissing(false);
+    setLate(false);
   };
   const add = (files: File[]) => {
     const taken = takeFiles(files, picked.files.length);
@@ -132,6 +145,9 @@ export function NewCardSheet({
           add([...event.dataTransfer.files]);
         }}
       >
+        {kept.found || (foundFiles && picked.files.length > 0) ? (
+          <KeptWords onDiscard={discard} />
+        ) : null}
         <Field
           label={t("board.newCard.name")}
           error={missing && !title.trim() ? t("board.newCard.nameRequired") : null}
@@ -146,7 +162,7 @@ export function NewCardSheet({
               placeholder={t("board.newCard.namePlaceholder")}
               aria-describedby={describedBy}
               aria-invalid={invalid || undefined}
-              onChange={(event) => setTitle(event.target.value)}
+              onChange={(event) => change({ title: event.target.value })}
             />
           )}
         </Field>
@@ -160,7 +176,7 @@ export function NewCardSheet({
                 maxLength={10_000}
                 rows={4}
                 aria-describedby={describedBy}
-                onChange={(event) => setBody(event.target.value)}
+                onChange={(event) => change({ body: event.target.value })}
               />
             )}
           </Field>
@@ -195,7 +211,7 @@ export function NewCardSheet({
               value={botId}
               aria-describedby={describedBy}
               options={[...botOptions, { value: "", label: t("board.newCard.nobody") }]}
-              onValueChange={setBotId}
+              onValueChange={(next) => change({ botId: next })}
             />
           )}
         </Field>
@@ -203,14 +219,19 @@ export function NewCardSheet({
           <p aria-hidden className="text-subhead font-medium">
             {t("board.handling.label")}
           </p>
-          <HandlingChoice value={handling} onChange={setHandling} />
+          <HandlingChoice value={handling} onChange={(next) => change({ handling: next })} />
         </div>
-        <CheckFields value={check} onChange={setCheck} maker={botId} bots={bots} />
+        <CheckFields
+          value={check}
+          onChange={(next) => change({ check: next })}
+          maker={botId}
+          bots={bots}
+        />
         <div className="space-y-1.5">
           <p aria-hidden className="text-subhead font-medium">
             {t("board.priority.label")}
           </p>
-          <PriorityChoice value={priority} onChange={setPriority} />
+          <PriorityChoice value={priority} onChange={(next) => change({ priority: next })} />
         </div>
         <div className="space-y-1.5">
           <p className="text-subhead font-medium">{t("board.card.waitsOn")}</p>
@@ -225,7 +246,7 @@ export function NewCardSheet({
                     type="button"
                     aria-label={t("board.waits.remove", { title: card.title })}
                     title={t("board.waits.remove", { title: card.title })}
-                    onClick={() => setWaits((all) => all.filter(({ id }) => id !== card.id))}
+                    onClick={() => change({ waits: waits.filter(({ id }) => id !== card.id) })}
                     className="grid size-11 flex-none place-items-center rounded-full text-ink-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-focus-ring"
                   >
                     <X aria-hidden className="size-4" strokeWidth={1.8} />
@@ -238,7 +259,7 @@ export function NewCardSheet({
           )}
           <AddWait
             cards={waitableCards(board.data, except)}
-            onAdd={(card) => setWaits((all) => [...all, card])}
+            onAdd={(card) => change({ waits: [...waits, card] })}
             className="text-ink-2 hover:bg-fill-1 hover:text-ink"
           />
         </div>
@@ -260,7 +281,7 @@ export function NewCardSheet({
               checked={moment !== null}
               onCheckedChange={(on) => {
                 setLate(false);
-                setMoment(on ? tomorrowMorning() : null);
+                change({ moment: on ? tomorrowMorning() : null });
               }}
               label={t("board.putOff.title")}
             />
@@ -271,7 +292,7 @@ export function NewCardSheet({
                 value={moment}
                 onChange={(next) => {
                   setLate(false);
-                  setMoment(next);
+                  change({ moment: next });
                 }}
               />
             </div>
@@ -286,7 +307,7 @@ export function NewCardSheet({
           </div>
           <Switch
             checked={goalMode}
-            onCheckedChange={setGoalMode}
+            onCheckedChange={(on) => change({ goalMode: on })}
             label={t("board.newCard.goal")}
           />
         </div>

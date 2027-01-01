@@ -126,6 +126,52 @@ export function editBotDraft(draft: BotDraft, change: Partial<BotDraft>): BotDra
   return { ...next, opening, soul: reopened(draft.soul, draft.opening, opening) };
 }
 
+/**
+ * An edit begun on `from`, over the Bot as it is saved now: what the person changed stays and the
+ * rest follows `to`. `clash` says that both changed the same part, where the person's words stand.
+ */
+export function rebaseBotDraft(
+  draft: BotDraft,
+  from: BotDraft,
+  to: BotDraft,
+): { draft: BotDraft; clash: boolean } {
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  if (same(from, to)) return { draft, clash: false };
+  let clash = false;
+  const merged = <T>(mine: T, was: T, now: T): T => {
+    if (same(mine, was)) return now;
+    if (!same(was, now) && !same(mine, now)) clash = true;
+    return mine;
+  };
+  const part = <Key extends keyof BotDraft>(key: Key): BotDraft[Key] =>
+    merged(draft[key], from[key], to[key]);
+  const name = part("name");
+  const role = part("role");
+  // The opening follows the name and the purpose, whichever side each came from, so the
+  // instructions are compared under the same one.
+  const opening = instructionsOpening(name, role);
+  const under = (each: BotDraft) =>
+    each.opening === null ? each.soul : reopened(each.soul, each.opening, opening);
+  const soul = merged(under(draft), under(from), under(to));
+  const rewritten = (soul === under(draft) ? draft : to).opening === null;
+  return {
+    draft: {
+      name,
+      role,
+      soul,
+      opening: rewritten ? null : opening,
+      hue: part("hue"),
+      answerStyle: part("answerStyle"),
+      template: part("template"),
+      avatar: part("avatar"),
+      image: part("image"),
+      starters: part("starters"),
+      openedStarters: to.openedStarters,
+    },
+    clash,
+  };
+}
+
 /** Why the instructions cannot be saved, or null when they can; unchanged ones always can. */
 export function instructionsIssue(draft: BotDraft, original?: BotDraft): "empty" | "long" | null {
   if (original && sameText(draft.soul, original.soul)) return null;

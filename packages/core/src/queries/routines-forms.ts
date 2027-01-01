@@ -17,7 +17,7 @@ import {
 } from "@helpovi/api/schemas/routines";
 import { useTranslation } from "@helpovi/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   checkInput,
@@ -49,6 +49,7 @@ import { useApi } from "./api.ts";
 import { useCompanyZone } from "./clock.ts";
 import { useCallWords } from "./routine-calls.ts";
 import { useFailureText, useRoutineWords } from "./routines.ts";
+import { dropUnsaved, useUnsavedEdit, useUnsavedForm } from "./unsaved.ts";
 
 // After Run now the runs are read every few seconds for this long, so the new run shows up.
 const FAST_AFTER_RUN_MS = 90_000;
@@ -245,6 +246,7 @@ export type NewRoutineView =
 /**
  * The form that sets up a routine for one Bot: the ready-made ones to pick from, then the picked
  * one's draft with what still stops it (`problem`) and, once it can run, when it will (`footnote`).
+ * Each choice keeps its own draft for the Bot until the routine is made or the draft discarded.
  */
 export function useNewRoutine({
   botId,
@@ -267,22 +269,50 @@ export function useNewRoutine({
   const owner = useSuperadmin();
   const company = useCompanyZone();
   const [view, setView] = useState<NewRoutineView>({ page: "pick" });
-  const [draft, setDraft] = useState<RoutineDraft>(() => ownDraft(Date.now(), company));
+  const presets = useMemo(
+    () => (choices.data ? gallery(choices.data.presets) : null),
+    [choices.data],
+  );
+  const preset: Preset | undefined =
+    view.page === "preset" ? presets?.find((p) => p.key === view.key) : undefined;
+  // A preset picked before Hermes's catalog arrived starts once it does.
+  const loading = view.page === "preset" && !preset;
+  const blank = useMemo(
+    () =>
+      view.page === "preset" && preset
+        ? presetDraft(preset, Date.now(), company, startValues(view.key, preset.fields))
+        : ownDraft(Date.now(), company),
+    [view, preset, company],
+  );
+  const place = `new-routine/${botId}/${view.page === "preset" ? view.key : view.page}`;
+  const {
+    form: draft,
+    change: setDraft,
+    found,
+    discard,
+  } = useUnsavedForm<RoutineDraft>(place, blank);
   const [failure, setFailure] = useState<string | null>(null);
   const create = useMutation({
     mutationFn: async ({ input, tried }: { input: CreateRoutineInput; tried: boolean }) => {
       const made = await client.routines.create(input);
+      const sent = JSON.stringify(draft);
+      const done = () =>
+        dropUnsaved<RoutineDraft>(client, place, (now) => JSON.stringify(now) === sent);
       const ref = { botId, routineId: made.id };
       const check = checkInput(draft, made);
       try {
         const checked = check ? await client.routines.setCheck(check) : made;
-        if (!tried) return { routine: checked, untried: null };
+        if (!tried) {
+          done();
+          return { routine: checked, untried: null };
+        }
         const off = await client.routines.setOn({ ...ref, on: false });
         // The routine is there by now, so its page offers a trial that could not start again.
         const untried = await client.routines.startTrial(ref).then(
           () => null,
           (error: unknown) => failureText(error, t("routines.trial.startFailed")),
         );
+        done();
         return { routine: off, untried };
       } catch (error) {
         // Without its check it would wake the Bot on every run, and one to be tried first must not
@@ -301,26 +331,6 @@ export function useNewRoutine({
     }
   }, [open]);
 
-  const presets = choices.data ? gallery(choices.data.presets) : null;
-  const preset: Preset | undefined =
-    view.page === "preset" ? presets?.find((p) => p.key === view.key) : undefined;
-
-  // The form a page starts from. A preset picked before Hermes's catalog arrived starts once it does.
-  const [draftFor, setDraftFor] = useState<string | null>(null);
-  const start = (next: NewRoutineView, found: Preset | undefined) => {
-    if (next.page === "own") {
-      setDraft(ownDraft(Date.now(), company));
-      setDraftFor("own");
-    } else if (next.page === "preset" && found) {
-      setDraft(presetDraft(found, Date.now(), company, startValues(next.key, found.fields)));
-      setDraftFor(next.key);
-    } else setDraftFor(null);
-  };
-  useEffect(() => {
-    if (view.page === "preset" && preset && draftFor !== view.key) start(view, preset);
-  });
-
-  const loading = view.page === "preset" && (!preset || draftFor !== view.key);
   const problem =
     view.page === "pick" || loading
       ? null
@@ -369,7 +379,6 @@ export function useNewRoutine({
     view,
     pick: (next: NewRoutineView) => {
       setFailure(null);
-      start(next, next.page === "preset" ? presets?.find((p) => p.key === next.key) : undefined);
       setView(next);
     },
     /** The ready-made ones to show; every one Helpovi knows until Hermes's catalog arrives. */
@@ -382,7 +391,13 @@ export function useNewRoutine({
     preset,
     loading,
     draft,
-    setDraft,
+    setDraft: (next: RoutineDraft) => setDraft(next),
+    /** The choice opened on what was filled in earlier and not added. */
+    found,
+    discard: () => {
+      setFailure(null);
+      discard();
+    },
     problem,
     owner,
     channels: choices.data?.channels ?? [],
@@ -423,7 +438,10 @@ export function useNewRoutine({
   };
 }
 
-/** The form that changes a routine's name, instructions, schedule, check or extra channels. */
+/**
+ * The form that changes a routine's name, instructions, schedule, check or extra channels. What was
+ * changed stays when it closes, until it is saved or discarded.
+ */
 export function useEditRoutine({
   routine,
   botName,
@@ -440,8 +458,12 @@ export function useEditRoutine({
   const queryClient = useQueryClient();
   const failureText = useFailureText();
   const words = useRoutineWords();
-  const [draft, setDraft] = useState<RoutineDraft>(() => editDraft(routine, Date.now()));
-  const [name, setName] = useState(routine.name);
+  const saved = useMemo(
+    () => ({ ...editDraft(routine, Date.now()), name: routine.name }),
+    [routine],
+  );
+  const edit = useUnsavedEdit(`routine-edit/${routine.botId}/${routine.id}`, saved, open);
+  const { name, ...draft } = edit.form;
   const [failure, setFailure] = useState<string | null>(null);
   const choices = useRoutineChoices(routine.botId, open);
   const owner = useSuperadmin();
@@ -452,15 +474,11 @@ export function useEditRoutine({
       if (check) await client.routines.setCheck(check);
       return client.routines.update(updateInput(draft, routine, name));
     },
+    onSuccess: edit.done,
   });
 
-  // Each opening starts from the routine as it is now.
   useEffect(() => {
-    if (!open) return;
-    setDraft(editDraft(routine, Date.now()));
-    setName(routine.name);
-    setFailure(null);
-    // Only an opening resets the form; a refetch while it is open must not undo the person's edits.
+    if (open) setFailure(null);
   }, [open]);
 
   const other = routine.schedule.kind === "other";
@@ -471,9 +489,15 @@ export function useEditRoutine({
   const when = draftWhen(draft);
   return {
     draft,
-    setDraft,
+    setDraft: (next: RoutineDraft) => edit.change(next),
     name,
-    setName,
+    setName: (next: string) => edit.change({ name: next }),
+    found: edit.found,
+    clash: edit.clash,
+    discard: () => {
+      setFailure(null);
+      edit.discard();
+    },
     kinds,
     keepText: routine.schedule.kind === "other" ? routine.schedule.text : words.schedule(routine),
     problem,

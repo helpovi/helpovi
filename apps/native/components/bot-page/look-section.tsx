@@ -53,6 +53,11 @@ export function SaveBar({ edit }: { edit: BotEdit }) {
             : t("botEditor.saveFailed")}
         </Notice>
       ) : null}
+      {edit.clash ? (
+        <Notice tone="warning" icon={TriangleAlert}>
+          {t("botPage.look.overtaken")}
+        </Notice>
+      ) : null}
       <View className="flex-row gap-2">
         <Button testID="look-discard" size="lg" onPress={edit.discard} disabled={edit.saving}>
           {t("botPage.look.discard")}
