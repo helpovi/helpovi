@@ -1,6 +1,6 @@
 <div align="center" dir="rtl">
 
-<img src="../media/bots.webp" alt="بوتات الوكالة النموذجية الاثنا عشر، ولكل منها شكل ولون." width="760">
+<img src="../media/bots.webp" alt="بوتات المتجر النموذجي الأحد عشر، لكل منها شكله ولونه." width="760">
 
 # Helpovi
 
@@ -24,12 +24,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/chat-dark.webp">
-  <img src="../screenshots/chat-light.webp" alt="يعرض Morgan، بوت الإدارة، أهداف الشهر في جدول والأمور الثلاثة التي تحتاج إلى المالك اليوم.">
+  <img src="../screenshots/chat-light.webp" alt="يجيب Olive، البوت الذي يدير المتجر، صاحبة المتجر بمبيعات اليوم والمخزون الذي يوشك على النفاد وما ينتظر قرارها.">
 </picture>
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-يتابع الفيلم وكالة نموذجية فيها اثنا عشر بوتًا خلال يوم عمل في 74 ثانية مع تعليق صوتي بالإنجليزية. وتعرض الصور الوكالة نفسها. كتبت نماذج حقيقية محادثاتها، أما سجلها السابق فبيانات نموذجية. وتتبع كل صورة المظهر الفاتح أو الداكن لديك.
+يتابع الفيلم متجرًا نموذجيًا لبيع القهوة عبر الإنترنت فيه أحد عشر بوتًا خلال يوم مزدحم في 92 ثانية مع تعليق صوتي بالإنجليزية. وتعرض الصور المتجر نفسه. محادثاته وسجله السابق محتوى نموذجي عُرض داخل التطبيق الحقيقي. وتتبع كل صورة المظهر الفاتح أو الداكن لديك.
 
 ## ما يمكنك فعله به
 
@@ -49,13 +49,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-widgets-dark.webp">
-        <img src="../screenshots/reply-widgets-light.webp" alt="بطاقات داخل رد: ساعات هذا الأسبوع مقارنة بالأسبوع الماضي، والنسبة القابلة للفوترة، والعملاء مرتبين حسب الساعات.">
+        <img src="../screenshots/reply-widgets-light.webp" alt="بطاقات في رد: مبيعات اليوم وطلباته مقارنة بالأمس، والمخزون المتبقي، والمشتركون مقارنة بالهدف.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-live-page-dark.webp">
-        <img src="../screenshots/reply-live-page-light.webp" alt="صفحة حية داخل رد: صفحة عميل لسيروم ليلي مع زر للانضمام إلى القائمة.">
+        <img src="../screenshots/reply-live-page-light.webp" alt="صفحة حية في رد: حرّك سعر المنتج فيتغير ربح الشهر.">
       </picture>
     </td>
   </tr>
@@ -74,7 +74,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/bots-dark.webp">
-  <img src="../screenshots/bots-light.webp" alt="كل البوتات: اثنا عشر بوتًا مع أدوارها وما تفعله الآن وما أنفقته هذا الشهر.">
+  <img src="../screenshots/bots-light.webp" alt="كل البوتات: أحد عشر بوتًا بأدوارها وما يفعله كل منها الآن وما أنفقه هذا الشهر.">
 </picture>
 
 ### تتبادل العمل ويراجع بعضها بعضًا
@@ -93,13 +93,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/group-dark.webp">
-        <img src="../screenshots/group-light.webp" alt="مجموعة الإدارة تناقش عميلًا جديدًا: يراجع بوتان كلٌّ جانبه، ويتخذ Morgan القرار.">
+        <img src="../screenshots/group-light.webp" alt="مجموعة حول منتج يوشك على النفاد: يراجع كل من المخزون والمال والإعلانات جانبه، ويلخص Olive.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/organization-dark.webp">
-        <img src="../screenshots/organization-light.webp" alt="المخطط التنظيمي: المؤسس وشخصان آخران وMorgan، ثم البوتات القيادية مع فرقها.">
+        <img src="../screenshots/organization-light.webp" alt="مخطط الفريق: صاحبة المتجر ثم Olive ثم خمسة بوتات قائدة والمساعدون التابعون لها.">
       </picture>
     </td>
   </tr>
@@ -121,13 +121,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/for-you-dark.webp">
-        <img src="../screenshots/for-you-light.webp" alt="ما ينتظرك: يسأل بوت الإعلانات عن رفع حد الإعلانات لأحد العملاء، مع أسبابه وتكلفة الانتظار وثلاثة خيارات.">
+        <img src="../screenshots/for-you-light.webp" alt="لك: يسأل Olive هل تُطلب 500 مجموعة مقابل 6400 دولار، مع الأسباب وكلفة الانتظار وثلاثة خيارات.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/goals-dark.webp">
-        <img src="../screenshots/goals-light.webp" alt="أهداف مثل الإيراد الشهري المتكرر والعملاء المحتملين المؤهلين، ولكل منها تقدّمه.">
+        <img src="../screenshots/goals-light.webp" alt="أهداف مثل مبيعات الأسبوع ومشتركي القهوة، ولكل منها تقدمه.">
       </picture>
     </td>
   </tr>
@@ -149,13 +149,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/routines-dark.webp">
-        <img src="../screenshots/routines-light.webp" alt="الروتينات: ستة عشر عملًا مجدولًا للبوتات، مع جدول العمل المحدد وتعليماته.">
+        <img src="../screenshots/routines-light.webp" alt="المهام الدورية: سبعة أعمال مجدولة بين البوتات، مع موعد العمل المحدد وتعليماته.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/board-dark.webp">
-        <img src="../screenshots/board-light.webp" alt="اللوحة: مهام في أعمدة من قيد الانتظار إلى المنجز، يتولى كلًّا منها بوت، وبعضها ينتظر شخصًا.">
+        <img src="../screenshots/board-light.webp" alt="اللوحة: مهام في أعمدة من المطلوب إلى المنجز، يتولى كلًا منها بوت، وبعضها ينتظر شخصًا.">
       </picture>
     </td>
   </tr>
@@ -174,7 +174,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/company-dark.webp">
-  <img src="../screenshots/company-light.webp" alt="نظرة عامة على الشركة: الإنفاق مقابل الميزانية، والأهداف، والبوتات العاملة الآن، وأحدث القرارات.">
+  <img src="../screenshots/company-light.webp" alt="نظرة عامة على الشركة: الإنفاق مقارنة بالميزانية، والأهداف، والبوتات العاملة الآن، وأحدث التقارير.">
 </picture>
 
 ### اطلب تطبيقًا ثم اطلب تعديلات
@@ -193,13 +193,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/app-dark.webp">
-        <img src="../screenshots/app-light.webp" alt="تطبيق لساعات العمل أنشأه بوت: ساعات الأسبوع لكل عميل ونموذج لإضافة المزيد.">
+        <img src="../screenshots/app-light.webp" alt="Returns، تطبيق بناه بوت: المرتجعات المفتوحة وأسباب الإرجاع ونموذج لإضافة المزيد.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-view-dark.webp">
-        <img src="../screenshots/reply-view-light.webp" alt="نتائج الإعلانات داخل رد: العائد في الأعلى، ثم الإنفاق والمبيعات والطلبات، وشريط لكل حملة.">
+        <img src="../screenshots/reply-view-light.webp" alt="مبيعات منتج في رد: المجموعات المباعة هذا الأسبوع، وعمود لكل يوم، ومصدر المشترين.">
       </picture>
     </td>
   </tr>
@@ -254,7 +254,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%" align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/phone-chat-dark.webp">
-        <img src="../screenshots/phone-chat-light.webp" width="280" alt="محادثة مع Morgan على الهاتف.">
+        <img src="../screenshots/phone-chat-light.webp" width="280" alt="محادثة مع Olive على الهاتف.">
       </picture>
     </td>
   </tr>

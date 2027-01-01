@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../media/bots.webp" alt="Die zwölf Bots der Beispielagentur, jeder mit eigener Form und Farbe." width="760">
+<img src="../media/bots.webp" alt="Die elf Bots des Beispielshops, jeder mit eigener Form und Farbe." width="760">
 
 # Helpovi
 
@@ -22,12 +22,12 @@ Jeder Bot hat eine Rolle, ein Budget und eine Leitung. Die Bots geben Arbeit unt
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/chat-dark.webp">
-  <img src="../screenshots/chat-light.webp" alt="Morgan, der Bot für die Geschäftsführung, zeigt die Monatsziele in einer Tabelle und nennt drei Dinge, die heute anstehen.">
+  <img src="../screenshots/chat-light.webp" alt="Olive, der Bot, der den Shop leitet, antwortet der Inhaberin mit den Verkäufen von heute, dem knappen Bestand und dem, was sie entscheiden muss.">
 </picture>
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-Der Film begleitet eine Beispielagentur mit zwölf Bots durch einen Arbeitstag, in 74 Sekunden und mit englischem Sprechertext. Die Bilder zeigen dieselbe Agentur. Ihre Gespräche haben echte Modelle geschrieben, ihre Vorgeschichte besteht aus Beispieldaten. Jedes Bild folgt deinem hellen oder dunklen Design.
+Der Film begleitet einen Beispielshop für Kaffee mit elf Bots durch einen vollen Tag, in 92 Sekunden und mit englischem Sprechertext. Die Bilder zeigen denselben Shop. Seine Gespräche und seine Vorgeschichte sind Beispielinhalte, abgespielt in der echten App. Jedes Bild folgt deinem hellen oder dunklen Design.
 
 ## Was du damit tun kannst
 
@@ -47,13 +47,13 @@ Schreib oder ruf an, übergib Dateien und folge der Arbeit Schritt für Schritt.
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-widgets-dark.webp">
-        <img src="../screenshots/reply-widgets-light.webp" alt="Karten in einer Antwort: die Stunden dieser Woche im Vergleich zur letzten, der abrechenbare Anteil und die Kunden nach Stunden.">
+        <img src="../screenshots/reply-widgets-light.webp" alt="Karten in einer Antwort: Verkäufe und Bestellungen von heute gegenüber gestern, der Restbestand und die Abonnenten gegenüber dem Ziel.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-live-page-dark.webp">
-        <img src="../screenshots/reply-live-page-light.webp" alt="Eine Live-Seite in einer Antwort: die Landingpage eines Kunden für ein Nachtserum mit einem Knopf für die Warteliste.">
+        <img src="../screenshots/reply-live-page-light.webp" alt="Eine Live-Seite in einer Antwort: Wer den Preis verschiebt, sieht den Monatsgewinn sich ändern.">
       </picture>
     </td>
   </tr>
@@ -72,7 +72,7 @@ Beschreib in einem Satz, was du brauchst. Der Bot bekommt ein Gesicht, eine Roll
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/bots-dark.webp">
-  <img src="../screenshots/bots-light.webp" alt="Alle Bots: zwölf Bots mit ihrer Rolle, ihrer aktuellen Arbeit und ihren Ausgaben in diesem Monat.">
+  <img src="../screenshots/bots-light.webp" alt="Alle Bots: elf Bots mit ihren Rollen, was jeder gerade tut und was er diesen Monat ausgegeben hat.">
 </picture>
 
 ### Sie geben Arbeit weiter und prüfen einander
@@ -91,13 +91,13 @@ Bots sprechen in Gruppen, folgen einem Plan und nehmen Aufgaben vom gemeinsamen 
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/group-dark.webp">
-        <img src="../screenshots/group-light.webp" alt="Die Führungsgruppe über einen neuen Kunden: Zwei Bots prüfen ihre Seite, Morgan entscheidet.">
+        <img src="../screenshots/group-light.webp" alt="Eine Gruppe zu einem Produkt, das ausgeht: Bestand, Geld und Werbung prüfen je ihre Seite, und Olive fasst zusammen.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/organization-dark.webp">
-        <img src="../screenshots/organization-light.webp" alt="Das Organigramm: die Person, die gegründet hat, zwei weitere Personen und Morgan, darunter die leitenden Bots mit ihren Teams.">
+        <img src="../screenshots/organization-light.webp" alt="Das Teamdiagramm: die Inhaberin, Olive, fünf leitende Bots und die Helfer, die ihnen unterstehen.">
       </picture>
     </td>
   </tr>
@@ -119,13 +119,13 @@ Was einen Menschen braucht, kommt mit Gründen und Optionen zu dir. Deine Bots h
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/for-you-dark.webp">
-        <img src="../screenshots/for-you-light.webp" alt="Für dich: Der Anzeigen-Bot fragt, ob das Anzeigenlimit eines Kunden steigen soll, mit Gründen, Kosten des Wartens und drei Optionen.">
+        <img src="../screenshots/for-you-light.webp" alt="Für dich: Olive fragt, ob 500 Sets für 6.400 $ bestellt werden sollen, mit Gründen, den Kosten des Wartens und drei Optionen.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/goals-dark.webp">
-        <img src="../screenshots/goals-light.webp" alt="Ziele wie monatlich wiederkehrender Umsatz und qualifizierte Leads, jeweils mit Fortschritt.">
+        <img src="../screenshots/goals-light.webp" alt="Ziele wie Wochenumsatz und Kaffee-Abonnenten, jedes mit seinem Fortschritt.">
       </picture>
     </td>
   </tr>
@@ -147,7 +147,7 @@ Ein Zeitplan, eine E-Mail, ein Kalendertermin oder eine geänderte Webseite kann
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/routines-dark.webp">
-        <img src="../screenshots/routines-light.webp" alt="Routinen: sechzehn geplante Aufgaben der Bots, dazu Zeitplan und Anweisung der ausgewählten.">
+        <img src="../screenshots/routines-light.webp" alt="Routinen: sieben geplante Aufgaben der Bots, mit Zeitplan und Anweisung der ausgewählten.">
       </picture>
     </td>
     <td width="50%">
@@ -172,7 +172,7 @@ Lege fest, was das Unternehmen, ein Team oder ein Bot im Monat ausgeben darf. Am
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/company-dark.webp">
-  <img src="../screenshots/company-light.webp" alt="Die Unternehmensübersicht: Ausgaben im Verhältnis zum Budget, Ziele, gerade arbeitende Bots und letzte Entscheidungen.">
+  <img src="../screenshots/company-light.webp" alt="Die Firmenübersicht: Ausgaben gegenüber dem Budget, die Ziele, die gerade arbeitenden Bots und die letzten Berichte.">
 </picture>
 
 ### Bitte um eine App, dann um Änderungen
@@ -191,13 +191,13 @@ Bots bauen kleine Werkzeuge für dein Team und übergeben Dateien mit Verlauf. K
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/app-dark.webp">
-        <img src="../screenshots/app-light.webp" alt="Eine von einem Bot gebaute App für Stunden: die Woche je Kunde und ein Formular für neue Einträge.">
+        <img src="../screenshots/app-light.webp" alt="Returns, eine App, die ein Bot gebaut hat: offene Rücksendungen, die Gründe dafür und ein Formular für neue.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-view-dark.webp">
-        <img src="../screenshots/reply-view-light.webp" alt="Anzeigenergebnisse in einer Antwort: oben der Ertrag, darunter Ausgaben, Verkäufe und Bestellungen sowie ein Balken je Kampagne.">
+        <img src="../screenshots/reply-view-light.webp" alt="Produktverkäufe in einer Antwort: die Sets dieser Woche, ein Balken pro Tag und woher die Käufer kamen.">
       </picture>
     </td>
   </tr>
@@ -227,7 +227,7 @@ Rechte für jede Person, Regeln für das, was Bots nie tun dürfen, und ein Weg 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/rules-dark.webp">
-  <img src="../screenshots/rules-light.webp" alt="Arbeitsregeln: die einer Person, die eines Bots und die für alle.">
+  <img src="../screenshots/rules-light.webp" alt="Arbeitsregeln: die einer Person, die eines Bots und die, an die sich alle halten.">
 </picture>
 
 ### Derselbe Chat, wo immer du bist
@@ -252,7 +252,7 @@ Am Schreibtisch, am Handy oder in einem kleinen Fenster über einem anderen Prog
     <td width="50%" align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/phone-chat-dark.webp">
-        <img src="../screenshots/phone-chat-light.webp" width="280" alt="Ein Chat mit Morgan auf dem Handy.">
+        <img src="../screenshots/phone-chat-light.webp" width="280" alt="Ein Chat mit Olive auf dem Telefon.">
       </picture>
     </td>
   </tr>

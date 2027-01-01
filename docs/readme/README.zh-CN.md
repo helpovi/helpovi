@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../media/bots.webp" alt="示例公司的十二个 Bot，各有自己的形状和颜色。" width="760">
+<img src="../media/bots.webp" alt="示例网店的十一个 Bot，各有自己的形状和颜色。" width="760">
 
 # Helpovi
 
@@ -22,12 +22,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/chat-dark.webp">
-  <img src="../screenshots/chat-light.webp" alt="负责管理的 Bot Morgan 用表格列出本月目标，并指出今天需要所有者处理的三件事。">
+  <img src="../screenshots/chat-light.webp" alt="管理网店的 Bot Olive 回复店主：今天的销售额、快要卖完的库存，以及需要店主处理的事。">
 </picture>
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-影片记录了一家拥有十二个 Bot 的示例公司的一个工作日，时长 74 秒，配有英文旁白。图片展示的是同一家公司。对话由真实模型生成，公司的历史记录为示例数据。每张图片会跟随你的浅色或深色主题。
+影片记录了一家拥有十一个 Bot 的示例咖啡网店忙碌的一天，时长 92 秒，配有英文旁白。图片展示的是同一家网店。它的对话和历史记录都是示例内容，在真实的应用中播放。每张图片会跟随你的浅色或深色主题。
 
 ## 它能做什么
 
@@ -47,13 +47,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-widgets-dark.webp">
-        <img src="../screenshots/reply-widgets-light.webp" alt="回复中的卡片：本周与上周的工时对比、可计费比例，以及按工时排序的客户。">
+        <img src="../screenshots/reply-widgets-light.webp" alt="回复中的卡片：今天的销售额和订单与昨天的对比、剩余库存，以及订阅人数与目标的对比。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-live-page-dark.webp">
-        <img src="../screenshots/reply-live-page-light.webp" alt="回复中的实时页面：客户的晚间精华产品页，带有加入名单的按钮。">
+        <img src="../screenshots/reply-live-page-light.webp" alt="回复中的实时页面：拖动产品价格，当月利润随之变化。">
       </picture>
     </td>
   </tr>
@@ -72,7 +72,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/bots-dark.webp">
-  <img src="../screenshots/bots-light.webp" alt="全部 Bot：十二个 Bot 的职责、当前工作和本月花费。">
+  <img src="../screenshots/bots-light.webp" alt="全部 Bot：十一个 Bot 及其角色、各自正在做的事和本月花费。">
 </picture>
 
 ### Bot 之间交接工作、互相检查
@@ -91,13 +91,13 @@ Bot 在群聊中讨论，按同一份计划推进，从共享看板领取任务�
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/group-dark.webp">
-        <img src="../screenshots/group-light.webp" alt="管理层群聊讨论一位新客户：两个 Bot 各自核对，由 Morgan 做决定。">
+        <img src="../screenshots/group-light.webp" alt="讨论即将售罄产品的群组：库存、资金和广告各自核对，由 Olive 总结。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/organization-dark.webp">
-        <img src="../screenshots/organization-light.webp" alt="团队结构图：创始人、另外两人和 Morgan，下面是各负责 Bot 及其团队。">
+        <img src="../screenshots/organization-light.webp" alt="团队结构图：店主、Olive、五个负责的 Bot，以及向它们汇报的助手。">
       </picture>
     </td>
   </tr>
@@ -119,13 +119,13 @@ Bot 在群聊中讨论，按同一份计划推进，从共享看板领取任务�
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/for-you-dark.webp">
-        <img src="../screenshots/for-you-light.webp" alt="待你处理：负责广告的 Bot 询问是否提高某客户的广告上限，并附上理由、等待的代价和三个选项。">
+        <img src="../screenshots/for-you-light.webp" alt="待你处理：Olive 询问是否以 6,400 美元订购 500 套，并列出理由、等待的代价和三个选项。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/goals-dark.webp">
-        <img src="../screenshots/goals-light.webp" alt="每月经常性收入、合格线索等目标，各自显示进度。">
+        <img src="../screenshots/goals-light.webp" alt="目标，例如每周销售额和咖啡订阅人数，各自显示进度。">
       </picture>
     </td>
   </tr>
@@ -147,13 +147,13 @@ Bot 在群聊中讨论，按同一份计划推进，从共享看板领取任务�
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/routines-dark.webp">
-        <img src="../screenshots/routines-light.webp" alt="定时任务：各 Bot 的十六项计划工作，以及所选任务的时间安排和说明。">
+        <img src="../screenshots/routines-light.webp" alt="例行任务：分布在各个 Bot 上的七项定时工作，以及所选任务的时间和说明。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/board-dark.webp">
-        <img src="../screenshots/board-light.webp" alt="看板：任务从待办到完成分列显示，每项由一个 Bot 负责，部分在等待人处理。">
+        <img src="../screenshots/board-light.webp" alt="看板：任务从待办到完成分列排放，每项由一个 Bot 负责，有些在等人处理。">
       </picture>
     </td>
   </tr>
@@ -172,7 +172,7 @@ Bot 在群聊中讨论，按同一份计划推进，从共享看板领取任务�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/company-dark.webp">
-  <img src="../screenshots/company-light.webp" alt="公司概览：支出与预算对比、目标、正在工作的 Bot 和近期决策。">
+  <img src="../screenshots/company-light.webp" alt="公司概览：支出与预算、目标、正在工作的 Bot 和最近的报告。">
 </picture>
 
 ### 提出需要的应用，再提修改意见
@@ -191,13 +191,13 @@ Bot 为团队构建小工具，交付带历史记录的文件。可在具体位�
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/app-dark.webp">
-        <img src="../screenshots/app-light.webp" alt="Bot 制作的工时应用：各客户本周的工时，以及添加记录的表单。">
+        <img src="../screenshots/app-light.webp" alt="Returns，由 Bot 制作的应用：未完成的退货、退货原因和添加新退货的表单。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-view-dark.webp">
-        <img src="../screenshots/reply-view-light.webp" alt="回复中的广告效果：顶部是回报，下面是花费、销售额和订单，每个广告系列一条。">
+        <img src="../screenshots/reply-view-light.webp" alt="回复中的产品销售：本周售出的套装、每天一根柱形，以及买家来源。">
       </picture>
     </td>
   </tr>
@@ -227,7 +227,7 @@ Bot 为团队构建小工具，交付带历史记录的文件。可在具体位�
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/rules-dark.webp">
-  <img src="../screenshots/rules-light.webp" alt="工作规则：个人的、单个 Bot 的，以及所有人都遵守的。">
+  <img src="../screenshots/rules-light.webp" alt="工作规则：个人的规则、某个 Bot 的规则，以及所有人遵守的规则。">
 </picture>
 
 ### 无论在哪里，都是同一个聊天
@@ -252,7 +252,7 @@ Bot 为团队构建小工具，交付带历史记录的文件。可在具体位�
     <td width="50%" align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/phone-chat-dark.webp">
-        <img src="../screenshots/phone-chat-light.webp" width="280" alt="手机上与 Morgan 的聊天。">
+        <img src="../screenshots/phone-chat-light.webp" width="280" alt="在手机上与 Olive 聊天。">
       </picture>
     </td>
   </tr>

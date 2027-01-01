@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/bots.webp" alt="The twelve Bots of the sample agency, each with its own shape and color." width="760">
+<img src="docs/media/bots.webp" alt="The eleven Bots of the sample store, each with its own shape and color." width="760">
 
 # Helpovi
 
@@ -20,12 +20,12 @@ Every Bot has a role, a budget and a manager. They hand work to each other, keep
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/chat-dark.webp">
-  <img src="docs/screenshots/chat-light.webp" alt="Morgan, the managing director Bot, answers the owner with the month's goals in a table and the three things that need the owner today.">
+  <img src="docs/screenshots/chat-light.webp" alt="Olive, the Bot that runs the store, answers the owner with today's sales, the stock that runs low and what needs the owner.">
 </picture>
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-The film follows a sample agency with twelve Bots through a working day, in 74 seconds and with English narration. The pictures show the same agency. Real models wrote its conversations, and its history is sample data. Each picture follows your light or dark theme.
+The film follows a sample online coffee store with eleven Bots through a busy day, in 92 seconds and with English narration. The pictures show the same store. Its conversations and its history are sample content, played in the real app. Each picture follows your light or dark theme.
 
 ## What you can do with it
 
@@ -45,13 +45,13 @@ Write or call, hand over files and follow the work step by step. A Bot asks when
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reply-widgets-dark.webp">
-        <img src="docs/screenshots/reply-widgets-light.webp" alt="Cards in a reply: the hours logged this week against last week, the share the studio can bill, and the clients ranked by hours.">
+        <img src="docs/screenshots/reply-widgets-light.webp" alt="Cards in a reply: today's sales and orders against yesterday, the stock left and the subscribers against the goal.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reply-live-page-dark.webp">
-        <img src="docs/screenshots/reply-live-page-light.webp" alt="A live page in a reply: a client's landing page for a night serum, with a button to join the list.">
+        <img src="docs/screenshots/reply-live-page-light.webp" alt="A live page in a reply: move a product's price and see the month's profit change.">
       </picture>
     </td>
   </tr>
@@ -70,7 +70,7 @@ Describe what you need in a sentence. The Bot gets a face, a role and a memory y
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/bots-dark.webp">
-  <img src="docs/screenshots/bots-light.webp" alt="All Bots: twelve Bots with their roles, what each is doing now and what each spent this month.">
+  <img src="docs/screenshots/bots-light.webp" alt="All Bots: eleven Bots with their roles, what each is doing now and what each spent this month.">
 </picture>
 
 ### They pass the work on and check each other
@@ -89,13 +89,13 @@ Bots talk in groups, follow one plan and take tasks from a shared board. You see
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/group-dark.webp">
-        <img src="docs/screenshots/group-light.webp" alt="The Leadership group on a new client: two Bots each check their side, and Morgan makes the decision.">
+        <img src="docs/screenshots/group-light.webp" alt="A group about a product that sells out: stock, money and ads each check their side, and Olive sums up.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/organization-dark.webp">
-        <img src="docs/screenshots/organization-light.webp" alt="The team chart: the founder with two people and Morgan, then the lead Bots with their teams.">
+        <img src="docs/screenshots/organization-light.webp" alt="The team chart: the owner, Olive, five lead Bots and the helpers that report to them.">
       </picture>
     </td>
   </tr>
@@ -117,13 +117,13 @@ What needs a person comes to you with reasons and options. Your Bots keep goals,
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/for-you-dark.webp">
-        <img src="docs/screenshots/for-you-light.webp" alt="For you: the ads Bot asks whether to raise a client's ad limit, with its reasons, the cost of waiting and three options.">
+        <img src="docs/screenshots/for-you-light.webp" alt="For you: Olive asks whether to order 500 kits for $6,400, with the reasons, the cost of waiting and three options.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/goals-dark.webp">
-        <img src="docs/screenshots/goals-light.webp" alt="Goals such as monthly recurring revenue and qualified leads, each with its progress.">
+        <img src="docs/screenshots/goals-light.webp" alt="Goals such as weekly sales and coffee subscribers, each with its progress.">
       </picture>
     </td>
   </tr>
@@ -145,7 +145,7 @@ A schedule, an email, a calendar event or a changed web page can start a routine
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/routines-dark.webp">
-        <img src="docs/screenshots/routines-light.webp" alt="Routines: sixteen scheduled jobs across the Bots, with the selected one's schedule and instructions.">
+        <img src="docs/screenshots/routines-light.webp" alt="Routines: seven scheduled jobs across the Bots, with the selected one's schedule and instructions.">
       </picture>
     </td>
     <td width="50%">
@@ -170,7 +170,7 @@ Set what the company, a team or one Bot may spend in a month. At the limit it st
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/company-dark.webp">
-  <img src="docs/screenshots/company-light.webp" alt="The company overview: spending against the budget, the goals, the Bots at work now and recent decisions.">
+  <img src="docs/screenshots/company-light.webp" alt="The company overview: spending against the budget, the goals, the Bots at work now and recent reports.">
 </picture>
 
 ### Ask for an app, then ask for changes
@@ -189,13 +189,13 @@ Bots build small tools for your team and hand over files with a history. Comment
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dark.webp">
-        <img src="docs/screenshots/app-light.webp" alt="Hours, an app that a Bot built: the week's hours for each client and a form to add more.">
+        <img src="docs/screenshots/app-light.webp" alt="Returns, an app that a Bot built: open returns, why things come back and a form to add more.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reply-view-dark.webp">
-        <img src="docs/screenshots/reply-view-light.webp" alt="Ad results in a reply: the return at the top, then spend, sales and orders, and a bar for each campaign.">
+        <img src="docs/screenshots/reply-view-light.webp" alt="Product sales in a reply: the kits sold this week, a bar for each day and where the buyers came from.">
       </picture>
     </td>
   </tr>
@@ -250,7 +250,7 @@ At your desk, on your phone or in a small window over another program. You choos
     <td width="50%" align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phone-chat-dark.webp">
-        <img src="docs/screenshots/phone-chat-light.webp" width="280" alt="A chat with Morgan on a phone.">
+        <img src="docs/screenshots/phone-chat-light.webp" width="280" alt="A chat with Olive on a phone.">
       </picture>
     </td>
   </tr>

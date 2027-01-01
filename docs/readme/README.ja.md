@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../media/bots.webp" alt="架空の代理店の12体のボット。それぞれ形と色が違います。" width="760">
+<img src="../media/bots.webp" alt="架空のオンラインストアの11体のボット。それぞれに形と色があります。" width="760">
 
 # Helpovi
 
@@ -22,12 +22,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/chat-dark.webp">
-  <img src="../screenshots/chat-light.webp" alt="経営を担うボットのMorganが、今月の目標を表で示し、今日オーナーの対応が必要な3件を伝えています。">
+  <img src="../screenshots/chat-light.webp" alt="ストアを取りしきるボットのOliveが、今日の売上、残り少ない在庫、オーナーの判断が必要なことを伝えています。">
 </picture>
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-映像は、12体のボットがいる架空の代理店の1日を74秒で追います。英語のナレーション付きです。画像も同じ代理店のものです。会話は実際のモデルが書き、代理店のこれまでの記録はサンプルデータです。画像はライトとダークのテーマに合わせて切り替わります。
+映像は、11体のボットがいる架空のコーヒーのオンラインストアの忙しい1日を92秒で追います。英語のナレーション付きです。画像も同じストアのものです。会話とこれまでの記録はサンプルで、実際のアプリで再生しています。画像はライトとダークのテーマに合わせて切り替わります。
 
 ## できること
 
@@ -47,13 +47,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-widgets-dark.webp">
-        <img src="../screenshots/reply-widgets-light.webp" alt="返信の中のカード：今週と先週の作業時間、請求できる割合、時間順の顧客。">
+        <img src="../screenshots/reply-widgets-light.webp" alt="返信の中のカード：前日と比べた今日の売上と注文数、残りの在庫、目標に対する定期購入者数。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-live-page-dark.webp">
-        <img src="../screenshots/reply-live-page-light.webp" alt="返信の中のライブページ：顧客の夜用美容液の紹介ページと、登録ボタン。">
+        <img src="../screenshots/reply-live-page-light.webp" alt="返信の中のライブページ：商品の価格を動かすと、その月の利益が変わります。">
       </picture>
     </td>
   </tr>
@@ -72,7 +72,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/bots-dark.webp">
-  <img src="../screenshots/bots-light.webp" alt="すべてのボット：12体の役割、いまの作業、今月の費用。">
+  <img src="../screenshots/bots-light.webp" alt="すべてのボット：11体のボットの役割、いましていること、今月の費用。">
 </picture>
 
 ### 仕事を引き継ぎ、互いに確認
@@ -91,13 +91,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/group-dark.webp">
-        <img src="../screenshots/group-light.webp" alt="新しい顧客について話す経営グループ：2体のボットがそれぞれ確認し、Morganが決めます。">
+        <img src="../screenshots/group-light.webp" alt="売り切れそうな商品についてのグループ：在庫、お金、広告の担当がそれぞれ確かめ、Oliveがまとめています。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/organization-dark.webp">
-        <img src="../screenshots/organization-light.webp" alt="組織図：創業者、ほかの2人とMorgan、その下にリーダーのボットとチーム。">
+        <img src="../screenshots/organization-light.webp" alt="チーム図：オーナー、Olive、5体のリーダーのボット、その下で働く補助のボット。">
       </picture>
     </td>
   </tr>
@@ -119,13 +119,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/for-you-dark.webp">
-        <img src="../screenshots/for-you-light.webp" alt="あなた宛て：広告担当のボットが、顧客の広告上限を上げるかどうかを、理由、待つ場合の損失、3つの選択肢とともに尋ねています。">
+        <img src="../screenshots/for-you-light.webp" alt="あなたへ：500セットを6,400ドルで注文するかをOliveが尋ねています。理由、待つことの損失、3つの選択肢つきです。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/goals-dark.webp">
-        <img src="../screenshots/goals-light.webp" alt="月間経常収益や有望な見込み客などの目標と、それぞれの進み具合。">
+        <img src="../screenshots/goals-light.webp" alt="週の売上やコーヒーの定期購入者数などの目標と、それぞれの進み具合。">
       </picture>
     </td>
   </tr>
@@ -147,13 +147,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/routines-dark.webp">
-        <img src="../screenshots/routines-light.webp" alt="ルーティン：ボットの16件の予定作業と、選択中の作業のスケジュールと指示。">
+        <img src="../screenshots/routines-light.webp" alt="ルーティン：ボットたちの7つの定期作業と、選んだ作業の日時と指示。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/board-dark.webp">
-        <img src="../screenshots/board-light.webp" alt="ボード：未着手から完了までの列に並ぶタスク。どれもボットが担当し、一部は人の対応を待っています。">
+        <img src="../screenshots/board-light.webp" alt="ボード：未着手から完了までの列に並ぶタスク。それぞれをボットが受け持ち、人を待つものもあります。">
       </picture>
     </td>
   </tr>
@@ -172,7 +172,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/company-dark.webp">
-  <img src="../screenshots/company-light.webp" alt="会社の概要：予算に対する支出、目標、作業中のボット、最近の決定。">
+  <img src="../screenshots/company-light.webp" alt="会社の概要：予算に対する支出、目標、いま働いているボット、最近のレポート。">
 </picture>
 
 ### アプリを頼み、修正も頼む
@@ -191,13 +191,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/app-dark.webp">
-        <img src="../screenshots/app-light.webp" alt="ボットが作った作業時間アプリ：顧客ごとの今週の時間と、追加用のフォーム。">
+        <img src="../screenshots/app-light.webp" alt="ボットが作ったアプリ「Returns」：対応中の返品、返品の理由、追加用のフォーム。">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-view-dark.webp">
-        <img src="../screenshots/reply-view-light.webp" alt="返信の中の広告結果：上に費用対効果、その下に費用、売上、注文、キャンペーンごとの棒。">
+        <img src="../screenshots/reply-view-light.webp" alt="返信の中の商品の売上：今週売れたセット数、日ごとの棒グラフ、購入者がどこから来たか。">
       </picture>
     </td>
   </tr>
@@ -227,7 +227,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/rules-dark.webp">
-  <img src="../screenshots/rules-light.webp" alt="作業ルール：個人のもの、1体のボットのもの、全員が従うもの。">
+  <img src="../screenshots/rules-light.webp" alt="仕事のルール：個人のもの、1体のボットのもの、全員が守るもの。">
 </picture>
 
 ### どこにいても同じチャット
@@ -252,7 +252,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%" align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/phone-chat-dark.webp">
-        <img src="../screenshots/phone-chat-light.webp" width="280" alt="スマートフォンでのMorganとのチャット。">
+        <img src="../screenshots/phone-chat-light.webp" width="280" alt="スマートフォンでのOliveとのチャット。">
       </picture>
     </td>
   </tr>

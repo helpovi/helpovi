@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../media/bots.webp" alt="Двенадцать ботов агентства из примера, у каждого своя форма и цвет." width="760">
+<img src="../media/bots.webp" alt="Одиннадцать ботов магазина из примера, у каждого своя форма и свой цвет." width="760">
 
 # Helpovi
 
@@ -22,12 +22,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/chat-dark.webp">
-  <img src="../screenshots/chat-light.webp" alt="Morgan, бот-руководитель, показывает цели месяца в таблице и три дела, которые ждут владельца сегодня.">
+  <img src="../screenshots/chat-light.webp" alt="Olive, бот, который ведёт магазин, пишет владелице о продажах за день, заканчивающемся товаре и о том, что нужно от неё.">
 </picture>
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-Ролик показывает рабочий день агентства из примера с двенадцатью ботами. Он длится 74 секунды и озвучен на английском. На снимках то же агентство. Его переписку вели настоящие модели, а история агентства составлена из примеров. Каждый снимок следует вашей светлой или тёмной теме.
+Ролик показывает напряжённый день интернет-магазина кофе из примера с одиннадцатью ботами. Он длится 92 с и озвучен на английском. На снимках тот же магазин. Его переписка и история составлены для примера и показаны в настоящем приложении. Каждый снимок следует вашей светлой или тёмной теме.
 
 ## Что с этим можно делать
 
@@ -47,13 +47,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-widgets-dark.webp">
-        <img src="../screenshots/reply-widgets-light.webp" alt="Карточки в ответе: часы за эту неделю рядом с прошлой, оплачиваемая доля и клиенты по числу часов.">
+        <img src="../screenshots/reply-widgets-light.webp" alt="Карточки в ответе: продажи и заказы за сегодня по сравнению со вчера, остаток товара и подписчики относительно цели.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-live-page-dark.webp">
-        <img src="../screenshots/reply-live-page-light.webp" alt="Живая страница в ответе: страница клиента о ночной сыворотке с кнопкой записи в список.">
+        <img src="../screenshots/reply-live-page-light.webp" alt="Живая страница в ответе: двигаете цену товара, и меняется прибыль за месяц.">
       </picture>
     </td>
   </tr>
@@ -72,7 +72,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/bots-dark.webp">
-  <img src="../screenshots/bots-light.webp" alt="Все боты: двенадцать ботов с ролями, текущей работой и расходами за месяц.">
+  <img src="../screenshots/bots-light.webp" alt="Все боты: одиннадцать ботов с их ролями, текущими делами и расходами за месяц.">
 </picture>
 
 ### Они передают работу и проверяют друг друга
@@ -91,13 +91,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/group-dark.webp">
-        <img src="../screenshots/group-light.webp" alt="Группа руководства о новом клиенте: два бота проверяют свою часть, Morgan принимает решение.">
+        <img src="../screenshots/group-light.webp" alt="Группа о товаре, который заканчивается: склад, деньги и реклама проверяют свою часть, Olive подводит итог.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/organization-dark.webp">
-        <img src="../screenshots/organization-light.webp" alt="Схема команды: основатель, ещё два человека и Morgan, затем ведущие боты со своими командами.">
+        <img src="../screenshots/organization-light.webp" alt="Схема команды: владелица, Olive, пять ведущих ботов и помощники, которые им подчиняются.">
       </picture>
     </td>
   </tr>
@@ -119,13 +119,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/for-you-dark.webp">
-        <img src="../screenshots/for-you-light.webp" alt="Для вас: бот по рекламе спрашивает, поднять ли лимит клиента, и приводит причины, цену ожидания и три варианта.">
+        <img src="../screenshots/for-you-light.webp" alt="Для вас: Olive спрашивает, заказать ли 500 наборов за 6400 $, с причинами, ценой ожидания и тремя вариантами.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/goals-dark.webp">
-        <img src="../screenshots/goals-light.webp" alt="Цели, например регулярный доход за месяц и подходящие заявки, каждая со своим прогрессом.">
+        <img src="../screenshots/goals-light.webp" alt="Цели, например недельные продажи и подписчики на кофе, с ходом выполнения.">
       </picture>
     </td>
   </tr>
@@ -147,13 +147,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/routines-dark.webp">
-        <img src="../screenshots/routines-light.webp" alt="Сценарии: шестнадцать запланированных работ ботов, у выбранной видны расписание и инструкция.">
+        <img src="../screenshots/routines-light.webp" alt="Рутины: семь работ по расписанию у разных ботов, с расписанием и указаниями выбранной.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/board-dark.webp">
-        <img src="../screenshots/board-light.webp" alt="Доска: задачи в столбцах от новых до готовых, каждая у своего бота, некоторые ждут человека.">
+        <img src="../screenshots/board-light.webp" alt="Доска: задачи в колонках от новых до готовых, каждая у своего бота, некоторые ждут человека.">
       </picture>
     </td>
   </tr>
@@ -172,7 +172,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/company-dark.webp">
-  <img src="../screenshots/company-light.webp" alt="Обзор компании: расходы относительно бюджета, цели, работающие сейчас боты и последние решения.">
+  <img src="../screenshots/company-light.webp" alt="Обзор компании: расходы относительно бюджета, цели, работающие сейчас боты и последние отчёты.">
 </picture>
 
 ### Попросите приложение, потом правки
@@ -191,13 +191,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/app-dark.webp">
-        <img src="../screenshots/app-light.webp" alt="Приложение для учёта часов, созданное ботом: часы за неделю по клиентам и форма для новых записей.">
+        <img src="../screenshots/app-light.webp" alt="Returns, приложение, которое сделал бот: открытые возвраты, их причины и форма для новых.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-view-dark.webp">
-        <img src="../screenshots/reply-view-light.webp" alt="Результаты рекламы в ответе: сверху отдача, ниже расходы, продажи и заказы и полоса для каждой кампании.">
+        <img src="../screenshots/reply-view-light.webp" alt="Продажи товара в ответе: наборы за неделю, столбик на каждый день и откуда пришли покупатели.">
       </picture>
     </td>
   </tr>
@@ -227,7 +227,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/rules-dark.webp">
-  <img src="../screenshots/rules-light.webp" alt="Рабочие правила: личные, для одного бота и общие для всех.">
+  <img src="../screenshots/rules-light.webp" alt="Рабочие правила: личные, одного бота и общие для всех.">
 </picture>
 
 ### Тот же чат, где бы вы ни были
@@ -252,7 +252,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%" align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/phone-chat-dark.webp">
-        <img src="../screenshots/phone-chat-light.webp" width="280" alt="Чат с Morgan в телефоне.">
+        <img src="../screenshots/phone-chat-light.webp" width="280" alt="Чат с Olive на телефоне.">
       </picture>
     </td>
   </tr>

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../media/bots.webp" alt="Örnek ajansın on iki Botu, her birinin kendi biçimi ve rengi var." width="760">
+<img src="../media/bots.webp" alt="Örnek mağazanın on bir Botu, her birinin kendi şekli ve rengi var." width="760">
 
 # Helpovi
 
@@ -22,12 +22,12 @@ Her Botun bir görevi, bütçesi ve yöneticisi var. İşi birbirlerine devreder
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/chat-dark.webp">
-  <img src="../screenshots/chat-light.webp" alt="Genel müdür Bot Morgan, şirket sahibine ayın hedeflerini bir tabloda ve bugün ilgilenmesi gereken üç konuyu yazıyor.">
+  <img src="../screenshots/chat-light.webp" alt="Mağazayı yöneten Bot Olive, sahibine günün satışlarını, azalan stoku ve ondan bekleneni yazıyor.">
 </picture>
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-Film, on iki Botu olan örnek bir ajansın bir iş gününü 74 saniyede anlatır, anlatımı İngilizcedir. Görsellerde de aynı ajans var. Konuşmaları gerçek modeller yazdı, ajansın geçmişi ise örnek veri. Görseller açık ya da koyu temanıza uyar.
+Film, on bir Botu olan örnek bir çevrimiçi kahve mağazasının yoğun bir gününü 92 saniyede anlatır, anlatımı İngilizcedir. Görsellerde de aynı mağaza var. Konuşmaları ve geçmişi örnek içeriktir, gerçek uygulamada oynatıldı. Görseller açık ya da koyu temanıza uyar.
 
 ## Onunla neler yapabilirsiniz
 
@@ -47,13 +47,13 @@ Yazın ya da arayın, dosya verin, işi adım adım izleyin. Bot emin olmadığ�
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-widgets-dark.webp">
-        <img src="../screenshots/reply-widgets-light.webp" alt="Bir cevaptaki kartlar: bu haftanın saatleri geçen haftayla yan yana, faturalanabilir pay ve saate göre müşteriler.">
+        <img src="../screenshots/reply-widgets-light.webp" alt="Yanıttaki kartlar: düne göre bugünün satışları ve siparişleri, kalan stok ve hedefe göre aboneler.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-live-page-dark.webp">
-        <img src="../screenshots/reply-live-page-light.webp" alt="Bir cevaptaki canlı sayfa: bir müşterinin gece serumu tanıtımı ve listeye katılma düğmesi.">
+        <img src="../screenshots/reply-live-page-light.webp" alt="Yanıtta canlı bir sayfa: ürünün fiyatını kaydırınca aylık kâr değişiyor.">
       </picture>
     </td>
   </tr>
@@ -72,7 +72,7 @@ Neye ihtiyacınız olduğunu bir cümleyle anlatın. Botun bir yüzü, görevi v
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/bots-dark.webp">
-  <img src="../screenshots/bots-light.webp" alt="Bütün Botlar: on iki Botun görevi, şu an ne yaptığı ve bu ay ne harcadığı.">
+  <img src="../screenshots/bots-light.webp" alt="Tüm Botlar: on bir Bot, rolleri, şu an ne yaptıkları ve bu ay ne harcadıkları.">
 </picture>
 
 ### İşi birbirlerine verir, birbirlerini kontrol ederler
@@ -91,13 +91,13 @@ Botlar gruplarda konuşur, tek plana uyar ve ortak panodan görev alır. Hangi i
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/group-dark.webp">
-        <img src="../screenshots/group-light.webp" alt="Yönetim grubu yeni bir müşteriyi konuşuyor: iki Bot kendi tarafını kontrol ediyor, kararı Morgan veriyor.">
+        <img src="../screenshots/group-light.webp" alt="Tükenmek üzere olan bir ürün için grup: stok, para ve reklam kendi tarafına bakıyor, Olive toparlıyor.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/organization-dark.webp">
-        <img src="../screenshots/organization-light.webp" alt="Ekip şeması: kurucu, ona bağlı iki kişi ve Morgan, sonra ekipleriyle birlikte yönetici Botlar.">
+        <img src="../screenshots/organization-light.webp" alt="Ekip şeması: mağaza sahibi, Olive, beş lider Bot ve onlara bağlı yardımcılar.">
       </picture>
     </td>
   </tr>
@@ -119,13 +119,13 @@ Bir insan gerektirenler gerekçe ve seçenekleriyle size gelir. Hedefleri, karar
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/for-you-dark.webp">
-        <img src="../screenshots/for-you-light.webp" alt="Size gelenler: reklam Botu bir müşterinin reklam sınırını yükseltmeyi soruyor; gerekçesi, beklemenin maliyeti ve üç seçenek yanında.">
+        <img src="../screenshots/for-you-light.webp" alt="Sizin için: Olive 6.400 dolara 500 set sipariş edilsin mi diye soruyor, nedenleri, beklemenin bedeli ve üç seçenekle.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/goals-dark.webp">
-        <img src="../screenshots/goals-light.webp" alt="Aylık düzenli gelir ve nitelikli müşteri adayı gibi hedefler, her biri ilerlemesiyle.">
+        <img src="../screenshots/goals-light.webp" alt="Haftalık satış ve kahve abonesi gibi hedefler, her biri ilerlemesiyle.">
       </picture>
     </td>
   </tr>
@@ -147,13 +147,13 @@ Rutini bir takvim, e-posta, etkinlik ya da değişen bir web sayfası başlatabi
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/routines-dark.webp">
-        <img src="../screenshots/routines-light.webp" alt="Rutinler: Botların zamanlanmış on altı işi, seçili olanın takvimi ve talimatı.">
+        <img src="../screenshots/routines-light.webp" alt="Rutinler: Botlara dağılmış yedi zamanlanmış iş, seçilenin zamanı ve talimatıyla.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/board-dark.webp">
-        <img src="../screenshots/board-light.webp" alt="Pano: yapılacaktan bitene kadar sütunlarda görevler; her biri bir Botta, bazıları bir insanı bekliyor.">
+        <img src="../screenshots/board-light.webp" alt="Pano: yapılacaktan bitene kadar sütunlarda görevler, her biri bir Botta, bazıları bir kişiyi bekliyor.">
       </picture>
     </td>
   </tr>
@@ -172,7 +172,7 @@ Rutini bir takvim, e-posta, etkinlik ya da değişen bir web sayfası başlatabi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/company-dark.webp">
-  <img src="../screenshots/company-light.webp" alt="Şirkete genel bakış: bütçeye göre harcama, hedefler, şu an çalışan Botlar ve son kararlar.">
+  <img src="../screenshots/company-light.webp" alt="Şirketin genel görünümü: bütçeye göre harcama, hedefler, şu an çalışan Botlar ve son raporlar.">
 </picture>
 
 ### Uygulama isteyin, sonra değiştirtin
@@ -191,13 +191,13 @@ Botlar ekibiniz için küçük araçlar yapar, geçmişi olan dosyalar teslim ed
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/app-dark.webp">
-        <img src="../screenshots/app-light.webp" alt="Bir Botun yaptığı saat takibi uygulaması: müşterilere göre haftanın saatleri ve yenisini ekleme formu.">
+        <img src="../screenshots/app-light.webp" alt="Bir Botun yaptığı Returns uygulaması: açık iadeler, iade nedenleri ve yenisini ekleme formu.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-view-dark.webp">
-        <img src="../screenshots/reply-view-light.webp" alt="Bir cevapta reklam sonuçları: üstte getiri, altında harcama, satış ve siparişler, her kampanya için bir çubuk.">
+        <img src="../screenshots/reply-view-light.webp" alt="Yanıtta ürün satışları: bu hafta satılan setler, her gün için bir çubuk ve alıcıların nereden geldiği.">
       </picture>
     </td>
   </tr>
@@ -227,7 +227,7 @@ Her kişi için haklar, Botların asla yapamayacakları için kurallar ve bir ş
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/rules-dark.webp">
-  <img src="../screenshots/rules-light.webp" alt="Çalışma kuralları: bir kişinin kendi kuralları, bir Botunkiler ve herkesin uyduğu kurallar.">
+  <img src="../screenshots/rules-light.webp" alt="Çalışma kuralları: bir kişinin kendi kuralları, bir Botunkiler ve herkesin uydukları.">
 </picture>
 
 ### Nerede olursanız olun aynı sohbet
@@ -252,7 +252,7 @@ Masanızda, telefonunuzda ya da başka bir programın üstündeki küçük pence
     <td width="50%" align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/phone-chat-dark.webp">
-        <img src="../screenshots/phone-chat-light.webp" width="280" alt="Telefonda Morgan ile sohbet.">
+        <img src="../screenshots/phone-chat-light.webp" width="280" alt="Telefonda Olive ile sohbet.">
       </picture>
     </td>
   </tr>

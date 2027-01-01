@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="../media/bots.webp" alt="예시 에이전시의 봇 12개. 모양과 색이 저마다 달라요." width="760">
+<img src="../media/bots.webp" alt="예시 온라인 스토어의 봇 11개. 저마다 모양과 색이 달라요." width="760">
 
 # Helpovi
 
@@ -22,12 +22,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/chat-dark.webp">
-  <img src="../screenshots/chat-light.webp" alt="경영을 맡은 봇 Morgan이 이번 달 목표를 표로 보여 주고, 오늘 소유자가 처리할 세 가지를 알려 줘요.">
+  <img src="../screenshots/chat-light.webp" alt="스토어를 운영하는 봇 Olive가 오늘 매출, 얼마 남지 않은 재고, 주인이 할 일을 알려 줘요.">
 </picture>
 
 https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
-영상은 봇 12개를 둔 예시 에이전시의 하루를 74초로 보여 줘요. 영어 내레이션이 있어요. 그림도 같은 에이전시의 모습이에요. 대화는 실제 모델이 썼고, 에이전시의 지난 기록은 예시 데이터예요. 그림은 밝은 테마와 어두운 테마를 따라가요.
+영상은 봇 11개를 둔 예시 온라인 커피 스토어의 바쁜 하루를 92초로 보여 줘요. 영어 내레이션이 있어요. 그림도 같은 스토어의 모습이에요. 대화와 지난 기록은 예시 콘텐츠이고, 실제 앱에서 재생했어요. 그림은 밝은 테마와 어두운 테마를 따라가요.
 
 ## 할 수 있는 일
 
@@ -47,13 +47,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-widgets-dark.webp">
-        <img src="../screenshots/reply-widgets-light.webp" alt="답장 속 카드: 이번 주와 지난주의 작업 시간, 청구할 수 있는 비율, 시간순 고객.">
+        <img src="../screenshots/reply-widgets-light.webp" alt="답장 속 카드: 어제와 비교한 오늘의 매출과 주문, 남은 재고, 목표 대비 구독자 수.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-live-page-dark.webp">
-        <img src="../screenshots/reply-live-page-light.webp" alt="답장 속 라이브 페이지: 고객의 나이트 세럼 소개 페이지와 명단 등록 버튼.">
+        <img src="../screenshots/reply-live-page-light.webp" alt="답장 속 라이브 페이지: 상품 가격을 움직이면 한 달 이익이 바뀌어요.">
       </picture>
     </td>
   </tr>
@@ -72,7 +72,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/bots-dark.webp">
-  <img src="../screenshots/bots-light.webp" alt="모든 봇: 봇 12개의 역할, 지금 하는 일, 이번 달 지출.">
+  <img src="../screenshots/bots-light.webp" alt="모든 봇: 봇 11개의 역할, 지금 하는 일, 이번 달에 쓴 비용.">
 </picture>
 
 ### 일을 넘기고 서로 검토해요
@@ -91,13 +91,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/group-dark.webp">
-        <img src="../screenshots/group-light.webp" alt="새 고객을 논의하는 경영 그룹: 봇 두 개가 각자 확인하고 Morgan이 결정해요.">
+        <img src="../screenshots/group-light.webp" alt="곧 품절될 상품을 다루는 그룹: 재고, 돈, 광고 담당이 각자 확인하고 Olive가 정리해요.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/organization-dark.webp">
-        <img src="../screenshots/organization-light.webp" alt="조직도: 창업자, 다른 두 사람과 Morgan, 그 아래 리더 봇과 팀.">
+        <img src="../screenshots/organization-light.webp" alt="팀 구성도: 주인, Olive, 리더 봇 5개, 그 아래에서 일하는 도우미 봇.">
       </picture>
     </td>
   </tr>
@@ -119,13 +119,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/for-you-dark.webp">
-        <img src="../screenshots/for-you-light.webp" alt="나를 기다리는 일: 광고 봇이 고객의 광고 한도를 올릴지 이유, 기다릴 때의 비용, 세 가지 선택지와 함께 물어봐요.">
+        <img src="../screenshots/for-you-light.webp" alt="나에게 온 일: Olive가 500세트를 6,400달러에 주문할지 물어요. 이유, 기다릴 때의 손해, 선택지 세 개가 함께 있어요.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/goals-dark.webp">
-        <img src="../screenshots/goals-light.webp" alt="월 반복 매출과 유망한 잠재 고객 같은 목표와 각각의 진행 상황.">
+        <img src="../screenshots/goals-light.webp" alt="주간 매출과 커피 구독자 같은 목표와 각각의 진행 상황.">
       </picture>
     </td>
   </tr>
@@ -147,13 +147,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/routines-dark.webp">
-        <img src="../screenshots/routines-light.webp" alt="루틴: 봇들의 예약 작업 16개와 선택한 작업의 일정과 지침.">
+        <img src="../screenshots/routines-light.webp" alt="루틴: 여러 봇이 맡은 예약 작업 7개와 선택한 작업의 일정과 지시.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/board-dark.webp">
-        <img src="../screenshots/board-light.webp" alt="보드: 할 일부터 완료까지 열로 나뉜 작업. 모두 봇이 맡고, 일부는 사람을 기다려요.">
+        <img src="../screenshots/board-light.webp" alt="보드: 할 일부터 완료까지 열로 나뉜 작업. 각각 봇이 맡고, 일부는 사람을 기다려요.">
       </picture>
     </td>
   </tr>
@@ -172,7 +172,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/company-dark.webp">
-  <img src="../screenshots/company-light.webp" alt="회사 개요: 예산 대비 지출, 목표, 지금 일하는 봇, 최근 결정.">
+  <img src="../screenshots/company-light.webp" alt="회사 개요: 예산 대비 지출, 목표, 지금 일하는 봇, 최근 보고서.">
 </picture>
 
 ### 앱을 요청하고, 수정도 요청하세요
@@ -191,13 +191,13 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/app-dark.webp">
-        <img src="../screenshots/app-light.webp" alt="봇이 만든 작업 시간 앱: 고객별 이번 주 시간과 추가 양식.">
+        <img src="../screenshots/app-light.webp" alt="봇이 만든 앱 Returns: 처리 중인 반품, 반품 이유, 새로 추가하는 양식.">
       </picture>
     </td>
     <td width="50%">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/reply-view-dark.webp">
-        <img src="../screenshots/reply-view-light.webp" alt="답장 속 광고 결과: 맨 위에 수익률, 그 아래 지출, 매출, 주문, 캠페인별 막대.">
+        <img src="../screenshots/reply-view-light.webp" alt="답장 속 상품 판매: 이번 주에 팔린 세트, 날마다 막대 하나, 구매자가 어디서 왔는지.">
       </picture>
     </td>
   </tr>
@@ -227,7 +227,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../screenshots/rules-dark.webp">
-  <img src="../screenshots/rules-light.webp" alt="작업 규칙: 한 사람의 규칙, 봇 하나의 규칙, 모두가 따르는 규칙.">
+  <img src="../screenshots/rules-light.webp" alt="업무 규칙: 한 사람의 규칙, 한 봇의 규칙, 모두가 따르는 규칙.">
 </picture>
 
 ### 어디서나 같은 채팅
@@ -252,7 +252,7 @@ https://github.com/user-attachments/assets/b0744bd8-2973-4b7d-b519-e0b407f15676
     <td width="50%" align="center">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="../screenshots/phone-chat-dark.webp">
-        <img src="../screenshots/phone-chat-light.webp" width="280" alt="휴대폰에서 Morgan과 나누는 채팅.">
+        <img src="../screenshots/phone-chat-light.webp" width="280" alt="휴대폰에서 Olive와 나누는 채팅.">
       </picture>
     </td>
   </tr>
