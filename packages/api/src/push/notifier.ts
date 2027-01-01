@@ -125,6 +125,9 @@ export const MAX_DEVICES = 24;
  * hour, everything else within a day, a question from a chat too, which stays open there.
  */
 const TTL_S = { ask: 60 * 60, note: 24 * 60 * 60 };
+
+/** A push that did not get through is tried again after each of these, then given up. */
+const TRY_AGAIN_MS = [5_000, 60_000, 5 * 60_000];
 const staysOpen = (fact: NoteFact) => fact.kind === "ask" && fact.ask.kind === "question";
 /** Notes that wait for a device whose last push has no answer yet; past it the oldest is dropped. */
 const MAX_WAITING = 8;
@@ -413,6 +416,8 @@ export class Notifier {
   private readonly lanes = new Map<string, { waiting: Waiting[]; empty: Promise<void> }>();
   private readonly sweep: ReturnType<typeof setInterval>;
   private stopped = false;
+  /** Ends the wait before a push is tried again, each of them. */
+  private readonly waits = new Set<() => void>();
 
   constructor(private readonly options: NotifierOptions) {
     this.now = options.now ?? Date.now;
@@ -470,6 +475,7 @@ export class Notifier {
 
   stop(): void {
     this.stopped = true;
+    for (const end of this.waits) end();
     clearInterval(this.sweep);
     this.calls.stop();
     this.progress.stop();
@@ -1197,11 +1203,7 @@ export class Notifier {
       if (parcel) {
         const { device, payload, options } = parcel;
         try {
-          const result = await this.deliver(device, payload, options).catch(() => ({
-            status: 0,
-            gone: false,
-          }));
-          await this.afterSend(device, result);
+          await this.afterSend(device, await this.deliverAgain(device, payload, options));
         } catch {
           this.options.log?.("notifications: could not record what became of a push");
         }
@@ -1214,6 +1216,29 @@ export class Notifier {
       });
     }
     this.lanes.delete(id);
+  }
+
+  /**
+   * Delivers a note, again after a while when its push service is out of reach, busy or broken. The
+   * device's later notes wait behind it, so what withdraws this one still comes after it.
+   */
+  private async deliverAgain(...push: Parameters<Deliver>): Promise<PushResult> {
+    for (let tries = 0; ; tries++) {
+      const result = await this.deliver(...push).catch(() => ({ status: 0, gone: false }));
+      const wait = TRY_AGAIN_MS[tries];
+      const passes = result.status === 0 || result.status === 429 || result.status >= 500;
+      if (result.gone || !passes || wait === undefined || this.stopped) return result;
+      await new Promise<void>((resolve) => {
+        const end = () => {
+          cancel();
+          this.waits.delete(end);
+          resolve();
+        };
+        const cancel = (this.options.later ?? realLater)(end, wait);
+        this.waits.add(end);
+      });
+      if (this.stopped) return result;
+    }
   }
 
   /** A note as each of the devices gets it, for those that may still hear it. */

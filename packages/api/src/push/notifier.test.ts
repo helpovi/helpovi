@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
+import { setImmediate as nextTurn } from "node:timers/promises";
 import { afterEach, test } from "node:test";
 
 import { openSharedIn } from "@helpovi/auth/shared-conversations";
@@ -51,7 +52,14 @@ afterEach(() => {
 });
 
 /** `answers` holds back what a device's push service says until it resolves. */
-function setup(options: { realPush?: boolean; answers?: (device: string) => Promise<void> } = {}) {
+function setup(
+  options: {
+    realPush?: boolean;
+    answers?: (device: string) => Promise<void>;
+    /** The test ends each wait itself. */
+    waits?: boolean;
+  } = {},
+) {
   const store = createTestDatabase();
   stores.push(store);
   const devices = new Map<string, string>();
@@ -63,6 +71,8 @@ function setup(options: { realPush?: boolean; answers?: (device: string) => Prom
   const watching = { started: 0, stopped: 0, tell: null as ((moment: Moment) => void) | null };
   let status = 201;
   let seq = 0;
+  /** Waits before a push is tried again, each ended by the test. */
+  const waits: (() => void)[] = [];
   const notifier = new Notifier({
     db: store.db,
     hermes: () => Promise.reject(new Error("The watcher is a stand-in here")),
@@ -73,6 +83,14 @@ function setup(options: { realPush?: boolean; answers?: (device: string) => Prom
     subject: "https://helpovi.test",
     allowLoopback: options.realPush ?? false,
     now: () => clock.now,
+    ...(options.waits
+      ? {
+          later: (run: () => void) => {
+            waits.push(run);
+            return () => undefined;
+          },
+        }
+      : {}),
     ...(options.realPush
       ? {}
       : {
@@ -190,6 +208,7 @@ function setup(options: { realPush?: boolean; answers?: (device: string) => Prom
     store,
     notifier,
     sent,
+    waits,
     watching,
     clock,
     person,
@@ -723,6 +742,24 @@ test("a push address that never answers holds up nobody else, and its own notes 
   assert.deepEqual(hrefs, ["0", "4", "5", "6", "7", "8", "9", "10", "11"]);
 });
 
+test("a push that did not get through is tried again before the device's next note", async () => {
+  const s = setup({ waits: true });
+  const me = await s.person("Me");
+  await s.device(me);
+  s.answer(503);
+  await s.notifier.hear(reply(ada));
+  await s.notifier.hear(reply(bora));
+  while (s.waits.length === 0) await nextTurn();
+  assert.equal(s.sent.length, 1);
+  s.answer(201);
+  s.waits[0]?.();
+  await s.notifier.idle();
+  const ids = s.sent.map(({ payload }) => payload.id);
+  assert.equal(ids.length, 3);
+  assert.equal(ids[0], ids[1], "the same note again");
+  assert.notEqual(ids[1], ids[2]);
+});
+
 test("a note that waited behind a slow push is not sent once its device is turned off", async () => {
   const answered = Promise.withResolvers<void>();
   const s = setup({ answers: () => answered.promise });
@@ -969,14 +1006,16 @@ test("every push wakes a phone; an approval keeps for an hour, a reply for a day
 });
 
 test("a device its push service calls gone, or that refuses the key, is forgotten; a busy one is kept", async () => {
-  const s = setup();
+  const s = setup({ waits: true });
   const me = await s.person("Me");
   const phone = await s.device(me);
   s.answer(429);
-  await s.hear(reply());
+  await s.notifier.hear(reply());
+  while (s.waits.length === 0) await nextTurn();
   assert.equal((await s.notifier.overview(me)).devices.length, 1);
   s.answer(410);
-  await s.hear(reply());
+  s.waits[0]?.();
+  await s.notifier.idle();
   assert.equal((await s.notifier.overview(me)).devices.length, 0);
   await s.device(me);
   s.answer(403);
