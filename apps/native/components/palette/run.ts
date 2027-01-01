@@ -20,9 +20,7 @@ import {
   FileCheck,
   HandHelping,
   HardDrive,
-  History,
   House,
-  Info,
   KeyRound,
   Languages,
   LayoutGrid,
@@ -35,14 +33,12 @@ import {
   NotebookPen,
   Plus,
   ScrollText,
-  Server,
   Settings,
   SlidersHorizontal,
   Smartphone,
   Sparkles,
   Square,
   Sun,
-  Trash2,
   UserRound,
   UserRoundPlus,
   Users,
@@ -50,6 +46,7 @@ import {
 } from "lucide-react-native";
 import { Uniwind, useUniwind } from "uniwind";
 
+import { SECTION_ICONS } from "@/components/settings/sections";
 import { PAGE_ICONS as MENU_ICONS } from "@/components/shell/page-icons";
 import { useShell } from "@/components/shell/shell-context";
 import { backTo, go, type Path } from "@/lib/go";
@@ -70,15 +67,11 @@ const OTHER_ICONS: Record<OtherPage, LucideIcon> = {
   mailAddresses: Mail,
   localModels: HardDrive,
   logs: ScrollText,
-  changes: History,
 };
 
 const PAGE_ICONS = new Map<string, LucideIcon>([
   ...RAIL_PAGES.map(({ id }) => [`menu.${id}`, MENU_ICONS[id]] as const),
-  ["section.models", Sparkles],
-  ["section.server", Server],
-  ["section.deleted", Trash2],
-  ["section.about", Info],
+  ...Object.entries(SECTION_ICONS).map(([id, icon]) => [`section.${id}`, icon] as const),
   ...Object.entries(OTHER_ICONS),
 ]);
 

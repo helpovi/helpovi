@@ -2,14 +2,14 @@ import type { Page } from "@playwright/test";
 
 import { expect, test, useDevelopmentBots } from "../../src/test.ts";
 
-// The policy page links to the change log, which sits under About in Settings.
+// The policy page links to the change log, a section of Settings; the logs are a page under Server.
 // The router keeps the last page up until the next one has loaded, so each step waits for the new
 // page's own content before it presses Back.
 
 const back = (page: Page) => page.locator("[data-back]");
 const at = (path: string) => (url: URL) => url.pathname === path;
 const changeLog = (page: Page) => page.locator('main :is(#changes-empty, [id^="change-"])').first();
-const about = (page: Page) => page.locator('main a[href="/settings/changes"]');
+const serverLogs = (page: Page) => page.locator('main a[href="/settings/logs"]');
 const settings = (page: Page) => page.locator('main a[href="/settings/about"]');
 
 test("Back returns to the page the person came from, and a page opened first goes up", async ({
@@ -31,11 +31,13 @@ test("Back returns to the page the person came from, and a page opened first goe
     at("/company/policy"),
   );
 
-  await page.goto("/settings/changes");
-  await expect(changeLog(page)).toBeVisible({ timeout: 60_000 });
+  await page.goto("/settings/logs");
+  await expect(back(page)).toBeVisible({ timeout: 60_000 });
   await back(page).click();
-  await expect(page, "a page opened first goes up to its section").toHaveURL(at("/settings/about"));
-  await expect(about(page)).toBeVisible({ timeout: 60_000 });
+  await expect(page, "a page opened first goes up to its section").toHaveURL(
+    at("/settings/server"),
+  );
+  await expect(serverLogs(page)).toBeVisible({ timeout: 60_000 });
   await back(page).click();
   await expect(page, "the section took its place, so its Back goes further up").toHaveURL(
     at("/settings"),

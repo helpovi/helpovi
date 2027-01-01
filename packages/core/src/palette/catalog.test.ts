@@ -42,7 +42,7 @@ test("the catalog offers a stop only for a Bot whose chat is busy, and an owner'
   const owners = ids(paletteCatalog(input({ superadmin: true, canMake: true, canInvite: true })));
   for (const page of [
     "page:people",
-    "page:changes",
+    "page:section.changes",
     "page:section.backups",
     "setting:backupSchedule",
     "new-bot",
@@ -51,7 +51,7 @@ test("the catalog offers a stop only for a Bot whose chat is busy, and an owner'
     assert.ok(owners.includes(page));
   }
   const inviter = ids(paletteCatalog(input({ canInvite: true })));
-  assert.ok(inviter.includes("page:people") && !inviter.includes("page:changes"));
+  assert.ok(inviter.includes("page:people") && !inviter.includes("page:section.changes"));
 });
 
 test("a Bot's screens follow what the person may do with it", () => {

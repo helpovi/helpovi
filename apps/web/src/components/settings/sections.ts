@@ -1,10 +1,11 @@
-import { SETTINGS_PLACES, settingsPlaceAt, type SettingsPlace } from "@helpovi/core";
+import { settingsPlaceAt, type SettingsPlace } from "@helpovi/core";
 import {
   Archive,
   Bell,
   Building2,
   Cable,
   Globe,
+  History,
   Info,
   Lightbulb,
   ListChecks,
@@ -16,12 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** A section of Settings: a row of the wide frame's nav and the page it opens. */
-export interface SettingsSection extends SettingsPlace {
-  icon: LucideIcon;
-}
-
-const ICONS: Record<SettingsPlace["id"], LucideIcon> = {
+export const SECTION_ICONS: Record<SettingsPlace["id"], LucideIcon> = {
   setup: ListChecks,
   account: UserRound,
   company: Building2,
@@ -32,14 +28,10 @@ const ICONS: Record<SettingsPlace["id"], LucideIcon> = {
   remoteAccess: Globe,
   backups: Archive,
   memory: Lightbulb,
+  changes: History,
   server: Server,
   deleted: Trash2,
   about: Info,
 };
-
-export const SETTINGS_SECTIONS: readonly SettingsSection[] = SETTINGS_PLACES.map((place) => ({
-  ...place,
-  icon: ICONS[place.id],
-}));
 
 export { settingsPlaceAt as settingsSectionAt };

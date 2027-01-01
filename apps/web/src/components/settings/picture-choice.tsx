@@ -50,6 +50,7 @@ export function PictureChoice({
   const error = unreadable ? t("settings.picture.unreadable") : failed;
   return (
     <div
+      id={action}
       role="group"
       aria-labelledby={`${id}-label`}
       data-picture-choice={action}

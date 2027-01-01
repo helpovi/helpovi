@@ -1,3 +1,4 @@
+import { settingsGroups, type SettingsPlace } from "@helpovi/core";
 import {
   useAboutDetail,
   useAccessStatus,
@@ -11,21 +12,7 @@ import {
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Navigate, createFileRoute } from "@tanstack/react-router";
-import {
-  Archive,
-  Bell,
-  Building2,
-  Cable,
-  Contrast,
-  Globe,
-  Info,
-  Lightbulb,
-  ListChecks,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Trash2,
-} from "lucide-react";
+import { Contrast } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { useCompanyName } from "@/components/company/appearance";
@@ -36,6 +23,8 @@ import { useDevices } from "@/components/security/queries";
 import { StatusDot, useServerHealth } from "@/components/settings/frame";
 import { LinkRow, ListGroup, Row, Tile } from "@/components/settings/list";
 import { ThemeChoice } from "@/components/settings/look";
+import { SettingsSearch } from "@/components/settings/search";
+import { SECTION_ICONS } from "@/components/settings/sections";
 import { useWide } from "@/components/shell/browser";
 import { authClient } from "@/lib/auth-client";
 
@@ -44,8 +33,9 @@ export const Route = createFileRoute("/_auth/settings/")({
 });
 
 /**
- * Settings on a phone: the person's account with their theme, then each section as a row naming
- * where it stands. The wide frame lists the sections beside the open one, so there it opens Models.
+ * Settings on a phone: the search, the person's account with their theme, then each group's
+ * sections as rows naming where they stand. The wide frame lists the sections beside the open one,
+ * so there it opens Models.
  */
 function SettingsScreen() {
   const { t } = useTranslation();
@@ -54,33 +44,20 @@ function SettingsScreen() {
   if (wide) return <Navigate to="/settings/models" replace />;
   return (
     <Page title={t("settings.title")} back={{ to: "/" }}>
-      <AccountCard />
-      <ListGroup>
-        <SetupRow />
-      </ListGroup>
-      <ListGroup title={t("settings.index.companyAndBots")}>
-        <CompanyRow />
-        <ModelsRow />
-        <NotificationsRow />
-        <MemoryRow />
-      </ListGroup>
-      <ListGroup title={t("settings.index.access")}>
-        <SecurityRow />
-        <SectionRow
-          to="/settings/assistants"
-          icon={<Cable />}
-          title={t("settings.sections.assistants")}
-        />
-        {owner ? <RemoteAccessRow /> : null}
-        {owner ? <BackupsRow /> : null}
-        <ServerRow />
-        <SectionRow
-          to="/settings/deleted"
-          icon={<Trash2 />}
-          title={t("settings.sections.deleted")}
-        />
-        <AboutRow />
-      </ListGroup>
+      <SettingsSearch wide={false}>
+        <AccountCard />
+        {settingsGroups(owner).map(({ group, places }) => (
+          <ListGroup
+            key={group}
+            title={group === "start" ? undefined : t(`settings.groups.${group}`)}
+          >
+            {places.map((place) =>
+              // The card above opens the account.
+              place.id === "account" ? null : <SectionRow key={place.id} place={place} />,
+            )}
+          </ListGroup>
+        ))}
+      </SettingsSearch>
     </Page>
   );
 }
@@ -131,166 +108,71 @@ function AccountCard() {
   );
 }
 
+/** Where a section stands, for the end of its row; null until it is known. */
+const DETAILS: Partial<Record<SettingsPlace["id"], () => ReactNode>> = {
+  setup: useSetupDetail,
+  company: useCompanyDetail,
+  models: useModelsDetail,
+  notifications: useQuietDetail,
+  memory: useMemoryDetail,
+  security: useSecurityDetail,
+  remoteAccess: useRemoteAccessDetail,
+  backups: useBackupsDetail,
+  server: useServerDetail,
+  about: useVersionDetail,
+};
+const useNoDetail = () => null;
+
 /** A section's row: its tile, its name and, once known, where it stands. */
-function SectionRow({
-  to,
-  icon,
-  title,
-  detail,
-}: {
-  to:
-    | "/settings/setup"
-    | "/settings/company"
-    | "/settings/models"
-    | "/settings/notifications"
-    | "/settings/memory"
-    | "/settings/security"
-    | "/settings/assistants"
-    | "/settings/remote-access"
-    | "/settings/backups"
-    | "/settings/server"
-    | "/settings/deleted"
-    | "/settings/about";
-  icon: ReactNode;
-  title: string;
-  detail?: ReactNode;
-}) {
-  return (
-    <LinkRow to={to} icon={<Tile>{icon}</Tile>} title={title} {...(detail ? { detail } : {})} />
-  );
-}
-
-function SetupRow() {
+function SectionRow({ place }: { place: SettingsPlace }) {
   const { t } = useTranslation();
+  // The same hook for as long as the row is there, since a row is keyed by its section.
+  const useDetail = DETAILS[place.id] ?? useNoDetail;
+  const detail = useDetail();
+  const Icon = SECTION_ICONS[place.id];
   return (
-    <SectionRow
-      to="/settings/setup"
-      icon={<ListChecks />}
-      title={t("settings.sections.setup")}
-      detail={useSetupDetail()}
+    <LinkRow
+      to={place.to}
+      icon={
+        <Tile>
+          <Icon />
+        </Tile>
+      }
+      title={t(`settings.sections.${place.id}`)}
+      detail={detail}
     />
   );
 }
 
-function CompanyRow() {
-  const { t } = useTranslation();
+function useCompanyDetail(): ReactNode {
   const headcount = useHeadcount();
-  const company = useCompanyName();
-  return (
-    <SectionRow
-      to="/settings/company"
-      icon={<Building2 />}
-      title={t("settings.sections.company")}
-      detail={company ?? headcount}
-    />
-  );
+  return useCompanyName() ?? headcount;
 }
 
-function ModelsRow() {
-  const { t } = useTranslation();
-  return (
-    <SectionRow
-      to="/settings/models"
-      icon={<Sparkles />}
-      title={t("settings.sections.models")}
-      detail={useModelsDetail()}
-    />
-  );
-}
-
-function NotificationsRow() {
-  const { t } = useTranslation();
-  return (
-    <SectionRow
-      to="/settings/notifications"
-      icon={<Bell />}
-      title={t("settings.sections.notifications")}
-      detail={useQuietDetail()}
-    />
-  );
-}
-
-function MemoryRow() {
+function useMemoryDetail(): ReactNode {
   const { t } = useTranslation();
   const memory = useMemoryService();
-  return (
-    <SectionRow
-      to="/settings/memory"
-      icon={<Lightbulb />}
-      title={t("settings.sections.memory")}
-      detail={
-        memory.data ? (memory.data.on ? t("memory.setup.row.on") : t("memory.setup.row.off")) : null
-      }
-    />
-  );
+  if (!memory.data) return null;
+  return memory.data.on ? t("memory.setup.row.on") : t("memory.setup.row.off");
 }
 
-function SecurityRow() {
+function useSecurityDetail(): ReactNode {
   const { t } = useTranslation();
   const devices = useDevices();
-  return (
-    <SectionRow
-      to="/settings/security"
-      icon={<ShieldCheck />}
-      title={t("settings.rows.security")}
-      detail={devices.data ? t("settings.index.devices", { count: devices.data.length }) : null}
-    />
-  );
+  return devices.data ? t("settings.index.devices", { count: devices.data.length }) : null;
 }
 
-function RemoteAccessRow() {
-  const { t } = useTranslation();
-  return (
-    <SectionRow
-      to="/settings/remote-access"
-      icon={<Globe />}
-      title={t("settings.sections.remoteAccess")}
-      detail={useRemoteAccessDetail()}
-    />
-  );
-}
-
-function BackupsRow() {
-  const { t } = useTranslation();
-  return (
-    <SectionRow
-      to="/settings/backups"
-      icon={<Archive />}
-      title={t("settings.sections.backups")}
-      detail={useBackupsDetail()}
-    />
-  );
-}
-
-function ServerRow() {
-  const { t } = useTranslation();
+function useServerDetail(): ReactNode {
   const health = useServerHealth();
-  return (
-    <SectionRow
-      to="/settings/server"
-      icon={<Server />}
-      title={t("settings.sections.server")}
-      detail={
-        health ? (
-          <span className="flex items-center gap-2">
-            <StatusDot tone={health.tone} />
-            {health.words}
-          </span>
-        ) : null
-      }
-    />
-  );
+  return health ? (
+    <span className="flex items-center gap-2">
+      <StatusDot tone={health.tone} />
+      {health.words}
+    </span>
+  ) : null;
 }
 
-function AboutRow() {
-  const { t } = useTranslation();
+function useVersionDetail(): ReactNode {
   const version = useAboutDetail();
-  return (
-    <SectionRow
-      to="/settings/about"
-      icon={<Info />}
-      title={t("settings.sections.about")}
-      detail={version ? <span className="tabular-nums">{version}</span> : null}
-    />
-  );
+  return version ? <span className="tabular-nums">{version}</span> : null;
 }

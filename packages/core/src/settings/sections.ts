@@ -1,3 +1,10 @@
+/**
+ * The groups the sections stand in: the steps still to do, what is the person's own, what everyone
+ * in the workspace shares, and the installation they run on.
+ */
+export const SETTINGS_GROUPS = ["start", "you", "workspace", "server"] as const;
+export type SettingsGroup = (typeof SETTINGS_GROUPS)[number];
+
 /** A section of Settings: a row of its list and the page it opens. */
 export interface SettingsPlace {
   id:
@@ -11,6 +18,7 @@ export interface SettingsPlace {
     | "remoteAccess"
     | "backups"
     | "memory"
+    | "changes"
     | "server"
     | "deleted"
     | "about";
@@ -25,9 +33,11 @@ export interface SettingsPlace {
     | "/settings/remote-access"
     | "/settings/backups"
     | "/settings/memory"
+    | "/settings/changes"
     | "/settings/server"
     | "/settings/deleted"
     | "/settings/about";
+  group: SettingsGroup;
   /** Other pages that sit under the section: they light its row, and their Back goes to it. */
   under?: readonly string[];
   /** Only an owner of the installation has the section. */
@@ -36,20 +46,35 @@ export interface SettingsPlace {
 
 /** In the order the sections are listed; a page under none of them is Settings itself. */
 export const SETTINGS_PLACES: readonly SettingsPlace[] = [
-  { id: "setup", to: "/settings/setup" },
-  { id: "account", to: "/settings/profile", under: ["/settings/writing", "/settings/mail"] },
-  { id: "company", to: "/settings/company", under: ["/settings/transfer"] },
-  { id: "models", to: "/settings/models", under: ["/settings/local-models"] },
-  { id: "notifications", to: "/settings/notifications" },
-  { id: "security", to: "/settings/security" },
-  { id: "assistants", to: "/settings/assistants" },
-  { id: "remoteAccess", to: "/settings/remote-access", owner: true },
-  { id: "backups", to: "/settings/backups", owner: true },
-  { id: "memory", to: "/settings/memory" },
-  { id: "server", to: "/settings/server", under: ["/settings/logs"] },
-  { id: "deleted", to: "/settings/deleted" },
-  { id: "about", to: "/settings/about", under: ["/settings/changes"] },
+  { id: "setup", group: "start", to: "/settings/setup" },
+  {
+    id: "account",
+    group: "you",
+    to: "/settings/profile",
+    under: ["/settings/writing", "/settings/mail"],
+  },
+  { id: "notifications", group: "you", to: "/settings/notifications" },
+  { id: "security", group: "you", to: "/settings/security" },
+  { id: "assistants", group: "you", to: "/settings/assistants" },
+  { id: "company", group: "workspace", to: "/settings/company", under: ["/settings/transfer"] },
+  { id: "models", group: "workspace", to: "/settings/models", under: ["/settings/local-models"] },
+  { id: "memory", group: "workspace", to: "/settings/memory" },
+  { id: "changes", group: "workspace", to: "/settings/changes", owner: true },
+  { id: "deleted", group: "workspace", to: "/settings/deleted" },
+  { id: "server", group: "server", to: "/settings/server", under: ["/settings/logs"] },
+  { id: "remoteAccess", group: "server", to: "/settings/remote-access", owner: true },
+  { id: "backups", group: "server", to: "/settings/backups", owner: true },
+  { id: "about", group: "server", to: "/settings/about" },
 ];
+
+/** The groups with the sections this person has, in the order they are listed. */
+export const settingsGroups = (
+  owner: boolean,
+): { group: SettingsGroup; places: readonly SettingsPlace[] }[] =>
+  SETTINGS_GROUPS.map((group) => ({
+    group,
+    places: SETTINGS_PLACES.filter((place) => place.group === group && (owner || !place.owner)),
+  }));
 
 const within = (path: string, page: string) => path === page || path.startsWith(`${page}/`);
 

@@ -1,3 +1,4 @@
+import { settingsGroups, type SettingsPlace } from "@helpovi/core";
 import {
   useAboutDetail,
   useAccessStatus,
@@ -8,26 +9,15 @@ import {
   useQuietDetail,
   useRemoteAccessDetail,
   useServerHealth,
+  useSettingsSearch,
   useSetupDetail,
 } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { ListGroup, Row, Tile } from "@helpovi/ui-native/components/list";
 import { Page } from "@helpovi/ui-native/components/page";
-import {
-  Archive,
-  Bell,
-  Building2,
-  Contrast,
-  Globe,
-  Info,
-  Lightbulb,
-  ListChecks,
-  type LucideIcon,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Trash2,
-} from "lucide-react-native";
+import { SearchField } from "@helpovi/ui-native/components/search-field";
+import { Contrast } from "lucide-react-native";
+import { useState } from "react";
 
 import { useCompanyName } from "@/components/company/appearance";
 import { PersonMark } from "@/components/marks";
@@ -35,36 +25,65 @@ import { useMemoryService } from "@/components/memory/use-memory-service";
 import { useDevices } from "@/components/security/queries";
 import { StatusDot, type StatusTone } from "@/components/settings/frame";
 import { ThemeChoice } from "@/components/settings/look";
-import { back, go, type Path } from "@/lib/go";
+import { LACKED_SECTIONS, SECTION_ICONS, type Section } from "@/components/settings/sections";
+import { back, go } from "@/lib/go";
 import { useSession } from "@/lib/session";
 
 /**
- * Settings: the person's account with their theme, then each section as a row naming where it
- * stands.
+ * Settings: the search, the person's account with their theme, then each group's sections as rows
+ * naming where they stand. While the search holds words, what it finds stands in their place.
  */
 export default function SettingsScreen() {
   const { t } = useTranslation();
   const { owner } = useAccessStatus();
+  const [query, setQuery] = useState("");
+  const matches = useSettingsSearch(query, { wide: false, lacks: LACKED_SECTIONS });
+  const [first] = matches;
   return (
     <Page title={t("settings.title")} onBack={() => back("/")}>
-      <AccountCard />
-      <ListGroup>
-        <SetupRow />
-      </ListGroup>
-      <ListGroup title={t("settings.index.companyAndBots")}>
-        <CompanyRow />
-        <ModelsRow />
-        <NotificationsRow />
-        <MemoryRow />
-      </ListGroup>
-      <ListGroup title={t("settings.index.access")}>
-        <SecurityRow />
-        {owner ? <RemoteAccessRow /> : null}
-        {owner ? <BackupsRow /> : null}
-        <ServerRow />
-        <SectionRow to="/settings/deleted" icon={Trash2} title={t("settings.sections.deleted")} />
-        <AboutRow />
-      </ListGroup>
+      <SearchField
+        testID="settings-search"
+        label={t("settings.search.label")}
+        surface="ground"
+        value={query}
+        onChange={setQuery}
+        onSubmit={() => first && go(first.to)}
+      />
+      {query.trim() === "" ? (
+        <>
+          <AccountCard />
+          {settingsGroups(owner).map(({ group, places }) => (
+            <ListGroup
+              key={group}
+              title={group === "start" ? undefined : t(`settings.groups.${group}`)}
+            >
+              {places.map(({ id, to }) =>
+                // The card above opens the account.
+                id === "account" || id === "assistants" ? null : (
+                  <SectionRow key={id} id={id} to={to} />
+                ),
+              )}
+            </ListGroup>
+          ))}
+        </>
+      ) : (
+        <ListGroup title={t("settings.search.found", { count: matches.length })}>
+          {matches.length === 0 ? (
+            <Row title={t("settings.search.none")} />
+          ) : (
+            matches.map((match) => (
+              <Row
+                key={match.id}
+                testID={`settings-result-${match.id}`}
+                title={match.title}
+                subtitle={match.detail}
+                opens
+                onPress={() => go(match.to)}
+              />
+            ))
+          )}
+        </ListGroup>
+      )}
     </Page>
   );
 }
@@ -96,25 +115,37 @@ function AccountCard() {
   );
 }
 
-/** A section's row: its tile, its name and, once known, where it stands. */
-function SectionRow({
-  to,
-  icon,
-  title,
-  detail,
-  tone,
-}: {
-  to: Path;
-  icon: LucideIcon;
-  title: string;
+interface Standing {
   detail?: string | null;
-  tone?: StatusTone;
-}) {
+  tone?: StatusTone | undefined;
+}
+
+/** Where a section stands, for the end of its row; nothing until it is known. */
+const STANDINGS: Partial<Record<Section, () => Standing>> = {
+  setup: () => ({ detail: useSetupDetail() }),
+  company: useCompanyStanding,
+  models: () => ({ detail: useModelsDetail() }),
+  notifications: () => ({ detail: useQuietDetail() }),
+  memory: useMemoryStanding,
+  security: useSecurityStanding,
+  remoteAccess: () => ({ detail: useRemoteAccessDetail() }),
+  backups: () => ({ detail: useBackupsDetail() }),
+  server: useServerStanding,
+  about: () => ({ detail: useAboutDetail() }),
+};
+const useNoStanding = (): Standing => ({});
+
+/** A section's row: its tile, its name and, once known, where it stands. */
+function SectionRow({ id, to }: { id: Section; to: SettingsPlace["to"] }) {
+  const { t } = useTranslation();
+  // The same hook for as long as the row is there, since a row is keyed by its section.
+  const useStanding = STANDINGS[id] ?? useNoStanding;
+  const { detail, tone } = useStanding();
   return (
     <Row
       testID={to.slice(1).replaceAll("/", "-")}
-      leading={<Tile icon={icon} />}
-      title={title}
+      leading={<Tile icon={SECTION_ICONS[id]} />}
+      title={t(`settings.sections.${id}`)}
       detail={detail ?? undefined}
       trailing={tone ? <StatusDot tone={tone} /> : undefined}
       opens
@@ -123,136 +154,27 @@ function SectionRow({
   );
 }
 
-function SetupRow() {
-  const { t } = useTranslation();
-  const detail = useSetupDetail();
-  return (
-    <SectionRow
-      to="/settings/setup"
-      icon={ListChecks}
-      title={t("settings.sections.setup")}
-      detail={detail}
-    />
-  );
-}
-
-function CompanyRow() {
-  const { t } = useTranslation();
+function useCompanyStanding(): Standing {
   const headcount = useHeadcount();
-  const company = useCompanyName();
-  return (
-    <SectionRow
-      to="/settings/company"
-      icon={Building2}
-      title={t("settings.sections.company")}
-      detail={company ?? headcount}
-    />
-  );
+  return { detail: useCompanyName() ?? headcount };
 }
 
-function ModelsRow() {
-  const { t } = useTranslation();
-  const detail = useModelsDetail();
-  return (
-    <SectionRow
-      to="/settings/models"
-      icon={Sparkles}
-      title={t("settings.sections.models")}
-      detail={detail}
-    />
-  );
-}
-
-function NotificationsRow() {
-  const { t } = useTranslation();
-  const detail = useQuietDetail();
-  return (
-    <SectionRow
-      to="/settings/notifications"
-      icon={Bell}
-      title={t("settings.sections.notifications")}
-      detail={detail}
-    />
-  );
-}
-
-function MemoryRow() {
+function useMemoryStanding(): Standing {
   const { t } = useTranslation();
   const memory = useMemoryService();
-  return (
-    <SectionRow
-      to="/settings/memory"
-      icon={Lightbulb}
-      title={t("settings.sections.memory")}
-      detail={
-        memory.data ? t(memory.data.on ? "memory.setup.row.on" : "memory.setup.row.off") : null
-      }
-    />
-  );
+  if (!memory.data) return {};
+  return { detail: t(memory.data.on ? "memory.setup.row.on" : "memory.setup.row.off") };
 }
 
-function SecurityRow() {
+function useSecurityStanding(): Standing {
   const { t } = useTranslation();
   const devices = useDevices();
-  return (
-    <SectionRow
-      to="/settings/security"
-      icon={ShieldCheck}
-      title={t("settings.rows.security")}
-      detail={devices.data ? t("settings.index.devices", { count: devices.data.length }) : null}
-    />
-  );
+  return devices.data
+    ? { detail: t("settings.index.devices", { count: devices.data.length }) }
+    : {};
 }
 
-function RemoteAccessRow() {
-  const { t } = useTranslation();
-  const detail = useRemoteAccessDetail();
-  return (
-    <SectionRow
-      to="/settings/remote-access"
-      icon={Globe}
-      title={t("settings.sections.remoteAccess")}
-      detail={detail}
-    />
-  );
-}
-
-function BackupsRow() {
-  const { t } = useTranslation();
-  const detail = useBackupsDetail();
-  return (
-    <SectionRow
-      to="/settings/backups"
-      icon={Archive}
-      title={t("settings.sections.backups")}
-      detail={detail}
-    />
-  );
-}
-
-function ServerRow() {
-  const { t } = useTranslation();
+function useServerStanding(): Standing {
   const health = useServerHealth();
-  return (
-    <SectionRow
-      to="/settings/server"
-      icon={Server}
-      title={t("settings.sections.server")}
-      detail={health?.words}
-      tone={health?.tone}
-    />
-  );
-}
-
-function AboutRow() {
-  const { t } = useTranslation();
-  const version = useAboutDetail();
-  return (
-    <SectionRow
-      to="/settings/about"
-      icon={Info}
-      title={t("settings.sections.about")}
-      detail={version}
-    />
-  );
+  return health ? { detail: health.words, tone: health.tone } : {};
 }

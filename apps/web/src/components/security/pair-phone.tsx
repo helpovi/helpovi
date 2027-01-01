@@ -19,6 +19,7 @@ export function PairPhoneSection({ devices }: { devices: readonly { token: strin
     <div className="space-y-2">
       <ListGroup title={t("security.pairing.title")}>
         <Row
+          id="pair-phone"
           icon={
             <Tile>
               <Smartphone />

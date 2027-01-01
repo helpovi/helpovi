@@ -16,10 +16,9 @@ import {
 } from "../palette/catalog.ts";
 import { paletteFiltered, type PaletteFilter, paletteSearchInput } from "../palette/filter.ts";
 import { SHORTCUT_KEYS } from "../palette/keys.ts";
-import { palettePlace, PALETTE_PLACES, type PalettePage } from "../palette/places.ts";
+import type { PalettePage } from "../palette/places.ts";
 import { type Prepared, prepareRankable, type Ranked } from "../palette/rank.ts";
 import { seekParam } from "../palette/seek.ts";
-import { paletteSetting } from "../palette/settings.ts";
 import { MESSAGE_SEARCH_MIN, type RosterState } from "../react/use-roster.ts";
 import { homeRosterRow, type RosterRow } from "../roster.ts";
 import { type MachineText, rosterWords } from "../roster-words.ts";
@@ -29,6 +28,7 @@ import { interfaceLanguageChoices, type TextSize, type Theme } from "../settings
 import { languageName } from "../voice/speech-language.ts";
 import { useApi } from "./api.ts";
 import { NAMELESS_BOT } from "./bot-name.ts";
+import { pageEntry, settingEntry } from "./palette-words.ts";
 import { useTopicName } from "./topic-actions.ts";
 
 /**
@@ -187,25 +187,10 @@ export function usePaletteEntries({
       } as const;
       const name = item.botName ?? "";
       switch (target.kind) {
-        case "page": {
-          const place = palettePlace(target.page);
-          return {
-            ...base,
-            title: t(place.label),
-            ...(place.in ? { subtitle: t(place.in) } : {}),
-            keywords: t(`palette.pageWords.${target.page}`),
-          };
-        }
-        case "setting": {
-          const setting = paletteSetting(target.setting);
-          const page = PALETTE_PLACES.find((place) => place.to === setting.to);
-          return {
-            ...base,
-            title: t(setting.label),
-            ...(page ? { subtitle: t(page.label) } : {}),
-            keywords: t(`palette.settingWords.${target.setting}`),
-          };
-        }
+        case "page":
+          return { ...base, ...pageEntry(t, target.page) };
+        case "setting":
+          return { ...base, ...settingEntry(t, target.setting) };
         case "botScreen":
           return {
             ...base,

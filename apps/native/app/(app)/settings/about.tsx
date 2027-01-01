@@ -8,7 +8,6 @@ import { StatusDot } from "@/components/settings/frame";
 import { SettingsPage } from "@/components/settings/settings-page";
 import { useShareAnswer } from "@/components/settings/share-file";
 import { WhatsNewSheet } from "@/components/settings/whats-new";
-import { go } from "@/lib/go";
 
 /** What runs here, what is new in it, and what an owner sends when something is wrong. */
 export default function AboutScreen() {
@@ -50,12 +49,6 @@ export default function AboutScreen() {
 
       {owner ? (
         <ListGroup footer={t("settings.about.diagnosticsFooter")}>
-          <Row
-            testID="settings-changes"
-            title={t("settings.rows.changes")}
-            opens
-            onPress={() => go("/settings/changes")}
-          />
           <Row
             testID="diagnostics"
             title={t(

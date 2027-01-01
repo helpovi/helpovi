@@ -381,6 +381,40 @@ test("the models screen lists the services; the default model, a backup, a disco
   );
 });
 
+test("the search in Settings finds a setting and opens it on its own row", async ({
+  page,
+  capture,
+}) => {
+  const result = (id: string) => page.locator(`[data-settings-result="${id}"]`);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openSettings(page);
+  const field = page.locator("#settings-search");
+  await field.fill("honcho");
+  await expect(result("section.memory")).toBeVisible();
+  await expect(page.locator(SETTINGS_OPEN), "matches stand in the sections' place").toHaveCount(0);
+  await field.fill("zzqqx");
+  await expect(page.locator("#settings-no-result")).toBeVisible();
+  await field.press("Escape");
+  await expect(page.locator(SETTINGS_OPEN)).toBeVisible();
+
+  // Beside the open section on a wide screen, by keyboard alone.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openModels(page);
+  await field.fill("2fa");
+  await expect(result("twoStep")).toBeVisible();
+  await field.press("ArrowDown");
+  await expect(result("twoStep")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/settings\/security#authenticator$/);
+  await expect(page.locator("[data-arrived]")).toBeVisible({ timeout: 60_000 });
+
+  await capture("settings-search", async (each) => {
+    await openSettings(each);
+    await each.locator("#settings-search").fill("honcho");
+    await expect(each.locator('[data-settings-result="section.memory"]')).toBeVisible();
+  });
+});
+
 test("a model server is tried with a tool, and a model that uses none is taken only when the owner keeps it", async ({
   page,
   stack,

@@ -1,31 +1,35 @@
-import { useServerHealth as useHealth } from "@helpovi/core/queries";
+import { settingsGroups, type SettingsPlace } from "@helpovi/core";
+import { useAccessStatus, useServerHealth as useHealth } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { cn } from "@helpovi/ui/lib/utils";
-import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 import { useCompanyName } from "@/components/company/appearance";
 import { useMemberTitle } from "@helpovi/core/queries";
 import { Page } from "@/components/page";
 import { useShownPath } from "@/components/shell/shown-path";
 import { authClient } from "@/lib/auth-client";
-import { orpc } from "@/utils/orpc";
 
 import { modelSearch } from "./model-home";
-import { SETTINGS_SECTIONS, settingsSectionAt, type SettingsSection } from "./sections";
+import { SettingsSearch } from "./search";
+import { SECTION_ICONS, settingsSectionAt } from "./sections";
 import { SettingsFrame } from "./settings-page";
 
 /**
- * Settings in the wide frame: the title over who is looking, then the sections nav card beside the
- * open section, which the routed page draws as a part of the frame (`SettingsPage`).
+ * Settings in the wide frame: the title over who is looking, then the search and the sections nav,
+ * which stay in view beside the open section, which the routed page draws as a part of the frame (`SettingsPage`).
  */
 export function SettingsWideFrame({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   return (
     <Page title={t("settings.title")} intro={<WhoLine />} width="wide">
       <div className="flex items-start gap-6">
-        <SettingsNav />
+        <div className="sticky top-4 -m-1 max-h-[calc(100dvh-2rem)] w-60 shrink-0 overflow-y-auto p-1">
+          <SettingsSearch wide>
+            <SettingsNav />
+          </SettingsSearch>
+        </div>
         <div className="@container min-w-0 flex-1">
           <SettingsFrame.Provider value>{children}</SettingsFrame.Provider>
         </div>
@@ -50,28 +54,41 @@ function WhoLine() {
   return <>{company ? t("settings.frame.line", { company, person }) : person}</>;
 }
 
-/** The sections, the open one in the ink, the server's with a dot of how it is doing. */
+/** The sections in their groups, the open one in the ink, the server's with a dot of how it is doing. */
 function SettingsNav() {
   const { t } = useTranslation();
   const path = useShownPath();
   const open = settingsSectionAt(path);
-  const access = useQuery({ ...orpc.access.status.queryOptions(), meta: { ownErrorState: true } });
-  const owner = access.data?.superadmin === true;
+  const { owner } = useAccessStatus();
+  const id = useId();
   return (
-    <nav
-      aria-label={t("settings.sections.label")}
-      className="flex w-58 shrink-0 flex-col gap-0.5 card p-2"
-    >
-      {SETTINGS_SECTIONS.filter((section) => owner || !section.owner).map((section) => (
-        <NavRow key={section.id} section={section} current={open?.id === section.id} />
+    <nav aria-label={t("settings.sections.label")} className="card p-2">
+      {settingsGroups(owner).map(({ group, places }) => (
+        <div key={group} className="not-first:mt-2.5">
+          {group === "start" ? null : (
+            <h2 id={`${id}-${group}`} className="px-3 pb-1 text-caption font-medium text-ink-3">
+              {t(`settings.groups.${group}`)}
+            </h2>
+          )}
+          <ul
+            aria-labelledby={group === "start" ? undefined : `${id}-${group}`}
+            className="flex flex-col gap-0.5"
+          >
+            {places.map((place) => (
+              <li key={place.id}>
+                <NavRow section={place} current={open?.id === place.id} />
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
     </nav>
   );
 }
 
-function NavRow({ section, current }: { section: SettingsSection; current: boolean }) {
+function NavRow({ section, current }: { section: SettingsPlace; current: boolean }) {
   const { t } = useTranslation();
-  const Icon = section.icon;
+  const Icon = SECTION_ICONS[section.id];
   return (
     <Link
       to={section.to}
@@ -79,7 +96,7 @@ function NavRow({ section, current }: { section: SettingsSection; current: boole
       aria-current={current ? "page" : undefined}
       data-settings-section={section.id}
       className={cn(
-        "pressable flex h-10 items-center gap-3 rounded-full px-3 text-start text-body select-none",
+        "pressable flex h-10 items-center gap-3 compact:h-9 rounded-full px-3 text-start text-body select-none",
         current ? "bg-accent font-medium text-accent-ink" : "text-ink hover:bg-fill-2",
       )}
     >

@@ -181,6 +181,7 @@ export * from "./settings-invitations.ts";
 export * from "./settings-menu.ts";
 export * from "./settings-numbers.ts";
 export * from "./settings-profile.ts";
+export * from "./settings-search.ts";
 export * from "./setup.ts";
 export * from "./setup-making.ts";
 export * from "./setup-local.ts";

@@ -31,6 +31,7 @@ export function DevicesSection({
           return (
             <Row
               key={device.token}
+              id={here ? "this-device" : undefined}
               icon={<Tile>{phone ? <Smartphone /> : <Monitor />}</Tile>}
               title={label}
               subtitle={

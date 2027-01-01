@@ -18,6 +18,31 @@ const NOTES_OFF = ["notifications-device", "notifications-unavailable"] as const
 
 /** Single settings the search opens on their own row. */
 const SETTINGS = {
+  yourName: {
+    to: "/settings/profile",
+    label: "settings.profile.name",
+    marks: ["settings-name"],
+  },
+  yourPicture: {
+    to: "/settings/profile",
+    label: "settings.profile.picture",
+    marks: ["profile-picture"],
+  },
+  theme: {
+    to: "/settings/profile",
+    label: "settings.appearance.theme",
+    marks: ["settings-theme"],
+  },
+  textSize: {
+    to: "/settings/profile",
+    label: "settings.appearance.textSize",
+    marks: ["settings-text-size"],
+  },
+  language: {
+    to: "/settings/profile",
+    label: "settings.language.title",
+    marks: ["settings-language"],
+  },
   timeZone: {
     to: "/settings/profile",
     label: "settings.timeZone.title",
@@ -49,6 +74,16 @@ const SETTINGS = {
     label: "voice.language.title",
     marks: ["settings-speech-language"],
   },
+  speechWords: {
+    to: "/settings/profile",
+    label: "voice.words.title",
+    marks: ["speech-words"],
+  },
+  signOut: {
+    to: "/settings/profile",
+    label: "settings.signOut",
+    marks: ["settings-sign-out"],
+  },
   workspaceName: {
     to: "/settings/company",
     label: "palette.settingNames.workspaceName",
@@ -59,6 +94,12 @@ const SETTINGS = {
     to: "/settings/company",
     label: "settings.appearance.companyColour",
     marks: ["company-colour"],
+    needs: "owner",
+  },
+  workspaceLogo: {
+    to: "/settings/company",
+    label: "palette.settingNames.workspaceLogo",
+    marks: ["company-logo"],
     needs: "owner",
   },
   workspaceTimeZone: {
@@ -125,6 +166,16 @@ const SETTINGS = {
     label: "palette.settingNames.twoStep",
     marks: ["authenticator"],
   },
+  pairPhone: {
+    to: "/settings/security",
+    label: "security.pairing.title",
+    marks: ["pair-phone"],
+  },
+  devices: {
+    to: "/settings/security",
+    label: "security.devices.title",
+    marks: ["this-device"],
+  },
   backupSchedule: {
     to: "/settings/backups",
     label: "palette.settingNames.backupSchedule",
@@ -171,6 +222,35 @@ const SETTINGS = {
     to: "/settings/server",
     label: "settings.updates.automatic",
     marks: ["helpovi-update-automatic", "helpovi-update"],
+    needs: "owner",
+  },
+  hermesUpdate: {
+    to: "/settings/server",
+    label: "palette.settingNames.hermesUpdate",
+    marks: ["hermes-update"],
+    needs: "owner",
+  },
+  workspaces: {
+    to: "/settings/server",
+    label: "palette.settingNames.workspaces",
+    marks: ["workspaces"],
+    needs: "owner",
+  },
+  hermesMachines: {
+    to: "/settings/server",
+    label: "palette.settingNames.hermesMachines",
+    marks: ["hermes-machines"],
+    needs: "owner",
+  },
+  whatsNew: {
+    to: "/settings/about",
+    label: "settings.whatsNew.row",
+    marks: ["about-whats-new"],
+  },
+  diagnostics: {
+    to: "/settings/about",
+    label: "settings.about.diagnostics",
+    marks: ["diagnostics"],
     needs: "owner",
   },
   securityCheck: {
@@ -233,6 +313,11 @@ const SETTINGS = {
     to: "/company/policy",
     label: "company.policy.ownComputer.heading",
     marks: ["own-computer"],
+  },
+  monthlyLimit: {
+    to: "/company/budget",
+    label: "settings.company.monthlyLimit",
+    marks: ["budget-company"],
   },
   startsLimit: {
     to: "/company/budget",

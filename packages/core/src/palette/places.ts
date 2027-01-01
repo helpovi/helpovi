@@ -46,12 +46,6 @@ const OTHER_PAGES = {
     in: "settings.title",
     needs: "owner",
   },
-  changes: {
-    to: "/settings/changes",
-    label: "settings.rows.changes",
-    in: "settings.title",
-    needs: "owner",
-  },
 } as const satisfies Record<string, PlaceWords & { to: string }>;
 
 export type PalettePage =

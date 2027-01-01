@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { ComputerSettings } from "@/components/settings/computer";
 import { StatusDot } from "@/components/settings/frame";
-import { ButtonRow, LinkRow, ListGroup, NoteRow, Row } from "@/components/settings/list";
+import { ButtonRow, ListGroup, NoteRow, Row } from "@/components/settings/list";
 import { SettingsPage } from "@/components/settings/settings-page";
 import { WhatsNewSheet } from "@/components/settings/whats-new";
 import { saveFile } from "@/lib/save-file";
@@ -66,8 +66,8 @@ function AboutScreen() {
 
       {owner ? (
         <ListGroup footer={t("settings.about.diagnosticsFooter")}>
-          <LinkRow to="/settings/changes" title={t("settings.rows.changes")} />
           <ButtonRow
+            id="diagnostics"
             title={
               preparing ? t("settings.about.diagnosticsPreparing") : t("settings.about.diagnostics")
             }

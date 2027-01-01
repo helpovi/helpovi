@@ -60,8 +60,17 @@ function ProfileScreen() {
         <ListSkeleton label={t("common.loading")} rows={3} />
       )}
       <ListGroup title={t("settings.appearance.title")} footer={t("settings.appearance.note")}>
-        <Row title={t("settings.appearance.theme")} trailing={<ThemeChoice />} folds />
-        <Row title={t("settings.appearance.textSize")} trailing={<TextSizeChoice />} />
+        <Row
+          id="settings-theme"
+          title={t("settings.appearance.theme")}
+          trailing={<ThemeChoice />}
+          folds
+        />
+        <Row
+          id="settings-text-size"
+          title={t("settings.appearance.textSize")}
+          trailing={<TextSizeChoice />}
+        />
         {wide ? (
           <Row
             id="settings-chat-width"
@@ -70,7 +79,11 @@ function ProfileScreen() {
             trailing={<ChatWidthTrack />}
           />
         ) : null}
-        <Row title={t("settings.language.title")} trailing={<LanguageChoice />} />
+        <Row
+          id="settings-language"
+          title={t("settings.language.title")}
+          trailing={<LanguageChoice />}
+        />
         <Row
           id="settings-time-zone"
           title={t("settings.timeZone.title")}
@@ -245,6 +258,7 @@ function ProfileName({ name }: { name: string }) {
   const form = useProfileName(name, (next) => unwrap(authClient.updateUser({ name: next })));
   return (
     <form
+      id="settings-name"
       className="space-y-3 card p-4"
       onSubmit={(event) => {
         event.preventDefault();
