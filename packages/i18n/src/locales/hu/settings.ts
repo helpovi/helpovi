@@ -514,6 +514,14 @@ export const settings: Translated = {
     proxyAddress: "A proxy számítógépének IP-címe",
     proxyAddressHint:
       "Például 192.168.1.10. A Helpovi látogatónként korlátozza a bejelentkezési kísérleteket, és csak erről a címről tudja meg, ki a látogató.",
+    onlyThere:
+      "Ezt csak azon a számítógépen lehet módosítani, amelyen a Helpovi fut, mert a módosítás megszakíthatja ennek az eszköznek a kapcsolatát.",
+    onlyThereHow:
+      "Azon a számítógépen nyisd meg ezt: {{address}}. Képernyő nélküli szerveren futtasd a helpovi connect parancsot.",
+    leaving:
+      "A módosítás után a telefonok és a többi számítógép nem tudja megnyitni ezt: {{address}}. Helyette ezt nyitják meg: {{next}}.",
+    leavingAll:
+      "A módosítás után a telefonok és a többi számítógép nem tudja megnyitni ezt: {{address}}. A Helpovi ekkor csak ezen a számítógépen nyílik meg.",
     passkeys:
       "Az azonosítókulcs csak azon a címen működik, ahol létrehoztad. Az új címen jelentkezz be egyszer a jelszavaddal, és ott is adj hozzá egyet.",
     apply: "Alkalmazás",
@@ -1021,6 +1029,14 @@ export const settings: Translated = {
     done: "Értem",
     open: "Megnyitás",
     notes: {
+      restingFaces: {
+        title: "Kevesebb munka a telefonodnak",
+        body: "A Botok arca mostantól pihen, amikor nem történik semmi, így a telefonos alkalmazás kevesebbet dolgozik, amíg egy csevegés nyitva van.",
+      },
+      accessAtHome: {
+        title: "Biztonságosabb a távoli elérés módosítása",
+        body: "Mostantól csak azon a számítógépen módosítható, amelyen a Helpovi fut, így senki sem szakítja meg véletlenül a saját telefonja kapcsolatát.",
+      },
       quietUpdates: {
         title: "A frissítések maguktól települnek",
         body: "Az új verziók mostantól akkor települnek, amikor senki sem használja a Helpovit, és egy Bot sem dolgozik. Neked nincs vele teendőd. Egy tulajdonos ezt kikapcsolhatja.",

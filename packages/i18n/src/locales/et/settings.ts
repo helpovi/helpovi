@@ -508,6 +508,13 @@ export const settings: Translated = {
     proxyAddress: "Puhverserveri arvuti IP-aadress",
     proxyAddressHint:
       "Näiteks 192.168.1.10. Helpovi piirab iga külastaja sisselogimiskatseid ja saab külastaja kohta teavet ainult sellelt aadressilt.",
+    onlyThere:
+      "Seda saab muuta ainult arvutis, kus Helpovi töötab, sest muudatus võib selle seadme ühenduse katkestada.",
+    onlyThereHow: "Ava selles arvutis {{address}}. Ekraanita serveris käivita helpovi connect.",
+    leaving:
+      "Pärast muudatust ei saa telefonid ega teised arvutid aadressi {{address}} avada. Selle asemel avavad nad {{next}}.",
+    leavingAll:
+      "Pärast muudatust ei saa telefonid ega teised arvutid aadressi {{address}} avada. Helpovi avaneb siis ainult selles arvutis.",
     passkeys:
       "Pääsuvõti töötab ainult aadressil, kus see loodi. Uuel aadressil logi üks kord sisse parooliga ja lisa seal uus pääsuvõti.",
     apply: "Rakenda",
@@ -1010,6 +1017,14 @@ export const settings: Translated = {
     done: "Selge",
     open: "Ava",
     notes: {
+      restingFaces: {
+        title: "Su telefonil on vähem tööd",
+        body: "Boti nägu nüüd puhkab, kui midagi ei toimu, nii et telefonirakendus teeb avatud vestluse ajal vähem tööd.",
+      },
+      accessAtHome: {
+        title: "Kaugjuurdepääsu on turvalisem muuta",
+        body: "Seda saab nüüd muuta ainult arvutis, kus Helpovi töötab, nii et keegi ei katkesta kogemata oma telefoni ühendust.",
+      },
       quietUpdates: {
         title: "Uuendused installivad end ise",
         body: "Uued versioonid installitakse nüüd siis, kui keegi Helpovit ei kasuta ja ükski Bot ei tööta. Sina ei pea midagi tegema. Omanik saab selle välja lülitada.",

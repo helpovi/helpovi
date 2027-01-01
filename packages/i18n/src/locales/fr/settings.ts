@@ -527,6 +527,14 @@ export const settings: Translated = {
     proxyAddress: "Adresse IP de l’ordinateur du proxy",
     proxyAddressHint:
       "Par exemple 192.168.1.10. Helpovi limite les tentatives de connexion par visiteur et ne se fie qu’à cette adresse pour savoir qui se présente.",
+    onlyThere:
+      "Seul l’ordinateur sur lequel Helpovi fonctionne permet de changer ce réglage, car un changement pourrait couper la connexion de cet appareil.",
+    onlyThereHow:
+      "Sur cet ordinateur, ouvrez {{address}}. Sur un serveur sans écran, exécutez helpovi connect.",
+    leaving:
+      "Après le changement, les téléphones et les autres ordinateurs ne pourront plus ouvrir {{address}}. Ils ouvriront {{next}} à la place.",
+    leavingAll:
+      "Après le changement, les téléphones et les autres ordinateurs ne pourront plus ouvrir {{address}}. Helpovi ne s’ouvrira alors que sur cet ordinateur.",
     passkeys:
       "Une clé d’accès ne fonctionne qu’à l’adresse où elle a été créée. À la nouvelle adresse, connectez-vous une fois avec votre mot de passe et ajoutez-y une clé d’accès.",
     apply: "Appliquer",
@@ -1047,6 +1055,14 @@ export const settings: Translated = {
     done: "Compris",
     open: "Ouvrir",
     notes: {
+      restingFaces: {
+        title: "Moins de travail pour votre téléphone",
+        body: "Le visage d’un Bot se repose maintenant quand rien ne se passe : l’appli du téléphone travaille moins quand une discussion est ouverte.",
+      },
+      accessAtHome: {
+        title: "L’accès à distance se change plus sûrement",
+        body: "Il ne se change plus que sur l’ordinateur où Helpovi fonctionne. Ainsi, personne ne coupe son propre téléphone par erreur.",
+      },
       quietUpdates: {
         title: "Les mises à jour s’installent toutes seules",
         body: "Les nouvelles versions s’installent désormais quand personne n’utilise Helpovi et qu’aucun Bot ne travaille, sans rien à faire. Un propriétaire peut désactiver ce fonctionnement.",

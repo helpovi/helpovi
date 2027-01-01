@@ -518,6 +518,14 @@ export const settings: Translated = {
     proxyAddress: "Adresa IP a computerului cu proxy-ul",
     proxyAddressHint:
       "De exemplu 192.168.1.10. Helpovi limitează încercările de conectare pentru fiecare vizitator și află cine este vizitatorul doar de la această adresă.",
+    onlyThere:
+      "Acest lucru se poate schimba doar pe computerul pe care rulează Helpovi, pentru că o schimbare ar putea deconecta acest dispozitiv.",
+    onlyThereHow:
+      "Pe acel computer, deschide {{address}}. Pe un server fără ecran, rulează helpovi connect.",
+    leaving:
+      "După schimbare, telefoanele și alte computere nu mai pot deschide {{address}}. Vor deschide în schimb {{next}}.",
+    leavingAll:
+      "După schimbare, telefoanele și alte computere nu mai pot deschide {{address}}. Helpovi se va deschide atunci doar pe acest computer.",
     passkeys:
       "O cheie de acces funcționează doar la adresa la care a fost creată. La adresa nouă, conectează-te o dată cu parola și adaugă acolo o cheie de acces.",
     apply: "Aplică",
@@ -1031,6 +1039,14 @@ export const settings: Translated = {
     done: "Am înțeles",
     open: "Deschide",
     notes: {
+      restingFaces: {
+        title: "Mai puțină muncă pentru telefonul tău",
+        body: "Fața unui Bot se odihnește acum când nu se întâmplă nimic, așa că aplicația de pe telefon lucrează mai puțin cât timp un chat e deschis.",
+      },
+      accessAtHome: {
+        title: "Accesul la distanță se schimbă mai sigur",
+        body: "Acum se schimbă doar pe computerul pe care rulează Helpovi, așa că nimeni nu își deconectează telefonul din greșeală.",
+      },
       quietUpdates: {
         title: "Actualizările se instalează automat",
         body: "Versiunile noi se instalează acum când nimeni nu folosește Helpovi și niciun Bot nu lucrează, fără pași de urmat. Un proprietar poate dezactiva asta.",

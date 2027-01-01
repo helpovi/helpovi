@@ -515,6 +515,14 @@ export const settings: Translated = {
     proxyAddress: "Välityspalvelimen IP-osoite",
     proxyAddressHint:
       "Esimerkiksi 192.168.1.10. Helpovi rajoittaa kirjautumisyrityksiä kävijää kohti ja hyväksyy tiedon kävijästä vain tästä osoitteesta.",
+    onlyThere:
+      "Tätä voi muuttaa vain tietokoneella, jolla Helpovi toimii, koska muutos voisi katkaista tämän laitteen yhteyden.",
+    onlyThereHow:
+      "Avaa sillä tietokoneella {{address}}. Palvelimella, jossa ei ole näyttöä, suorita helpovi connect.",
+    leaving:
+      "Puhelimet ja muut tietokoneet eivät voi muutoksen jälkeen avata osoitetta {{address}}. Ne avaavat sen sijaan osoitteen {{next}}.",
+    leavingAll:
+      "Puhelimet ja muut tietokoneet eivät voi muutoksen jälkeen avata osoitetta {{address}}. Helpovi avautuu silloin vain tällä tietokoneella.",
     passkeys:
       "Pääsyavain toimii vain osoitteessa, jossa se on luotu. Kirjaudu uudessa osoitteessa kerran salasanalla ja lisää sinne uusi pääsyavain.",
     apply: "Ota käyttöön",
@@ -1023,6 +1031,14 @@ export const settings: Translated = {
     done: "Selvä",
     open: "Avaa",
     notes: {
+      restingFaces: {
+        title: "Vähemmän työtä puhelimellesi",
+        body: "Botin kasvot lepäävät nyt, kun mitään ei tapahdu, joten puhelinsovellus tekee vähemmän työtä keskustelun ollessa auki.",
+      },
+      accessAtHome: {
+        title: "Etäkäyttöä on turvallisempi muuttaa",
+        body: "Sitä voi nyt muuttaa vain tietokoneella, jolla Helpovi toimii, joten kukaan ei katkaise vahingossa oman puhelimensa yhteyttä.",
+      },
       quietUpdates: {
         title: "Päivitykset asentuvat itsestään",
         body: "Uudet versiot asentuvat nyt, kun kukaan ei käytä Helpovia eikä yksikään Botti työskentele. Sinun ei tarvitse tehdä mitään. Omistaja voi poistaa tämän käytöstä.",

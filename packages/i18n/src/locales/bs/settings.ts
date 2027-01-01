@@ -513,6 +513,14 @@ export const settings: Translated = {
     proxyAddress: "IP adresa računara s proxyjem",
     proxyAddressHint:
       "Npr. 192.168.1.10. Helpovi ograničava broj pokušaja prijave po posjetiocu, a ko dolazi, saznaje samo s ove adrese.",
+    onlyThere:
+      "Ovo možete promijeniti samo na računaru na kojem radi Helpovi, jer bi promjena mogla prekinuti vezu ovog uređaja.",
+    onlyThereHow:
+      "Na tom računaru otvorite {{address}}. Na serveru bez ekrana pokrenite helpovi connect.",
+    leaving:
+      "Telefoni i drugi računari nakon promjene neće moći otvoriti {{address}}. Umjesto toga otvarat će {{next}}.",
+    leavingAll:
+      "Telefoni i drugi računari nakon promjene neće moći otvoriti {{address}}. Helpovi će se tada otvarati samo na ovom računaru.",
     passkeys:
       "Pristupni ključ radi samo na adresi na kojoj je napravljen. Na novoj adresi se jednom prijavite lozinkom i tamo dodajte pristupni ključ.",
     apply: "Primijeni",
@@ -1021,6 +1029,14 @@ export const settings: Translated = {
     done: "Razumijem",
     open: "Otvori",
     notes: {
+      restingFaces: {
+        title: "Manje posla za vaš telefon",
+        body: "Lice Bota sada miruje kada se ništa ne događa, pa aplikacija na telefonu manje radi dok je razgovor otvoren.",
+      },
+      accessAtHome: {
+        title: "Daljinski pristup je sigurnije mijenjati",
+        body: "Sada se mijenja samo na računaru na kojem radi Helpovi, pa niko greškom ne prekida vezu vlastitog telefona.",
+      },
       quietUpdates: {
         title: "Ažuriranja se instaliraju sama",
         body: "Nove verzije se sada instaliraju kad niko ne koristi Helpovi i nijedan Bot ne radi. Ne morate ništa uraditi. Vlasnik to može isključiti.",

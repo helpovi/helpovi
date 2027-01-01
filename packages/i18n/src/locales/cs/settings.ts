@@ -517,6 +517,14 @@ export const settings: Translated = {
     proxyAddress: "IP adresa počítače s proxy",
     proxyAddressHint:
       "Například 192.168.1.10. Helpovi omezuje počet pokusů o přihlášení na návštěvníka a kdo přichází, zjistí jen z této adresy.",
+    onlyThere:
+      "Změnit to jde jen na počítači, kde Helpovi běží, protože změna by mohla odpojit toto zařízení.",
+    onlyThereHow:
+      "Na tom počítači otevřete {{address}}. Na serveru bez obrazovky spusťte helpovi connect.",
+    leaving:
+      "Telefony a další počítače po změně {{address}} neotevřou. Místo toho otevřou {{next}}.",
+    leavingAll:
+      "Telefony a další počítače po změně {{address}} neotevřou. Helpovi se pak otevře jen na tomto počítači.",
     passkeys:
       "Přístupový klíč funguje jen na adrese, kde vznikl. Na nové adrese se jednou přihlaste heslem a přidejte si tam nový.",
     apply: "Použít",
@@ -1029,6 +1037,14 @@ export const settings: Translated = {
     done: "Rozumím",
     open: "Otevřít",
     notes: {
+      restingFaces: {
+        title: "Méně práce pro váš telefon",
+        body: "Tvář Bota teď odpočívá, když se nic neděje, takže aplikace v telefonu při otevřeném chatu méně pracuje.",
+      },
+      accessAtHome: {
+        title: "Bezpečnější změna vzdáleného přístupu",
+        body: "Teď se mění jen na počítači, kde Helpovi běží, takže si nikdo omylem neodpojí vlastní telefon.",
+      },
       quietUpdates: {
         title: "Aktualizace se instalují samy",
         body: "Nové verze se teď instalují, když Helpovi nikdo nepoužívá a žádný Bot nepracuje. Nemusíte nic dělat. Vlastník to může vypnout.",

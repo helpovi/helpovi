@@ -509,6 +509,14 @@ export const settings: Translated = {
     proxyAddress: "Adireshin IP na kwamfutar proxy",
     proxyAddressHint:
       "Misali 192.168.1.10. Helpovi na iyakance yawan gwajin shiga na kowane mai ziyara, kuma daga wannan adireshin kaɗai yake sanin wanda ke ziyara.",
+    onlyThere:
+      "Kwamfutar da Helpovi ke aiki a kanta ce kaɗai za ta iya canza wannan, domin canjin zai iya katse haɗin wannan na’urar.",
+    onlyThereHow:
+      "A waccan kwamfutar, ku buɗe {{address}}. A sabar da ba ta da allo, ku gudanar da helpovi connect.",
+    leaving:
+      "Bayan canjin, wayoyi da sauran kwamfutoci ba za su iya buɗe {{address}} ba. Za su buɗe {{next}} a maimakonsa.",
+    leavingAll:
+      "Bayan canjin, wayoyi da sauran kwamfutoci ba za su iya buɗe {{address}} ba. Daga nan Helpovi zai buɗe a wannan kwamfutar kaɗai.",
     passkeys:
       "Mabuɗin shiga na aiki ne kawai a adireshin da aka ƙirƙire shi. A sabon adireshin, ku shiga da kalmar sirri sau ɗaya, sannan ku ƙara mabuɗin shiga a can.",
     apply: "Yi canjin",
@@ -1014,6 +1022,14 @@ export const settings: Translated = {
     done: "Na gane",
     open: "Buɗe",
     notes: {
+      restingFaces: {
+        title: "Ƙarancin aiki ga wayarku",
+        body: "Yanzu fuskar Bot tana hutawa idan babu abin da ke faruwa, don haka manhajar waya tana rage aiki yayin da hira ke buɗe.",
+      },
+      accessAtHome: {
+        title: "Canza shiga daga nesa ya fi aminci",
+        body: "Yanzu ana canza shi ne kawai a kwamfutar da Helpovi ke aiki a kanta, don kada wani ya katse wayarsa bisa kuskure.",
+      },
       quietUpdates: {
         title: "Sabuntawa na girka kanta",
         body: "Yanzu ana girka sababbin sigogi lokacin da ba a amfani da Helpovi kuma babu Bot da ke aiki, ba sai kun yi komai ba. Mai mallaka na iya kashe wannan.",

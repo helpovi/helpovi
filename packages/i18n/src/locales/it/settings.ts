@@ -523,6 +523,14 @@ export const settings: Translated = {
     proxyAddress: "Indirizzo IP del computer del proxy",
     proxyAddressHint:
       "Per esempio 192.168.1.10. Helpovi limita i tentativi di accesso per visitatore e riconosce chi si collega solo tramite questo indirizzo.",
+    onlyThere:
+      "Si può cambiare solo sul computer su cui funziona Helpovi, perché una modifica potrebbe scollegare questo dispositivo.",
+    onlyThereHow:
+      "Su quel computer apri {{address}}. Su un server senza schermo esegui helpovi connect.",
+    leaving:
+      "Dopo la modifica, telefoni e altri computer non potranno aprire {{address}}. Apriranno invece {{next}}.",
+    leavingAll:
+      "Dopo la modifica, telefoni e altri computer non potranno aprire {{address}}. Helpovi si aprirà allora solo su questo computer.",
     passkeys:
       "Una passkey funziona solo all’indirizzo in cui è stata creata. Al nuovo indirizzo accedi una volta con la password e aggiungi lì una passkey.",
     apply: "Applica",
@@ -1042,6 +1050,14 @@ export const settings: Translated = {
     done: "Ho capito",
     open: "Apri",
     notes: {
+      restingFaces: {
+        title: "Meno lavoro per il tuo telefono",
+        body: "Il volto di un Bot ora riposa quando non succede nulla, così l’app del telefono lavora meno mentre una chat è aperta.",
+      },
+      accessAtHome: {
+        title: "Cambiare l’accesso remoto è più sicuro",
+        body: "Ora si cambia solo sul computer su cui funziona Helpovi, così nessuno scollega per sbaglio il proprio telefono.",
+      },
       quietUpdates: {
         title: "Gli aggiornamenti si installano da soli",
         body: "Ora le nuove versioni si installano quando nessuno usa Helpovi e nessun Bot lavora, senza passaggi da seguire. Un proprietario può disattivare questa opzione.",

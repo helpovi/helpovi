@@ -515,6 +515,14 @@ export const settings: Translated = {
     proxyAddress: "Anwani ya IP ya kompyuta ya proxy",
     proxyAddressHint:
       "Kwa mfano 192.168.1.10. Helpovi huwekea kila mgeni kikomo cha majaribio ya kuingia, na humtambua mgeni kupitia anwani hii pekee.",
+    onlyThere:
+      "Hii inaweza kubadilishwa kwenye kompyuta ambayo Helpovi inaendeshwa pekee, kwa sababu mabadiliko yanaweza kukata muunganisho wa kifaa hiki.",
+    onlyThereHow:
+      "Kwenye kompyuta hiyo, fungua {{address}}. Kwenye seva isiyo na skrini, endesha helpovi connect.",
+    leaving:
+      "Baada ya mabadiliko, simu na kompyuta nyingine haziwezi kufungua {{address}}. Badala yake zitafungua {{next}}.",
+    leavingAll:
+      "Baada ya mabadiliko, simu na kompyuta nyingine haziwezi kufungua {{address}}. Kisha Helpovi itafunguka kwenye kompyuta hii pekee.",
     passkeys:
       "Ufunguo wa siri hufanya kazi kwenye anwani ulipoundwa pekee. Kwenye anwani mpya, ingia mara moja kwa nenosiri lako, kisha uongeze ufunguo wa siri huko.",
     apply: "Tumia",
@@ -1026,6 +1034,14 @@ export const settings: Translated = {
     done: "Nimeelewa",
     open: "Fungua",
     notes: {
+      restingFaces: {
+        title: "Kazi kidogo kwa simu yako",
+        body: "Uso wa Bot sasa hupumzika wakati hakuna kinachotokea, kwa hiyo programu ya simu hufanya kazi kidogo gumzo likiwa wazi.",
+      },
+      accessAtHome: {
+        title: "Ni salama zaidi kubadilisha ufikiaji wa mbali",
+        body: "Sasa hubadilishwa kwenye kompyuta ambayo Helpovi inaendeshwa pekee, ili mtu asikate simu yake mwenyewe kwa bahati mbaya.",
+      },
       quietUpdates: {
         title: "Masasisho hujisakinisha yenyewe",
         body: "Matoleo mapya sasa husakinishwa wakati hakuna anayetumia Helpovi wala Bot aliye kazini, bila hatua za kufuata. Mmiliki anaweza kuzima hili.",

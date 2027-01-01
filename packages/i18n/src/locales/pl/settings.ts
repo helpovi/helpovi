@@ -522,6 +522,14 @@ export const settings: Translated = {
     proxyAddress: "Adres IP komputera z proxy",
     proxyAddressHint:
       "Na przykład 192.168.1.10. Helpovi ogranicza liczbę prób logowania każdego odwiedzającego, a rozpoznaje go tylko dzięki temu adresowi.",
+    onlyThere:
+      "Można to zmienić tylko na komputerze, na którym działa Helpovi, bo zmiana mogłaby odciąć to urządzenie.",
+    onlyThereHow:
+      "Na tamtym komputerze otwórz {{address}}. Na serwerze bez ekranu uruchom helpovi connect.",
+    leaving:
+      "Po zmianie telefony i inne komputery nie otworzą {{address}}. Zamiast tego otworzą {{next}}.",
+    leavingAll:
+      "Po zmianie telefony i inne komputery nie otworzą {{address}}. Helpovi będzie się wtedy otwierać tylko na tym komputerze.",
     passkeys:
       "Klucz dostępu działa tylko pod adresem, pod którym powstał. Pod nowym adresem zaloguj się raz hasłem i dodaj tam nowy klucz dostępu.",
     apply: "Zastosuj",
@@ -1045,6 +1053,14 @@ export const settings: Translated = {
     done: "Rozumiem",
     open: "Otwórz",
     notes: {
+      restingFaces: {
+        title: "Mniej pracy dla Twojego telefonu",
+        body: "Twarz Bota odpoczywa teraz, gdy nic się nie dzieje, więc aplikacja na telefonie mniej pracuje przy otwartym czacie.",
+      },
+      accessAtHome: {
+        title: "Bezpieczniejsza zmiana dostępu zdalnego",
+        body: "Teraz zmienisz go tylko na komputerze, na którym działa Helpovi, więc nikt przez pomyłkę nie odetnie własnego telefonu.",
+      },
       quietUpdates: {
         title: "Aktualizacje instalują się same",
         body: "Nowe wersje instalują się teraz, gdy nikt nie używa Helpovi i żaden Bot nie pracuje. Nie musisz nic robić. Właściciel może to wyłączyć.",

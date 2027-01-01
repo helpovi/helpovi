@@ -539,6 +539,14 @@ export const settings: Translated = {
     proxyAddress: "Seoladh IP ríomhaire an tseachfhreastalaí",
     proxyAddressHint:
       "Mar shampla 192.168.1.10. Cuireann Helpovi teorainn le hiarrachtaí logála isteach gach cuairteora, agus is ón seoladh seo amháin a fhaigheann sé amach cé atá ar cuairt.",
+    onlyThere:
+      "Ní féidir é seo a athrú ach ar an ríomhaire ar a bhfuil Helpovi ag rith, mar d’fhéadfadh athrú an gléas seo a ghearradh amach.",
+    onlyThereHow:
+      "Ar an ríomhaire sin, oscail {{address}}. Ar fhreastalaí gan scáileán, rith helpovi connect.",
+    leaving:
+      "Tar éis an athraithe, ní féidir le gutháin ná ríomhairí eile {{address}} a oscailt. Osclaíonn siad {{next}} ina ionad.",
+    leavingAll:
+      "Tar éis an athraithe, ní féidir le gutháin ná ríomhairí eile {{address}} a oscailt. Ní osclaíonn Helpovi ansin ach ar an ríomhaire seo.",
     passkeys:
       "Ní oibríonn paseochair ach ag an seoladh ar cruthaíodh ann í. Ag an seoladh nua, logáil isteach le do phasfhocal uair amháin agus cuir paseochair leis ansin.",
     apply: "Cuir i bhfeidhm",
@@ -1074,6 +1082,14 @@ export const settings: Translated = {
     done: "Tuigim",
     open: "Oscail",
     notes: {
+      restingFaces: {
+        title: "Níos lú oibre do do ghuthán",
+        body: "Ligeann aghaidh Bot a scíth anois nuair nach bhfuil aon rud ag tarlú, agus mar sin oibríonn an aip ghutháin níos lú agus comhrá ar oscailt.",
+      },
+      accessAtHome: {
+        title: "Tá sé níos sábháilte cianrochtain a athrú",
+        body: "Ní athraítear anois í ach ar an ríomhaire ar a bhfuil Helpovi ag rith, ionas nach ngearrann aon duine a ghuthán féin amach trí thimpiste.",
+      },
       quietUpdates: {
         title: "Suiteálann nuashonruithe iad féin",
         body: "Suiteáiltear leaganacha nua anois nuair nach bhfuil aon duine ag úsáid Helpovi ná aon Bhot ag obair, gan aon rud le déanamh agatsa. Tá úinéir in ann é seo a mhúchadh.",

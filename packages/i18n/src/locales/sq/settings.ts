@@ -507,6 +507,14 @@ export const settings: Translated = {
     proxyAddress: "Adresa IP e kompjuterit me proxy",
     proxyAddressHint:
       "Si 192.168.1.10. Helpovi i kufizon përpjekjet e hyrjes për çdo vizitor dhe vetëm nga kjo adresë mëson kush po viziton.",
+    onlyThere:
+      "Kjo ndryshohet vetëm në kompjuterin ku punon Helpovi, sepse një ndryshim mund ta shkëpusë këtë pajisje.",
+    onlyThereHow:
+      "Në atë kompjuter, hap {{address}}. Në një server pa ekran, ekzekuto helpovi connect.",
+    leaving:
+      "Pas ndryshimit, telefonat dhe kompjuterët e tjerë nuk mund ta hapin {{address}}. Në vend të tij hapin {{next}}.",
+    leavingAll:
+      "Pas ndryshimit, telefonat dhe kompjuterët e tjerë nuk mund ta hapin {{address}}. Atëherë Helpovi hapet vetëm në këtë kompjuter.",
     passkeys:
       "Një çelës kalimi funksionon vetëm në adresën ku u krijua. Në adresën e re hyr një herë me fjalëkalim dhe shto atje një çelës kalimi.",
     apply: "Zbato",
@@ -1009,6 +1017,14 @@ export const settings: Translated = {
     done: "E kuptova",
     open: "Hape",
     notes: {
+      restingFaces: {
+        title: "Më pak punë për telefonin tënd",
+        body: "Fytyra e një Boti tani pushon kur nuk ndodh asgjë, ndaj aplikacioni i telefonit punon më pak kur një bisedë është e hapur.",
+      },
+      accessAtHome: {
+        title: "Qasja në distancë ndryshohet më sigurt",
+        body: "Tani ndryshohet vetëm në kompjuterin ku punon Helpovi, që askush të mos e shkëputë gabimisht telefonin e vet.",
+      },
       quietUpdates: {
         title: "Përditësimet instalohen vetë",
         body: "Versionet e reja tani instalohen kur askush nuk përdor Helpovi dhe asnjë Bot nuk punon. Nuk duhet të bësh asgjë. Një pronar mund ta çaktivizojë këtë.",

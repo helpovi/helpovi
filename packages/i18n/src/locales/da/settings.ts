@@ -508,6 +508,14 @@ export const settings: Translated = {
     proxyAddress: "IP-adressen på proxyens computer",
     proxyAddressHint:
       "For eksempel 192.168.1.10. Helpovi begrænser loginforsøg pr. besøgende og får kun fra denne adresse at vide, hvem den besøgende er.",
+    onlyThere:
+      "Det kan kun ændres på den computer, Helpovi kører på, for en ændring kan afbryde forbindelsen for denne enhed.",
+    onlyThereHow:
+      "Åbn {{address}} på den computer. På en server uden skærm skal du køre helpovi connect.",
+    leaving:
+      "Telefoner og andre computere kan ikke åbne {{address}} efter ændringen. De åbner {{next}} i stedet.",
+    leavingAll:
+      "Telefoner og andre computere kan ikke åbne {{address}} efter ændringen. Helpovi åbner derefter kun på denne computer.",
     passkeys:
       "En adgangsnøgle virker kun på den adresse, den er oprettet på. Log ind med din adgangskode én gang på den nye adresse, og tilføj en adgangsnøgle dér.",
     apply: "Anvend",
@@ -1013,6 +1021,14 @@ export const settings: Translated = {
     done: "Forstået",
     open: "Åbn",
     notes: {
+      restingFaces: {
+        title: "Mindre arbejde for din telefon",
+        body: "En Bots ansigt hviler nu, når der ikke sker noget, så telefonappen arbejder mindre, mens en chat er åben.",
+      },
+      accessAtHome: {
+        title: "Fjernadgang er sikrere at ændre",
+        body: "Den kan nu kun ændres på den computer, Helpovi kører på, så ingen afbryder deres egen telefon ved en fejl.",
+      },
       quietUpdates: {
         title: "Opdateringer installeres af sig selv",
         body: "Nye versioner installeres nu, når ingen bruger Helpovi, og ingen Bot arbejder. Du skal ikke gøre noget. En ejer kan slå det fra.",

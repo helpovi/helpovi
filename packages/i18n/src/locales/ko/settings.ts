@@ -497,6 +497,14 @@ export const settings: Translated = {
     proxyAddress: "프록시 컴퓨터의 IP 주소",
     proxyAddressHint:
       "예: 192.168.1.10. Helpovi는 방문자별로 로그인 시도 횟수를 제한하고, 이 주소에서 온 정보로만 방문자를 구분해요.",
+    onlyThere:
+      "변경하면 이 기기의 연결이 끊길 수 있어서 Helpovi가 실행되는 컴퓨터에서만 바꿀 수 있어요.",
+    onlyThereHow:
+      "그 컴퓨터에서 {{address}} 주소를 여세요. 화면이 없는 서버에서는 helpovi connect를 실행하세요.",
+    leaving:
+      "변경 후에는 휴대폰과 다른 컴퓨터에서 {{address}} 주소를 열 수 없어요. 대신 {{next}} 주소를 열어요.",
+    leavingAll:
+      "변경 후에는 휴대폰과 다른 컴퓨터에서 {{address}} 주소를 열 수 없어요. 그러면 Helpovi는 이 컴퓨터에서만 열려요.",
     passkeys:
       "패스키는 만든 주소에서만 쓸 수 있어요. 새 주소에서는 비밀번호로 한 번 로그인하고 패스키를 새로 추가하세요.",
     apply: "적용",
@@ -988,6 +996,14 @@ export const settings: Translated = {
     done: "확인",
     open: "열기",
     notes: {
+      restingFaces: {
+        title: "휴대폰이 덜 일해요",
+        body: "아무 일도 없을 때는 이제 Bot의 얼굴이 쉬어요. 그래서 채팅을 열어 둔 동안 휴대폰 앱이 덜 일해요.",
+      },
+      accessAtHome: {
+        title: "원격 접속을 더 안전하게 바꿔요",
+        body: "이제 Helpovi가 실행되는 컴퓨터에서만 바꿀 수 있어서, 실수로 자기 휴대폰의 연결을 끊는 일이 없어요.",
+      },
       quietUpdates: {
         title: "업데이트가 저절로 설치돼요",
         body: "이제 아무도 Helpovi를 쓰지 않고 일하는 봇도 없을 때 새 버전이 설치돼요. 따로 할 일은 없어요. 소유자가 끌 수 있어요.",

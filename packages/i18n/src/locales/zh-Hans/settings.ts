@@ -473,6 +473,10 @@ export const settings: Translated = {
     proxyAddress: "代理所在电脑的 IP 地址",
     proxyAddressHint:
       "例如 192.168.1.10。Helpovi 会限制每位访客的登录尝试次数，并且只相信来自这个地址的访客信息。",
+    onlyThere: "只能在运行 Helpovi 的电脑上更改此设置，因为更改可能会断开这台设备的连接。",
+    onlyThereHow: "请在那台电脑上打开 {{address}}。如果服务器没有屏幕，请运行 helpovi connect。",
+    leaving: "更改后，手机和其他电脑无法再打开 {{address}}，而会改为打开 {{next}}。",
+    leavingAll: "更改后，手机和其他电脑无法再打开 {{address}}。届时 Helpovi 只能在这台电脑上打开。",
     passkeys: "通行密钥只在创建时所用的网址有效。请在新网址用密码登录一次，然后添加新的通行密钥。",
     apply: "应用",
     applying: "正在应用…",
@@ -933,6 +937,14 @@ export const settings: Translated = {
     done: "知道了",
     open: "打开",
     notes: {
+      restingFaces: {
+        title: "手机的负担更轻",
+        body: "没有动静时，Bot 的头像现在会休息，因此打开聊天时手机应用的工作量更少。",
+      },
+      accessAtHome: {
+        title: "更改远程访问更安全",
+        body: "现在只能在运行 Helpovi 的电脑上更改，不会有人误把自己的手机断开。",
+      },
       quietUpdates: {
         title: "更新会自动安装",
         body: "现在，新版本会在没有人使用 Helpovi、也没有 Bot 工作时安装，不需要你操作。所有者可以关闭这项功能。",

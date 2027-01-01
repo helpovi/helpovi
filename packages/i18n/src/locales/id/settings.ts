@@ -503,6 +503,14 @@ export const settings: Translated = {
     proxyAddress: "Alamat IP komputer proxy",
     proxyAddressHint:
       "Misalnya 192.168.1.10. Helpovi membatasi percobaan masuk per pengunjung dan hanya memercayai alamat ini untuk mengenali pengunjungnya.",
+    onlyThere:
+      "Ini hanya bisa diubah di komputer tempat Helpovi berjalan, karena perubahan dapat memutus koneksi perangkat ini.",
+    onlyThereHow:
+      "Di komputer itu, buka {{address}}. Di server tanpa layar, jalankan helpovi connect.",
+    leaving:
+      "Setelah perubahan, ponsel dan komputer lain tidak bisa membuka {{address}}. Sebagai gantinya, mereka membuka {{next}}.",
+    leavingAll:
+      "Setelah perubahan, ponsel dan komputer lain tidak bisa membuka {{address}}. Helpovi kemudian hanya terbuka di komputer ini.",
     passkeys:
       "Kunci sandi hanya berfungsi di alamat tempat kunci itu dibuat. Di alamat baru, masuk sekali dengan kata sandi, lalu tambahkan kunci sandi di sana.",
     apply: "Terapkan",
@@ -1004,6 +1012,14 @@ export const settings: Translated = {
     done: "Mengerti",
     open: "Buka",
     notes: {
+      restingFaces: {
+        title: "Ponsel Anda bekerja lebih ringan",
+        body: "Wajah Bot kini beristirahat saat tidak ada yang terjadi, jadi aplikasi ponsel bekerja lebih sedikit selama obrolan terbuka.",
+      },
+      accessAtHome: {
+        title: "Akses jarak jauh lebih aman diubah",
+        body: "Kini hanya bisa diubah di komputer tempat Helpovi berjalan, jadi tidak ada yang tak sengaja memutus ponselnya sendiri.",
+      },
       quietUpdates: {
         title: "Pembaruan terinstal sendiri",
         body: "Kini versi baru diinstal saat tidak ada yang memakai Helpovi dan tidak ada Bot yang bekerja, tanpa langkah apa pun dari Anda. Pemilik bisa menonaktifkannya.",

@@ -521,6 +521,14 @@ export const settings: Translated = {
     proxyAddress: "Indirizz IP tal-kompjuter tal-proxy",
     proxyAddressHint:
       "Bħal 192.168.1.10. Helpovi jillimita kemm-il darba kull viżitatur jista’ jipprova jidħol, u minn dan l-indirizz biss isir jaf min qed iżur.",
+    onlyThere:
+      "Dan jista’ jinbidel biss fuq il-kompjuter li jaħdem fuqu Helpovi, għax bidla tista’ taqta’ l-konnessjoni ta’ dan l-apparat.",
+    onlyThereHow:
+      "Fuq dak il-kompjuter, iftaħ {{address}}. Fuq server mingħajr skrin, ħaddem helpovi connect.",
+    leaving:
+      "Wara l-bidla, il-mowbajls u kompjuters oħra ma jkunux jistgħu jiftħu {{address}}. Minfloku jiftħu {{next}}.",
+    leavingAll:
+      "Wara l-bidla, il-mowbajls u kompjuters oħra ma jkunux jistgħu jiftħu {{address}}. Helpovi mbagħad jinfetaħ biss fuq dan il-kompjuter.",
     passkeys:
       "Passkey taħdem biss fl-indirizz fejn inħolqot: fl-indirizz il-ġdid, idħol darba bil-password u żid passkey hemm.",
     apply: "Applika",
@@ -1043,6 +1051,14 @@ export const settings: Translated = {
     done: "Fhimt",
     open: "Iftaħ",
     notes: {
+      restingFaces: {
+        title: "Inqas xogħol għall-mowbajl tiegħek",
+        body: "Wiċċ Bot issa jistrieħ meta ma jkun qed jiġri xejn, u għalhekk l-app tal-mowbajl taħdem inqas waqt li chat tkun miftuħa.",
+      },
+      accessAtHome: {
+        title: "L-aċċess mill-bogħod jinbidel b’mod aktar sigur",
+        body: "Issa jinbidel biss fuq il-kompjuter li jaħdem fuqu Helpovi, biex ħadd ma jaqta’ l-mowbajl tiegħu stess bi żball.",
+      },
       quietUpdates: {
         title: "L-aġġornamenti jinstallaw ruħhom",
         body: "Issa l-verżjonijiet il-ġodda jidħlu meta ħadd ma jkun qed juża Helpovi u l-ebda Bot ma jkun qed jaħdem, mingħajr passi x’issegwi. Wieħed mis-sidien jista’ jitfi dan.",

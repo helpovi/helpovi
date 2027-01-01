@@ -512,6 +512,13 @@ export const settings: Translated = {
     proxyAddress: "Starpniekservera datora IP adrese",
     proxyAddressHint:
       "Piemēram, 192.168.1.10. Helpovi ierobežo pierakstīšanās mēģinājumus katram apmeklētājam un tikai no šīs adreses uzzina, kurš ir kurš.",
+    onlyThere:
+      "To var mainīt tikai datorā, kurā darbojas Helpovi, jo izmaiņas var pārtraukt šīs ierīces savienojumu.",
+    onlyThereHow: "Tajā datorā atveriet {{address}}. Serverī bez ekrāna palaidiet helpovi connect.",
+    leaving:
+      "Pēc izmaiņām tālruņi un citi datori nevarēs atvērt {{address}}. Tā vietā tie atvērs {{next}}.",
+    leavingAll:
+      "Pēc izmaiņām tālruņi un citi datori nevarēs atvērt {{address}}. Helpovi tad atvērsies tikai šajā datorā.",
     passkeys:
       "Piekļuves atslēga darbojas tikai adresē, kurā tā izveidota. Jaunajā adresē vienreiz pierakstieties ar paroli un pievienojiet tur piekļuves atslēgu.",
     apply: "Lietot",
@@ -1021,6 +1028,14 @@ export const settings: Translated = {
     done: "Skaidrs",
     open: "Atvērt",
     notes: {
+      restingFaces: {
+        title: "Mazāk darba jūsu tālrunim",
+        body: "Bot seja tagad atpūšas, kad nekas nenotiek, tāpēc tālruņa lietotne strādā mazāk, kamēr saruna ir atvērta.",
+      },
+      accessAtHome: {
+        title: "Attālo piekļuvi mainīt ir drošāk",
+        body: "Tagad to maina tikai datorā, kurā darbojas Helpovi, tāpēc neviens kļūdas dēļ neatvieno savu tālruni.",
+      },
       quietUpdates: {
         title: "Atjauninājumi instalējas paši",
         body: "Jaunās versijas tagad tiek instalētas, kad neviens nelieto Helpovi un neviens Bots nestrādā. Jums nekas nav jādara. Īpašnieks to var izslēgt.",

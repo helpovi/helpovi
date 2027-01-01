@@ -506,6 +506,14 @@ export const settings: Translated = {
     proxyAddress: "IP-tala proxy-þjónsins",
     proxyAddressHint:
       "Til dæmis 192.168.1.10. Helpovi takmarkar innskráningartilraunir hvers gests og treystir aðeins þessari IP-tölu til að segja hver gesturinn er.",
+    onlyThere:
+      "Aðeins er hægt að breyta þessu í tölvunni sem Helpovi keyrir á, því breyting gæti rofið tengingu þessa tækis.",
+    onlyThereHow:
+      "Opnaðu {{address}} í þeirri tölvu. Á netþjóni án skjás skaltu keyra helpovi connect.",
+    leaving:
+      "Símar og aðrar tölvur geta ekki opnað {{address}} eftir breytinguna. Þau opna {{next}} í staðinn.",
+    leavingAll:
+      "Símar og aðrar tölvur geta ekki opnað {{address}} eftir breytinguna. Helpovi opnast þá aðeins í þessari tölvu.",
     passkeys:
       "Aðgangslykill virkar aðeins á veffanginu þar sem hann var búinn til. Skráðu þig einu sinni inn með lykilorði á nýja veffanginu og bættu við aðgangslykli þar.",
     apply: "Breyta",
@@ -1006,6 +1014,14 @@ export const settings: Translated = {
     done: "Ég skil",
     open: "Opna",
     notes: {
+      restingFaces: {
+        title: "Minni vinna fyrir símann þinn",
+        body: "Andlit Bots hvílist nú þegar ekkert gerist, svo símaforritið vinnur minna á meðan spjall er opið.",
+      },
+      accessAtHome: {
+        title: "Öruggara að breyta fjaraðgangi",
+        body: "Honum er nú aðeins breytt í tölvunni sem Helpovi keyrir á, svo enginn rýfur óvart tengingu eigin síma.",
+      },
       quietUpdates: {
         title: "Uppfærslur eru settar upp sjálfkrafa",
         body: "Nýjar útgáfur eru nú settar upp þegar enginn notar Helpovi og enginn Botti er að vinna. Þú þarft ekkert að gera. Eigandi getur slökkt á þessu.",

@@ -520,6 +520,14 @@ export const settings: Translated = {
     proxyAddress: "IP-Adresse des Proxy-Computers",
     proxyAddressHint:
       "Z. B. 192.168.1.10. Helpovi begrenzt die Anmeldeversuche pro Person und erfährt nur über diese Adresse, von wem sie kommen.",
+    onlyThere:
+      "Das lässt sich nur auf dem Computer ändern, auf dem Helpovi läuft, denn eine Änderung könnte die Verbindung dieses Geräts trennen.",
+    onlyThereHow:
+      "Öffne auf diesem Computer {{address}}. Führe auf einem Server ohne Bildschirm helpovi connect aus.",
+    leaving:
+      "Handys und andere Computer können {{address}} nach der Änderung nicht mehr öffnen. Sie öffnen stattdessen {{next}}.",
+    leavingAll:
+      "Handys und andere Computer können {{address}} nach der Änderung nicht mehr öffnen. Helpovi öffnet sich dann nur noch auf diesem Computer.",
     passkeys:
       "Ein Passkey funktioniert nur unter der Adresse, unter der er erstellt wurde. Melde dich unter der neuen Adresse einmal mit deinem Passwort an und füge dort einen Passkey hinzu.",
     apply: "Übernehmen",
@@ -1033,6 +1041,14 @@ export const settings: Translated = {
     done: "Verstanden",
     open: "Öffnen",
     notes: {
+      restingFaces: {
+        title: "Weniger Arbeit für dein Handy",
+        body: "Das Gesicht eines Bots ruht jetzt, solange nichts passiert. So arbeitet die Handy-App weniger, während ein Chat offen ist.",
+      },
+      accessAtHome: {
+        title: "Fernzugriff lässt sich sicherer ändern",
+        body: "Er lässt sich jetzt nur noch auf dem Computer ändern, auf dem Helpovi läuft. So trennt niemand aus Versehen das eigene Handy.",
+      },
       quietUpdates: {
         title: "Updates installieren sich von selbst",
         body: "Neue Versionen werden jetzt installiert, wenn niemand Helpovi nutzt und kein Bot arbeitet. Du musst nichts dafür tun. Ein Admin kann das ausschalten.",

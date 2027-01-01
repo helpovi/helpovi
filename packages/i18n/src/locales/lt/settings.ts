@@ -521,6 +521,14 @@ export const settings: Translated = {
     proxyAddress: "Proxy kompiuterio IP adresas",
     proxyAddressHint:
       "Pvz., 192.168.1.10. „Helpovi“ riboja kiekvieno lankytojo bandymus prisijungti, o kas lankosi, sužino tik iš šio adreso.",
+    onlyThere:
+      "Tai galima pakeisti tik kompiuteryje, kuriame veikia „Helpovi“, nes pakeitimas gali nutraukti šio įrenginio ryšį.",
+    onlyThereHow:
+      "Tame kompiuteryje atidarykite {{address}}. Serveryje be ekrano paleiskite helpovi connect.",
+    leaving:
+      "Po pakeitimo telefonai ir kiti kompiuteriai negalės atidaryti {{address}}. Vietoj jo jie atidarys {{next}}.",
+    leavingAll:
+      "Po pakeitimo telefonai ir kiti kompiuteriai negalės atidaryti {{address}}. Tada „Helpovi“ atsidarys tik šiame kompiuteryje.",
     passkeys:
       "Prieigos raktas veikia tik tuo adresu, kuriuo buvo sukurtas. Naujuoju adresu vieną kartą prisijunkite su slaptažodžiu ir pridėkite prieigos raktą ten.",
     apply: "Taikyti",
@@ -1038,6 +1046,14 @@ export const settings: Translated = {
     done: "Supratau",
     open: "Atidaryti",
     notes: {
+      restingFaces: {
+        title: "Mažiau darbo jūsų telefonui",
+        body: "Kai nieko nevyksta, Bot veidas dabar ilsisi, todėl telefono programa mažiau dirba, kol pokalbis atidarytas.",
+      },
+      accessAtHome: {
+        title: "Nuotolinę prieigą keisti saugiau",
+        body: "Dabar ji keičiama tik kompiuteryje, kuriame veikia „Helpovi“, todėl niekas per klaidą neatjungs savo telefono.",
+      },
       quietUpdates: {
         title: "Naujiniai įdiegiami savaime",
         body: "Naujos versijos dabar įdiegiamos, kai niekas nesinaudoja „Helpovi“ ir nedirba nė vienas Botas. Jums nieko daryti nereikia. Savininkas gali tai išjungti.",

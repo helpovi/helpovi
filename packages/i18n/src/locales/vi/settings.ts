@@ -506,6 +506,14 @@ export const settings: Translated = {
     proxyAddress: "Địa chỉ IP của máy tính chạy proxy",
     proxyAddressHint:
       "Ví dụ 192.168.1.10. Helpovi giới hạn số lần thử đăng nhập của từng người truy cập và chỉ nhận biết họ qua địa chỉ này.",
+    onlyThere:
+      "Chỉ có thể thay đổi mục này trên máy tính đang chạy Helpovi, vì thay đổi có thể ngắt kết nối thiết bị này.",
+    onlyThereHow:
+      "Trên máy tính đó, mở {{address}}. Trên máy chủ không có màn hình, chạy helpovi connect.",
+    leaving:
+      "Sau thay đổi, điện thoại và máy tính khác không mở được {{address}}. Thay vào đó, chúng sẽ mở {{next}}.",
+    leavingAll:
+      "Sau thay đổi, điện thoại và máy tính khác không mở được {{address}}. Khi đó Helpovi chỉ mở được trên máy tính này.",
     passkeys:
       "Khóa truy cập chỉ dùng được ở địa chỉ đã tạo ra khóa. Ở địa chỉ mới, đăng nhập một lần bằng mật khẩu rồi thêm khóa truy cập tại đó.",
     apply: "Áp dụng",
@@ -1006,6 +1014,14 @@ export const settings: Translated = {
     done: "Đã hiểu",
     open: "Mở",
     notes: {
+      restingFaces: {
+        title: "Điện thoại của bạn đỡ phải làm việc",
+        body: "Gương mặt của Bot giờ nghỉ khi không có gì diễn ra, nên ứng dụng điện thoại làm việc ít hơn trong lúc mở cuộc trò chuyện.",
+      },
+      accessAtHome: {
+        title: "Thay đổi truy cập từ xa an toàn hơn",
+        body: "Giờ chỉ thay đổi được trên máy tính đang chạy Helpovi, nên không ai lỡ tay ngắt kết nối điện thoại của chính mình.",
+      },
       quietUpdates: {
         title: "Bản cập nhật tự cài đặt",
         body: "Giờ đây phiên bản mới được cài đặt khi không có ai dùng Helpovi và không Bot nào làm việc, bạn không phải làm gì. Chủ sở hữu có thể tắt tính năng này.",

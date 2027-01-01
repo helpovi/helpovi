@@ -499,6 +499,14 @@ export const settings: Translated = {
     proxyAddress: "Àdírẹ́sì IP kọ̀ǹpútà proxy náà",
     proxyAddressHint:
       "Bíi 192.168.1.10. Helpovi ń fi ààlà sí iye ìgbà tí àlejò kọ̀ọ̀kan lè gbìyànjú láti wọlé, àdírẹ́sì yìí nìkan ló sì fi ń mọ ẹni tó wá.",
+    onlyThere:
+      "Orí kọ̀ǹpútà tí Helpovi ti ń ṣiṣẹ́ nìkan ni o ti lè yí èyí padà, nítorí ìyípadà lè gé ìsopọ̀ ẹ̀rọ yìí.",
+    onlyThereHow:
+      "Lórí kọ̀ǹpútà náà, ṣí {{address}}. Lórí sáfà tí kò ní ojú ìbòjú, ṣe helpovi connect.",
+    leaving:
+      "Lẹ́yìn ìyípadà, àwọn fóònù àti kọ̀ǹpútà mìíràn kò ní lè ṣí {{address}}. {{next}} ni wọn yóò ṣí dípò rẹ̀.",
+    leavingAll:
+      "Lẹ́yìn ìyípadà, àwọn fóònù àti kọ̀ǹpútà mìíràn kò ní lè ṣí {{address}}. Orí kọ̀ǹpútà yìí nìkan ni Helpovi yóò ti máa ṣí.",
     passkeys:
       "Àdírẹ́sì tí o ti ṣẹ̀dá kọ́kọ́rọ́ ìwọlé nìkan ló ti ń ṣiṣẹ́. Ní àdírẹ́sì tuntun, fi ọ̀rọ̀ aṣínà rẹ wọlé lẹ́ẹ̀kan, kí o sì fi kọ́kọ́rọ́ ìwọlé kún un níbẹ̀.",
     apply: "Lò ó",
@@ -989,6 +997,14 @@ export const settings: Translated = {
     done: "Ó yé mi",
     open: "Ṣí i",
     notes: {
+      restingFaces: {
+        title: "Iṣẹ́ dín kù fún fóònù rẹ",
+        body: "Ojú Bot máa ń sinmi báyìí nígbà tí ohunkóhun kò bá ń ṣẹlẹ̀, nítorí náà áàpù fóònù ń ṣiṣẹ́ díẹ̀ nígbà tí ìjíròrò bá ṣí sílẹ̀.",
+      },
+      accessAtHome: {
+        title: "Yíyí ìwọlé láti òkèèrè padà ti ní ààbò sí i",
+        body: "Orí kọ̀ǹpútà tí Helpovi ti ń ṣiṣẹ́ nìkan ló ti ń yí padà báyìí, kí ẹnikẹ́ni má baà ṣèèṣì gé fóònù ara rẹ̀ kúrò.",
+      },
       quietUpdates: {
         title: "Ìmúdójúìwọ̀n ń wọ ẹ̀rọ fúnra rẹ̀",
         body: "Ẹ̀yà tuntun máa ń wọ ẹ̀rọ báyìí nígbà tí ẹnikẹ́ni kò lo Helpovi, tí Bot kankan kò sì ṣiṣẹ́. Kò sí ohun tí o nílò láti ṣe. Olùdarí kan lè pa èyí.",
