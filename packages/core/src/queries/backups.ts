@@ -43,6 +43,17 @@ function useStatusUpdate() {
   return (next: BackupStatus) => queryClient.setQueryData(orpc.backups.status.queryKey(), next);
 }
 
+/** The change a form saved: the page's new status, and the toast that says so. */
+function useSavedStatus() {
+  const { t } = useTranslation();
+  const { tell } = useApi();
+  const update = useStatusUpdate();
+  return (next: BackupStatus) => {
+    update(next);
+    tell({ tone: "success", text: t("settings.backups.saved") });
+  };
+}
+
 /** A backup's or a restore's time as the page writes it, in the person's language. */
 export function useBackupDate() {
   const { i18n } = useTranslation();
@@ -87,43 +98,74 @@ function useBackupRun() {
 
 /**
  * Turning backups on and off, their recovery key and a run now. The key shows once (`shown`) and
- * is kept nowhere else; `replacing` says that backups made so far still need the key before it.
+ * is kept nowhere else; `replacing` says that backups made so far still need the key before it. No
+ * backup uses it before `confirmKey`, so `cancelKey` or leaving the page changes nothing.
  */
 export function useBackupSwitch(status: BackupStatus) {
   const { t } = useTranslation();
   const { orpc, tell } = useApi();
   const update = useStatusUpdate();
   const run = useBackupRun();
-  const [shown, setShown] = useState<{ key: string; replacing: boolean } | null>(null);
+  const [shown, setShown] = useState<{
+    key: string;
+    recipient: string;
+    replacing: boolean;
+  } | null>(null);
   const failed = () => tell({ tone: "error", text: t("settings.loadError") });
   const newKey = useMutation(
     orpc.backups.newKey.mutationOptions({
       gcTime: 0,
-      onSuccess: ({ key }) => setShown({ key, replacing: status.on || status.backups.length > 0 }),
+      onSuccess: ({ key, recipient }) =>
+        setShown({ key, recipient, replacing: status.on || status.backups.length > 0 }),
       onError: () => tell({ tone: "error", text: t("settings.backups.key.failed") }),
     }),
   );
   const { reset } = newKey;
+  const cancelKey = () => {
+    setShown(null);
+    reset();
+  };
   const turnOn = useMutation(
     orpc.backups.turnOn.mutationOptions({
+      onSuccess: (next, input) => {
+        update(next);
+        if (!input?.recipient) return;
+        cancelKey();
+        void run.start();
+      },
+      onError: (error) => {
+        if (!isDefinedError(error) || error.code !== "NO_KEY") return failed();
+        cancelKey();
+        tell({ tone: "error", text: t("settings.backups.key.gone") });
+      },
+    }),
+  );
+  const resume = () => turnOn.mutate({ recipient: null });
+  const turnOff = useMutation(
+    orpc.backups.turnOff.mutationOptions({
       onSuccess: (next) => {
         update(next);
-        setShown(null);
-        reset();
-        void run.start();
+        tell({
+          tone: "success",
+          text: t("settings.backups.turnedOff"),
+          action: { label: t("settings.backups.undo"), onPress: resume },
+        });
       },
       onError: failed,
     }),
-  );
-  const turnOff = useMutation(
-    orpc.backups.turnOff.mutationOptions({ onSuccess: update, onError: failed }),
   );
   return {
     shown,
     making: newKey.isPending,
     makeKey: () => newKey.mutate(undefined),
     turningOn: turnOn.isPending,
-    turnOn: () => turnOn.mutate(undefined),
+    /** The owner saved the key shown, so backups use it from now on. */
+    confirmKey: () => {
+      if (shown) turnOn.mutate({ recipient: shown.recipient });
+    },
+    cancelKey,
+    /** Turns backups on again with the key saved before. */
+    resume,
     turningOff: turnOff.isPending,
     turnOff: () => turnOff.mutate(undefined),
     /** The step a backup is at now, here or anywhere. */
@@ -162,11 +204,11 @@ type BackupNotice = { key: string; tone: "danger" | "warning" | "info"; text: st
  * just now.
  */
 export function useBackupNotices(
-  { last, s3, sameVolume }: BackupStatus,
+  { last, trouble, s3, sameVolume }: BackupStatus,
   problem: BackupProblem | null,
 ): BackupNotice[] {
   const { t } = useTranslation();
-  const failed = problem ?? last?.problem ?? null;
+  const failed = problem ?? last?.problem ?? (trouble === "changed" ? trouble : null);
   const notices: BackupNotice[] = [];
   if (failed)
     notices.push({ key: "failed", tone: "danger", text: t(`settings.backups.problems.${failed}`) });
@@ -210,7 +252,7 @@ export function useBackupKeptWords() {
 export function useBackupFolder(status: BackupStatus) {
   const { t } = useTranslation();
   const { orpc, tell } = useApi();
-  const update = useStatusUpdate();
+  const update = useSavedStatus();
   const [folder, setFolder] = useState(status.folder ?? "");
   const [problem, setProblem] = useState<string | null>(null);
   const save = useMutation(
@@ -247,7 +289,7 @@ const EMPTY = { endpoint: "", region: "auto", bucket: "", prefix: "", accessKeyI
 export function useBackupStorage(status: BackupStatus) {
   const { t } = useTranslation();
   const { orpc, tell } = useApi();
-  const update = useStatusUpdate();
+  const update = useSavedStatus();
   const [target, setTarget] = useState(status.s3 ?? EMPTY);
   const [secret, setSecret] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
@@ -318,6 +360,8 @@ const SHORTCUTS = Object.entries(BACKUP_SCHEDULE_SHORTCUTS) as [
   string,
 ][];
 
+const isShortcut = (pattern: string) => SHORTCUTS.some(([, each]) => each === pattern);
+
 /** The text once the owner stopped typing for a moment, so the preview asks once per pause. */
 function useSettled(value: string): string {
   const [settled, setSettled] = useState(value);
@@ -342,13 +386,17 @@ function useServerTime(zone: string) {
   return (iso: string) => format.format(new Date(iso));
 }
 
-/** When backups run: any cron pattern on the server's clock, with shortcuts and its next runs. */
+/**
+ * When backups run, on the server's clock: one of the `choices`, whose last one, `custom`, takes any
+ * cron pattern, and the next runs of what is chosen.
+ */
 export function useBackupSchedule(status: BackupStatus) {
   const { t, i18n } = useTranslation();
   const { orpc, tell } = useApi();
-  const update = useStatusUpdate();
+  const update = useSavedStatus();
   const time = useServerTime(status.zone);
   const [schedule, setSchedule] = useState(status.schedule);
+  const [custom, setCustom] = useState(() => !isShortcut(status.schedule));
   const [refused, setRefused] = useState(false);
   const typed = schedule.trim();
   const settled = useSettled(typed);
@@ -374,19 +422,32 @@ export function useBackupSchedule(status: BackupStatus) {
   const checked = typed.length > 0 && settled === typed && !preview.isPlaceholderData;
   const invalid = refused || (checked && preview.data?.valid === false);
   const runs = typed.length > 0 && !invalid ? (preview.data?.runs ?? []) : [];
-  const where = t("settings.backups.schedule.hint", { zone: status.zone });
+  const where = t(`settings.backups.schedule.${custom ? "hint" : "clock"}`, { zone: status.zone });
+  const set = (value: string) => {
+    setSchedule(value);
+    setRefused(false);
+  };
   return {
     schedule,
-    set: (value: string) => {
-      setSchedule(value);
-      setRefused(false);
-    },
-    shortcuts: SHORTCUTS.map(([name, pattern]) => ({
-      name,
-      pattern,
-      label: t(`settings.backups.schedule.${name}`),
-      chosen: typed === pattern,
-    })),
+    set,
+    custom,
+    choices: [
+      ...SHORTCUTS.map(([name, pattern]) => ({
+        name,
+        label: t(`settings.backups.schedule.${name}`),
+        chosen: !custom && typed === pattern,
+        choose: () => {
+          setCustom(false);
+          set(pattern);
+        },
+      })),
+      {
+        name: "custom",
+        label: t("settings.backups.schedule.custom"),
+        chosen: custom,
+        choose: () => setCustom(true),
+      },
+    ],
     hint:
       runs.length > 0
         ? `${where} ${t("settings.backups.schedule.next", { runs: joinList(runs.map(time), i18n.language) })}`
@@ -409,7 +470,7 @@ const inGb = (bytes: number | null) =>
 export function useBackupKeep(status: BackupStatus) {
   const { t } = useTranslation();
   const { orpc, tell } = useApi();
-  const update = useStatusUpdate();
+  const update = useSavedStatus();
   const [keep, setKeep] = useState(String(status.keep));
   const [room, setRoom] = useState(inGb(status.maxBytes));
   const save = useMutation(

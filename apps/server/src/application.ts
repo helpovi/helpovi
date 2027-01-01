@@ -432,7 +432,7 @@ export async function workspaceApplication(
           .catch((error: unknown) => log(`later: ${String(error)}`));
         keepingAwake = awake.start().catch((error: unknown) => log(`keep awake: ${String(error)}`));
         if (ENV.HELPOVI_HOME) {
-          stopBackups = scheduleBackups(ENV.HELPOVI_HOME, log, installations);
+          stopBackups = scheduleBackups(ENV.HELPOVI_HOME, log, serverContext);
           stopReleases = followReleases(serverContext, log);
           stopRenewing = followOldGateway(hermes, log);
         }

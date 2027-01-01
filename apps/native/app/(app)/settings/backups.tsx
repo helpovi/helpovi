@@ -22,6 +22,8 @@ import {
   KeyRound,
   TriangleAlert,
 } from "lucide-react-native";
+import { View } from "react-native";
+
 import { FolderPlace, S3Place } from "@/components/backups/places";
 import { RecoveryKey } from "@/components/backups/recovery-key";
 import { Restore } from "@/components/backups/restore";
@@ -71,7 +73,8 @@ function Backups({ status }: { status: BackupStatus }) {
         recoveryKey={shown.key}
         replacing={shown.replacing}
         busy={backups.turningOn}
-        onConfirm={backups.turnOn}
+        onConfirm={backups.confirmKey}
+        onCancel={backups.cancelKey}
       />
     );
 
@@ -87,16 +90,32 @@ function Backups({ status }: { status: BackupStatus }) {
         <EmptyState
           art={<Tile icon={DatabaseBackup} />}
           title={t("settings.backups.off.title")}
-          body={t("settings.backups.off.body")}
+          body={t(status.hasKey ? "settings.backups.off.bodyKept" : "settings.backups.off.body")}
           action={
-            <Button
-              testID="backups-start"
-              variant="primary"
-              busy={backups.making}
-              onPress={backups.makeKey}
-            >
-              {t("settings.backups.off.start")}
-            </Button>
+            status.hasKey ? (
+              <View className="gap-2">
+                <Button
+                  testID="backup-resume"
+                  variant="primary"
+                  busy={backups.turningOn}
+                  onPress={backups.resume}
+                >
+                  {t("settings.backups.off.resume")}
+                </Button>
+                <Button testID="backup-new-key" busy={backups.making} onPress={backups.makeKey}>
+                  {t("settings.backups.recovery.newKey")}
+                </Button>
+              </View>
+            ) : (
+              <Button
+                testID="backups-start"
+                variant="primary"
+                busy={backups.making}
+                onPress={backups.makeKey}
+              >
+                {t("settings.backups.off.start")}
+              </Button>
+            )
           }
         />
         {missingMachines}

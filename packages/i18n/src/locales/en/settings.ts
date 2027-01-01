@@ -175,6 +175,9 @@ export const settings = {
       title: "Back up the workspace on a schedule",
       body: "Each backup is encrypted with a recovery key that only you keep. Without the key nobody opens a backup, Helpovi included.",
       start: "Turn on backups",
+      bodyKept:
+        "Backups go on with the recovery key you saved before. If you no longer have it, make a new one.",
+      resume: "Turn on with the saved key",
     },
     key: {
       title: "Your recovery key",
@@ -190,7 +193,9 @@ export const settings = {
       saved: "I saved the recovery key",
       turnOn: "Turn on backups",
       useNew: "Use the new key",
+      cancel: "Cancel",
       failed: "Couldn’t make a key. Try again.",
+      gone: "Another recovery key was made after this one, so backups don’t use this one. Make a new key and save it.",
     },
     status: {
       title: "Status",
@@ -255,6 +260,8 @@ export const settings = {
       sixHours: "Every 6 hours",
       hourly: "Every hour",
       weekly: "Sundays at 04:00",
+      custom: "Custom",
+      clock: "On the server’s clock ({{zone}}).",
       label: "Cron expression",
       hint: "Minute, hour, day of the month, month and day of the week, on the server’s clock ({{zone}}).",
       next: "Next: {{runs}}.",
@@ -315,6 +322,18 @@ export const settings = {
       newKeyHint: "For a key that may have been seen by someone else",
     },
     turnOff: "Turn off backups",
+    turnedOff: "Backups are off",
+    undo: "Undo",
+    saved: "Backup settings saved",
+    row: {
+      failed: "Last backup failed",
+      copyFailed: "Last copy failed",
+    },
+    tell: {
+      title: "Backups aren’t working",
+      copyTitle: "Backups aren’t being copied",
+      body: "{{why}} Helpovi tries again at the next scheduled time. See what it needs in [Settings, Backups](/settings/backups).",
+    },
     restore: {
       title: "Restore",
       footer:

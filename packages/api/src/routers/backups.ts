@@ -24,6 +24,7 @@ import { z } from "zod";
 import { serverZone } from "../company/clock";
 import { followBackup, nextBackup, runningStep, startBackup } from "../backups/job";
 import { keptBackups } from "../backups/files";
+import { backupTrouble } from "../backups/trouble";
 import {
   addToUpload,
   cancelUpload,
@@ -45,6 +46,7 @@ import {
   backupSchedulePreviewSchema,
   backupScheduleSchema,
   backupStatusSchema,
+  backupTurnOnSchema,
   backupUploadIdSchema,
   backupUploadSchema,
   recoveryKeySchema,
@@ -83,6 +85,7 @@ function statusOf(installation: string | undefined): BackupStatus {
       folder: null,
       s3: null,
       last: null,
+      trouble: null,
       running: null,
       next: null,
       location: null,
@@ -112,6 +115,7 @@ function statusOf(installation: string | undefined): BackupStatus {
       : null,
     // A problem or step only the installer knows fails to compile here.
     last: settings.last,
+    trouble: backupTrouble(settings),
     running: runningStep(installation),
     next: next?.toISOString() ?? null,
     location: backupFiles(installation).folder,
@@ -126,25 +130,40 @@ export const backupsRouter = {
     .handler(({ context }) => statusOf(context.installation)),
 
   /**
-   * A new recovery key, returned this once: the server keeps only its public half. Backups made
-   * before it still open only with the key they were made with.
+   * A new recovery key, returned this once: the server keeps only its public half. Backups go on
+   * with the key before it until `turnOn` says the owner saved this one, and the ones made before
+   * still open only with the key they were made with.
    */
   newKey: superadminProcedure.output(recoveryKeySchema).handler(async ({ context }) => {
     const home = homeOf(context.installation);
     const { key, recipient } = await makeRecoveryKey();
-    changeBackupSettings(home, (settings) => ({ ...settings, recipient }));
-    return { key };
+    changeBackupSettings(home, (settings) => ({ ...settings, pending: recipient }));
+    return { key, recipient };
   }),
 
-  /** Turns scheduled backups on, once the owner saved the key, and backs up right away. */
+  /**
+   * Turns scheduled backups on and backs up right away. With `recipient`, the owner says they saved
+   * that new key, and backups use it from now on; null goes on with the key in use, and the next
+   * backup waits for the schedule. `NO_KEY` when there is no such key.
+   */
   turnOn: superadminProcedure
+    .input(backupTurnOnSchema)
     .errors({ NO_KEY: { status: 409 } })
     .output(backupStatusSchema)
-    .handler(({ context, errors }) => {
+    .handler(({ context, input, errors }) => {
       const home = homeOf(context.installation);
-      if (!readBackupSettings(home).recipient) throw errors.NO_KEY();
-      changeBackupSettings(home, (settings) => ({ ...settings, on: true }));
-      startBackup(home, log, context.installations);
+      const { recipient: active, pending } = readBackupSettings(home);
+      // A Bot or an assistant never saw the new key, so its call says nothing of it being saved.
+      const fromApp = !context.bot && !context.assistant;
+      const chosen = input ? (input.recipient ?? active) : (fromApp && pending) || active;
+      if (!chosen || (chosen !== active && chosen !== pending)) throw errors.NO_KEY();
+      changeBackupSettings(home, (settings) => ({
+        ...settings,
+        on: true,
+        recipient: chosen,
+        pending: chosen === pending ? null : pending,
+      }));
+      if (input?.recipient !== null) startBackup(home, log, context.installations);
       return statusOf(home);
     }),
 

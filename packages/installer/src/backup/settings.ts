@@ -36,6 +36,11 @@ export const backupSettingsSchema = z.object({
   on: z.boolean(),
   /** The public half of the owner's recovery key, which every backup is encrypted to. */
   recipient: z.string().nullable(),
+  /**
+   * The public half of a new key its owner has not said they saved; no backup uses it. Releases up
+   * to 0.1.6 write no such field, which `readBackupSettings` goes by.
+   */
+  pending: z.string().nullable().optional(),
   /** A cron pattern on the server's clock, nightly unless the owner sets another. */
   schedule: z
     .string()
@@ -49,25 +54,40 @@ export const backupSettingsSchema = z.object({
   folder: z.string().nullable(),
   s3: s3TargetSchema.nullable(),
   last: lastBackupSchema.nullable(),
+  /** Since when a due backup finds the Bots at work each time it is tried; null while none does. */
+  waiting: z.iso.datetime().nullable().default(null),
+  /** The cards that told the owners backups fail, until one succeeds; empty while none did. */
+  told: z.array(z.string()).default([]),
 });
 export type BackupSettings = z.infer<typeof backupSettingsSchema>;
 
 const NONE: BackupSettings = {
   on: false,
   recipient: null,
+  pending: null,
   schedule: DEFAULT_SCHEDULE,
   keep: DEFAULT_KEEP,
   maxBytes: null,
   folder: null,
   s3: null,
   last: null,
+  waiting: null,
+  told: [],
 };
 
-/** The installation's backup settings (`backup.json`); none written yet reads as backups off. */
+/**
+ * The installation's backup settings (`backup.json`); none written yet reads as backups off. Releases
+ * up to 0.1.6 took a new key into use before its owner said they saved it, so a key of theirs that
+ * never backed anything up counts as not saved.
+ */
 export function readBackupSettings(home: string): BackupSettings {
   const file = backupFiles(home).settings;
   if (!existsSync(file)) return { ...NONE };
-  return backupSettingsSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  const settings = backupSettingsSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  if (settings.pending !== undefined) return settings;
+  return settings.on || settings.last
+    ? { ...settings, pending: null }
+    : { ...settings, recipient: null, pending: settings.recipient };
 }
 
 /**

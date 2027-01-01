@@ -34,6 +34,10 @@ export {
 export const backupStepSchema = z.enum(["hermes", "database", "memory", "archive", "folder", "s3"]);
 export type BackupStep = z.infer<typeof backupStepSchema>;
 
+/** Why backups do not do their job now: none is made, or the newest did not reach a copy's place. */
+export const backupTroubleSchema = z.enum([...backupProblemSchema.options, "folder", "s3"]);
+export type BackupTrouble = z.infer<typeof backupTroubleSchema>;
+
 /** A backup kept on the server, newest first. */
 export const keptBackupSchema = z.object({
   name: z.string(),
@@ -82,7 +86,7 @@ export const backupStatusSchema = z.object({
    */
   sameVolume: z.boolean(),
   on: z.boolean(),
-  /** A recovery key was made; without one nothing can be backed up. */
+  /** A recovery key its owner saved is in use; without one nothing can be backed up. */
   hasKey: z.boolean(),
   /** The cron pattern backups run on, read on the server's clock. */
   schedule: z.string(),
@@ -94,6 +98,8 @@ export const backupStatusSchema = z.object({
   folder: z.string().nullable(),
   s3: s3SummarySchema.nullable(),
   last: lastBackupSchema.nullable(),
+  /** What keeps backups from doing their job; null while they do, and while they are off. */
+  trouble: backupTroubleSchema.nullable(),
   /** The step a backup running now is at. */
   running: backupStepSchema.nullable(),
   /** When the next scheduled backup runs; null while backups are off or the schedule never runs. */
@@ -234,5 +240,16 @@ export const backupEventSchema = z.discriminatedUnion("type", [
 ]);
 export type BackupEvent = z.infer<typeof backupEventSchema>;
 
-/** A recovery key, shown to the owner once and kept nowhere on the server. */
-export const recoveryKeySchema = z.object({ key: secret(z.string()) });
+/**
+ * A recovery key, shown to the owner once and kept nowhere on the server, and its public half, which
+ * names the key when the owner says they saved it.
+ */
+export const recoveryKeySchema = z.object({ key: secret(z.string()), recipient: z.string() });
+
+/**
+ * The key backups go on with: the public half of the new one the owner just saved, or null for the
+ * one in use. Apps up to 0.1.6 send nothing, and only after they showed a new key.
+ */
+export const backupTurnOnSchema = z
+  .object({ recipient: z.string().min(1).max(8192).nullable() })
+  .optional();

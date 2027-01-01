@@ -5,10 +5,11 @@ import { Button } from "@helpovi/ui/components/button";
 
 import { TextInput } from "./places";
 
-/** When backups run: any cron pattern on the server's clock, with shortcuts and its next runs. */
+/** When backups run, on the server's clock: a ready schedule or any cron pattern, and its next runs. */
 export function SchedulePlace({ status }: { status: BackupStatus }) {
   const { t } = useTranslation();
-  const { schedule, set, shortcuts, hint, problem, canSave, save } = useBackupSchedule(status);
+  const { schedule, set, custom, choices, hint, problem, canSave, save } =
+    useBackupSchedule(status);
   return (
     <section aria-labelledby="backup-schedule-title" className="space-y-3">
       <h2 id="backup-schedule-title" className="px-1 text-footnote font-medium text-ink-2">
@@ -27,28 +28,32 @@ export function SchedulePlace({ status }: { status: BackupStatus }) {
           aria-label={t("settings.backups.schedule.shortcuts")}
           className="flex flex-wrap gap-2 px-4"
         >
-          {shortcuts.map(({ name, pattern, label, chosen }) => (
+          {choices.map(({ name, label, chosen, choose }) => (
             <Button
               key={name}
               size="sm"
               variant="secondary"
               aria-pressed={chosen}
-              data-pattern={pattern}
-              onClick={() => set(pattern)}
+              data-schedule={name}
+              onClick={choose}
             >
               {label}
             </Button>
           ))}
         </div>
-        <TextInput
-          label={t("settings.backups.schedule.label")}
-          hint={hint}
-          error={problem}
-          className="font-mono"
-          value={schedule}
-          maxLength={120}
-          onChange={(event) => set(event.target.value)}
-        />
+        {custom ? (
+          <TextInput
+            label={t("settings.backups.schedule.label")}
+            hint={hint}
+            error={problem}
+            className="font-mono"
+            value={schedule}
+            maxLength={120}
+            onChange={(event) => set(event.target.value)}
+          />
+        ) : (
+          <p className="px-1 text-footnote text-pretty text-ink-2">{hint}</p>
+        )}
         <Button type="submit" disabled={!canSave}>
           {t("settings.backups.schedule.save")}
         </Button>

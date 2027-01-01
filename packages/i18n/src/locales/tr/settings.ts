@@ -177,6 +177,9 @@ export const settings: Catalog["settings"] = {
       title: "Çalışma alanını düzenli olarak yedekle",
       body: "Her yedek yalnızca senin tuttuğun bir kurtarma anahtarıyla şifrelenir. Anahtar olmadan, Helpovi dahil kimse yedeği açamaz.",
       start: "Yedekleri aç",
+      bodyKept:
+        "Yedekler daha önce kaydettiğin kurtarma anahtarıyla devam eder. O anahtar artık sende değilse yenisini oluştur.",
+      resume: "Kayıtlı anahtarla aç",
     },
     key: {
       title: "Kurtarma anahtarın",
@@ -192,7 +195,9 @@ export const settings: Catalog["settings"] = {
       saved: "Kurtarma anahtarını kaydettim",
       turnOn: "Yedekleri aç",
       useNew: "Yeni anahtarı kullan",
+      cancel: "Vazgeç",
       failed: "Anahtar oluşturulamadı. Yeniden dene.",
+      gone: "Bundan sonra başka bir kurtarma anahtarı oluşturuldu, bu yüzden yedekler bunu kullanmıyor. Yeni bir anahtar oluşturup kaydet.",
     },
     status: {
       title: "Durum",
@@ -257,6 +262,8 @@ export const settings: Catalog["settings"] = {
       sixHours: "6 saatte bir",
       hourly: "Saatte bir",
       weekly: "Pazar günleri 04:00’te",
+      custom: "Özel",
+      clock: "Sunucunun saatine göre ({{zone}}).",
       label: "Cron ifadesi",
       hint: "Dakika, saat, ayın günü, ay ve haftanın günü; sunucunun saatine göre ({{zone}}).",
       next: "Sonraki: {{runs}}.",
@@ -315,6 +322,18 @@ export const settings: Catalog["settings"] = {
       newKeyHint: "Başkasının görmüş olabileceği bir anahtarın yerine",
     },
     turnOff: "Yedekleri kapat",
+    turnedOff: "Yedekler kapalı",
+    undo: "Geri al",
+    saved: "Yedek ayarları kaydedildi",
+    row: {
+      failed: "Son yedek alınamadı",
+      copyFailed: "Son kopya alınamadı",
+    },
+    tell: {
+      title: "Yedekler alınamıyor",
+      copyTitle: "Yedekler kopyalanamıyor",
+      body: "{{why}} Helpovi bir sonraki yedek saatinde yeniden dener. Ne gerektiğine [Ayarlar, Yedekler](/settings/backups) sayfasından bak.",
+    },
     restore: {
       title: "Geri yükleme",
       footer:

@@ -2,11 +2,12 @@ import type { BackupStatus } from "@helpovi/api/schemas/backups";
 import { useBackupKeep, useBackupSchedule } from "@helpovi/core/queries";
 import { useTranslation } from "@helpovi/i18n";
 import { Button } from "@helpovi/ui-native/components/button";
+import { Text } from "@helpovi/ui-native/components/text";
 import { View } from "react-native";
 
 import { Place, TextInput } from "./places";
 
-/** When backups run: any cron pattern on the server's clock, with shortcuts and its next runs. */
+/** When backups run, on the server's clock: a ready schedule or any cron pattern, and its next runs. */
 export function SchedulePlace({ status }: { status: BackupStatus }) {
   const { t } = useTranslation();
   const form = useBackupSchedule(status);
@@ -20,28 +21,34 @@ export function SchedulePlace({ status }: { status: BackupStatus }) {
         accessibilityLabel={t("settings.backups.schedule.shortcuts")}
         className="flex-row flex-wrap gap-2"
       >
-        {form.shortcuts.map(({ name, pattern, label, chosen }) => (
+        {form.choices.map(({ name, label, chosen, choose }) => (
           <Button
             key={name}
             testID={`schedule-${name}`}
             size="sm"
             variant={chosen ? "primary" : "secondary"}
             accessibilityState={{ selected: chosen }}
-            onPress={() => form.set(pattern)}
+            onPress={choose}
           >
             {label}
           </Button>
         ))}
       </View>
-      <TextInput
-        testID="backup-schedule-pattern"
-        label={t("settings.backups.schedule.label")}
-        hint={form.hint}
-        error={form.problem}
-        value={form.schedule}
-        maxLength={120}
-        onChangeText={form.set}
-      />
+      {form.custom ? (
+        <TextInput
+          testID="backup-schedule-pattern"
+          label={t("settings.backups.schedule.label")}
+          hint={form.hint}
+          error={form.problem}
+          value={form.schedule}
+          maxLength={120}
+          onChangeText={form.set}
+        />
+      ) : (
+        <Text size="footnote" tone="ink-2">
+          {form.hint}
+        </Text>
+      )}
       <View className="items-start">
         <Button testID="backup-schedule-save" disabled={!form.canSave} onPress={form.save}>
           {t("settings.backups.schedule.save")}

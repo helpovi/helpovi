@@ -5,7 +5,7 @@ import { unreached } from "../../src/capture.ts";
 import { expect, test } from "../../src/test.ts";
 
 // Backups as the run's owner, on the stack's scratch installation (`HELPOVI_HOME`): the owner turns
-// them on with a recovery key shown once, the first backup runs (Hermes's own backup of the scratch
+// them on with a recovery key shown once, which counts only once they saved it, the first backup runs (Hermes's own backup of the scratch
 // installation's Hermes home and the stack's database), the server keeps it for download, and a
 // folder it cannot write to is refused. Nothing leaves the machine. Elements are found by id, role
 // and value, never by translated text.
@@ -45,7 +45,11 @@ test("turning backups on shows the key once and makes the first backup, which do
   owner,
 }, info) => {
   await showKey(page);
-  const confirm = page.locator("#backup-recovery-key > button");
+  await page.locator("#backup-key-cancel").click(ACT);
+  await expect(page.locator("#backups-off")).toBeVisible(ACT);
+  await expect(page.locator("#backup-resume"), "a cancelled key is no saved key").toHaveCount(0);
+  await showKey(page);
+  const confirm = page.locator("#backup-key-confirm");
   await expect(confirm).toBeDisabled();
   await capture("backups-key", async (each) => void (await showKey(each)));
   await page.locator('#backup-recovery-key [role="switch"]').click(ACT);
@@ -102,14 +106,16 @@ test("the owner sets when backups run with any cron pattern and how many each pl
   const schedule = page.locator("#backup-schedule");
   const field = schedule.locator("input");
   const save = schedule.locator('button[type="submit"]');
-  await schedule.locator('button[data-pattern="0 */6 * * *"]').click(ACT);
-  await expect(field).toHaveValue("0 */6 * * *");
+  await schedule.locator('button[data-schedule="sixHours"]').click(ACT);
+  await expect(field, "only Custom shows the pattern").toHaveCount(0);
   await save.click(ACT);
+  await expect(page.locator("[data-sonner-toast]").first()).toBeVisible(ACT);
   await expect(save).toBeDisabled(ACT);
 
   // The server checks a written pattern: a minute of 61 is refused before it can be saved.
   const refuse = async (each: Page) => {
     await open(each);
+    await each.locator('#backup-schedule button[data-schedule="custom"]').click(ACT);
     await each.locator("#backup-schedule input").fill("61 * * * *", ACT);
     await expect(each.locator('#backup-schedule input[aria-invalid="true"]')).toHaveCount(1, ACT);
   };
@@ -141,6 +147,24 @@ test("the owner sets when backups run with any cron pattern and how many each pl
   expect(status.keep).toBe(45);
   expect(status.maxBytes).toBe(200 * 1024 ** 3);
   expect(new Date(status.next ?? 0).getMinutes()).toBe(30);
+});
+
+test("backups turned off come back with Undo, or later with the key saved before", async ({
+  page,
+  capture,
+}) => {
+  await open(page);
+  await page.locator("#backup-turn-off").click(ACT);
+  await expect(page.locator("#backups-off")).toBeVisible(ACT);
+  await page.locator("[data-sonner-toast] [data-action]").first().click(ACT);
+  await expect(page.locator("#backup-turn-off")).toBeVisible(ACT);
+
+  await page.locator("#backup-turn-off").click(ACT);
+  await expect(page.locator("#backup-resume")).toBeVisible(ACT);
+  await capture("backups-off-key-kept", open);
+  await page.locator("#backup-resume").click(ACT);
+  await expect(page.locator("#backup-turn-off")).toBeVisible(ACT);
+  await expect(page.locator("#backup-recovery-key")).toHaveCount(0);
 });
 
 test("the restore section says how to restore on a server nothing restarts, and lists the backup for one", async ({

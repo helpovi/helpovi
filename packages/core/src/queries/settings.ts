@@ -162,7 +162,10 @@ export function useBackupsDetail(): string | null {
   const { orpc } = useApi();
   const backups = useQuery({ ...orpc.backups.status.queryOptions(), retry: false, ...quietly });
   if (!backups.data?.available) return null;
-  return backups.data.on ? t("settings.rows.backupsOn") : t("settings.rows.backupsOff");
+  const { on, trouble } = backups.data;
+  if (trouble === "folder" || trouble === "s3") return t("settings.backups.row.copyFailed");
+  if (trouble) return t("settings.backups.row.failed");
+  return on ? t("settings.rows.backupsOn") : t("settings.rows.backupsOff");
 }
 
 export function useAboutDetail(): string | null {

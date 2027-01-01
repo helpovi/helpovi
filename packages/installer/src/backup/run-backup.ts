@@ -93,7 +93,8 @@ export async function runBackup(
 ): Promise<BackupRun> {
   const settings = readBackupSettings(home);
   const at = (options.now ?? new Date()).toISOString();
-  const record = (last: LastBackup) => changeBackupSettings(home, (now) => ({ ...now, last }));
+  const record = (last: LastBackup) =>
+    changeBackupSettings(home, (now) => ({ ...now, last, waiting: null }));
   if (!settings.recipient) throw new BackupError("off", "Backups have no recovery key yet");
 
   let made: Awaited<ReturnType<typeof makeBackup>>;

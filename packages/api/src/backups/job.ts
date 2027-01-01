@@ -2,6 +2,7 @@ import {
   BackupError,
   backupProblemSchema,
   canBackUp,
+  changeBackupSettings,
   listenForBackup,
   type FindPeer,
   dueAt,
@@ -9,9 +10,10 @@ import {
   runBackup,
 } from "@helpovi/installer/backup";
 
-import type { CompanyHermes } from "../company/installations";
+import type { CompanyHermes, CompanySource } from "../company/installations";
 import { streamFrom } from "../live/stream";
 import type { BackupEvent, BackupStep } from "../schemas/backups";
+import { ownersOf, settleTrouble } from "./trouble";
 
 // Scheduled and manual runs share one job per installation. A job outlives its subscribers.
 interface BackupJob {
@@ -107,21 +109,45 @@ export function nextBackup(home: string, now = new Date()): Date | null {
   return dueAt(settings.schedule, settings.last ? new Date(settings.last.at) : null, now);
 }
 
+/** How often the server looks whether the owners must hear that backups fail, or work again. */
+const TELL_EVERY_MS = 5 * 60_000;
+
 /**
- * Checks every minute, the schedule's finest step, whether a backup is due and runs it; returns
- * the stop. A server that cannot tell where its company's data is (development) schedules nothing.
+ * Checks every minute, the schedule's finest step, whether a backup is due and runs it, and tells
+ * the owners when backups stop working; returns the stop. A server that cannot tell where its
+ * company's data is (development) schedules nothing.
  */
 export function scheduleBackups(
   home: string,
   log: (line: string) => void,
-  installations?: CompanyHermes,
+  source: CompanySource,
 ): () => void {
   if (!canBackUp(home)) return () => undefined;
+  const { installations } = source;
   const stop = installations ? listenForBackup(home, backupPeers(installations)) : undefined;
+  const owners = ownersOf(source, home);
+  let tellAt = 0;
+  // A due backup that finds the Bots at work leaves no record, so this keeps since when.
+  const noteWaiting = (event: BackupEvent) => {
+    if (event.type !== "failed" || event.problem !== "changed") return;
+    try {
+      changeBackupSettings(home, (settings) => ({
+        ...settings,
+        waiting: settings.waiting ?? new Date().toISOString(),
+      }));
+    } catch (error) {
+      log(`Backup settings: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  };
   const check = () => {
     try {
       const next = nextBackup(home);
-      if (next && next <= new Date()) startBackup(home, log, installations);
+      if (next && next <= new Date()) startBackup(home, log, installations, noteWaiting);
+      if (Date.now() < tellAt) return;
+      tellAt = Date.now() + TELL_EVERY_MS;
+      settleTrouble(home, owners).catch((error: unknown) =>
+        log(`Backup message: ${error instanceof Error ? error.message : String(error)}`),
+      );
     } catch (error) {
       log(`Backup settings unreadable: ${error instanceof Error ? error.message : String(error)}`);
     }

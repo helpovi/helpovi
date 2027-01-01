@@ -14,19 +14,22 @@ import { useCopy } from "@/components/chat/use-copy";
 import { shareFile } from "@/components/settings/share-file";
 
 /**
- * The recovery key, shown once: the owner copies or saves it and says so before backups use it.
- * `replacing` warns that the backups made so far still need the key they were made with.
+ * The recovery key, shown once: the owner copies or saves it and says so before backups use it, or
+ * cancels and nothing changed. `replacing` warns that the backups made so far still need the key
+ * they were made with.
  */
 export function RecoveryKey({
   recoveryKey,
   replacing,
   busy,
   onConfirm,
+  onCancel,
 }: {
   recoveryKey: string;
   replacing: boolean;
   busy: boolean;
   onConfirm: () => void;
+  onCancel: () => void;
 }) {
   const { t } = useTranslation();
   const { tell } = useApi();
@@ -100,6 +103,9 @@ export function RecoveryKey({
         onPress={onConfirm}
       >
         {t(replacing ? "settings.backups.key.useNew" : "settings.backups.key.turnOn")}
+      </Button>
+      <Button testID="cancel-recovery-key" size="lg" disabled={busy} onPress={onCancel}>
+        {t("settings.backups.key.cancel")}
       </Button>
     </View>
   );

@@ -862,6 +862,39 @@ function addUnboundBot(file: string) {
   }
 }
 
+test("a key of 0.1.6 that never backed anything up counts as not saved, and one in use stays", (t) => {
+  const { home } = installation(t, "active");
+  const earlier = {
+    on: false,
+    recipient: "age1earlier",
+    schedule: "0 4 * * *",
+    keep: 7,
+    maxBytes: null,
+    folder: null,
+    s3: null,
+    last: null,
+  };
+  const keys = (stored: object) => {
+    writeFileSync(join(home, "backup.json"), JSON.stringify(stored));
+    const read = readBackupSettings(home);
+    changeBackupSettings(home, (now) => now);
+    assert.deepEqual(readBackupSettings(home), read, "the same once written in the new form");
+    return [read.recipient, read.pending];
+  };
+  assert.deepEqual(keys(earlier), [null, "age1earlier"]);
+  assert.deepEqual(keys({ ...earlier, on: true }), ["age1earlier", null]);
+  const last = {
+    at: "2026-12-10T04:00:00.000Z",
+    name: null,
+    size: null,
+    problem: "hermes",
+    missing: [],
+    folder: null,
+    s3: null,
+  };
+  assert.deepEqual(keys({ ...earlier, last }), ["age1earlier", null]);
+});
+
 test("unbound Bot records prevent sealing a backup and applying a changed snapshot", async (t) => {
   const company = installation(t, "active");
   const { key, recipient } = await makeRecoveryKey();

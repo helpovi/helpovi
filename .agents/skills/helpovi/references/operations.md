@@ -20,7 +20,8 @@ Inputs are the operation (install, update, remote access, backup, release, licen
 ## References
 
 - Read [signed updates](operations/updates.md) when the work touches how a release is found, got ready, installed or announced, on the server or in the desktop app.
-- Read the [operations architecture](operations/architecture.md) for the current run and build path, the installer, remote access, backups, the compatibility table and release.
+- Read the [operations architecture](operations/architecture.md) for the current run and build path, the installer, remote access, the compatibility table and release.
+- Read [backups](operations/backups.md) when the work touches how an installation is backed up or restored, its recovery key, or who hears that backups fail.
 - Read [LICENSE.md](../../../../LICENSE.md) for the license text and [ADR-021](../decisions/021-noncommercial-license.md) for what is free and what needs a commercial license.
 - Use [security](security.md) for the trust analysis of remote access and secrets, [hermes](hermes.md) for Hermes compatibility checks, and [desktop](desktop.md) and [mobile](mobile.md) for their packaging.
 

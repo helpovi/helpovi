@@ -75,7 +75,8 @@ function Backups({ status }: { status: BackupStatus }) {
         recoveryKey={shown.key}
         replacing={shown.replacing}
         busy={backups.turningOn}
-        onConfirm={backups.turnOn}
+        onConfirm={backups.confirmKey}
+        onCancel={backups.cancelKey}
       />
     );
 
@@ -97,12 +98,28 @@ function Backups({ status }: { status: BackupStatus }) {
           }
           title={t("settings.backups.off.title")}
           action={
-            <Button variant="primary" disabled={backups.making} onClick={backups.makeKey}>
-              {t("settings.backups.off.start")}
-            </Button>
+            status.hasKey ? (
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button
+                  id="backup-resume"
+                  variant="primary"
+                  disabled={backups.turningOn}
+                  onClick={backups.resume}
+                >
+                  {t("settings.backups.off.resume")}
+                </Button>
+                <Button id="backup-new-key" disabled={backups.making} onClick={backups.makeKey}>
+                  {t("settings.backups.recovery.newKey")}
+                </Button>
+              </div>
+            ) : (
+              <Button variant="primary" disabled={backups.making} onClick={backups.makeKey}>
+                {t("settings.backups.off.start")}
+              </Button>
+            )
           }
         >
-          {t("settings.backups.off.body")}
+          {t(status.hasKey ? "settings.backups.off.bodyKept" : "settings.backups.off.body")}
         </EmptyState>
         {missingMachines}
         {status.backups.length > 0 ? <Kept status={status} /> : null}

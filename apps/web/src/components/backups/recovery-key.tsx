@@ -9,19 +9,22 @@ import { ListGroup, Row } from "@/components/settings/list";
 import { Notice } from "@/components/states";
 
 /**
- * The recovery key, shown once: the owner copies or saves it and says so before backups use it.
- * `replacing` warns that the backups made so far still need the key they were made with.
+ * The recovery key, shown once: the owner copies or saves it and says so before backups use it, or
+ * cancels and nothing changed. `replacing` warns that the backups made so far still need the key
+ * they were made with.
  */
 export function RecoveryKey({
   recoveryKey,
   replacing,
   busy,
   onConfirm,
+  onCancel,
 }: {
   recoveryKey: string;
   replacing: boolean;
   busy: boolean;
   onConfirm: () => void;
+  onCancel: () => void;
 }) {
   const { t } = useTranslation();
   const { copied, copy } = useCopy();
@@ -78,9 +81,20 @@ export function RecoveryKey({
           }
         />
       </ListGroup>
-      <Button variant="primary" size="form" disabled={!saved || busy} onClick={onConfirm}>
-        {replacing ? t("settings.backups.key.useNew") : t("settings.backups.key.turnOn")}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          id="backup-key-confirm"
+          variant="primary"
+          size="form"
+          disabled={!saved || busy}
+          onClick={onConfirm}
+        >
+          {replacing ? t("settings.backups.key.useNew") : t("settings.backups.key.turnOn")}
+        </Button>
+        <Button id="backup-key-cancel" size="form" disabled={busy} onClick={onCancel}>
+          {t("settings.backups.key.cancel")}
+        </Button>
+      </div>
     </section>
   );
 }

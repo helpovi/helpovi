@@ -1,18 +1,9 @@
-import type { Database } from "@helpovi/db";
-import { openOwner } from "@helpovi/auth/people";
-import { user } from "@helpovi/db/schema/auth";
 import { loadFixedT, type Language } from "@helpovi/i18n/catalog";
 
-import { cardDesk } from "../company/cards";
-import { personZone, serverZone } from "../company/clock";
 import type { CompanySource } from "../company/installations";
-import { directoryParts } from "../company/installations";
-import { personLanguage } from "../company/person-language";
-import { companyMain } from "../schemas/bot-id";
+import { raiseForOwners } from "../company/tell-owners";
 
-// The main Bot's messages about Helpovi's own updates. The server writes them as the Bot's cards,
-// which reach the person's phone and stay until read: no model runs, so nothing is spent, a Bot
-// that cannot answer still tells it, and no text a Bot read can change what it says.
+// The main Bot's messages about Helpovi's own updates.
 
 /** What a message is about, with the values its words need; times are epoch milliseconds. */
 export type UpdateNews =
@@ -24,18 +15,6 @@ export type UpdateNews =
   | { kind: "quiet" };
 type Notes = { en: string; tr: string };
 type Need = "hermes" | "shared" | "off" | "container" | "noService";
-
-/** Every owner of the company, with the language and the zone they read in. */
-async function owners(db: Database, fallback: Language) {
-  const rows = await db.select({ id: user.id }).from(user).where(openOwner);
-  return Promise.all(
-    rows.map(async ({ id }) => ({
-      id,
-      language: await personLanguage(db, id, fallback),
-      zone: (await personZone(db, id)) ?? serverZone(),
-    })),
-  );
-}
 
 async function wordsOf(news: UpdateNews, language: Language, zone: string) {
   const { t } = await loadFixedT(language);
@@ -92,29 +71,6 @@ async function wordsOf(news: UpdateNews, language: Language, zone: string) {
   }
 }
 
-/**
- * Tells every owner in their own language and answers the cards, or null while the company has no
- * main Bot to tell it or no owner yet; the caller tries again. An open card with the same title is
- * kept, so telling twice after a crash shows it once.
- */
-export async function tellOwners(
-  source: CompanySource,
-  news: UpdateNews,
-  fallback: Language,
-): Promise<string[] | null> {
-  const parts = await directoryParts(source);
-  const main = companyMain(parts.find((part) => part.primary)?.bots ?? []);
-  const people = await owners(source.db, fallback);
-  if (!main || people.length === 0) return null;
-  const cards: string[] = [];
-  for (const { id, language, zone } of people) {
-    const { title, body } = await wordsOf(news, language, zone);
-    const card = await cardDesk(source).raise(
-      main.id,
-      { kind: "follow_up", title, body, sources: [], replies: [] },
-      id,
-    );
-    if (typeof card.id === "string") cards.push(card.id);
-  }
-  return cards;
-}
+/** Tells every owner, as `raiseForOwners` does. */
+export const tellOwners = (source: CompanySource, news: UpdateNews, fallback: Language) =>
+  raiseForOwners(source, (language, zone) => wordsOf(news, language, zone), fallback);

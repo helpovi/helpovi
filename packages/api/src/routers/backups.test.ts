@@ -28,9 +28,11 @@ import { call, ORPCError } from "@orpc/server";
 
 import { followBackup, runningStep, startBackup } from "../backups/job";
 import { startOrFollowRestore } from "../backups/restore";
+import { settleTrouble, type TroubleOwners } from "../backups/trouble";
 import { runAction } from "../bot-calls";
 import { ToolRefusal } from "../company/desk";
 import type { Context } from "../context";
+import type { LastBackup } from "../schemas/backups";
 import { appRouter } from "./index";
 
 // Restoring a backup through the app: only the owner asks for it, a Bot never fills the recovery
@@ -327,10 +329,88 @@ test("a restore's call ends once it is under way and its record tells the rest, 
   });
 });
 
+test("a new recovery key is used only once the owner saved it, and one left behind changes nothing", async () => {
+  const home = installation("systemd");
+  const session = await signUp();
+  const owner = { context: context(session, home) };
+  const { newKey, turnOn, turnOff } = appRouter.backups;
+  // Keeps each backup this starts from running: another one holds the mark.
+  mkdirSync(backupFiles(home).folder, { recursive: true });
+  writeFileSync(backupFiles(home).running, String(process.pid));
+
+  const first = await call(newKey, undefined, owner);
+  assert.equal((await call(appRouter.backups.status, undefined, owner)).hasKey, false);
+  await assert.rejects(call(turnOn, { recipient: null }, owner), refused("NO_KEY"));
+  await call(turnOn, { recipient: first.recipient }, owner);
+  assert.equal(readBackupSettings(home).recipient, first.recipient);
+
+  const left = await call(newKey, undefined, owner);
+  assert.equal(readBackupSettings(home).recipient, first.recipient);
+  await call(turnOff, undefined, owner);
+  await call(turnOn, { recipient: null }, owner);
+  const assistant = { clientId: "test", name: "Test assistant" };
+  await call(turnOn, undefined, { context: { ...context(session, home), assistant } });
+  assert.equal(
+    readBackupSettings(home).recipient,
+    first.recipient,
+    "nobody said the new one is saved",
+  );
+
+  const second = await call(newKey, undefined, owner);
+  await assert.rejects(call(turnOn, { recipient: left.recipient }, owner), refused("NO_KEY"));
+  // An app of 0.1.6 says so with no input.
+  await call(turnOn, undefined, owner);
+  const { on, recipient, pending } = readBackupSettings(home);
+  assert.deepEqual([on, recipient, pending], [true, second.recipient, null]);
+});
+
+test("owners hear once that backups fail, and the message goes once one succeeds", async () => {
+  const home = installation("systemd");
+  const { recipient } = await makeRecoveryKey();
+  const last: LastBackup = {
+    at: AT,
+    name: null,
+    size: null,
+    problem: null,
+    missing: [],
+    folder: null,
+    s3: null,
+  };
+  const heard: string[] = [];
+  let reachable = false;
+  const owners: TroubleOwners = {
+    tell: async (trouble) => {
+      heard.push(trouble);
+      return reachable ? ["card-1"] : null;
+    },
+    withdraw: async (cards) => void heard.push(`-${cards.join()}`),
+  };
+  const ended = (change: Partial<LastBackup>) => {
+    changeBackupSettings(home, (settings) => ({
+      ...settings,
+      on: true,
+      recipient,
+      last: { ...last, ...change },
+    }));
+    return settleTrouble(home, owners);
+  };
+  await ended({ problem: "hermes" });
+  reachable = true;
+  await ended({ problem: "hermes" });
+  await ended({ problem: "archive" });
+  assert.deepEqual(heard, ["hermes", "hermes"], "told again only while nobody could be told");
+  await ended({ name: NAME });
+  await ended({ name: NAME });
+  assert.deepEqual(heard.slice(2), ["-card-1"]);
+  await ended({ name: NAME, s3: "failed" });
+  assert.equal(heard.at(-1), "s3", "a new streak is told again");
+});
+
 test("overlapping backup jobs report only their own installation's progress and outcome", async () => {
   const withoutKey = installation("systemd");
   const busy = installation("systemd");
-  await call(appRouter.backups.newKey, undefined, { context: context(await signUp(), busy) });
+  const { recipient } = await makeRecoveryKey();
+  changeBackupSettings(busy, (settings) => ({ ...settings, recipient }));
   mkdirSync(backupFiles(busy).folder, { recursive: true });
   writeFileSync(backupFiles(busy).running, String(process.pid));
 
