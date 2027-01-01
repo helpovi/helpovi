@@ -16,8 +16,8 @@ export const PALETTE_SECTIONS = [
   "bots",
   "topics",
   "pages",
-  "settings",
   "commands",
+  "settings",
   "routines",
   "messages",
 ] as const;
